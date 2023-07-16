@@ -28,7 +28,7 @@ If for some reason the server ignores the parameters from the configuration file
 
 ### Zombies.BreakingDoorsHandlerIsActive
 
-Enable or disable the door breaking handler.
+Enable or disable door breaking handler.
 
 ***
 
