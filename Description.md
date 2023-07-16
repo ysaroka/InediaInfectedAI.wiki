@@ -26,10 +26,19 @@ The configuration file is available here (created after the server starts):
 
 Enable or disable the door breaking handler.
 
+***
+
 ### Zombies.BreakingDoorsDestroyAfterOpenChancePercent
-`Chance that door will be broken when opened and can no longer be closed.`
 
+Chance that door will be broken when opened and can no longer be closed.
 
+***
+
+### Zombies.BreakingDoorsOpenChancePercent
+
+Chance that when hitting door - it will be opened.
+
+***
 
 `%DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json`
 
