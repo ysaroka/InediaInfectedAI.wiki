@@ -19,6 +19,10 @@ The modification changes zombies AI (all features are optional):
 # Configuration file
 
 The configuration file is available here (created after the server starts):
+`%DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json`
+
+If for some reason the server ignores the parameters from the configuration file - check the server crash reports, there may be errors in the json file:
+`%DayZserverDir%/profiles/crash_*.log` or `%DayZserverDir%/profiles/script_*.log`
 
 # Configuration options
 
@@ -378,11 +382,6 @@ For emergency cases when you need to make certain fixes in the navmesh.
 These options will not be described yet.
 
 ***
-
-`%DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json`
-
-If for some reason the server ignores the parameters from the configuration file - check the server crash reports, there may be errors in the json file:
-`%DayZserverDir%/profiles/crash_*.log` or `%DayZserverDir%/profiles/script_*.log`
 
 # Reporting bugs
 
