@@ -22,7 +22,7 @@ The configuration file is available here (created after the server starts):
 
 # Configuration options
 
-## Zombies.BreakingDoorsHandlerIsActive
+### Zombies.BreakingDoorsHandlerIsActive
 
 xxx
 
