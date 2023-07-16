@@ -18,7 +18,7 @@ The modification changes zombies AI (all features are optional):
 
 # Configuration file
 
-The configuration file is available here (created after the server starts):
+The configuration file is available here (created after server starts):
 `%DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json`
 
 If for some reason the server ignores the parameters from the configuration file - check the server crash reports, there may be errors in the json file:
