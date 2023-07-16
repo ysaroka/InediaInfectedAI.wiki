@@ -3,7 +3,7 @@
 Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=2990236173)
 
 The modification changes zombies AI (all features are optional):
-* They can kick and break down doors
+* They can kick and break down (door can no longer be closed) doors
 * They have a search mode in which they search for a target for a very long time
 * They can attack unconscious players
 * They can attack wolves and bears
