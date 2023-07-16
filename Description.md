@@ -12,8 +12,8 @@ The modification changes zombies AI (all features are optional):
 * Car is damaged when colliding with zombies;
 * They can react to car headlights at night, engine sound (radius depends on rpm), car horn;
 * At night, they react to luminous objects (bonfire, chemical light, flashlight, lamps, etc.);
-* They can react to noise (generator, alarm clock, fireworks, etc.);
-* They can destroy objects that irritated them (car headlights, lamps, generator, etc.);
+* They can react to noise (power generator, alarm clock, fireworks, etc.);
+* They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
 * They do not get stuck at house window if they see a player, but run to him through doors or other available ways
 
 # Configuration file
@@ -37,6 +37,345 @@ Chance that door will be broken when opened and can no longer be closed.
 ### Zombies.BreakingDoorsOpenChancePercent
 
 Chance that when hitting door - it will be opened.
+
+***
+
+### Zombies.BreakingDoorsOpenLockPickChancePercent
+
+Chance that when hitting a door locked with lockpick - it will be opened.
+
+***
+
+### Zombies.BreakingDoorsBuildingSearchRangeMeters
+
+In what radius to look for buildings nearby to find a door.
+
+***
+
+### Zombies.BreakingDoorsDoorSearchRangeMeters
+
+At what distance from the door zombie will start knocking it out.
+
+***
+
+### Zombies.AttackPlayersUnconscious
+
+Whether to attack unconscious players.
+
+***
+
+### Zombies.AttackAnimalsHandledByAnotherMod
+
+If animal attack is handled by another mod - set this flag.
+
+***
+
+### Zombies.AttackAnimalsWolfs
+
+Whether zombies can attack wolves.
+
+***
+
+### Zombies.AttackAnimalsBears
+
+Whether zombies can attack bears.
+
+***
+
+### Zombies.SearchHandlerIsActive
+
+Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (reaction to light, noise, smells) will not work.
+
+***
+
+### Zombies.SearchSphereRadiusIncreaseEverySeconds
+
+By how many meters will radius of search sphere increase every second.
+
+***
+
+### Zombies.SearchSphereDistanceToRadiusMultiplier
+
+The multiplier by which distance from zombie to source of irritation will be multiplied and as a result radius of search sphere will be obtained.
+
+***
+
+### Zombies.SearchSphereRadiusMin
+
+Minimum radius of search sphere.
+
+***
+
+### Zombies.SearchSphereRadiusMax
+
+The maximum radius of search sphere. If this radius is exceeded, the sphere bursts and zombie goes into vanilla calm mode.
+
+***
+
+### Zombies.SmellsHandlerIsActive
+
+Whether smells handler is active. If "1" - zombie will react to players smells.
+
+***
+
+### Zombies.SmellsSphereRadius
+
+The radius of sphere around zombie that it smells inside.
+
+***
+
+### Zombies.UpJumpHandlerIsActive
+
+Whether zombies can jump on obstacles up.
+
+***
+
+### Zombies.UpJumpHeightMax
+
+Maximum height a zombie can jump.
+
+***
+
+### Zombies.DownJumpHandlerIsActive
+
+Whether zombies can jump on obstacles down.
+
+***
+
+### Zombies.DownJumpHeightMax
+
+Maximum height a zombie can jump from.
+
+***
+
+### Zombies.CarAttackHandlerIsActive
+
+If "0" - disables all car attack and collision functions.
+
+***
+
+### Zombies.CarAttackPlayerIsActive
+
+Whether zombies can attack player in car.
+
+***
+
+### Zombies.CarAttackCarIsActive
+
+Whether zombies can attack car.
+
+***
+
+### Zombies.CarCollisionIsActive
+
+Whether car can be damaged by a collision with zombies.
+
+***
+
+### Zombies.CarAttackPlayersDistanceMeters
+
+Distance at which zombie can attack player (if there are no doors with intact glass on the way).
+
+***
+
+### Zombies.CarAttackCarDistanceMeters
+
+Distance at which zombie can attack car elements (fenders, bumbers, engine, etc.).
+
+***
+
+### Zombies.CarAttackMultipliersByCarClassId
+
+Attack multiplier for a specific class of vehicles, default is 1.
+
+***
+
+### Zombies.CarAttackWindowDamagePercent
+
+Percentage of damage to window when it is hit.
+
+***
+
+### Zombies.CarAttackRadiatorDamagePercent
+
+Percentage of damage to radiator when it is hit.
+
+***
+
+### Zombies.CarAttackCarBatteryDamagePercent
+
+Percentage of damage to car battery when it is hit.
+
+***
+
+### Zombies.CarAttackPlugDamagePercent
+
+Percentage of damage to spark or glow plug when it is hit.
+
+***
+
+### Zombies.CarAttackEngineDamagePercent
+
+Percentage of damage to car engine when it is hit.
+
+***
+
+### Zombies.CarAttackLightsDamagePercent
+
+Percentage of damage to car headlight when it is hit.
+
+***
+
+### Zombies.CarAttackFenderDamagePercent
+
+Percentage of damage to fender when it is hit.
+
+***
+
+### Zombies.CarAttackBumperDamagePercent
+
+Percentage of damage to bumper when it is hit.
+
+***
+
+### Zombies.CarAttackHoodDamagePercent
+
+Percentage of damage to hood when it is hit.
+
+***
+
+### Zombies.CarAttackFuelTankDamagePercent
+
+Percentage of damage to fuel tank when it is hit.
+
+***
+
+### Zombies.ReactHandlerIsActive
+
+If "0" - disables all react-functions.
+Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFireplace
+
+Whether zombie can react to fireplace at night.
+
+***
+
+### Zombies.ReactFlashlight
+
+Whether zombie can react to flashlight at night.
+
+***
+
+### Zombies.ReactHeadtorch
+
+Whether zombie can react to headtorch at night.
+
+***
+
+### Zombies.ReactChemlight
+
+Whether zombie can react to chemlight at night.
+
+***
+
+### Zombies.ReactPortableGasLamp
+
+Whether zombie can react to portable gas lamp at night.
+
+***
+
+### Zombies.ReactFlammable
+
+Whether zombie can react to flammable items (torches, burning broom) at night.
+
+***
+
+### Zombies.ReactSpotlight
+
+Whether zombie can react to spotlight at night.
+
+***
+
+### Zombies.ReactCarLight
+
+Whether zombie can react to car headlights at night.
+
+***
+
+### Zombies.ReactPowerGenerator
+
+Whether zombie can react to power generator sound.
+
+***
+
+### Zombies.ReactCarHorn
+
+Whether zombie can react to car horn sound.
+
+***
+
+### Zombies.ReactAlarmClock
+
+Whether zombie can react to alarm clock sound.
+
+***
+
+### Zombies.ReactFuelStation
+
+Whether zombie can react to fuel station explosion sound.
+
+***
+
+### Zombies.ReactFireworks
+
+Whether zombie can react to fireworks explosions sounds.
+
+***
+
+### Zombies.ReactExplosive
+
+Whether zombie can react to grenade explosions sounds.
+
+***
+
+### Zombies.ReactCarEngine
+
+Whether zombie can react to car engine sound.
+
+***
+
+### Zombies.ReactWeaponShot
+
+Whether zombie can react to weapon shot sound.
+
+***
+
+### Players.SmellLifetimeSeconds
+
+Lifetime of player smell in seconds.
+
+***
+
+### Zombies.NoiseMultiplier
+
+Player noise level multiplier. Vanilla noise multiplier - 1.
+
+***
+
+### Zombies.NavMeshChernarusFixes
+
+For emergency cases when you need to make certain fixes in the navmesh.
+These options will not be described yet.
+
+***
+
+### Zombies.NavMeshEnochFixes
+
+For emergency cases when you need to make certain fixes in the navmesh.
+These options will not be described yet.
 
 ***
 
