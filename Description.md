@@ -363,20 +363,20 @@ Lifetime of player smell in seconds.
 
 ***
 
-### Zombies.NoiseMultiplier
+### Players.NoiseMultiplier
 
 Player noise level multiplier. Vanilla noise multiplier - 1.
 
 ***
 
-### Zombies.NavMeshChernarusFixes
+### NavMeshChernarusFixes
 
 For emergency cases when you need to make certain fixes in the navmesh.
 These options will not be described yet.
 
 ***
 
-### Zombies.NavMeshEnochFixes
+### NavMeshEnochFixes
 
 For emergency cases when you need to make certain fixes in the navmesh.
 These options will not be described yet.
