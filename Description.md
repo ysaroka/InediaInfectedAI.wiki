@@ -3,19 +3,19 @@
 Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=2990236173)
 
 The modification changes zombies AI (all features are optional):
-* They can kick and break down (door can no longer be closed) doors
-* They have a search mode in which they search for a target for a very long time
-* They can attack unconscious players
-* They can attack wolves and bears (disabled by default, enabled in config)
-* They can jump up and down obstacles
-* They can attack vehicle and player in it if they break window glass
-* Vehicle is damaged when colliding with zombies
-* They can react to car headlights at night, engine sound (radius depends on rpm), car horn
-* At night, they react to luminous objects (bonfire, chemical light, flashlight, lamps, etc.)
-* They can react to player's smells
-* They can react to noise (power generator, alarm clock, fireworks, etc.)
-* They can destroy objects that irritated them (car headlights, lamps, power generator, etc.)
-* They do not get stuck at house window if they see a player, but run to him through doors or other available ways
+* They can kick and break down (door can no longer be closed) doors;
+* They have a search mode in which they search for a target for a very long time;
+* They can attack unconscious players;
+* They can attack wolves and bears (disabled by default, enabled in config);
+* They can jump up and down obstacles;
+* They can attack vehicle and player in it if they break window glass;
+* Vehicle is damaged when colliding with zombies;
+* They can react to car headlights at night, engine sound (radius depends on rpm), car horn;
+* At night, they react to luminous objects (bonfire, chemical light, flashlight, lamps, etc.);
+* They can react to player's smells;
+* They can react to noise (power generator, alarm clock, fireworks, etc.);
+* They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
+* They do not get stuck at house window if they see a player, but run to him through doors or other available ways;
 
 # Configuration file
 
