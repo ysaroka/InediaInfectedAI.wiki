@@ -268,15 +268,9 @@ Whether zombie can react to fireplace at night.
 
 ***
 
-### Zombies.ReactFlashlight
+### Zombies.ReactFlashlights
 
-Whether zombie can react to flashlight at night.
-
-***
-
-### Zombies.ReactHeadtorch
-
-Whether zombie can react to headtorch at night.
+Whether zombie can react to flashlights (flashlight, headtorch, weapon flashlights) at night.
 
 ***
 
