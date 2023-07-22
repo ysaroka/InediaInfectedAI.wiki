@@ -2,20 +2,24 @@
 
 Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=2990236173)
 
-The modification changes zombies AI (all features are optional):
-* They can kick and break down (door can no longer be closed) doors;
+The modification changes zombies AI (all features are optional and flexibly configured):
 * They have a search mode in which they search for a target for a very long time;
+* They can kick and break down (door can no longer be closed) doors;
+* They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in the config);
+* At night they see much worse than during the day;
+* They can deal shock damage to player in block and can cause unconsciousness;
 * They can attack unconscious players;
 * They can attack wolves and bears (disabled by default, enabled in config);
 * They can jump up and down obstacles;
 * They can attack vehicle and player in it if they break window glass;
 * Vehicle is damaged when colliding with zombies;
 * They can react to car headlights at night, engine sound (radius depends on rpm), car horn;
-* At night, they react to luminous objects (bonfire, chemical light, flashlight, lamps, etc.);
+* At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
 * They can react to player's smells;
 * They can react to noise (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
 * They do not get stuck at house window if they see a player, but run to him through doors or other available ways;
+* More than 60 configuration options, customizable for any type of zombie or for all at once by default;
 
 # Configuration file
 
@@ -69,9 +73,11 @@ Whether to attack unconscious players.
 
 ***
 
-### Zombies.AttackAnimalsHandledByAnotherMod
+### Zombies.AttackAnimalsHandlerIsActive
 
-If animal attack is handled by another mod - set this flag.
+Disables all Zombies.AttackAnimal* functions.
+
+Disable this if it is being handled by another mod.
 
 ***
 
@@ -352,6 +358,102 @@ Whether zombie can react to weapon shot sound.
 
 ***
 
+### Zombies.VisionRangeMultiplierDay
+
+Zombie vision range multiplier at day time. Vanilla vision range multiplier = 1.
+
+***
+
+### Zombies.VisionRangeMultiplierNight
+
+Zombie vision range multiplier at night time. Vanilla vision range multiplier = 1.
+
+***
+
+### Zombies.DamageToPlayerHandlerIsActive
+
+Disables all Zombies.DamageToPlayer* functions.
+
+Disable this if it is being handled by another mod.
+
+***
+
+### Zombies.DamageToPlayerHealthMultiplier
+
+Multiplier for health damage dealt by zombie to player. Vanilla multiplier = 1.
+
+***
+
+### Zombies.DamageToPlayerShockMultiplier
+
+Multiplier for shock damage dealt by zombie to player. Vanilla multiplier = 1.
+
+***
+
+### Zombies.DamageToPlayerBleedingChancePercent
+
+Percent chance that player is bleeding when zombie hits them.
+
+This functionality works in parallel with vanilla mechanics and disabling it will not disable vanilla mechanics.
+
+***
+
+### Zombies.DamageToPlayerInBlockHealth
+
+Health damage dealt by zombie to player when player is in block. Vanilla damage = 0.
+
+***
+
+### Zombies.DamageToPlayerInBlockShock
+
+Shock damage dealt by zombie to player when player is in block. Vanilla damage = 0.
+
+***
+
+### Zombies.DamageToPlayerInBlockBleedingChancePercent
+
+Percent chance that player in block is bleeding when zombie hits them. Vanilla chance = 0%.
+
+***
+
+### Zombies.DamageToZombieHandlerIsActive
+
+Disables all Zombies.DamageToZombie* functions.
+
+Disable if this is being handled by another mod.
+
+***
+
+### Zombies.DamageToZombieHeadMultiplier
+
+Zombie head taken damage multiplier. Vanilla multiplier = 1.
+
+***
+
+### Zombies.DamageToZombieBodyMultiplier
+
+Zombie body taken damage multiplier. Vanilla multiplier = 1.
+
+***
+
+### Zombies.DamageToZombieFromCarsMultiplier
+
+Damage multiplier when zombie collides with a car. Vanilla multiplier = 1.
+
+***
+
+### Zombies.DamageToZombieFromExplosionsMultiplier
+
+Damage multiplier when zombies take explosion damage. Vanilla multiplier = 1.
+
+***
+
+### Zombies.DamageToZombieAllowCrawling
+
+Whether zombie are allowed to switch to crawl mode when taking damage to their legs.
+
+***
+
 ### Players.SmellLifetimeSeconds
 
 Lifetime of player smell in seconds.
@@ -360,7 +462,25 @@ Lifetime of player smell in seconds.
 
 ### Players.NoiseMultiplier
 
-Player noise level multiplier. Vanilla noise multiplier - 1.
+Player noise level multiplier. Vanilla noise multiplier = 1.
+
+***
+
+### LossInterestToIrritantAfterSeconds
+
+Number of seconds after which zombie loses interest to lighting or noisy item if it cannot reach it.
+
+***
+
+### LightInHouseMultiplier
+
+Range multiplier for luminous items inside building.
+
+***
+
+### SoundInHouseMultiplier
+
+Range multiplier for noisy items inside building.
 
 ***
 
@@ -383,6 +503,12 @@ These options will not be described yet.
 You can do it [here](https://github.com/ysaroka/InediaInfectedAI/issues) by creating a issue.
 
 Or report to e-mail: [inedia49@gmail.com](mailto:inedia49@gmail.com)
+
+# Support the author
+
+[boosty.to](https://boosty.to/johnkind/donate)
+
+[![support the author](https://github.com/ysaroka/InediaInfectedAI/blob/main/johnkind-donate.png)](https://boosty.to/johnkind/donate)
 
 # You can use this mod on your server, but repack and re-uploading is not allowed.
 
