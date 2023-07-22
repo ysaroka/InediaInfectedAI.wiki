@@ -6,7 +6,7 @@ The modification changes zombies AI (all features are optional and flexibly conf
 * They have a search mode in which they search for a target for a very long time;
 * They can kick and break down (door can no longer be closed) doors;
 * They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in the config);
-* At night they see much worse than during the day;
+* At night they see much worse than during the day, but still hear well;
 * They can deal shock damage to player in block and can cause unconsciousness;
 * They can attack unconscious players;
 * They can attack wolves and bears (disabled by default, enabled in config);
