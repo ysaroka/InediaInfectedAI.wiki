@@ -1,6 +1,6 @@
 # Introduction
 
-Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=2990236173)
+Modification page in steam workshop: [InediaInfectedAI](https://XXX)
 
 The modification changes zombies AI (all features are optional and flexibly configured):
 * They have a search mode in which they search for a target for a very long time;
@@ -18,6 +18,7 @@ The modification changes zombies AI (all features are optional and flexibly conf
 * They can react to player's smells;
 * They can react to noise (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
+* To get loot - player needs to search body of a zombie;
 * They do not get stuck at house window if they see a player, but run to him through doors or other available ways;
 * More than 60 configuration options, customizable for any type of zombie or for all at once by default;
 
@@ -183,9 +184,9 @@ If "0" - disables all Zombies.AttackCar* functions.
 
 ***
 
-### Zombies.AttackCarPlayerIsActive
+### Zombies.AttackCarPlayersIsActive
 
-Whether zombies can attack player in car.
+Whether zombies can attack players in car.
 
 ***
 
@@ -207,7 +208,7 @@ Distance at which zombie can attack car elements (fenders, bumbers, engine, etc.
 
 ***
 
-### Zombies.AttackCarMultipliersByCarClassId
+### Zombies.AttackCarElementsMultiplierByCarClassId
 
 Attack multiplier for a specific class of vehicles, default is 1.
 
@@ -469,6 +470,18 @@ Damage multiplier when zombies take explosion damage. Vanilla multiplier = 1.
 ### Zombies.AllowCrawling
 
 Whether zombie are allowed to switch to crawl mode when taking damage to their legs.
+
+***
+
+### Zombies.SearchBodyToViewCargo
+
+If "1" - loot in zombie becomes visible only after searching his body.
+
+***
+
+### Zombies.SearchBodyToViewCargoSeconds
+
+Time in seconds that player will spend searching the body of a zombie.
 
 ***
 
