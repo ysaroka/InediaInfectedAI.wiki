@@ -31,6 +31,20 @@ If for some reason the server ignores the parameters from the configuration file
 
 # Configuration options
 
+Any configuration parameter can be set for all or for a specific type of zombie.
+
+For example, this is how you can set resistance to toxic zones for NBC zombies:
+
+   "Zombies": {
+        ...
+        "ResistContaminatedEffect": {
+            "all": 0,
+            "ZmbM_NBC_Grey": 1,
+            "ZmbM_NBC_Yellow": 1
+        },
+        ...
+    }
+
 ### Zombies.BreakingDoorsHandlerIsActive
 
 Enable or disable door breaking handler.
@@ -159,105 +173,105 @@ Maximum height a zombie can jump from.
 
 ***
 
-### Zombies.CarAttackHandlerIsActive
+### Zombies.AttackCarHandlerIsActive
 
 If "0" - disables all car attack and collision functions.
 
 ***
 
-### Zombies.CarAttackPlayerIsActive
+### Zombies.AttackCarPlayerIsActive
 
 Whether zombies can attack player in car.
 
 ***
 
-### Zombies.CarAttackCarIsActive
+### Zombies.AttackCarIsActive
 
 Whether zombies can attack car.
 
 ***
 
-### Zombies.CarCollisionIsActive
-
-Whether car can be damaged by a collision with zombies.
-
-***
-
-### Zombies.CarAttackPlayersDistanceMeters
+### Zombies.AttackCarPlayersDistanceMeters
 
 Distance at which zombie can attack player (if there are no doors with intact glass on the way).
 
 ***
 
-### Zombies.CarAttackCarDistanceMeters
+### Zombies.AttackCarDistanceMeters
 
 Distance at which zombie can attack car elements (fenders, bumbers, engine, etc.).
 
 ***
 
-### Zombies.CarAttackMultipliersByCarClassId
+### Zombies.AttackCarMultipliersByCarClassId
 
 Attack multiplier for a specific class of vehicles, default is 1.
 
 ***
 
-### Zombies.CarAttackWindowDamagePercent
+### Zombies.AttackCarWindowDamagePercent
 
 Percentage of damage to window when it is hit.
 
 ***
 
-### Zombies.CarAttackRadiatorDamagePercent
+### Zombies.AttackCarRadiatorDamagePercent
 
 Percentage of damage to radiator when it is hit.
 
 ***
 
-### Zombies.CarAttackCarBatteryDamagePercent
+### Zombies.AttackCarCarBatteryDamagePercent
 
 Percentage of damage to car battery when it is hit.
 
 ***
 
-### Zombies.CarAttackPlugDamagePercent
+### Zombies.AttackCarPlugDamagePercent
 
 Percentage of damage to spark or glow plug when it is hit.
 
 ***
 
-### Zombies.CarAttackEngineDamagePercent
+### Zombies.AttackCarEngineDamagePercent
 
 Percentage of damage to car engine when it is hit.
 
 ***
 
-### Zombies.CarAttackLightsDamagePercent
+### Zombies.AttackCarLightsDamagePercent
 
 Percentage of damage to car headlight when it is hit.
 
 ***
 
-### Zombies.CarAttackFenderDamagePercent
+### Zombies.AttackCarFenderDamagePercent
 
 Percentage of damage to fender when it is hit.
 
 ***
 
-### Zombies.CarAttackBumperDamagePercent
+### Zombies.AttackCarBumperDamagePercent
 
 Percentage of damage to bumper when it is hit.
 
 ***
 
-### Zombies.CarAttackHoodDamagePercent
+### Zombies.AttackCarHoodDamagePercent
 
 Percentage of damage to hood when it is hit.
 
 ***
 
-### Zombies.CarAttackFuelTankDamagePercent
+### Zombies.AttackCarFuelTankDamagePercent
 
 Percentage of damage to fuel tank when it is hit.
+
+***
+
+### Zombies.CarCollisionsIsActive
+
+Whether car can be damaged by a collision with zombies.
 
 ***
 
@@ -448,9 +462,15 @@ Damage multiplier when zombies take explosion damage. Vanilla multiplier = 1.
 
 ***
 
-### Zombies.DamageToZombieAllowCrawling
+### Zombies.AllowCrawling
 
 Whether zombie are allowed to switch to crawl mode when taking damage to their legs.
+
+***
+
+### Zombies.ResistContaminatedEffect
+
+If 1 - the toxic zone will not damage zombies, otherwise - yes.
 
 ***
 
