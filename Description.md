@@ -45,6 +45,8 @@ For example, this is how you can set resistance to toxic zones for NBC zombies:
         ...
     }
 
+In this case - NBC zombies will be immune to toxic zones, while all other zombies will not.
+
 ### Zombies.BreakingDoorsHandlerIsActive
 
 Enable or disable door breaking handler.
