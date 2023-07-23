@@ -201,7 +201,7 @@ Distance at which zombie can attack player (if there are no doors with intact gl
 
 ***
 
-### Zombies.AttackCarDistanceMeters
+### Zombies.AttackCarElementsDistanceMeters
 
 Distance at which zombie can attack car elements (fenders, bumbers, engine, etc.).
 
