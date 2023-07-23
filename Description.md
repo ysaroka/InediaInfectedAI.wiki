@@ -19,6 +19,7 @@ The modification changes zombies AI (all features are optional and flexibly conf
 * They can react to noise (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
 * To get loot from zombie - player needs to search body of a zombie;
+* They can ignore damage from toxic zone (by default only NBC zombies ignore it);
 * They do not get stuck at house window if they see a player, but run to him through doors or other available ways;
 * More than 60 configuration options, customizable for any type of zombie or for all at once by default;
 
