@@ -494,6 +494,8 @@ Whether zombie are allowed to switch to crawl mode when taking damage to their l
 
 If "1" - loot in zombie becomes visible only after searching his body.
 
+This only applies to loot in the cargo. Inventory slots (hat, backpack, etc.) are available without searching.
+
 ***
 
 ### Zombies.SearchBodyToViewCargoSeconds
