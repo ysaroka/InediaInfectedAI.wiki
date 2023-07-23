@@ -21,7 +21,7 @@ The modification changes zombies AI and some characteristics (all features are o
 * To get loot from zombie - player needs to search body of a zombie;
 * They can ignore damage from toxic zone (by default only NBC zombies ignore it);
 * They do not get stuck at house window if they see a player, but run to him through doors or other available ways;
-* More than 60 configuration options, customizable for any type of zombie or for all at once by default;
+* More than 70 configuration options, customizable for any type of zombie or for all at once by default;
 
 # Configuration file
 
