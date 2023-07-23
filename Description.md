@@ -2,7 +2,7 @@
 
 Modification page in steam workshop: [InediaInfectedAI](https://XXX)
 
-The modification changes zombies AI (all features are optional and flexibly configured):
+The modification changes zombies AI and some characteristics (all features are optional and flexibly configured):
 * They have a search mode in which they search for a target for a very long time;
 * They can kick and break down (door can no longer be closed) doors;
 * They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in the config);
