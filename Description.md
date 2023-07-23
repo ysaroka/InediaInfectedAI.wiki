@@ -35,7 +35,7 @@ If for some reason the server ignores the parameters from the configuration file
 
 Any configuration parameter can be set for all or for a specific type of zombie.
 
-For example, this is how you can set resistance to toxic zones for NBC zombies:
+For example, this is how you can set resistance to toxic zones only for NBC zombies:
 
     "Zombies": {
         ...
