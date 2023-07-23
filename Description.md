@@ -444,15 +444,27 @@ Disable if this is being handled by another mod.
 
 ***
 
-### Zombies.DamageToZombieHeadMultiplier
+### Zombies.DamageToZombieHeadMeleeMultiplier
 
-Zombie head taken damage multiplier. Vanilla multiplier = 1.
+Zombie head taken damage from melee weapons, multiplier. Vanilla multiplier = 1.
 
 ***
 
-### Zombies.DamageToZombieBodyMultiplier
+### Zombies.DamageToZombieBodyMeleeMultiplier
 
-Zombie body taken damage multiplier. Vanilla multiplier = 1.
+Zombie body taken damage from melee weapons, multiplier. Vanilla multiplier = 1.
+
+***
+
+### Zombies.DamageToZombieHeadRangeMultiplier
+
+Zombie head taken damage from range weapons, multiplier. Vanilla multiplier = 1.
+
+***
+
+### Zombies.DamageToZombieBodyRangeMultiplier
+
+Zombie body taken damage from range weapons, multiplier. Vanilla multiplier = 1.
 
 ***
 
@@ -460,11 +472,15 @@ Zombie body taken damage multiplier. Vanilla multiplier = 1.
 
 Damage multiplier when zombie collides with a car. Vanilla multiplier = 1.
 
+For car collision damage - this option ignores other multipliers.
+
 ***
 
 ### Zombies.DamageToZombieFromExplosionsMultiplier
 
 Damage multiplier when zombies take explosion damage. Vanilla multiplier = 1.
+
+For explosions - this option ignores other multipliers.
 
 ***
 
