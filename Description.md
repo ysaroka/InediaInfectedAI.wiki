@@ -189,9 +189,9 @@ Whether zombies can attack player in car.
 
 ***
 
-### Zombies.AttackCarIsActive
+### Zombies.AttackCarElementsIsActive
 
-Whether zombies can attack car.
+Whether zombies can attack car elements (fenders, bumbers, engine, etc.).
 
 ***
 
