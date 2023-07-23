@@ -35,7 +35,7 @@ Any configuration parameter can be set for all or for a specific type of zombie.
 
 For example, this is how you can set resistance to toxic zones for NBC zombies:
 
-   "Zombies": {
+    "Zombies": {
         ...
         "ResistContaminatedEffect": {
             "all": 0,
