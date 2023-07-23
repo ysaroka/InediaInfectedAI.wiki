@@ -179,7 +179,7 @@ Maximum height a zombie can jump from.
 
 ### Zombies.AttackCarHandlerIsActive
 
-If "0" - disables all car attack and collision functions.
+If "0" - disables all Zombies.AttackCar* functions.
 
 ***
 
