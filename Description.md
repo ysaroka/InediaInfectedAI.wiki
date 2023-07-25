@@ -2,6 +2,8 @@
 
 Modification page in steam workshop: [InediaInfectedAI](https://XXX)
 
+Video with description of the modification: [YouTube](https://www.youtube.com/watch?v=Ez0ehQOM5do)
+
 The modification changes zombies AI and some characteristics (all features are optional and flexibly configured):
 * They have a search mode in which they search for a target for a very long time;
 * They can kick and break down (door can no longer be closed) doors;
@@ -284,6 +286,7 @@ Whether car can be damaged by a collision with zombies.
 ### Zombies.ReactHandlerIsActive
 
 If "0" - disables all react-functions.
+
 Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
 
 ***
@@ -340,11 +343,15 @@ Whether zombie can react to power generator sound.
 
 Whether zombie can react to car horn sound.
 
+Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+
 ***
 
 ### Zombies.ReactAlarmClock
 
 Whether zombie can react to alarm clock sound.
+
+Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
@@ -352,11 +359,15 @@ Whether zombie can react to alarm clock sound.
 
 Whether zombie can react to fuel station explosion sound.
 
+Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+
 ***
 
 ### Zombies.ReactFireworks
 
 Whether zombie can react to fireworks explosions sounds.
+
+Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
@@ -364,17 +375,23 @@ Whether zombie can react to fireworks explosions sounds.
 
 Whether zombie can react to grenade explosions sounds.
 
+Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+
 ***
 
 ### Zombies.ReactCarEngine
 
 Whether zombie can react to car engine sound.
 
+Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+
 ***
 
 ### Zombies.ReactWeaponShot
 
 Whether zombie can react to weapon shot sound.
+
+Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
