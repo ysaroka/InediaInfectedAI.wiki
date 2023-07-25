@@ -523,7 +523,7 @@ Time in seconds that player will spend searching the body of a zombie.
 
 ### Zombies.ResistContaminatedEffect
 
-If 1 - the toxic zone will not damage zombies, otherwise - yes.
+If "1" - the toxic zone will not damage zombies, otherwise - yes.
 
 ***
 
