@@ -533,9 +533,15 @@ Lifetime of player smell in seconds.
 
 ***
 
-### Players.NoiseMultiplier
+### Players.NoiseMultiplierDay
 
-Player noise level multiplier. Vanilla noise multiplier = 1.
+Player noise level multiplier at day time. Vanilla noise multiplier = 1.
+
+***
+
+### Players.NoiseMultiplierNight
+
+Player noise level multiplier at night time. Vanilla noise multiplier = 1.
 
 ***
 
