@@ -22,6 +22,7 @@ The modification changes zombies AI and some characteristics (all features are o
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
 * To get loot from zombie - player needs to search body of a zombie;
 * They can ignore damage from toxic zones (by default only NBC zombies ignore it);
+* Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
 * They do not get stuck at house window if they see a player, but run to him through doors or other available ways;
 * More than 70 configuration options, customizable for any type of zombie or for all at once by default;
 
@@ -395,18 +396,6 @@ Only activation of search mode is disabled, this does not affect vanilla functio
 
 ***
 
-### Zombies.VisionRangeMultiplierDay
-
-Zombie vision range multiplier at day time. Vanilla vision range multiplier = 1.
-
-***
-
-### Zombies.VisionRangeMultiplierNight
-
-Zombie vision range multiplier at night time. Vanilla vision range multiplier = 1.
-
-***
-
 ### Zombies.DamageToPlayerHandlerIsActive
 
 Disables all Zombies.DamageToPlayer* functions.
@@ -501,6 +490,12 @@ For explosions - this option ignores other multipliers.
 
 ***
 
+### Zombies.ResistContaminatedEffect
+
+If "1" - the toxic zone will not damage zombies, otherwise - yes.
+
+***
+
 ### Zombies.AllowCrawling
 
 Whether zombie are allowed to switch to crawl mode when taking damage to their legs.
@@ -521,9 +516,29 @@ Time in seconds that player will spend searching the body of a zombie.
 
 ***
 
-### Zombies.ResistContaminatedEffect
+### Zombies.CanBeButchered
 
-If "1" - the toxic zone will not damage zombies, otherwise - yes.
+If "1" - zombie body can be butchered in the same way as animals.
+
+***
+
+### Zombies.ItemsAfterButchering
+
+Items and their amount that the player will receive after butchering the body of a zombie.
+
+If the amount is greater than amount in stack - more than one item will be created.
+
+***
+
+### Zombies.VisionRangeMultiplierDay
+
+Zombie vision range multiplier at day time. Vanilla vision range multiplier = 1.
+
+***
+
+### Zombies.VisionRangeMultiplierNight
+
+Zombie vision range multiplier at night time. Vanilla vision range multiplier = 1.
 
 ***
 
