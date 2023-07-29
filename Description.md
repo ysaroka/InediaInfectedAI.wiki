@@ -9,6 +9,7 @@ The modification changes zombies AI and some characteristics (all features are o
 * They can kick and break down (door can no longer be closed) doors;
 * They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in the config);
 * At night they see much worse than during the day, but still hear well;
+* They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
 * They can deal shock damage to player in block and can cause unconsciousness;
 * They can attack unconscious players;
 * They can attack wolves and bears (disabled by default, enabled in config);
@@ -21,8 +22,8 @@ The modification changes zombies AI and some characteristics (all features are o
 * They can react to noise (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
 * To get loot from zombie - player needs to search body of a zombie;
-* They can ignore damage from toxic zones (by default only NBC zombies ignore it);
 * Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
+* They can ignore damage from toxic zones (by default only NBC zombies ignore it);
 * They do not get stuck at house window if they see a player, but run to him through doors or other available ways;
 * More than 70 configuration options, customizable for any type of zombie or for all at once by default;
 
@@ -499,6 +500,20 @@ If "1" - the toxic zone will not damage zombies, otherwise - yes.
 ### Zombies.AllowCrawling
 
 Whether zombie are allowed to switch to crawl mode when taking damage to their legs.
+
+***
+
+### Zombies.ScreamAttractsZombiesInRadius
+
+If zombie screams when a player is detected - all zombies within a radius of "Zombies.ScreamAttractsZombiesInRadius" meters go into search mode, center of which is at the player's position.
+
+Set to "0" to disable attraction.
+
+***
+
+### Zombies.ScreamChancePercent
+
+Chance that when a player is detected - the zombie will scream.
 
 ***
 
