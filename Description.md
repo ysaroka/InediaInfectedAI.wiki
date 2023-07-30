@@ -2,7 +2,7 @@
 
 Modification page in steam workshop: [InediaInfectedAI](https://XXX)
 
-Video with description of the modification: [YouTube](https://www.youtube.com/watch?v=Ez0ehQOM5do)
+Video with description of the modification: [YouTube](https://www.youtube.com/watch?v=bjz2MtyO4Co)
 
 The modification changes zombies AI and some characteristics (all features are optional and flexibly configured):
 * They have a search mode in which they search for a target for a very long time;
@@ -13,7 +13,7 @@ The modification changes zombies AI and some characteristics (all features are o
 * They can deal shock damage to player in block and can cause unconsciousness;
 * They can attack unconscious players;
 * They can attack wolves and bears (disabled by default, enabled in config);
-* They can jump up and down obstacles;
+* They can jump up and down obstacles (jump height - configurable);
 * They can attack vehicle and player in it if they break window glass;
 * Vehicle is damaged when colliding with zombies;
 * They can react to car headlights at night, engine sound (radius depends on rpm), car horn;
@@ -507,7 +507,7 @@ Whether zombie are allowed to switch to crawl mode when taking damage to their l
 
 If zombie screams when a player is detected - all zombies within a radius of "Zombies.ScreamAttractsZombiesInRadius" meters go into search mode, center of which is at the player's position.
 
-Set to "0" to disable attraction.
+Set "0" to disable attraction.
 
 ***
 
