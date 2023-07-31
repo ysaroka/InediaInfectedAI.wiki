@@ -289,7 +289,7 @@ Whether car can be damaged by a collision with zombies.
 
 If "0" - disables all react-functions.
 
-Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
@@ -345,7 +345,7 @@ Whether zombie can react to power generator sound.
 
 Whether zombie can react to car horn sound.
 
-Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
@@ -353,7 +353,7 @@ Only activation of search mode is disabled, this does not affect vanilla functio
 
 Whether zombie can react to alarm clock sound.
 
-Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
@@ -361,7 +361,7 @@ Only activation of search mode is disabled, this does not affect vanilla functio
 
 Whether zombie can react to fuel station explosion sound.
 
-Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
@@ -369,7 +369,7 @@ Only activation of search mode is disabled, this does not affect vanilla functio
 
 Whether zombie can react to fireworks explosions sounds.
 
-Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
@@ -377,7 +377,7 @@ Only activation of search mode is disabled, this does not affect vanilla functio
 
 Whether zombie can react to grenade explosions sounds.
 
-Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
@@ -385,7 +385,13 @@ Only activation of search mode is disabled, this does not affect vanilla functio
 
 Whether zombie can react to car engine sound.
 
-Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactScream
+
+Whether zombie can react to other zombies screams.
 
 ***
 
@@ -393,7 +399,7 @@ Only activation of search mode is disabled, this does not affect vanilla functio
 
 Whether zombie can react to weapon shot sound.
 
-Only activation of search mode is disabled, this does not affect vanilla functionality, which remained unchanged.
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
 
