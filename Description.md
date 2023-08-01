@@ -547,7 +547,9 @@ If "1" - zombie body can be butchered in the same way as animals.
 
 Items and their amount that the player will receive after butchering the body of a zombie.
 
-If the amount is greater than amount in stack - more than one item will be recieved.
+You need to specify number of stacks of item that will drop after butchering zombie.
+
+For example, specifying 2.5 stacks of bones - we get 10 + 10 + 5 bones, since one stack of bones is equal to 10 pieces.
 
 ***
 
