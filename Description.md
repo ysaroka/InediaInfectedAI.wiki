@@ -79,6 +79,14 @@ Chance that when hitting a door locked with lockpick - it will be opened.
 
 ***
 
+### Zombies.BreakingDoorsLossInterestAfterHitChancePercent
+
+Chance that after hitting a door - zombie will lose interest in its current goal and choose a new goal.
+
+This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
+
+***
+
 ### Zombies.BreakingDoorsBuildingSearchRangeMeters
 
 In what radius to look for buildings nearby to find a door.
