@@ -91,11 +91,15 @@ This only works in search mode. In chase mode - zombie will never change goal, b
 
 In what radius to look for buildings nearby to find a door.
 
+In most cases - this parameter is best left untouched.
+
 ***
 
 ### Zombies.BreakingDoorsDoorSearchRangeMeters
 
 At what distance from the door zombie will start knocking it out.
+
+In most cases - this parameter is best left untouched.
 
 ***
 
