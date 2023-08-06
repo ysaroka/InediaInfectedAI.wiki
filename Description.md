@@ -207,15 +207,15 @@ Whether zombies can attack players in car.
 
 ***
 
-### Zombies.AttackCarElementsIsActive
-
-Whether zombies can attack car elements (fenders, bumbers, engine, etc.).
-
-***
-
 ### Zombies.AttackCarPlayersDistanceMeters
 
 Distance at which zombie can attack player (if there are no doors with intact glass on the way).
+
+***
+
+### Zombies.AttackCarElementsIsActive
+
+Whether zombies can attack car elements (fenders, bumbers, engine, etc.).
 
 ***
 
@@ -225,9 +225,31 @@ Distance at which zombie can attack car elements (fenders, bumbers, engine, etc.
 
 ***
 
+### Zombies.AttackCarElementsByCollisionsIsActive
+
+Whether car can be damaged by a collision with zombies.
+
+***
+
+### Zombies.AttackCarElementsByCollisionsPercentForOneHp
+
+Damage multiplier for car elements when colliding with zombies, depending on the damage dealt by the zombies.
+
+For example, if:
+* Radiator takes damage during a collision;
+* Zombies.AttackCarElementsByCollisionsPercentForOneHp = 5%;
+* Zombies.AttackCarRadiatorDamagePercent = 10%;
+* Zombie takes 14 HP damage;
+
+In this case, the radiator will take damage after collision:
+
+10% * (5% * 14) = 7%
+
+***
+
 ### Zombies.AttackCarElementsMultiplierByCarClassId
 
-Attack multiplier for a specific class of vehicles, default is 1.
+Attack on car elements multiplier for a specific class of vehicles, default is 1.
 
 ***
 
@@ -288,12 +310,6 @@ Percentage of damage to hood when it is hit.
 ### Zombies.AttackCarFuelTankDamagePercent
 
 Percentage of damage to fuel tank when it is hit.
-
-***
-
-### Zombies.CarCollisionsIsActive
-
-Whether car can be damaged by a collision with zombies.
 
 ***
 
