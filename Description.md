@@ -131,7 +131,7 @@ Whether zombies can attack bears.
 
 ### Zombies.SearchHandlerIsActive
 
-Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (reaction to light, noise, smells) will not work.
+Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (reaction to light, noise, smells, screams) will not work.
 
 ***
 
