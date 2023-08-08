@@ -583,28 +583,33 @@ List of items that player will receive after butchering body of a zombie.
 
 Items example:
 
-    "ItemsAfterButchering": {
-        "all": [
-            ...
-            {
-                "ClassId": "Bone",
-                "DropChancePercent": 100.0,
-                "QuantityInStackFromPercent": 50.0,
-                "QuantityInStackToPercent": 100.0,
-                "ConditionFrom": 0,
-                "ConditionTo": 3
-            },
-            {
-                "ClassId": "Guts",
-                "DropChancePercent": 100.0,
-                "QuantityInStackFromPercent": 30.0,
-                "QuantityInStackToPercent": 100.0,
-                "ConditionFrom": 0,
-                "ConditionTo": 3
-            },
-            ...
-        ]
+    "Zombies": {
+        ...
+        "ItemsAfterButchering": {
+            "all": [
+                ...
+                {
+                    "ClassId": "Bone",
+                    "DropChancePercent": 100.0,
+                    "QuantityInStackFromPercent": 50.0,
+                    "QuantityInStackToPercent": 100.0,
+                    "ConditionFrom": 0,
+                    "ConditionTo": 3
+                },
+                {
+                    "ClassId": "Guts",
+                    "DropChancePercent": 100.0,
+                    "QuantityInStackFromPercent": 30.0,
+                    "QuantityInStackToPercent": 100.0,
+                    "ConditionFrom": 0,
+                    "ConditionTo": 3
+                },
+                ...
+            ]
+        },
+        ...
     }
+
 
 Where:
 * _ClassId_ - Item class name (ID);
