@@ -539,7 +539,7 @@ Whether zombie are allowed to switch to crawl mode when taking damage to their l
 
 ### Zombies.ScreamAttractsZombiesInRadius
 
-If zombie screams when a player is detected - all zombies within a radius of "Zombies.ScreamAttractsZombiesInRadius" meters go into search mode, center of which is at the player's position.
+If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters go into search mode, center of which is at the player's position.
 
 Set "0" to disable attraction.
 
@@ -590,7 +590,13 @@ Item example:
         "QuantityInStackToPercent": 100.0,
         "ConditionFrom": 0,
         "ConditionTo": 3
-    },
+    }
+
+Where:
+* _ClassId_ - Item class ID;
+* _DropChancePercent_ - Chance that this item will drop after butchering zombie;
+* _QuantityInStackFromPercent_, _QuantityInStackToPercent_ - Item Quantity Percentage relative to stack, random value from and to. For example, for matches 30% would mean 30 pieces, since there are 100 pieces in the stack (matchbox);
+* _ConditionFrom_, _ConditionTo_ - Item condition, random value from and to. Conditions: **0** - PRISTINE, **1** - WORN, **2** - DAMAGED, **3** - BADLY_DAMAGED, **4** - RUINED;
 
 ***
 
