@@ -582,6 +582,7 @@ Time in seconds that player will spend butchering the body of a zombie.
 List of items that player will receive after butchering body of a zombie.
 
 Items example:
+
     "ItemsAfterButchering": {
         "all": [
             ...
