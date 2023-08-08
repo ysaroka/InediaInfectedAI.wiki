@@ -581,15 +581,28 @@ Time in seconds that player will spend butchering the body of a zombie.
 
 List of items that player will receive after butchering body of a zombie.
 
-Item example:
-
-    {
-        "ClassId": "Bone",
-        "DropChancePercent": 100.0,
-        "QuantityInStackFromPercent": 50.0,
-        "QuantityInStackToPercent": 100.0,
-        "ConditionFrom": 0,
-        "ConditionTo": 3
+Items example:
+    "ItemsAfterButchering": {
+        "all": [
+            ...
+            {
+                "ClassId": "Bone",
+                "DropChancePercent": 100.0,
+                "QuantityInStackFromPercent": 50.0,
+                "QuantityInStackToPercent": 100.0,
+                "ConditionFrom": 0,
+                "ConditionTo": 3
+            },
+            {
+                "ClassId": "Guts",
+                "DropChancePercent": 100.0,
+                "QuantityInStackFromPercent": 30.0,
+                "QuantityInStackToPercent": 100.0,
+                "ConditionFrom": 0,
+                "ConditionTo": 3
+            },
+            ...
+        ]
     }
 
 Where:
