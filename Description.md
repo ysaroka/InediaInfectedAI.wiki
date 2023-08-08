@@ -582,6 +582,7 @@ Time in seconds that player will spend butchering the body of a zombie.
 Items that the player will receive after butchering the body of a zombie.
 
 Item example:
+
     {
         "ClassId": "Bone",
         "DropChancePercent": 100.0,
