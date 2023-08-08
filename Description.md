@@ -571,13 +571,25 @@ If "1" - zombie body can be butchered in the same way as animals.
 
 ***
 
+### Zombies.ButcheringSeconds
+
+Time in seconds that player will spend butchering the body of a zombie.
+
+***
+
 ### Zombies.ItemsAfterButchering
 
-Items and their amount that the player will receive after butchering the body of a zombie.
+Items that the player will receive after butchering the body of a zombie.
 
-You need to specify number of stacks of item that will drop after butchering zombie.
-
-For example, specifying 2.5 stacks of bones - we get 10 + 10 + 5 bones, since one stack of bones is equal to 10 pieces.
+Item example:
+    {
+        "ClassId": "Bone",
+        "DropChancePercent": 100.0,
+        "QuantityInStackFromPercent": 50.0,
+        "QuantityInStackToPercent": 100.0,
+        "ConditionFrom": 0,
+        "ConditionTo": 3
+    },
 
 ***
 
