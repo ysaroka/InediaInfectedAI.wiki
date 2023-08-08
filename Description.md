@@ -579,7 +579,7 @@ Time in seconds that player will spend butchering the body of a zombie.
 
 ### Zombies.ItemsAfterButchering
 
-Items that the player will receive after butchering the body of a zombie.
+List of items that player will receive after butchering body of a zombie.
 
 Item example:
 
