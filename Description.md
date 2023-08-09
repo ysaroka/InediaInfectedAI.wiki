@@ -561,7 +561,7 @@ This only applies to loot in the cargo. Inventory slots (hat, backpack, etc.) ar
 
 ### Zombies.SearchBodyToViewCargoSeconds
 
-Time in seconds that player will spend searching the body of a zombie.
+Time in seconds that player will spend searching the body of zombie.
 
 ***
 
