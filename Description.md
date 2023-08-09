@@ -593,7 +593,7 @@ Items example:
                     "DropChancePercent": 100.0,
                     "QuantityInStackFromPercent": 30.0,
                     "QuantityInStackToPercent": 100.0,
-                    "ConditionFrom": 0,
+                    "ConditionFrom": 2,
                     "ConditionTo": 3
                 },
                 {
@@ -601,7 +601,7 @@ Items example:
                     "DropChancePercent": 50.0,
                     "QuantityInStackFromPercent": 30.0,
                     "QuantityInStackToPercent": 100.0,
-                    "ConditionFrom": 0,
+                    "ConditionFrom": 2,
                     "ConditionTo": 3
                 },
                 ...
