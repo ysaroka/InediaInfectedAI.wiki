@@ -573,13 +573,13 @@ If "1" - zombie body can be butchered in the same way as animals.
 
 ### Zombies.ButcheringSeconds
 
-Time in seconds that player will spend butchering the body of a zombie.
+Time in seconds that player will spend butchering body of zombie.
 
 ***
 
 ### Zombies.ItemsAfterButchering
 
-List of items that player will receive after butchering body of a zombie.
+List of items that player will receive after butchering body of zombie.
 
 Items example:
 
