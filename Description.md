@@ -589,16 +589,16 @@ Items example:
             "all": [
                 ...
                 {
-                    "ClassId": "Bone",
+                    "ClassId": "Guts",
                     "DropChancePercent": 100.0,
-                    "QuantityInStackFromPercent": 50.0,
+                    "QuantityInStackFromPercent": 30.0,
                     "QuantityInStackToPercent": 100.0,
                     "ConditionFrom": 0,
                     "ConditionTo": 3
                 },
                 {
                     "ClassId": "Guts",
-                    "DropChancePercent": 100.0,
+                    "DropChancePercent": 50.0,
                     "QuantityInStackFromPercent": 30.0,
                     "QuantityInStackToPercent": 100.0,
                     "ConditionFrom": 0,
