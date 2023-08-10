@@ -613,9 +613,9 @@ Items example:
 
 Where:
 * _ClassId_ - Item class name (ID);
-* _DropChancePercent_ - Chance that this item will drop after butchering zombie;
-* _QuantityInStackFromPercent_, _QuantityInStackToPercent_ - Item Quantity Percentage relative to stack, random value from and to. For example, for matches 30% would mean 30 pieces, since there are 100 pieces in the stack (matchbox);
-* _ConditionFrom_, _ConditionTo_ - Item condition, random value from and to. Conditions: **0** - _PRISTINE_, **1** - _WORN_, **2** - _DAMAGED_, **3** - _BADLY_DAMAGED_, **4** - _RUINED_;
+* _DropChancePercent_ - chance that this item will drop after butchering zombie;
+* _QuantityInStackFromPercent_, _QuantityInStackToPercent_ - item quantity percentage relative to stack, random value from and to. For example, for matches 30% would mean 30 pieces, since there are 100 pieces in the stack (matchbox);
+* _ConditionFrom_, _ConditionTo_ - item condition, random value from and to. Conditions: **0** - _PRISTINE_, **1** - _WORN_, **2** - _DAMAGED_, **3** - _BADLY_DAMAGED_, **4** - _RUINED_;
 
 ***
 
