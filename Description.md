@@ -525,6 +525,14 @@ For explosions - this option ignores other multipliers.
 
 ***
 
+### Zombies.ResistContaminatedEffectHandlerIsActive
+
+Disables ResistContaminatedEffectHandler.
+
+Set "0" if resistance to toxic zones is handled by another mod.
+
+***
+
 ### Zombies.ResistContaminatedEffect
 
 If "1" - the toxic zone will not damage zombies, otherwise - yes.
