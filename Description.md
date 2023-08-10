@@ -30,11 +30,9 @@ The modification changes zombies AI and some characteristics (all features are o
 # Configuration file
 
 The configuration file is available here (created after server starts):
-
 `%DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json`
 
-If for some reason server ignores the parameters from the configuration file - check the server crash reports, there may be errors in json file:
-
+If for some reason server ignores the parameters from the configuration file - check the server crash reports, there may be errors in json files:
 `%DayZserverDir%/profiles/crash_*.log` or `%DayZserverDir%/profiles/script_*.log`
 
 # Configuration options
@@ -245,7 +243,7 @@ For example, if:
 
 In this case, the radiator will take damage after collision:
 
-10% * (5% * 14) = 7%
+10% x [14 x 5%] = 7%
 
 ***
 
