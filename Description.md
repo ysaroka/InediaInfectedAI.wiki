@@ -333,6 +333,12 @@ Whether zombie can react to flashlights (flashlight, headtorch, weapon flashligh
 
 ***
 
+### Zombies.ReactRoadflare
+
+Whether zombie can react to roadflare at night.
+
+***
+
 ### Zombies.ReactChemlight
 
 Whether zombie can react to chemlight at night.
@@ -545,11 +551,15 @@ Whether zombie are allowed to switch to crawl mode when taking damage to their l
 
 ***
 
+### Zombies.ScreamHandlerIsActive
+
+Set "0" to disable attraction zombies by other zombies screaming. In this case - vanilla scream mechanic will be used.
+
+***
+
 ### Zombies.ScreamAttractsZombiesInRadius
 
 If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters go into search mode, center of which is at the player's position.
-
-Set "0" to disable attraction.
 
 ***
 
