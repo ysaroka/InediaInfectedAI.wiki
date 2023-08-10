@@ -497,15 +497,15 @@ Zombie head taken damage from melee weapons, multiplier. Vanilla multiplier = 1.
 
 ***
 
-### Zombies.DamageToZombieBodyMeleeMultiplier
-
-Zombie body taken damage from melee weapons, multiplier. Vanilla multiplier = 1.
-
-***
-
 ### Zombies.DamageToZombieHeadRangeMultiplier
 
 Zombie head taken damage from range weapons, multiplier. Vanilla multiplier = 1.
+
+***
+
+### Zombies.DamageToZombieBodyMeleeMultiplier
+
+Zombie body taken damage from melee weapons, multiplier. Vanilla multiplier = 1.
 
 ***
 
