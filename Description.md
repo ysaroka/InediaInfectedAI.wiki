@@ -9,7 +9,7 @@ The modification changes zombies AI and some characteristics (all features are o
 New zombies features:
 * They have a search mode in which they search for a target for a very long time;
 * They can kick and break down (door can no longer be closed) doors;
-* They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in the config);
+* They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in config);
 * At night they see much worse than during the day, but still hear well;
 * They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
 * They can deal shock damage to player in block and can cause unconsciousness;
@@ -18,12 +18,12 @@ New zombies features:
 * They can jump up and down obstacles (jump height - configurable);
 * They can attack vehicle and player in it if they break window glass;
 * Vehicle is damaged when colliding with zombies;
-* They can react to car headlights at night, engine sound (radius depends on rpm), car horn;
+* They can react to car headlights at night, car engine sound (radius depends on rpm), car horn;
 * At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
 * They can react to player's smells;
 * They can react to noise (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
-* To get loot from zombie - player needs to search body of a zombie;
+* To get loot from zombie - player needs to search zombie body;
 * Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
 * They can ignore damage from toxic zones (by default only NBC zombies ignore it);
 * They do not get stuck at house window if they see a player, but run to him through doors or other available ways;
@@ -83,7 +83,15 @@ Chance that when hitting a door locked with lockpick - it will be opened.
 
 ### Zombies.BreakingDoorsLossInterestAfterHitChancePercent
 
-Chance that after hitting a door - zombie will lose interest in its current goal and choose a new goal.
+Chance that after hitting a door  - zombie will lose interest in its current goal and choose a new goal.
+
+This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
+
+***
+
+### Zombies.BreakingDoorsLossInterestAfterHitLockPickChancePercent
+
+Chance that after hitting a door closed with lockpick - zombie will lose interest in its current goal and choose a new goal.
 
 This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
 
