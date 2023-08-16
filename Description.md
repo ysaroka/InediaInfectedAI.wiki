@@ -7,7 +7,7 @@ Video with description of the modification: [YouTube](https://www.youtube.com/wa
 The modification changes zombies AI and some characteristics (all features are optional and flexibly configured).
 
 New zombies features:
-* They have a search mode in which they search for a target for a very long time;
+* They have search mode in which they search for a target for a very long time;
 * They can kick and break down (door can no longer be closed) doors;
 * They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in config);
 * At night they see much worse than during the day, but still hear well;
@@ -393,6 +393,14 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ***
 
+### Zombies.ReactKitchenTimerNoise
+
+Whether zombie can react to kitchen timer noise.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
 ### Zombies.ReactAlarmClockNoise
 
 Whether zombie can react to alarm clock noise.
@@ -538,6 +546,14 @@ If the _Zombies.ReactPowerGeneratorNoise_ option is disabled - this option will 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactAlarmClockNoise_.
 
 If the _Zombies.ReactAlarmClockNoise_ option is disabled - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyKitchenTimerNoise
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactKitchenTimerNoise_.
+
+If the _Zombies.ReactKitchenTimerNoise_ option is disabled - this option will also not work.
 
 ***
 
