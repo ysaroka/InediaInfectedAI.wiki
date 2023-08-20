@@ -68,7 +68,7 @@ For example, this is how you can give all military zombies immunity to toxic zon
         ...
     }
 
-The exact class name takes precedence over the group, and the group takes precedence over "all".
+Exact class name takes precedence over the group, and group takes precedence over "all".
 
 At the moment there are the following groups of zombies:
 * military
