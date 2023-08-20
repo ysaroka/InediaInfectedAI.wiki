@@ -4,7 +4,7 @@ Modification page in steam workshop: [InediaInfectedAI](https://XXX)
 
 Video with description of the modification: [YouTube](https://www.youtube.com/watch?v=bjz2MtyO4Co)
 
-The modification changes zombies AI and some characteristics (all features are optional and flexibly configured).
+The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
 
 New zombies features:
 * They have search mode in which they search for a target for a very long time;
@@ -54,6 +54,26 @@ For example, this is how you can set resistance to toxic zones only for NBC zomb
     }
 
 In this case - NBC zombies will be immune to toxic zones, while all other zombies will not.
+
+You can also set parameter for specific group of zombies.
+
+For example, this is how you can give all military zombies immunity to toxic zones:
+
+    "Zombies": {
+        ...
+        "ResistContaminatedEffect": {
+            "all": 0,
+            "military": 1
+        },
+        ...
+    }
+
+The exact class name takes precedence over the group, and the group takes precedence over "all".
+
+At the moment there are the following groups of zombies:
+* military
+* police
+* medic
 
 ***
 
