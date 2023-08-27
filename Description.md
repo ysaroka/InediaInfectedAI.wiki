@@ -70,10 +70,12 @@ For example, this is how you can give all military zombies immunity to toxic zon
 
 Exact zombie class name takes precedence over group, and group takes precedence over "all".
 
-At the moment there are following groups of zombies:
+By default - there are three groups:
 * military
 * police
 * medic
+
+You can change them or add your own groups in _Zombies.Groups_ parameter.
 
 ***
 
