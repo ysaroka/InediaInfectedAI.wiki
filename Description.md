@@ -39,7 +39,7 @@ If for some reason server ignores the parameters from the configuration file - c
 
 # Configuration options
 
-Any configuration parameter can be set for all or for a specific type of zombie.
+Any configuration parameter can be set for all or for a specific zombie type or group.
 
 For example, this is how you can set resistance to toxic zones only for NBC zombies:
 
@@ -83,11 +83,24 @@ You can change them or add your own groups in _Zombies.Groups_ parameter.
 
 Groups of zombies that can be used in config parameters instead of specifying exact zombie class.
 
-By default - there are three groups:
+By default - there are three groups, military, police and medic:
 
     "Zombies": {
         ...
         "Groups": {
+            "military": [
+                "ZmbM_usSoldier_normal_Woodland",
+                "ZmbM_usSoldier_normal_Desert",
+                "ZmbM_usSoldier_Heavy_Woodland",
+                "ZmbM_SoldierNormal",
+                "ZmbM_PatrolNormal_PautRev",
+                "ZmbM_PatrolNormal_Autumn",
+                "ZmbM_PatrolNormal_Flat",
+                "ZmbM_PatrolNormal_Summer",
+                "ZmbM_NBC_Grey",
+                "ZmbM_usSoldier_Officer_Convoy",
+                "ZmbM_usSoldier_Officer_Desert"
+            ],
             "police": [
                 "ZmbM_PolicemanFat",
                 "ZmbF_PoliceWomanNormal",
@@ -108,19 +121,6 @@ By default - there are three groups:
                 "ZmbF_PatientOld",
                 "ZmbM_PatientSkinny",
                 "ZmbM_NBC_Yellow"
-            ],
-            "military": [
-                "ZmbM_usSoldier_normal_Woodland",
-                "ZmbM_usSoldier_normal_Desert",
-                "ZmbM_usSoldier_Heavy_Woodland",
-                "ZmbM_SoldierNormal",
-                "ZmbM_PatrolNormal_PautRev",
-                "ZmbM_PatrolNormal_Autumn",
-                "ZmbM_PatrolNormal_Flat",
-                "ZmbM_PatrolNormal_Summer",
-                "ZmbM_NBC_Grey",
-                "ZmbM_usSoldier_Officer_Convoy",
-                "ZmbM_usSoldier_Officer_Desert"
             ]
         },
         ...
