@@ -848,6 +848,12 @@ Zombie vision range multiplier at night time. Vanilla vision range multiplier = 
 
 ***
 
+### Players.SmellsHandlerIsActive
+
+Whether smells handler is active. If "0" - players will not create smells, and smells will not be processed by server.
+
+***
+
 ### Players.SmellLifetimeSeconds
 
 Lifetime of player smell in seconds.
