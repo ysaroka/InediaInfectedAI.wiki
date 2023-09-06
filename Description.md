@@ -1,8 +1,10 @@
 # Introduction
 
-Modification page in steam workshop: [InediaInfectedAI](https://XXX)
+Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 
 Video with description of the modification: [YouTube](https://www.youtube.com/watch?v=bjz2MtyO4Co)
+
+Discord link: [Discord](https://discord.gg/fNaaG2r8)
 
 The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
 
@@ -26,7 +28,7 @@ New zombies features:
 * To get loot from zombie - player needs to search zombie body;
 * Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
 * They can ignore damage from toxic zones (only enabled for NBC Zombies by default);
-* They do not get stuck at house window if they see a player, but run to him through doors or other available ways;
+* They no longer get stuck at house window if they see a player, but run to him through doors or other available ways;
 * More than 70 configuration options, customizable for any type of zombie or for all at once by default;
 
 # Configuration file
