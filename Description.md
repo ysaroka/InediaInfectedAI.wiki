@@ -4,7 +4,7 @@ Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.c
 
 Video with description of the modification: [YouTube](https://www.youtube.com/watch?v=bjz2MtyO4Co)
 
-Discord link: [Discord](https://discord.gg/fNaaG2r8)
+Discord link: [Discord](https://discord.gg/y2kF9PjPts)
 
 The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
 
