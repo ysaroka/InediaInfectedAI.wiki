@@ -888,6 +888,12 @@ Player noise level multiplier at night time. Vanilla noise multiplier = 1.
 
 ***
 
+### Vehicles.Noise
+
+XXX
+
+***
+
 ### LossInterestToIrritantAfterSeconds
 
 Number of seconds after which zombie loses interest to lighting or noisy item if it cannot reach it.
