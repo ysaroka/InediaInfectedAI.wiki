@@ -890,7 +890,30 @@ Player noise level multiplier at night time. Vanilla noise multiplier = 1.
 
 ### Vehicles.Noise
 
-XXX
+This parameter allows you to configure radius of attracting zombies with engine noise for each vehicle separately.
+
+Example:
+
+    "Vehicles": {
+        "Noise": {
+            "all": {
+                "RpmMaxMeters": 120.0,
+                "RpmIdleMeters": 40.0
+            },
+            "Offroad_02": {
+                "RpmMaxMeters": 140.0,
+                "RpmIdleMeters": 50.0
+            }
+        }
+    }
+
+Where:
+* _RpmIdleMeters_ - radius of attracting zombies by engine noise at idle speed;
+* _RpmMaxMeters_ - radius of attracting zombies by engine noise at maximum speed;
+
+If Vehicles option is missing in configuration, the following parameters will be set for all vehicles:
+_RpmIdleMeters_ = 40
+_RpmMaxMeters_ = 120
 
 ***
 
