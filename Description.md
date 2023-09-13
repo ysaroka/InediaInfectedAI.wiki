@@ -410,6 +410,12 @@ Whether zombie can react to fireplace at night.
 
 ***
 
+### Zombies.ReactFireplaceDayVisual
+
+Whether zombie can react to fireplace (smoke, crackling fire, etc.) at daytime.
+
+***
+
 ### Zombies.ReactFlashlightsVisual
 
 Whether zombie can react to flashlights (flashlight, headtorch, weapon flashlights) at night.
@@ -587,6 +593,14 @@ If the _Zombies.ReactSpotlightVisual_ option is disabled - this option will also
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceVisual_.
 
 If the _Zombies.ReactFireplaceVisual_ option is disabled - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyFireplaceDayVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceDayVisual_.
+
+If the _Zombies.ReactFireplaceDayVisual_ option is disabled - this option will also not work.
 
 ***
 
