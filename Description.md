@@ -911,7 +911,7 @@ Where:
 * _RpmIdleMeters_ - radius of attracting zombies by engine noise at idle speed;
 * _RpmMaxMeters_ - radius of attracting zombies by engine noise at maximum speed;
 
-If Vehicles option is missing in configuration, the following parameters will be set for all vehicles:
+If _Vehicles_ option is missing in configuration, the following parameters will be set for all vehicles:
 _RpmIdleMeters_ = 40
 _RpmMaxMeters_ = 120
 
