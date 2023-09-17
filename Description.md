@@ -422,6 +422,12 @@ Whether zombie can react to flashlights (flashlight, headtorch, weapon flashligh
 
 ***
 
+### Zombies.ReactHeadtorchRedVisual
+
+Whether zombie can react to red headtorch at night.
+
+***
+
 ### Zombies.ReactRoadflareVisual
 
 Whether zombie can react to roadflare at night.
@@ -431,6 +437,12 @@ Whether zombie can react to roadflare at night.
 ### Zombies.ReactChemlightVisual
 
 Whether zombie can react to chemlight at night.
+
+***
+
+### Zombies.ReactChemlightRedVisual
+
+Whether zombie can react to red chemlight at night.
 
 ***
 
@@ -548,6 +560,14 @@ If the _Zombies.ReactFlashlightsVisual_ option is disabled - this option will al
 
 ***
 
+### Zombies.ReactAndDestroyHeadtorchRedVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactHeadtorchRedVisual_.
+
+If the _Zombies.ReactHeadtorchRedVisual_ option is disabled - this option will also not work.
+
+***
+
 ### Zombies.ReactAndDestroyRoadflareVisual
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactRoadflareVisual_.
@@ -561,6 +581,14 @@ If the _Zombies.ReactRoadflareVisual_ option is disabled - this option will also
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightVisual_.
 
 If the _Zombies.ReactChemlightVisual_ option is disabled - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyChemlightRedVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightRedVisual_.
+
+If the _Zombies.ReactChemlightRedVisual_ option is disabled - this option will also not work.
 
 ***
 
