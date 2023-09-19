@@ -826,6 +826,18 @@ Time in seconds that player will spend searching the body of zombie.
 
 ***
 
+### Zombies.SearchBodyWithoutGlovesBloodyHandsChancePercent
+
+Chance that when searching body of zombie without gloves, player will receive effect of bloody hands.
+
+***
+
+### Zombies.SearchBodyWithoutMaskVomitChancePercent
+
+Chance that when searching body of zombie without mask, player will vomit.
+
+***
+
 ### Zombies.CanBeButchered
 
 If "1" - zombie body can be butchered in the same way as animals.
@@ -835,6 +847,18 @@ If "1" - zombie body can be butchered in the same way as animals.
 ### Zombies.ButcheringSeconds
 
 Time in seconds that player will spend butchering body of zombie.
+
+***
+
+### Zombies.ButcheringWithoutGlovesBloodyHandsChancePercent
+
+Chance that when butchering zombie body without gloves, player will receive effect of bloody hands.
+
+***
+
+### Zombies.ButcheringWithoutMaskVomitChancePercent
+
+Chance that when butchering zombie body without mask, player will vomit.
 
 ***
 
