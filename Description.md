@@ -1076,7 +1076,7 @@ Lifetime of player smell in seconds.
 
 Enabling or disabling mechanics of irritating zombies with footsteps noise.
 
-Disable it if it is causing any performance issues or if your zombies are not responding to footsteps noise.
+Disable it if it is causing any performance issues or if your zombies reaction to footsteps noise is disabled.
 
 ***
 
