@@ -422,7 +422,7 @@ Percentage of damage to fuel tank when it is hit.
 
 ### Zombies.ReactHandlerIsActive
 
-If "0" - disables all react-functions.
+If "0" - disables all _Zombies.React*_ functions.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
