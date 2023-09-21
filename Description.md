@@ -680,7 +680,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ***
 
-### More information about _Zombies.React*_ parameters
+### More information about _Zombies.React\#IRRITANT\#*_ parameters
 
 This is floating value from "0" to "1" that determines distance at which zombie will react to irritant.
 
