@@ -432,8 +432,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to fireplace at night.
 
-[Here](#more-information-about-zombiesreact-parameters)
-Here you can read about the values this parameter can take.
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 ***
 
@@ -441,11 +440,15 @@ Here you can read about the values this parameter can take.
 
 Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 ***
 
 ### Zombies.ReactFlashlightsVisual
 
 Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at night.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 ***
 
@@ -453,11 +456,15 @@ Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at ni
 
 Zombie reaction to red headtorch at night.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 ***
 
 ### Zombies.ReactRoadflareVisual
 
 Zombie reaction to roadflare at night.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 ***
 
@@ -465,11 +472,15 @@ Zombie reaction to roadflare at night.
 
 Zombie reaction to chemlight at night.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 ***
 
 ### Zombies.ReactChemlightRedVisual
 
 Zombie reaction to red chemlight at night.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 ***
 
@@ -477,11 +488,15 @@ Zombie reaction to red chemlight at night.
 
 Zombie reaction to portable gas lamp at night.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 ***
 
 ### Zombies.ReactFlammablesVisual
 
 Zombie reaction to flammable items (torches, burning broom) at night.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 ***
 
@@ -489,11 +504,15 @@ Zombie reaction to flammable items (torches, burning broom) at night.
 
 Zombie reaction to spotlight at night.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 ***
 
 ### Zombies.ReactCarLightVisual
 
 Zombie reaction to car headlights at night.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 ***
 
@@ -501,11 +520,15 @@ Zombie reaction to car headlights at night.
 
 Zombie reaction to power generator noise.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 ***
 
 ### Zombies.ReactCarHornNoise
 
 Zombie reaction to car horn noise.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -515,6 +538,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to kitchen timer noise.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
@@ -522,6 +547,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactAlarmClockNoise
 
 Zombie reaction to alarm clock noise.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -531,6 +558,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to fuel station explosion noise.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
@@ -538,6 +567,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactFireworksNoise
 
 Zombie reaction to fireworks explosions noise.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -547,6 +578,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to grenade and other explosive items explosion noise.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
@@ -554,6 +587,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactCarEngineNoise
 
 Zombie reaction to car engine noise.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -563,17 +598,23 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to smoke from smoke grenades.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 ***
 
 ### Zombies.ReactScreamNoise
 
 Zombie reaction to other zombies screams.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 ***
 
 ### Zombies.ReactWeaponShotNoise
 
 Zombie reaction to weapon shot noise.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -583,6 +624,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to noise of player jogging at daytime.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
@@ -590,6 +633,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactFootstepsJogNightNoise
 
 Zombie reaction to noise of player jogging at night.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -599,6 +644,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to noise of player crouch sprinting at daytiime.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
@@ -606,6 +653,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactFootstepsCrouchSprintNightNoise
 
 Zombie reaction to noise of player crouch sprinting at night.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -615,6 +664,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to noise of player sprinting at daytiime.
 
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
@@ -622,6 +673,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactFootstepsSprintNightNoise
 
 Zombie reaction to noise of player sprinting at night.
+
+[Here](#more-information-about-zombiesreact-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
