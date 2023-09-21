@@ -1072,6 +1072,14 @@ Lifetime of player smell in seconds.
 
 ***
 
+### Players.FootstepsNoiseHandlerIsActive
+
+Enabling or disabling mechanics of irritating zombies with footsteps noise.
+
+Disable it if it is causing any performance issues or if your zombies are not responding to footsteps noise.
+
+***
+
 ### Players.NoiseMultiplierDay
 
 Player noise level multiplier at day time. Vanilla noise multiplier = 1.
