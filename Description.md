@@ -255,10 +255,11 @@ If vanilla mechanics are required or zombie speed is handled by another mod - se
 Limit maximum speed of zombie in search mode.
 
 Value of this parameter probably depends on zombie model you are using, but for standard models the value ranges from 0...3.
+
 Based on my tests, these values correspond to the following types of movement:
-1 - walking
-2.1 - jogging
-3 - sprinting
+* "1" - walking
+* "2.1" - jogging
+* "3" - sprinting
 
 If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -269,10 +270,11 @@ If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not
 Limit maximum speed of zombie in chase mode.
 
 Value of this parameter probably depends on zombie model you are using, but for standard models the value ranges from 0...3.
+
 Based on my tests, these values correspond to the following types of movement:
-1 - walking
-2.1 - jogging
-3 - sprinting
+* "1" - walking
+* "2.1" - jogging
+* "3" - sprinting
 
 If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
 
