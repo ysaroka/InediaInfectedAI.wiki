@@ -242,6 +242,30 @@ The maximum radius of search sphere. If this radius is exceeded, the sphere burs
 
 ***
 
+### Zombies.SpeedHandlerIsActive
+
+Switches zombie speed processing to vanilla mode.
+
+If vanilla mechanics are required or zombie speed is handled by another mod - set this parameter to "0".
+
+***
+
+### Zombies.SpeedLimitInSearchMode
+
+Limit maximum speed of zombie in search mode.
+
+If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.SpeedLimitInChaseMode
+
+Limit maximum speed of zombie in chase mode.
+
+If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
 ### Zombies.SmellsHandlerIsActive
 
 Whether smells handler is active. If "1" - zombie will react to players smells.
