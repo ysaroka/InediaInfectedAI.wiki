@@ -432,6 +432,9 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Zombie reaction to fireplace at night.
 
+[Here](#more-information-about-zombiesreact-parameters)
+Here you can read about the values this parameter can take.
+
 ***
 
 ### Zombies.ReactFireplaceDayVisual
