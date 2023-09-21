@@ -430,79 +430,79 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactFireplaceVisual
 
-Whether zombie can react to fireplace at night.
+Zombie reaction to fireplace at night.
 
 ***
 
 ### Zombies.ReactFireplaceDayVisual
 
-Whether zombie can react to fireplace (smoke, crackling fire, etc.) at daytime.
+Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
 
 ***
 
 ### Zombies.ReactFlashlightsVisual
 
-Whether zombie can react to flashlights (flashlight, headtorch, weapon flashlights) at night.
+Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at night.
 
 ***
 
 ### Zombies.ReactHeadtorchRedVisual
 
-Whether zombie can react to red headtorch at night.
+Zombie reaction to red headtorch at night.
 
 ***
 
 ### Zombies.ReactRoadflareVisual
 
-Whether zombie can react to roadflare at night.
+Zombie reaction to roadflare at night.
 
 ***
 
 ### Zombies.ReactChemlightVisual
 
-Whether zombie can react to chemlight at night.
+Zombie reaction to chemlight at night.
 
 ***
 
 ### Zombies.ReactChemlightRedVisual
 
-Whether zombie can react to red chemlight at night.
+Zombie reaction to red chemlight at night.
 
 ***
 
 ### Zombies.ReactPortableGasLampVisual
 
-Whether zombie can react to portable gas lamp at night.
+Zombie reaction to portable gas lamp at night.
 
 ***
 
 ### Zombies.ReactFlammablesVisual
 
-Whether zombie can react to flammable items (torches, burning broom) at night.
+Zombie reaction to flammable items (torches, burning broom) at night.
 
 ***
 
 ### Zombies.ReactSpotlightVisual
 
-Whether zombie can react to spotlight at night.
+Zombie reaction to spotlight at night.
 
 ***
 
 ### Zombies.ReactCarLightVisual
 
-Whether zombie can react to car headlights at night.
+Zombie reaction to car headlights at night.
 
 ***
 
 ### Zombies.ReactPowerGeneratorNoise
 
-Whether zombie can react to power generator noise.
+Zombie reaction to power generator noise.
 
 ***
 
 ### Zombies.ReactCarHornNoise
 
-Whether zombie can react to car horn noise.
+Zombie reaction to car horn noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -510,7 +510,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactKitchenTimerNoise
 
-Whether zombie can react to kitchen timer noise.
+Zombie reaction to kitchen timer noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -518,7 +518,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactAlarmClockNoise
 
-Whether zombie can react to alarm clock noise.
+Zombie reaction to alarm clock noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -526,7 +526,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactFuelStationNoise
 
-Whether zombie can react to fuel station explosion noise.
+Zombie reaction to fuel station explosion noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -534,7 +534,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactFireworksNoise
 
-Whether zombie can react to fireworks explosions noise.
+Zombie reaction to fireworks explosions noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -542,7 +542,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactExplosiveItemNoise
 
-Whether zombie can react to grenade and other explosive items explosion noise.
+Zombie reaction to grenade and other explosive items explosion noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -550,7 +550,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactCarEngineNoise
 
-Whether zombie can react to car engine noise.
+Zombie reaction to car engine noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -558,21 +558,83 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactSmokeGrenadeVisual
 
-Whether zombie can react to smoke from smoke grenades.
+Zombie reaction to smoke from smoke grenades.
 
 ***
 
 ### Zombies.ReactScreamNoise
 
-Whether zombie can react to other zombies screams.
+Zombie reaction to other zombies screams.
 
 ***
 
 ### Zombies.ReactWeaponShotNoise
 
-Whether zombie can react to weapon shot noise.
+Zombie reaction to weapon shot noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFootstepsJogDayNoise
+
+Zombie reaction to noise of player jogging at daytime.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFootstepsJogNightNoise
+
+Zombie reaction to noise of player jogging at night.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFootstepsCrouchSprintDayNoise
+
+Zombie reaction to noise of player crouch sprinting at daytiime.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFootstepsCrouchSprintNightNoise
+
+Zombie reaction to noise of player crouch sprinting at night.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFootstepsSprintDayNoise
+
+Zombie reaction to noise of player sprinting at daytiime.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFootstepsSprintNightNoise
+
+Zombie reaction to noise of player sprinting at night.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### More information about _Zombies.React*_ parameters
+
+This is floating value from "0" to "1" that determines distance at which zombie will react to irritant.
+
+Each irritant has fixed range of action. For example, for flashlight it is 40 meters.
+
+Accordingly, by setting this parameter to "0.5", the zombie will react only from distance of _40 * 0.5 = 20_ meters.
+
+In this way, it is possible to create zombies that are less or more sensitive to various irritants, such as red light flashlight or footsteps noise.
+
+If you set this value to "0", zombie will stop reacting to this irritant and will not attack it.
 
 ***
 
@@ -580,7 +642,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFlashlightsVisual_.
 
-If the _Zombies.ReactFlashlightsVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactFlashlightsVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -588,7 +650,7 @@ If the _Zombies.ReactFlashlightsVisual_ option is disabled - this option will al
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactHeadtorchRedVisual_.
 
-If the _Zombies.ReactHeadtorchRedVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactHeadtorchRedVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -596,7 +658,7 @@ If the _Zombies.ReactHeadtorchRedVisual_ option is disabled - this option will a
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactRoadflareVisual_.
 
-If the _Zombies.ReactRoadflareVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactRoadflareVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -604,7 +666,7 @@ If the _Zombies.ReactRoadflareVisual_ option is disabled - this option will also
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightVisual_.
 
-If the _Zombies.ReactChemlightVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactChemlightVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -612,7 +674,7 @@ If the _Zombies.ReactChemlightVisual_ option is disabled - this option will also
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightRedVisual_.
 
-If the _Zombies.ReactChemlightRedVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactChemlightRedVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -620,7 +682,7 @@ If the _Zombies.ReactChemlightRedVisual_ option is disabled - this option will a
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactPortableGasLampVisual_.
 
-If the _Zombies.ReactPortableGasLampVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactPortableGasLampVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -628,7 +690,7 @@ If the _Zombies.ReactPortableGasLampVisual_ option is disabled - this option wil
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFlammablesVisual_.
 
-If the _Zombies.ReactFlammablesVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactFlammablesVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -636,7 +698,7 @@ If the _Zombies.ReactFlammablesVisual_ option is disabled - this option will als
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSpotlightVisual_.
 
-If the _Zombies.ReactSpotlightVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactSpotlightVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -644,7 +706,7 @@ If the _Zombies.ReactSpotlightVisual_ option is disabled - this option will also
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceVisual_.
 
-If the _Zombies.ReactFireplaceVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactFireplaceVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -652,7 +714,7 @@ If the _Zombies.ReactFireplaceVisual_ option is disabled - this option will also
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceDayVisual_.
 
-If the _Zombies.ReactFireplaceDayVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactFireplaceDayVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -660,7 +722,7 @@ If the _Zombies.ReactFireplaceDayVisual_ option is disabled - this option will a
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactCarLightVisual_.
 
-If the _Zombies.ReactCarLightVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactCarLightVisual_ option is zero - this option will also not work.
 
 ***
 
@@ -668,7 +730,7 @@ If the _Zombies.ReactCarLightVisual_ option is disabled - this option will also 
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireworksNoise_.
 
-If the _Zombies.ReactFireworksNoise_ option is disabled - this option will also not work.
+If the _Zombies.ReactFireworksNoise_ option is zero - this option will also not work.
 
 ***
 
@@ -676,7 +738,7 @@ If the _Zombies.ReactFireworksNoise_ option is disabled - this option will also 
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactPowerGeneratorNoise_.
 
-If the _Zombies.ReactPowerGeneratorNoise_ option is disabled - this option will also not work.
+If the _Zombies.ReactPowerGeneratorNoise_ option is zero - this option will also not work.
 
 ***
 
@@ -684,7 +746,7 @@ If the _Zombies.ReactPowerGeneratorNoise_ option is disabled - this option will 
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactAlarmClockNoise_.
 
-If the _Zombies.ReactAlarmClockNoise_ option is disabled - this option will also not work.
+If the _Zombies.ReactAlarmClockNoise_ option is zero - this option will also not work.
 
 ***
 
@@ -692,7 +754,7 @@ If the _Zombies.ReactAlarmClockNoise_ option is disabled - this option will also
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactKitchenTimerNoise_.
 
-If the _Zombies.ReactKitchenTimerNoise_ option is disabled - this option will also not work.
+If the _Zombies.ReactKitchenTimerNoise_ option is zero - this option will also not work.
 
 ***
 
@@ -700,7 +762,7 @@ If the _Zombies.ReactKitchenTimerNoise_ option is disabled - this option will al
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSmokeGrenadeVisual_.
 
-If the _Zombies.ReactSmokeGrenadeVisual_ option is disabled - this option will also not work.
+If the _Zombies.ReactSmokeGrenadeVisual_ option is zero - this option will also not work.
 
 ***
 
