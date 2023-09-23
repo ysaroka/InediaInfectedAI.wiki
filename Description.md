@@ -704,7 +704,7 @@ Accordingly, by setting this parameter to "0.5", the zombie will react only from
 
 In this way, it is possible to create zombies that are less or more sensitive to various irritants, such as red light flashlight or footsteps noise.
 
-You cannot specify a value greater than "1", since zombie cannot be outside range of irritant beacon.
+You cannot specify a value greater than "1", since zombie cannot react outside range of irritant beacon.
 
 If you set this value to "0", zombie will stop reacting to this irritant and will not attack it.
 
