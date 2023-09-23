@@ -708,6 +708,28 @@ You cannot specify a value greater than "1", since zombie cannot be outside rang
 
 If you set this value to "0", zombie will stop reacting to this irritant and will not attack it.
 
+Fixed range (meters) for various irritants:
+* Explosive grenade, day+night = 120
+* Flash grenade, day = 80, night = 120
+* Smoke grenade, day = 60, night = 0
+* Fireworks launcher, day+night = 120
+* FuelStation explosion, day+night = 120
+* Power generator, day+night = 80
+* Alarm clock, day+night = 40
+* Kitchen timer, day+night = 40
+* Car engine, day+night = depending on engine RPM and settings in _Vehicles.Noise_
+* Car horn, day+night = 100
+* Car light, day = 0, night = 120
+* Weapon shot, day+night = depending on weapon type and silencer, data is taken from game configuration
+* Flashlights (all), day = 0, night = 40
+* Roadflare, day = 0, night = 60
+* Chemlight, day = 0, night = 30
+* Portable gas lamp, day = 0, night = 60
+* Torch, day = 0, night = 60
+* Broom, day = 0, night = 40
+* Spotlight, day = 0, night = 100
+* Fireplace, day = 40, night = 80
+
 ***
 
 ### Zombies.ReactAndDestroyFlashlightsVisual
