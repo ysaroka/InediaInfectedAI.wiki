@@ -713,7 +713,7 @@ Fixed range (meters) for various irritants:
 * Flash grenade, day = 80, night = 120
 * Smoke grenade, day = 60, night = 0
 * Fireworks launcher, day+night = 120
-* FuelStation explosion, day+night = 120
+* Fuelstation explosion, day+night = 120
 * Power generator, day+night = 80
 * Alarm clock, day+night = 40
 * Kitchen timer, day+night = 40
