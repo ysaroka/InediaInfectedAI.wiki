@@ -729,6 +729,10 @@ Fixed range (meters) for various irritants:
 * Broom, day = 0, night = 40
 * Spotlight, day = 0, night = 100
 * Fireplace, day = 40, night = 80
+* Footsteps noise when jogging, day+night = 30
+* Footsteps noise when crouch sprinting, day+night = 15
+* Footsteps noise when sprinting, day+night = 40
+* Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
 
 ***
 
