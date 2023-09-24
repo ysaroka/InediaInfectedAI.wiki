@@ -884,11 +884,19 @@ Multiplier for shock damage dealt by zombie to player. Vanilla multiplier = 1.
 
 ***
 
+### Zombies.DamageToPlayerBleedingHandlerIsActive
+
+Enables or disables bleed handler when attacked by zombies.
+
+If this parameter is disabled, vanilla bleeding processing will be used, otherwise, vanilla mechanics will be disabled and bleeding will be processed by InediaInfectedAI mod.
+
+***
+
 ### Zombies.DamageToPlayerBleedingChancePercent
 
 Percent chance that player is bleeding when zombie hits them.
 
-This functionality works in parallel with vanilla mechanics and disabling it will not disable vanilla mechanics.
+This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -907,6 +915,8 @@ Shock damage dealt by zombie to player when player is in block. Vanilla damage =
 ### Zombies.DamageToPlayerInBlockBleedingChancePercent
 
 Percent chance that player in block is bleeding when zombie hits them. Vanilla chance = 0%.
+
+This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ parameter is disabled.
 
 ***
 
