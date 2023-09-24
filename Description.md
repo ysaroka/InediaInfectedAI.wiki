@@ -890,6 +890,8 @@ Enables or disables bleed handler when attacked by zombies.
 
 If this parameter is disabled, vanilla bleeding processing will be used, otherwise, vanilla mechanics will be disabled and bleeding will be processed by InediaInfectedAI mod.
 
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled. And in this case - vanilla bleeding mechanics will be used.
+
 ***
 
 ### Zombies.DamageToPlayerBleedingChancePercent
