@@ -1221,6 +1221,8 @@ Using this parameter, you can set vehicle speed threshold in km/h, after which s
 
 If you set this parameter to "0", the zombie collision sounds with vehicle will be disabled for that vehicle.
 
+Default value for this parameter is 30 km/h.
+
 ***
 
 ### LossInterestToIrritantAfterSeconds
