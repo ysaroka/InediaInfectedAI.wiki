@@ -1174,6 +1174,18 @@ Disable it if it is causing any performance issues or if your zombies reaction t
 
 ***
 
+### Players.SearchBodyToViewCargo
+
+If "1" - loot in players corpses becomes visible only after searching their bodies.
+
+***
+
+### Players.SearchBodyToViewCargoSeconds
+
+Time in seconds that a player will spend looting another player's corpse.
+
+***
+
 ### Players.NoiseMultiplierDay
 
 Player noise level multiplier at day time. Vanilla noise multiplier = 1.
