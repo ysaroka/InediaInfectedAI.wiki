@@ -1215,7 +1215,7 @@ _RpmMaxMeters_ = 120
 
 ***
 
-### Vehicles.Noise
+### Vehicles.ZombiesCollisionsSoundThreshold
 
 Using this parameter, you can set vehicle speed threshold in km/h, after which sound of vehicle colliding with zombie will be loud, before this threshold it will be quiet.
 
