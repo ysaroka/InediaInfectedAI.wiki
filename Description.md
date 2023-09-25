@@ -136,6 +136,48 @@ Enable or disable door breaking handler.
 
 ***
 
+### Zombies.BreakingDoorsRestrictedDoors
+
+Here you can specify doors that zombies will ignore and will not knock down.
+
+Example:
+
+    "Zombies": {
+        ...
+        "BreakingDoorsRestrictedDoors": {
+            "all": {
+                "land_house_1w07": []
+            },
+            "police": {
+                "land_house_1w07": [2, 0, 1],
+                "land_factory_lathes": [1]
+            },
+            "military": {}
+        },
+        ...
+    }
+
+Explanation of logic in the example above:
+* Military zombies - can knock down any door of any building;
+* Police zombies are prohibited from knocking down doors with indexes "0", "1", "2" in building "land_house_1w07", as well as door with index "1" in building "land_factory_lathes", they are allowed to knock down all other doors of other buildings;
+* Rest of zombies are prohibited from knocking down all doors of building "land_house_1w07" (if the array of door indexes is left empty, this will mean "all doors"). They are allowed to knock down all doors of other buildings;
+
+In case you are using modifications that add custom doors, for example "Custom Keycards" or "KeyCard-Rooms Standalone" - just add door class as a building (since all custom doors are buildings), and leave door indexes array empty, example:
+
+    "Zombies": {
+        ...
+        "BreakingDoorsRestrictedDoors": {
+            "all": {
+                "Land_KlimaX_T1Door": [],
+                "Land_KlimaX_T2Door": [],
+                "Land_KlimaX_T3Door": []
+            }
+        },
+        ...
+    }
+
+***
+
 ### Zombies.BreakingDoorsDestroyAfterOpenChancePercent
 
 Chance that door will be broken when opened and can no longer be closed.
