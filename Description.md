@@ -396,7 +396,7 @@ Whether car can be damaged by a collision with zombies.
 
 ### Zombies.AttackCarElementsByCollisionsPercentForOneHp
 
-Damage multiplier for car elements when colliding with zombies, depending on the damage dealt by the zombies.
+Damage multiplier for car elements when colliding with zombies, depending on the damage inflicted by the zombies.
 
 For example, if:
 * Radiator takes damage during a collision;
