@@ -36,7 +36,10 @@ New zombies features:
 The configuration file is available here (created after server starts):
 `%DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json`
 
-If for some reason server ignores the parameters from the configuration file - check the server crash reports, there may be errors in json files:
+If for some reason server ignores parameters from configuration file - check content of the config file using : [JSON validator](https://jsonlint.com/).
+Just copy contents of the file, paste it into text area and click "Validate JSON" button, the validator will output errors if there are any.
+
+Or you can check the server crash reports, there may be errors in json files:
 `%DayZserverDir%/profiles/crash_*.log` or `%DayZserverDir%/profiles/script_*.log`
 
 # Configuration options
