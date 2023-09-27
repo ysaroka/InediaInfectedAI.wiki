@@ -1244,6 +1244,26 @@ Default value for this parameter is 30 km/h.
 
 ***
 
+### Vehicles.ZombiesCollisionsSpeedReductionMultiplier
+
+Using this parameter, you can influence the reduction in speed that the vehicle receives from collisions with zombies.
+
+Speed of the vehicle after collision is calculated according to the law of conservation of momentum, final speed of the vehicle after collision with zombie is calculated by formula:
+`carSpeedAfterCollisionKmH = (carWeightKg - zombieWeightKg) * carSpeedBeforeCollisionKmH / (carWeightKg + zombieWeightKg)`
+
+With this parameter you can reduce this impact since the resulting impact on speed is calculated using this formula:
+`(carSpeedAfterCollisionKmH - carSpeedBeforeCollisionKmH) * Vehicles.ZombiesCollisionsSpeedReductionMultiplier`
+
+Thus, if you set this parameter to 0, there will be no speed reduction.
+
+If this parameter is equal to "1", a realistic effect on speed will be used according to the formula above.
+
+If this parameter is less than “1”, effect on speed will decrease, i.e. lower the parameter value, the less the vehicle will lose speed when colliding with zombies.
+
+If this parameter is greater than “1”, influence will increase, i.e. higher value of parameter, the more the vehicle will lose speed when colliding with zombies.
+
+***
+
 ### LossInterestToIrritantAfterSeconds
 
 Number of seconds after which zombie loses interest to lighting or noisy item if it cannot reach it.
