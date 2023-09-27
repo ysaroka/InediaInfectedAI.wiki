@@ -143,7 +143,9 @@ Enable or disable door breaking handler.
 
 ### Zombies.BreakingDoorsRestrictedDoors
 
-Here you can specify doors that zombies will ignore and will not knock down.
+Here you can specify doors that zombies cannot break down.
+
+In this case, zombies will still try to break down such doors, but will not be able to knock them down and will lose interest in it, just as they lose interest when trying to break down a door locked with lockpick.
 
 Example:
 
