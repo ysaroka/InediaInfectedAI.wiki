@@ -1262,6 +1262,8 @@ If this parameter is less than “1”, effect on speed will decrease, i.e. lowe
 
 If this parameter is greater than “1”, influence will increase, i.e. higher value of parameter, the more the vehicle will lose speed when colliding with zombies.
 
+Default value for this parameter is "1".
+
 ***
 
 ### LossInterestToIrritantAfterSeconds
