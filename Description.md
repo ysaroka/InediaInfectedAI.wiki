@@ -1250,11 +1250,11 @@ Using this parameter, you can influence the reduction in speed that the vehicle 
 
 Speed of the vehicle after collision is calculated according to the law of conservation of momentum, final speed of the vehicle after collision with zombie is calculated by formula:
 
-`carSpeedAfterCollisionKmH = (carWeightKg - zombieWeightKg) * carSpeedBeforeCollisionKmH / (carWeightKg + zombieWeightKg)`
+`vehicleSpeedAfterCollisionKmH = (vehicleWeightKg - targetWeightKg) * vehicleSpeedBeforeCollisionKmH / (vehicleWeightKg + targetWeightKg)`
 
 With this parameter you can reduce this impact since the resulting impact on speed is calculated using this formula:
 
-`(carSpeedAfterCollisionKmH - carSpeedBeforeCollisionKmH) * Vehicles.ZombiesCollisionsSpeedReductionMultiplier`
+`(vehicleSpeedAfterCollisionKmH - vehicleSpeedBeforeCollisionKmH) * Vehicles.ZombiesCollisionsSpeedReductionMultiplier`
 
 Thus, if you set this parameter to 0, there will be no speed reduction.
 
@@ -1265,6 +1265,8 @@ If this parameter is less than “1”, effect on speed will decrease, i.e. lowe
 If this parameter is greater than “1”, influence will increase, i.e. higher value of parameter, the more the vehicle will lose speed when colliding with zombies.
 
 Default value for this parameter is "1".
+
+[Short video showing how it now works](https://www.youtube.com/watch?v=WJggWQo-uaU).
 
 ***
 
