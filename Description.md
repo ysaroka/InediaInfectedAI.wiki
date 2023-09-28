@@ -743,6 +743,26 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ***
 
+### Zombies.ReactDoorsDayNoise
+
+Zombie reaction to noise made by doors when player opens or closes them at daytime.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactDoorsNightNoise
+
+Zombie reaction to noise made by doors when player opens or closes them at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
 ### More information about _Zombies.React\#IRRITANT\#*_ parameters
 
 This is floating value from "0" to "1" that determines distance at which zombie will react to irritant.
@@ -781,6 +801,8 @@ Fixed range (meters) for various irritants:
 * Footsteps noise when jogging, day+night = 30
 * Footsteps noise when crouch sprinting, day+night = 15
 * Footsteps noise when sprinting, day+night = 40
+* Noise after opening door, day+night = 20
+* Noise after closing door, day+night = 30
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
 
 ***
@@ -1190,6 +1212,22 @@ If "1" - loot in players corpses becomes visible only after searching their bodi
 ### Players.SearchBodyToViewCargoSeconds
 
 Time in seconds that a player will spend looting another player's corpse.
+
+***
+
+### Players.QuietDoorOpeningMechanicIsActive
+
+Using this parameter, you can completely disable the door noise mechanics.
+
+If disabled, player will not be able to quietly open or close doors, and zombies will no longer respond to door noises.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Players.QuietDoorOpeningMechanicSeconds
+
+Time in seconds that player will spend silently opening or closing doors.
 
 ***
 
