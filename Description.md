@@ -1234,9 +1234,9 @@ _RpmMaxMeters_ = 120
 
 ***
 
-### Vehicles.ZombiesCollisionsSoundThreshold
+### Vehicles.CollisionsSoundThreshold
 
-Using this parameter, you can set vehicle speed threshold in km/h, after which sound of vehicle colliding with zombie will be loud, before this threshold it will be quiet.
+Using this parameter, you can set vehicle speed threshold in km/h, after which sound of vehicle colliding with targets (zombies, animals, players) will be loud, before this threshold it will be quiet.
 
 If you set this parameter to "0", the zombie collision sounds with vehicle will be disabled for that vehicle.
 
@@ -1244,7 +1244,7 @@ Default value for this parameter is 30 km/h.
 
 ***
 
-### Vehicles.ZombiesCollisionsSpeedReductionMultiplier
+### Vehicles.CollisionsSpeedReductionMultiplier
 
 Using this parameter, you can influence the reduction in speed that the vehicle receives from collisions with zombies.
 
@@ -1254,7 +1254,7 @@ Speed of the vehicle after collision is calculated according to the law of conse
 
 With this parameter you can reduce this impact since the resulting impact on speed is calculated using this formula:
 
-`(vehicleSpeedAfterCollisionKmH - vehicleSpeedBeforeCollisionKmH) * Vehicles.ZombiesCollisionsSpeedReductionMultiplier`
+`(vehicleSpeedAfterCollisionKmH - vehicleSpeedBeforeCollisionKmH) * Vehicles.CollisionsSpeedReductionMultiplier`
 
 Thus, if you set this parameter to 0, there will be no speed reduction.
 
