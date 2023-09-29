@@ -1332,6 +1332,8 @@ If this parameter is enabled - the configuration file on disk will be synchroniz
 
 This means that all parameters missing from the configuration file on disk will be added to the file after the server starts.
 
+This will not overwrite the parameters you have already configured, it will only add missing ones.
+
 The functionality has not been tested, use it at your own risk. I also recommend saving your current configuration file before use, just in case.
 
 By default, the parameter is disabled.
