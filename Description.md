@@ -1326,6 +1326,18 @@ Range multiplier for noisy items inside building.
 
 ***
 
+### SaveConfigAfterInit
+
+If this parameter is enabled - the configuration file on disk will be synchronized with the configuration file in the server memory.
+
+This means that all parameters missing from the configuration file on disk will be added to the file after the server starts.
+
+The functionality has not been tested, use it at your own risk. I also recommend saving your current configuration file before use, just in case.
+
+By default, the parameter is disabled.
+
+***
+
 ### NavMeshChernarusFixes
 
 For emergency cases when you need to make certain fixes in the navmesh.
