@@ -1328,7 +1328,7 @@ Range multiplier for noisy items inside building.
 
 ### SaveConfigAfterInit
 
-If this parameter is enabled - the configuration file on disk will be synchronized with the configuration file in the server memory.
+If this parameter is enabled - the configuration file on disk will be synchronized with the configuration file in the server memory after the server starts.
 
 This means that all parameters missing from the configuration file on disk will be added to the file after the server starts.
 
