@@ -801,8 +801,8 @@ Fixed range (meters) for various irritants:
 * Footsteps noise when jogging, day+night = 30
 * Footsteps noise when crouch sprinting, day+night = 15
 * Footsteps noise when sprinting, day+night = 40
-* Noise after opening door, day+night = 20
-* Noise after closing door, day+night = 30
+* Opening door noise, day+night = 20
+* Closing door noise, day+night = 30
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
 
 ***
