@@ -1336,7 +1336,9 @@ This will not overwrite the parameters you have already configured, it will only
 
 The functionality has not been tested, use it at your own risk. I also recommend saving your current configuration file before use, just in case.
 
-By default, the parameter is disabled.
+Set this parameter to "1" and restart the server. All parameters that are missing in the configuration file will appear in it.
+
+By default, this parameter is disabled.
 
 ***
 
