@@ -6,6 +6,8 @@ Video with description of the modification: [YouTube](https://www.youtube.com/wa
 
 Discord link: [Discord](https://discord.gg/y2kF9PjPts)
 
+FAQ: [Frequently Asked Questions](FAQ)
+
 The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
 
 New zombies features:
