@@ -267,6 +267,48 @@ Whether zombies can attack bears.
 
 ***
 
+### Zombies.AttackAnimalsCow
+
+Whether zombies can attack cows.
+
+***
+
+### Zombies.AttackAnimalsPig
+
+Whether zombies can attack pigs.
+
+***
+
+### Zombies.AttackAnimalsSheep
+
+Whether zombies can attack sheeps.
+
+***
+
+### Zombies.AttackAnimalsGoat
+
+Whether zombies can attack goats.
+
+***
+
+### Zombies.AttackAnimalsWildBoar
+
+Whether zombies can attack wild boars.
+
+***
+
+### Zombies.AttackAnimalsDeer
+
+Whether zombies can attack deers.
+
+***
+
+### Zombies.AttackAnimalsRoeDeer
+
+Whether zombies can attack roe deers.
+
+***
+
 ### Zombies.SearchHandlerIsActive
 
 Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (breaking doors, reaction to light, noise, smells, screams) will not work.
