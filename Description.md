@@ -47,6 +47,7 @@ Or you can check the server crash reports, there may be errors in json files:
 `%DayZserverDir%/profiles/crash_*.log` or `%DayZserverDir%/profiles/script_*.log`
 
 Using "SaveConfigAfterInit" parameter you can enable automatic addition of new parameters after updating the mod, but carefully read the description of the parameter itself:
+
 [SaveConfigAfterInit](#saveconfigafterinit)
 
 # Configuration options
@@ -1058,6 +1059,8 @@ Set "0" if resistance to toxic zones is handled by another mod.
 
 If "1" - the toxic zone will not damage zombies, otherwise - yes.
 
+This parameter will not work if "Zombies.ResistContaminatedEffectHandlerIsActive" is disabled.
+
 ***
 
 ### Zombies.AllowCrawling
@@ -1173,6 +1176,22 @@ Where:
 * _DropChancePercent_ - chance that this item will drop after butchering zombie;
 * _QuantityInStackFromPercent_, _QuantityInStackToPercent_ - item quantity percentage relative to stack, random value from and to. For example, for matches 30% would mean 30 pieces, since there are 100 pieces in the stack (matchbox);
 * _ConditionFrom_, _ConditionTo_ - item condition, random value from and to. Conditions: **0** - _PRISTINE_, **1** - _WORN_, **2** - _DAMAGED_, **3** - _BADLY_DAMAGED_, **4** - _RUINED_;
+
+***
+
+### Zombies.CanBeBackstabbedHandlerIsActive
+
+Disables CanBeBackstabbed handler.
+
+Set to "0" if backstab is processed by another mod.
+
+***
+
+### Zombies.CanBeBackstabbed
+
+If "1" - zombies can be killed with backstab, otherwise - not.
+
+This parameter will not work if "Zombies.CanBeBackstabbedHandlerIsActive" is disabled.
 
 ***
 
