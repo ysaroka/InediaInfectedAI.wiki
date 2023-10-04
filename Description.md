@@ -793,7 +793,9 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactDoorsDayNoise
 
-Zombie reaction to noise made by doors when player opens or closes them at daytime.
+When you kill a zombie, its body makes a noise when it falls. This parameter allows you to configure the zombie's reaction to this sound.
+
+The parameter only works during the day.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -813,7 +815,9 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactBodyfallDayNoise
 
-Zombie reaction to the noise of another zombie's body falling during the day.
+When you kill zombie, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+The parameter only works during the day.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -823,7 +827,9 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactBodyfallNightNoise
 
-Zombie reaction to the noise of another zombie's body falling at night.
+When you kill zombie, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+The parameter only works at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -833,7 +839,9 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactBodyfallBackstabDayNoise
 
-Zombie reaction to the noise of body falling when another zombie is backstabbed during the day.
+When you kill zombie with backstab, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+The parameter only works during the day.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -843,7 +851,9 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactBodyfallBackstabNightNoise
 
-Zombie reaction to the noise of body falling when another zombie is backstabbed at night.
+When you kill zombie with backstab, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+The parameter only works at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
