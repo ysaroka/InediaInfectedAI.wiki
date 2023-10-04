@@ -18,7 +18,7 @@ New zombies features:
 * They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
 * They can deal shock damage to player in block and can cause unconsciousness;
 * They can attack unconscious players;
-* They can attack wolves and bears (disabled by default, enabled in config);
+* They can attack wolves, bears (disabled by default, enabled in config) and other animals;
 * They can jump up and down obstacles (jump height - configurable);
 * They can attack vehicle and player in it if they break window glass;
 * Vehicle is damaged when colliding with zombies;
