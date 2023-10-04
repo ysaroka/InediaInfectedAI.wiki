@@ -46,6 +46,9 @@ Just copy contents of the file, paste it into text area and click "Validate JSON
 Or you can check the server crash reports, there may be errors in json files:
 `%DayZserverDir%/profiles/crash_*.log` or `%DayZserverDir%/profiles/script_*.log`
 
+Using "SaveConfigAfterInit" parameter you can enable automatic addition of new parameters after updating the mod, but carefully read the description of the parameter itself:
+[SaveConfigAfterInit](#saveconfigafterinit)
+
 # Configuration options
 
 Any configuration parameter can be set for all or for a specific zombie type or group.
