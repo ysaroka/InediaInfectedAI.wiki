@@ -892,6 +892,7 @@ Fixed range (meters) for various irritants:
 * Opening door noise, day+night = 20
 * Closing door noise, day+night = 30
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
+* Zombie body fall noise, day+night = 30
 
 ***
 
