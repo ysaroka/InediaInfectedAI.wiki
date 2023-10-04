@@ -31,7 +31,7 @@ New zombies features:
 * Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
 * They can ignore damage from toxic zones (only enabled for NBC Zombies by default);
 * They no longer get stuck at house window if they see a player, but run to him through doors or other available ways;
-* More than 70 configuration options, customizable for any type of zombie or for all at once by default;
+* More than 100 configuration options, customizable for any type of zombie or for all at once by default;
 
 # Configuration file
 
@@ -804,6 +804,46 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactDoorsNightNoise
 
 Zombie reaction to noise made by doors when player opens or closes them at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactBodyfallDayNoise
+
+Zombie reaction to the noise of another zombie's body falling during the day.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactBodyfallNightNoise
+
+Zombie reaction to the noise of another zombie's body falling at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactBodyfallBackstabDayNoise
+
+Zombie reaction to the noise of body falling when another zombie is backstabbed during the day.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactBodyfallBackstabNightNoise
+
+Zombie reaction to the noise of body falling when another zombie is backstabbed at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
