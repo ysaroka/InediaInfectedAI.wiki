@@ -1284,7 +1284,7 @@ Where:
 
 Disables CanBeBackstabbed handler.
 
-Set to "0" if backstab is processed by another mod.
+Set to "0" if backstab is handled by another mod or if you want to use vanilla mechanics.
 
 ***
 
