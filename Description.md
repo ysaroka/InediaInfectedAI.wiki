@@ -817,6 +817,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 When you kill zombie, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
 
+Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+
 The parameter only works during the day.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
@@ -828,6 +830,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactBodyfallNightNoise
 
 When you kill zombie, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
 
 The parameter only works at night.
 
@@ -841,6 +845,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 When you kill zombie with backstab, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
 
+Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+
 The parameter only works during the day.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
@@ -852,6 +858,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 ### Zombies.ReactBodyfallBackstabNightNoise
 
 When you kill zombie with backstab, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
 
 The parameter only works at night.
 
