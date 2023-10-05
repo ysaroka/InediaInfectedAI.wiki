@@ -1324,6 +1324,8 @@ Lifetime of player smell in seconds.
 
 The maximum number of player smells that can be present on the map. If this limit is reached, new smells will not be added until the old ones expire. If the smell mechanic is causing performance issues, you can try reducing this parameter. However, make sure that it is indeed the smell mechanic causing the problems. To do so, you can attempt to disable the smell handler by setting "SmellsHandlerIsActive" to "0" and test the functionality with the smell mechanic completely turned off. Only after that, you can attempt to reduce this parameter.
 
+The parameter only accepts positive whole numbers.
+
 By default, the parameter value is set to 1000.
 
 ***
