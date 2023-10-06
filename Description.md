@@ -1191,6 +1191,16 @@ This parameter will not work if "Zombies.ResistContaminatedEffectHandlerIsActive
 
 Whether zombie are allowed to switch to crawl mode when taking damage to their legs.
 
+This parameter does not affect zombies spawning in a crawling state (parameter "Zombies.RespawnInCrawlingChancePercent").
+
+***
+
+### Zombies.RespawnInCrawlingChancePercent
+
+Using this parameter, you can specify the percentage chance of spawning zombies in crawling state.
+
+The "Zombies.AllowCrawling" parameter does not affect the spawning of zombies in crawling state when the chance is triggered.
+
 ***
 
 ### Zombies.ScreamHandlerIsActive
