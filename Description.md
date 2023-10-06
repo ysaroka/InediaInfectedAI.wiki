@@ -873,6 +873,20 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ***
 
+### Zombies.ReactVanillaMindstateChange
+
+In the modification to trigger zombies into search mode, I use my custom triggers. Each irritant has its own activation trigger. For any reaction described in the "Zombies.React*" parameters, there is its own dedicated trigger.
+
+However, there is also vanilla mechanic that should transition zombies into search mode. To activate the search mode in the vanilla mechanic, I monitor the zombies mindstate. If it increases from MINDSTATE_CALM to MINDSTATE_DISTURBED/MINDSTATE_ALERTED, and at the same time, a target appears for the zombie, I switch the zombie to search mode.
+
+In some cases, this switching to search mode based on vanilla triggers can create certain issues. For example, the "Zombies.ReactWeaponShotNoise" parameter loses its meaning because zombies continue to transition into search mode, being triggered by the player's gunshot.
+
+To address this, the "Zombies.ReactVanillaMindstateChange" parameter was introduced. It allows limiting the trigger activation radius for the search mode based on vanilla mechanics. The default radius is set to 200 meters. So, by setting this parameter to, for example, "0.3", we get a search mode activation radius in the event of vanilla mechanics triggering, which is 60 meters. All zombies located beyond 60 meters will not activate the search mode upon a gunshot but will behave entirely vanilla. However, please note that even in vanilla mode, they continue running for a while after a gunshot. If they run into the search mode activation zone, they will trigger it.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
 ### More information about _Zombies.React\#IRRITANT\#*_ parameters
 
 This is floating value from "0" to "1" that determines distance at which zombie will react to irritant.
@@ -915,6 +929,7 @@ Fixed range (meters) for various irritants:
 * Closing door noise, day+night = 30
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
 * Zombie body fall noise, day+night = 30
+* Mindstate change, day+night = 200 (it depends on nothing but the "Zombies.ReactVanillaMindstateChange" parameter)
 
 ***
 
