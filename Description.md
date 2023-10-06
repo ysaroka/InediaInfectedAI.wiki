@@ -885,6 +885,8 @@ To address this, the "Zombies.ReactVanillaMindstateChange" parameter was introdu
 
 This parameter does not limit the radius of action of any irritant described in the 'Zombies.React*' parameters. It only restricts the radius of activation for the search mode in response to vanilla irritants.
 
+I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters."
+
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 ***
