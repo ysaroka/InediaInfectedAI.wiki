@@ -933,7 +933,7 @@ Fixed range (meters) for various irritants:
 * Closing door noise, day+night = 30
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
 * Zombie body fall noise, day+night = 30
-* Mindstate change, day+night = 200 (it depends on nothing but the "Zombies.ReactVanillaMindstateChange" parameter)
+* Vanilla mindstate change, day+night = 200 (it depends on nothing but the "Zombies.ReactVanillaMindstateChange" parameter)
 
 ***
 
