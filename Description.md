@@ -883,6 +883,8 @@ In some cases, this switching to search mode based on vanilla triggers can creat
 
 To address this, the "Zombies.ReactVanillaMindstateChange" parameter was introduced. It allows limiting the trigger activation radius for the search mode based on vanilla mechanics. The default radius is set to 200 meters. So, by setting this parameter to, for example, "0.3", we get a search mode activation radius in the event of vanilla mechanics triggering, which is 60 meters. All zombies located beyond 60 meters will not activate the search mode upon a gunshot but will behave entirely vanilla. However, please note that even in vanilla mode, they continue running for a while after a gunshot. If they run into the search mode activation zone, they will trigger it.
 
+This parameter does not limit the radius of action of any irritant described in the 'Zombies.React*' parameters. It only restricts the radius of activation for the search mode in response to vanilla irritants.
+
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 ***
