@@ -1381,8 +1381,7 @@ Disable it if another mod handles this functionality.
 
 ***
 
-### Zombies.SizeFromMultiplier
-### Zombies.SizeToMultiplier
+### Zombies.SizeFromMultiplier, Zombies.SizeToMultiplier
 
 Using these parameters, you can specify the range of sizes in which zombies will spawn.
 
