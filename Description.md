@@ -1373,6 +1373,27 @@ Zombie vision range multiplier at night time. Vanilla vision range multiplier = 
 
 ***
 
+### Zombies.SizeHandlerIsActive
+
+Enabling or disabling the zombie size handler.
+
+Disable it if another mod handles this functionality.
+
+***
+
+### Zombies.SizeFromMultiplier
+### Zombies.SizeToMultiplier
+
+Using these parameters, you can specify the range of sizes in which zombies will spawn.
+
+The vanilla size is '1'.
+
+For example, if you set "Zombies.SizeFromMultiplier" to "0.9" and "Zombies.SizeToMultiplier" to "1.1", zombies will spawn with a size range from 90% to 110% of the vanilla size.
+
+If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will not work.
+
+***
+
 ### Players.SmellsHandlerIsActive
 
 Whether smells handler is active. If "0" - players will not create smells, and smells will not be processed by server.
