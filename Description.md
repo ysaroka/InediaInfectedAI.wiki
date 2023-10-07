@@ -1267,6 +1267,12 @@ Time in seconds that player will spend searching the body of zombie.
 
 ***
 
+### Zombies.SearchBodyOnlyEmptyHands
+
+Set this parameter to "1" if you want to enable body search on zombies only when the player performing the search has nothing in their hands.
+
+***
+
 ### Zombies.SearchBodyWithoutGlovesBloodyHandsChancePercent
 
 Chance that when searching body of zombie without gloves, player will receive effect of bloody hands.
@@ -1432,6 +1438,12 @@ If "1" - loot in players corpses becomes visible only after searching their bodi
 ### Players.SearchBodyToViewCargoSeconds
 
 Time in seconds that a player will spend looting another player's corpse.
+
+***
+
+### Players.SearchBodyOnlyEmptyHands
+
+Set this parameter to "1" if you want to enable body search on players only when the player performing the search has nothing in their hands.
 
 ***
 
