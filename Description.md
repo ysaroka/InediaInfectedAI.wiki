@@ -1075,13 +1075,21 @@ Disable this if it is being handled by another mod.
 
 ### Zombies.DamageToPlayerHealthMultiplier
 
-Multiplier for health damage dealt by zombie to player. Vanilla multiplier = 1.
+Multiplier for health damage dealt by zombie to player.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a player receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 ***
 
 ### Zombies.DamageToPlayerShockMultiplier
 
-Multiplier for shock damage dealt by zombie to player. Vanilla multiplier = 1.
+Multiplier for shock damage dealt by zombie to player.
+
+"1" is the vanilla shock multiplier.
+
+In other words, if, for example, a player receives 10 HP of vanilla shock damage, then if you set the multiplier to "2", it will receive 10 * 2 = 20 HP of shock damage.
 
 ***
 
@@ -1133,31 +1141,51 @@ Disable if this is being handled by another mod.
 
 ### Zombies.DamageToZombieHeadMeleeMultiplier
 
-Zombie head taken damage from melee weapons, multiplier. Vanilla multiplier = 1.
+Zombie head taken damage from melee weapons, multiplier.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 ***
 
 ### Zombies.DamageToZombieHeadRangeMultiplier
 
-Zombie head taken damage from range weapons, multiplier. Vanilla multiplier = 1.
+Zombie head taken damage from range weapons, multiplier.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 ***
 
 ### Zombies.DamageToZombieBodyMeleeMultiplier
 
-Zombie body taken damage from melee weapons, multiplier. Vanilla multiplier = 1.
+Zombie body taken damage from melee weapons, multiplier.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 ***
 
 ### Zombies.DamageToZombieBodyRangeMultiplier
 
-Zombie body taken damage from range weapons, multiplier. Vanilla multiplier = 1.
+Zombie body taken damage from range weapons, multiplier.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 ***
 
 ### Zombies.DamageToZombieFromCarsMultiplier
 
-Damage multiplier when zombie collides with a car. Vanilla multiplier = 1.
+Damage multiplier when zombie collides with a car.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 For car collision damage - this option ignores other multipliers.
 
@@ -1165,7 +1193,11 @@ For car collision damage - this option ignores other multipliers.
 
 ### Zombies.DamageToZombieFromExplosionsMultiplier
 
-Damage multiplier when zombies take explosion damage. Vanilla multiplier = 1.
+Damage multiplier when zombies take explosion damage.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 For explosions - this option ignores other multipliers.
 
