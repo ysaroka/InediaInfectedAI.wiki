@@ -1240,6 +1240,55 @@ You can only specify the exact name of the weapon class, base classes will not w
 
 ***
 
+### Zombies.ShockToStunHandlerIsActive
+
+When receiving various types of damage, zombies will become stunned (pushed back). If this parameter is turned off, vanilla stun mechanics will be used.
+
+Otherwise, the mechanics of this mod will be used, the description of which can be found in the "Zombies.ShockToStunThresholdMelee" and "Zombies.ShockToStunThresholdRange" parameters.
+
+***
+
+### Zombies.ShockToStunThresholdMelee, Zombies.ShockToStunThresholdRange
+
+Using these parameters, you can configure the threshold value of shock damage that zombies receive, upon exceeding which, the zombies become stunned.
+
+If the inflicted shock damage is below the specified threshold, the zombies do not become stunned, i.e., they do not experience any pushing effect at all.
+
+For example, we have set "Zombies.ShockToStunThresholdRange = 100."
+
+The CZ75 pistol inflicts 38 HP of shock damage upon hitting. Consequently, when shooting a zombie with a CZ75, it won't become stunned.
+
+However, for instance, the SKS inflicts 110 shock damage, so zombies will become stunned when hit by SKS shots.
+
+The shock damage thresholds are set separately for melee and range damage.
+
+Here is a list of range weapons and the vanilla shock damage they inflict, so you can roughly assess how to configure this parameter.
+Remember that this is the maximum shock damage at close range. As the distance from the target increases, the damage decreases:
+* MKII = 20
+* CZ75, Glock = 38
+* MP5K = 40
+* AKS74U = 72
+* Deagle = 88
+* AK74 = 89
+* AKM = 106
+* M16A2 = 107
+* SKS, Scout = 110
+* Mosin9130 = 150
+
+Here is a list of melle weapons and the vanilla shock damage (Light/Heavy attack) they inflict, so you can roughly assess how to configure this parameter:
+* Kitchen Knife = 8 / 14
+* Machete = 10 / 16
+* Empty hands = 12 / 17
+* Combat Knife, Hunting Knife = 12 / 18
+* Firefighter Axe = 14 / 20
+* Hammer = 15 / 25
+* Baseball Bat 18 / 40
+* SledgeHammer = 30 / 75
+
+Also, it's important to remember that this parameter does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
+
+***
+
 ### Zombies.ResistContaminatedEffectHandlerIsActive
 
 Disables ResistContaminatedEffect handler.
