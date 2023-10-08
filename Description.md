@@ -471,7 +471,13 @@ In this case, the radiator will take damage after collision:
 
 ### Zombies.AttackCarElementsMultiplierByCarClassId
 
-Attack on car elements multiplier for a specific class of vehicles, default is 1.
+Attack on car elements multiplier for a specific class of vehicles.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a vehicle receives from zombie 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+You cannot specify base class, only exact name of the vehicle class.
 
 ***
 
@@ -1203,6 +1209,33 @@ For explosions - this option ignores other multipliers.
 
 ***
 
+### Zombies.DamageToZombieWeaponsMultipliers
+
+Here, you can specify damage multipliers for any type of weapon, increasing or decreasing the damage for that weapon type.
+
+How it works.
+
+Let's assume we add "AS VAL" and set a damage multiplier of "0.5":
+
+    "Zombies": {
+        ...
+        "DamageToZombieWeaponsMultipliers": {
+            "all": {
+                "all": 1.0,
+                "ASVAL": 0.5
+            }
+        },
+        ...
+    }
+
+In this case, if a zombie takes 80 HP of damage from the "AS VAL" weapon, the resulting damage it will receive will not be 80 HP, but 80 * 0.5 = 40 HP.
+
+However, if you set the multiplier to, for example, "100," then it will receive 80 * 100 = 8000 HP of damage. This way, we can make any weapon a one-shot-kill weapon.
+
+You can only specify the exact name of the weapon class, base classes will not work.
+
+***
+
 ### Zombies.ResistContaminatedEffectHandlerIsActive
 
 Disables ResistContaminatedEffect handler.
@@ -1472,6 +1505,34 @@ Player noise level multiplier at day time. Vanilla noise multiplier = 1.
 ### Players.NoiseMultiplierNight
 
 Player noise level multiplier at night time. Vanilla noise multiplier = 1.
+
+***
+
+### Players.CamoClothingVisibilityMultipliers
+
+Using this parameter, you can define a list of camouflage clothing. If a player is wearing such clothing, they will receive a bonus to invisibility, or conversely, become more visible.
+
+How it works.
+
+For example, you add "Ghillie Hood Tan" to this list:
+
+    "Players": {
+        ...
+        "CamoClothingVisibilityMultipliers": {
+            "all": 1.0,
+            "GhillieHood_Tan": 0.5
+        }
+    }
+
+Let's imagine that the radius at which zombies can hear or see a player is 40 meters. When a player wears "Ghillie Hood Tan," the detection and audibility radius for zombies is reduced to 40 * 0.5 = 20 meters.
+
+If you set the multiplier to "0," zombies will completely stop detecting such a player.
+
+You can specify almost anything that a player can wear as clothing: "Vest," "Body," "Hips," "Legs," "Back," "Headgear," "Mask," "Eyewear," "Gloves," "Feet," "Armband."
+
+You cannot specify the base class, only the exact name of the clothing class.
+
+The multiplier can be greater than "1," and in this case, the detection radius for zombies will increase, making such clothing anti-camouflage.
 
 ***
 
