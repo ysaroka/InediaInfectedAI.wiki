@@ -1254,7 +1254,9 @@ Using these parameters, you can configure the threshold value of shock damage th
 
 If the inflicted shock damage is below the specified threshold, the zombies do not become stunned, i.e., they do not experience any pushing effect at all.
 
-For example, we have set "Zombies.ShockToStunThresholdRange = 100."
+Important to remember that this parameters does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
+
+For example, we have set "Zombies.ShockToStunThresholdRange = 100".
 
 The CZ75 pistol inflicts 38 HP of shock damage upon hitting. Consequently, when shooting a zombie with a CZ75, it won't become stunned.
 
@@ -1284,8 +1286,6 @@ Here is a list of melle weapons and the vanilla shock damage (Light/Heavy attack
 * Hammer = 15 / 25
 * Baseball Bat 18 / 40
 * SledgeHammer = 30 / 75
-
-Also, it's important to remember that this parameter does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
 
 ***
 
