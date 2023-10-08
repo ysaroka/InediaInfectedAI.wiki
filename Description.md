@@ -1256,6 +1256,8 @@ If the inflicted shock damage is below the specified threshold, the zombies do n
 
 Important to remember that this parameters does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
 
+How it works.
+
 For example, we have set "Zombies.ShockToStunThresholdRange = 100".
 
 The CZ75 pistol inflicts 38 HP of shock damage upon hitting. Consequently, when shooting a zombie with a CZ75, it won't become stunned.
