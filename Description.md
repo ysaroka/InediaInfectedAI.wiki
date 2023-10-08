@@ -1260,7 +1260,7 @@ How it works.
 
 For example, we have set "Zombies.ShockToStunThresholdRange = 100".
 
-The CZ75 pistol inflicts 38 HP of shock damage upon hitting. Consequently, when shooting a zombie with a CZ75, it won't become stunned.
+The CZ75 pistol inflicts 38 units of shock damage upon hitting. Therefore, when shooting a zombie with the CZ75, the zombie will not be stunned because 38 is less than the value we have set, which is 100.
 
 However, for instance, the SKS inflicts 110 shock damage, so zombies will become stunned when hit by SKS shots.
 
