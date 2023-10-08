@@ -1277,7 +1277,7 @@ Remember that this is the maximum shock damage at close range. As the distance f
 * SKS, Scout = 110
 * Mosin9130 = 150
 
-Here is a list of melle weapons and the vanilla shock damage (Light/Heavy attack) they inflict, so you can roughly assess how to configure this parameter:
+Here is a list of melee weapons and the vanilla shock damage (Light/Heavy attack) they inflict, so you can roughly assess how to configure this parameter:
 * Kitchen Knife = 8 / 14
 * Machete = 10 / 16
 * Empty hands = 12 / 17
