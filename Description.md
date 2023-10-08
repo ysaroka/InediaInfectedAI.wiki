@@ -1534,9 +1534,13 @@ If you set the multiplier to "0," zombies will completely stop detecting such a 
 
 You can specify almost anything that a player can wear as clothing: "Vest," "Body," "Hips," "Legs," "Back," "Headgear," "Mask," "Eyewear," "Gloves," "Feet," "Armband."
 
-You cannot specify the base class, only the exact name of the clothing class.
-
 The multiplier can be greater than "1," and in this case, the detection radius for zombies will increase, making such clothing anti-camouflage.
+
+If you are wearing multiple camouflage clothing items, their multipliers will multiply.
+
+For example, if you are simultaneously wearing clothing with a multiplier of 0.5 and clothing with a multiplier of 0.8, the resulting multiplier will be: 0.5 * 0.8 = 0.4.
+
+You cannot specify the base class, only the exact name of the clothing class.
 
 ***
 
