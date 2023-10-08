@@ -1232,6 +1232,10 @@ In this case, if a zombie takes 80 HP of damage from the "AS VAL" weapon, the re
 
 However, if you set the multiplier to, for example, "100," then it will receive 80 * 100 = 8000 HP of damage. This way, we can make any weapon a one-shot-kill weapon.
 
+You can specify any weapon, whether it's melee or ranged.
+
+Additionally, you can set the pseudo-class "PlayerBase," which refers to all attacks the player makes with their bare hands or when holding an item instead of a weapon.
+
 You can only specify the exact name of the weapon class, base classes will not work.
 
 ***
