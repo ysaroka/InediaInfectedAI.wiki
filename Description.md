@@ -1717,13 +1717,13 @@ Number of seconds after which zombie loses interest to lighting or noisy item if
 
 ### LightInHouseMultiplier
 
-Range multiplier for luminous items inside building.
+Range multiplier for all luminous items inside building.
 
 ***
 
 ### SoundInHouseMultiplier
 
-Range multiplier for noisy items inside building.
+Range multiplier for all noisy items inside building.
 
 ***
 
