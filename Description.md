@@ -1153,6 +1153,8 @@ Zombie head taken damage from melee weapons, multiplier.
 
 In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.DamageToZombieHeadRangeMultiplier
@@ -1162,6 +1164,8 @@ Zombie head taken damage from range weapons, multiplier.
 "1" is the vanilla damage multiplier.
 
 In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -1173,6 +1177,8 @@ Zombie body taken damage from melee weapons, multiplier.
 
 In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.DamageToZombieBodyRangeMultiplier
@@ -1182,6 +1188,8 @@ Zombie body taken damage from range weapons, multiplier.
 "1" is the vanilla damage multiplier.
 
 In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -1195,6 +1203,8 @@ In other words, if, for example, a zombie receives 80 HP of vanilla damage, then
 
 For car collision damage - this option ignores other multipliers.
 
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.DamageToZombieFromExplosionsMultiplier
@@ -1207,40 +1217,11 @@ In other words, if, for example, a zombie receives 80 HP of vanilla damage, then
 
 For explosions - this option ignores other multipliers.
 
-***
-
-### Zombies.DamageToZombieWeaponsMultipliers
-
-Here, you can specify damage multipliers for any type of weapon, increasing or decreasing the damage for that weapon type.
-
-How it works.
-
-Let's assume we add "AS VAL" and set a damage multiplier of "0.5":
-
-    "Zombies": {
-        ...
-        "DamageToZombieWeaponsMultipliers": {
-            "all": {
-                "all": 1.0,
-                "ASVAL": 0.5
-            }
-        },
-        ...
-    }
-
-In this case, if a zombie takes 80 HP of damage from the "AS VAL" weapon, the resulting damage it will receive will not be 80 HP, but 80 * 0.5 = 40 HP.
-
-However, if you set the multiplier to, for example, "100," then it will receive 80 * 100 = 8000 HP of damage. This way, we can make any weapon a one-shot-kill weapon.
-
-You can specify any weapon, whether it's melee or ranged.
-
-Additionally, you can set the pseudo-class "PlayerBase," which refers to all attacks the player makes with their bare hands or when holding an item instead of a weapon.
-
-You can only specify the exact name of the weapon class, base classes will not work.
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
 ***
 
-### Zombies.ShockToStunHandlerIsActive
+### Zombies.DamageToZombieShockToStunHandlerIsActive
 
 When receiving various types of damage, zombies will become stunned (pushed back). If this parameter is turned off, vanilla stun mechanics will be used.
 
@@ -1248,7 +1229,7 @@ Otherwise, the mechanics of this mod will be used, the description of which can 
 
 ***
 
-### Zombies.ShockToStunThresholdMelee, Zombies.ShockToStunThresholdRange
+### Zombies.DamageToZombieShockToStunThresholdMelee, Zombies.DamageToZombieShockToStunThresholdRange
 
 Using these parameters, you can configure the threshold value of shock damage that zombies receive, upon exceeding which, the zombies become stunned.
 
@@ -1288,6 +1269,41 @@ Here is a list of melee weapons and the vanilla shock damage (Light/Heavy attack
 * Hammer = 15 / 25
 * Baseball Bat 18 / 40
 * SledgeHammer = 30 / 75
+
+This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.DamageToZombieWeaponsMultipliers
+
+Here, you can specify damage multipliers for any type of weapon, increasing or decreasing the damage for that weapon type.
+
+How it works.
+
+Let's assume we add "AS VAL" and set a damage multiplier of "0.5":
+
+    "Zombies": {
+        ...
+        "DamageToZombieWeaponsMultipliers": {
+            "all": {
+                "all": 1.0,
+                "ASVAL": 0.5
+            }
+        },
+        ...
+    }
+
+In this case, if a zombie takes 80 HP of damage from the "AS VAL" weapon, the resulting damage it will receive will not be 80 HP, but 80 * 0.5 = 40 HP.
+
+However, if you set the multiplier to, for example, "100," then it will receive 80 * 100 = 8000 HP of damage. This way, we can make any weapon a one-shot-kill weapon.
+
+You can specify any weapon, whether it's melee or ranged.
+
+Additionally, you can set the pseudo-class "PlayerBase," which refers to all attacks the player makes with their bare hands or when holding an item instead of a weapon.
+
+You can only specify the exact name of the weapon class, base classes will not work.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -1576,7 +1592,8 @@ For example, you add "Ghillie Hood Tan" to this list:
         "CamoClothingVisibilityMultipliers": {
             "all": 1.0,
             "GhillieHood_Tan": 0.5
-        }
+        },
+        ...
     }
 
 Let's imagine that the radius at which zombies can hear or see a player is 40 meters. When a player wears "Ghillie Hood Tan," the detection and audibility radius for zombies is reduced to 40 * 0.5 = 20 meters.
