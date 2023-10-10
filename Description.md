@@ -405,6 +405,12 @@ Maximum height a zombie can jump.
 
 ***
 
+### Zombies.UpJumpImpulseDamageChancePercent
+
+With this parameter, you can set the percentage chance that a zombie, during the moment of collision with a player while jumping, will inflict damage on them.
+
+***
+
 ### Zombies.DownJumpHandlerIsActive
 
 Whether zombies can jump on obstacles down.
