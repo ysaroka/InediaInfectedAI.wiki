@@ -1225,7 +1225,7 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 When receiving various types of damage, zombies will become stunned (pushed back). If this parameter is turned off, vanilla stun mechanics will be used.
 
-Otherwise, the mechanics of this mod will be used, the description of which can be found in the "Zombies.ShockToStunThresholdMelee" and "Zombies.ShockToStunThresholdRange" parameters.
+Otherwise, the mechanics of this mod will be used, the description of which can be found in the "Zombies.DamageToZombieShockToStunThresholdMelee" and "Zombies.DamageToZombieShockToStunThresholdRange" parameters.
 
 ***
 
@@ -1239,7 +1239,7 @@ Important to remember that this parameters does not affect zombies in the CALM s
 
 How it works.
 
-For example, we have set "Zombies.ShockToStunThresholdRange = 100".
+For example, we have set "Zombies.DamageToZombieShockToStunThresholdRange = 100".
 
 The CZ75 pistol inflicts 38 units of shock damage upon hitting. Therefore, when shooting a zombie with the CZ75, the zombie will not be stunned because 38 is less than the value we have set, which is 100.
 
