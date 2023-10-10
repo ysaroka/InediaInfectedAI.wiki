@@ -1250,6 +1250,7 @@ The shock damage thresholds are set separately for melee and range damage.
 Here is a list of range weapons and the vanilla shock damage they inflict, so you can roughly assess how to configure this parameter.
 Remember that this is the maximum shock damage at close range. As the distance from the target increases, the damage decreases:
 * MKII = 20
+* MP133 Shotgun (buckshot, red) = 35
 * CZ75, Glock = 38
 * MP5K = 40
 * AKS74U = 72
@@ -1257,6 +1258,7 @@ Remember that this is the maximum shock damage at close range. As the distance f
 * AK74 = 89
 * AKM = 106
 * M16A2 = 107
+* MP133 Shotgun (bullet, green) = 110
 * SKS, Scout = 110
 * Mosin9130 = 150
 
