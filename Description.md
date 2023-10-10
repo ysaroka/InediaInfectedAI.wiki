@@ -1087,6 +1087,8 @@ Multiplier for health damage dealt by zombie to player.
 
 In other words, if, for example, a player receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.DamageToPlayerShockMultiplier
@@ -1096,6 +1098,16 @@ Multiplier for shock damage dealt by zombie to player.
 "1" is the vanilla shock multiplier.
 
 In other words, if, for example, a player receives 10 HP of vanilla shock damage, then if you set the multiplier to "2", it will receive 10 * 2 = 20 HP of shock damage.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToPlayerStunChancePercent
+
+In this parameter, the percentage chance is set that when hit, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -1113,7 +1125,7 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 Percent chance that player is bleeding when zombie hits them.
 
-This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ parameter is disabled.
+This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
 
 ***
 
@@ -1121,11 +1133,23 @@ This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ 
 
 Health damage dealt by zombie to player when player is in block. Vanilla damage = 0.
 
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.DamageToPlayerInBlockShock
 
 Shock damage dealt by zombie to player when player is in block. Vanilla damage = 0.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToPlayerInBlockStunChancePercent
+
+In this parameter, the percentage chance is set that when taking damage to the block, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -1133,7 +1157,7 @@ Shock damage dealt by zombie to player when player is in block. Vanilla damage =
 
 Percent chance that player in block is bleeding when zombie hits them. Vanilla chance = 0%.
 
-This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ parameter is disabled.
+This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
 
 ***
 
