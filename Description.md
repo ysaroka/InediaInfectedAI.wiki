@@ -1109,14 +1109,6 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ***
 
-### Zombies.DamageToPlayerStunChancePercent
-
-In this parameter, the percentage chance is set that when hit, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
 ### Zombies.DamageToPlayerBleedingHandlerIsActive
 
 Enables or disables bleed handler when attacked by zombies.
@@ -1151,19 +1143,23 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ***
 
-### Zombies.DamageToPlayerInBlockStunChancePercent
-
-In this parameter, the percentage chance is set that when taking damage to the block, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
 ### Zombies.DamageToPlayerInBlockBleedingChancePercent
 
 Percent chance that player in block is bleeding when zombie hits them. Vanilla chance = 0%.
 
 This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
+
+***
+
+### Zombies.StunToPlayerChancePercent
+
+In this parameter, the percentage chance is set that when hit from zombie, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
+
+***
+
+### Zombies.StunToPlayerInBlockChancePercent
+
+In this parameter, the percentage chance is set that when taking damage from zombie to the block, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
 
 ***
 
