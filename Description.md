@@ -56,7 +56,9 @@ I believe that auto-editing your configuration file after an update is a bad pra
 
 # Configuration options
 
-Any configuration parameter can be set for all or for a specific zombie type or group.
+Any configuration parameter can be set for all or for a specific zombie class or group.
+
+The class name of the zombie is case-sensitive.
 
 For example, this is how you can set resistance to toxic zones only for NBC zombies:
 
@@ -98,7 +100,7 @@ You can change them or add your own groups in _Zombies.Groups_ parameter.
 
 ### Zombies.Groups
 
-Groups of zombies that can be used in config parameters instead of specifying exact zombie class.
+Groups of zombies that can be used in config parameters instead of specifying exact zombie class (class name is case-sensitive).
 
 By default - there are three groups, military, police and medic:
 
@@ -192,6 +194,8 @@ In case you are using modifications that add custom doors, for example "Custom K
         },
         ...
     }
+
+The class name of the building is not case-sensitive.
 
 ***
 
@@ -484,6 +488,8 @@ Attack on car elements multiplier for a specific class of vehicles.
 In other words, if, for example, a vehicle receives from zombie 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 You cannot specify base class, only exact name of the vehicle class.
+
+Class name is case-sensitive.
 
 ***
 
@@ -1331,6 +1337,8 @@ Additionally, you can set the pseudo-class "PlayerBase," which refers to all att
 
 You can only specify the exact name of the weapon class, base classes will not work.
 
+Class name is case-sensitive.
+
 This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
 ***
@@ -1476,7 +1484,7 @@ Items example:
 
 
 Where:
-* _ClassId_ - Item class name (ID);
+* _ClassId_ - Item class name (ID), case-sensitive;
 * _DropChancePercent_ - chance that this item will drop after butchering zombie;
 * _QuantityInStackFromPercent_, _QuantityInStackToPercent_ - item quantity percentage relative to stack, random value from and to. For example, for matches 30% would mean 30 pieces, since there are 100 pieces in the stack (matchbox);
 * _ConditionFrom_, _ConditionTo_ - item condition, random value from and to. Conditions: **0** - _PRISTINE_, **1** - _WORN_, **2** - _DAMAGED_, **3** - _BADLY_DAMAGED_, **4** - _RUINED_;
@@ -1638,6 +1646,8 @@ For example, if you are simultaneously wearing clothing with a multiplier of 0.5
 
 You cannot specify the base class, only the exact name of the clothing class.
 
+Class name is case-sensitive.
+
 ***
 
 ### Vehicles.Noise
@@ -1667,6 +1677,8 @@ If _Vehicles_ or _Noise_ option is missing in configuration, the following param
 _RpmIdleMeters_ = 40
 _RpmMaxMeters_ = 120
 
+The class name of the vehicle is case-sensitive.
+
 ***
 
 ### Vehicles.CollisionsSoundThreshold
@@ -1676,6 +1688,8 @@ Using this parameter, you can set vehicle speed threshold in km/h, after which s
 If you set this parameter to "0", the zombie collision sounds with vehicle will be disabled for that vehicle.
 
 Default value for this parameter is 30 km/h.
+
+The class name of the vehicle is case-sensitive.
 
 ***
 
@@ -1700,6 +1714,8 @@ If this parameter is less than “1”, effect on speed will decrease, i.e. lowe
 If this parameter is greater than “1”, influence will increase, i.e. higher value of parameter, the more the vehicle will lose speed when colliding with zombies.
 
 Default value for this parameter is "1".
+
+The class name of the vehicle is case-sensitive.
 
 [Short video showing how it now works](https://www.youtube.com/watch?v=WJggWQo-uaU).
 
