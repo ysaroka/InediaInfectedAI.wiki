@@ -1308,6 +1308,18 @@ This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActiv
 
 ***
 
+### Zombies.DamageToZombieShockToStunLightHeavyAnimationThreshold
+
+** This parameter will be introduced with the update on November 1, 2023. **
+
+Threshold of shock damage in HP.
+
+If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
+
+This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
 ### Zombies.DamageToZombieWeaponsMultipliers
 
 Here, you can specify damage multipliers for any type of weapon, increasing or decreasing the damage for that weapon type.
