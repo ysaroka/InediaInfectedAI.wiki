@@ -1255,6 +1255,8 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.DamageToZombieFromHotItemsHp
 
+** This parameter will be introduced with the update on November 1, 2023. **
+
 Using this parameter, you can specify the HP damage a zombie will receive when it hits a hazardous object (bonfire, fireworks).
 
 The default value is 10 HP.
