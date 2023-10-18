@@ -1253,6 +1253,16 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ***
 
+### Zombies.DamageToZombieFromHotItemsHp
+
+Using this parameter, you can specify the HP damage a zombie will receive when it hits a hazardous object (bonfire, fireworks).
+
+The default value is 10 HP.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
 ### Zombies.DamageToZombieShockToStunHandlerIsActive
 
 When receiving various types of damage, zombies will become stunned (pushed back). If this parameter is turned off, vanilla stun mechanics will be used.
