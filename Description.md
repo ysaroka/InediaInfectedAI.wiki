@@ -20,12 +20,15 @@ New zombies features:
 * They can attack unconscious players;
 * They can attack wolves, bears (disabled by default, enabled in config) and other animals;
 * They can jump up and down obstacles (jump height - configurable);
+* While jumping, they can knock the player off an elevation they are sitting on;
+* They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block;
 * They can attack vehicle and player in it if they break window glass;
 * Vehicle is damaged when colliding with zombies;
 * They can react to car headlights at night, car engine sound (radius depends on rpm), car horn;
 * At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
 * They can react to player's smells;
 * They can react to noise (power generator, alarm clock, fireworks, etc.);
+* They can react to noise of other zombies bodies falling;
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
 * To get loot from zombie - player needs to search zombie body;
 * Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
