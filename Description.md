@@ -466,19 +466,23 @@ Whether car can be damaged by a collision with zombies.
 
 ***
 
-### Zombies.AttackCarElementsByCollisionsPercentForOneHp
+### Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier
 
-Damage multiplier for car elements when colliding with zombies, depending on the damage inflicted by the zombies.
+Global damage multiplier for car elements when colliding with zombies.
+
+The resulting damage that the car element will sustain is calculated using the formula:
+
+`Zombies.AttackCar#ELEMENT#DamagePercent * 0.05 * DamageReceivedInHP * Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier * Zombies.AttackCarElementsMultiplierByCarClassId`
 
 For example, if:
-* Radiator takes damage during a collision;
-* Zombies.AttackCarElementsByCollisionsPercentForOneHp = 5%;
-* Zombies.AttackCarRadiatorDamagePercent = 10%;
-* Zombie takes 14 HP damage;
+* Radiator takes damage during a collision (Zombies.AttackCarRadiatorDamagePercent = 10%);
+* Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier = 1;
+* Zombie takes 27 HP damage;
+* For this car Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier = 0.35;
 
 In this case, the radiator will take damage after collision:
 
-10% x [14 x 5%] = 7%
+`10% x 0.05 x 27 x 1 x 0.35 = 4.725%`
 
 ***
 
