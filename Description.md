@@ -432,37 +432,43 @@ Maximum height a zombie can jump from.
 
 ### Zombies.AttackCarHandlerIsActive
 
-If "0" - disables all Zombies.AttackCar* functions.
+If "0" - disables all "Zombies.AttackCar*" functions.
+
+All "Zombies.AttackCar*" parameters can also accept animal classes alongside zombie classes.
+
+Predator animal classes:
+* Wolves: Animal_CanisLupus_White, Animal_CanisLupus_Grey
+* Bear: Animal_UrsusArctos
 
 ***
 
 ### Zombies.AttackCarPlayersIsActive
 
-Whether zombies can attack players in car.
+Whether zombies or animals (bears, wolves) can attack players in car.
 
 ***
 
 ### Zombies.AttackCarPlayersDistanceMeters
 
-Distance at which zombie can attack player (if there are no doors with intact glass on the way).
+Distance at which zombie or animals (bears, wolves) can attack player (if there are no doors with intact glass on the way).
 
 ***
 
 ### Zombies.AttackCarElementsIsActive
 
-Whether zombies can attack car elements (fenders, bumbers, engine, etc.).
+Whether zombies or animals (bears, wolves) can attack car elements (fenders, bumbers, engine, etc.).
 
 ***
 
 ### Zombies.AttackCarElementsDistanceMeters
 
-Distance at which zombie can attack car elements (fenders, bumbers, engine, etc.).
+Distance at which zombie or animals (bears, wolves) can attack car elements (fenders, bumbers, engine, etc.).
 
 ***
 
 ### Zombies.AttackCarElementsGlobalDamageMultiplier
 
-Global damage multiplier for car elements when receiving damage from zombies.
+Global damage multiplier for car elements when receiving damage from zombies or animals (bears, wolves).
 
 The resulting damage that the car element will sustain is calculated using the formula:
 
@@ -481,13 +487,13 @@ In this case, the radiator will take damage:
 
 ### Zombies.AttackCarElementsByCollisionsIsActive
 
-Whether car can be damaged by a collision with zombies.
+Whether car can be damaged by a collision with zombies or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier
 
-Global damage multiplier for car elements when colliding with zombies.
+Global damage multiplier for car elements when colliding with zombies or animals (bears, wolves).
 
 The resulting damage that the car element will sustain is calculated using the formula:
 
@@ -507,11 +513,11 @@ In this case, the radiator will take damage after collision:
 
 ### Zombies.AttackCarElementsMultiplierByCarClassId
 
-Attack on car elements multiplier for a specific class of vehicles.
+Damage multiplier of zombies or animals (bears, wolves) against a specific class of vehicle.
 
 "1" is the vanilla damage multiplier.
 
-In other words, if, for example, a vehicle receives from zombie 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+In other words, if, for example, a vehicle receives from attacker 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 You cannot specify base class, only exact name of the vehicle class.
 
@@ -521,61 +527,61 @@ Class name is case-sensitive.
 
 ### Zombies.AttackCarWindowDamagePercent
 
-Percentage of damage to window when it is hit.
+Percentage of damage to window when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarRadiatorDamagePercent
 
-Percentage of damage to radiator when it is hit.
+Percentage of damage to radiator when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarCarBatteryDamagePercent
 
-Percentage of damage to car battery when it is hit.
+Percentage of damage to car battery when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarPlugDamagePercent
 
-Percentage of damage to spark or glow plug when it is hit.
+Percentage of damage to spark or glow plug when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarEngineDamagePercent
 
-Percentage of damage to car engine when it is hit.
+Percentage of damage to car engine when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarLightsDamagePercent
 
-Percentage of damage to car headlight when it is hit.
+Percentage of damage to car headlight when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarFenderDamagePercent
 
-Percentage of damage to fender when it is hit.
+Percentage of damage to fender when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarBumperDamagePercent
 
-Percentage of damage to bumper when it is hit.
+Percentage of damage to bumper when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarHoodDamagePercent
 
-Percentage of damage to hood when it is hit.
+Percentage of damage to hood when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarFuelTankDamagePercent
 
-Percentage of damage to fuel tank when it is hit.
+Percentage of damage to fuel tank when it is hit by zombie or animals (bears, wolves).
 
 ***
 
