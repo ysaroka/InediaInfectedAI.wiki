@@ -460,6 +460,25 @@ Distance at which zombie can attack car elements (fenders, bumbers, engine, etc.
 
 ***
 
+### Zombies.AttackCarElementsGlobalDamageMultiplier
+
+Global damage multiplier for car elements when receiving damage from zombies.
+
+The resulting damage that the car element will sustain is calculated using the formula:
+
+`Zombies.AttackCar#ELEMENT#DamagePercent * Zombies.AttackCarElementsGlobalDamageMultiplier * Zombies.AttackCarElementsMultiplierByCarClassId`
+
+For example, if:
+* Radiator takes damage (Zombies.AttackCarRadiatorDamagePercent = 10%);
+* Zombies.AttackCarElementsGlobalDamageMultiplier = 1;
+* For this car Zombies.AttackCarElementsMultiplierByCarClassId = 0.35;
+
+In this case, the radiator will take damage:
+
+`10% x 1 x 0.35 = 3.5%`
+
+***
+
 ### Zombies.AttackCarElementsByCollisionsIsActive
 
 Whether car can be damaged by a collision with zombies.
@@ -472,13 +491,13 @@ Global damage multiplier for car elements when colliding with zombies.
 
 The resulting damage that the car element will sustain is calculated using the formula:
 
-`Zombies.AttackCar#ELEMENT#DamagePercent * 0.05 * DamageReceivedInHP * Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier * Zombies.AttackCarElementsMultiplierByCarClassId`
+`Zombies.AttackCar#ELEMENT#DamagePercent * 0.05 * ZombieDamageReceivedInHP * Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier * Zombies.AttackCarElementsMultiplierByCarClassId`
 
 For example, if:
 * Radiator takes damage during a collision (Zombies.AttackCarRadiatorDamagePercent = 10%);
 * Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier = 1;
-* Zombie takes 27 HP damage;
-* For this car Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier = 0.35;
+* Zombie takes 27 HP damage (ZombieDamageReceivedInHP);
+* For this car Zombies.AttackCarElementsMultiplierByCarClassId = 0.35;
 
 In this case, the radiator will take damage after collision:
 
