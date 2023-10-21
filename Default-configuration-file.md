@@ -1,4 +1,4 @@
-### InediaInfectedAIConfig.json 
+# InediaInfectedAIConfig.json 
     {
         "Zombies": {
             "Groups": {
