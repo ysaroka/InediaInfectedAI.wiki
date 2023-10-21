@@ -1,4 +1,4 @@
-{
+`{
     "Zombies": {
         "Groups": {
             "police": [
@@ -650,4 +650,4 @@
     "SaveConfigAfterInit": 0,
     "NavMeshChernarusFixes": [],
     "NavMeshEnochFixes": []
-}
+}`
