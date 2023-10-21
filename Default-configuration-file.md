@@ -1,4 +1,4 @@
-{
+    {
         "Zombies": {
             "Groups": {
                 "police": [
