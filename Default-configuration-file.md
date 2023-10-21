@@ -648,7 +648,7 @@
         "LossInterestToIrritantAfterSeconds": 120.0,
         "LightInHouseMultiplier": 0.20000000298023225,
         "SoundInHouseMultiplier": 0.6000000238418579,
-        "SaveConfigAfterInit": 1,
+        "SaveConfigAfterInit": 0,
         "NavMeshChernarusFixes": [],
         "NavMeshEnochFixes": []
     }
