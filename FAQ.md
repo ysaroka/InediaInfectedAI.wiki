@@ -35,4 +35,4 @@ Naturally, to test compatibility, the wipe must be done on test server, since th
 
 ### Where can I view the default configuration file?
 
-If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
+If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
