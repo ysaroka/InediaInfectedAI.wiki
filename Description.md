@@ -26,15 +26,26 @@ New zombies features:
 * Vehicle is damaged when colliding with zombies;
 * They can react to car headlights at night, car engine sound (radius depends on rpm), car horn;
 * At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
-* They can react to player's smells;
-* They can react to noise (power generator, alarm clock, fireworks, etc.);
-* They can react to noise of other zombies bodies falling;
+* They can react to noise objects (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
+* They can react to player's smells;
+* They can react to noise of other zombies bodies falling;
+* They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly;
+* You can configure damage multipliers against zombies for any type of weapon;
+* You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
 * To get loot from zombie - player needs to search zombie body;
+* Zombie speed can be limited in both search and chase modes;
 * Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
 * They can ignore damage from toxic zones (only enabled for NBC Zombies by default);
 * They no longer get stuck at house window if they see a player, but run to him through doors or other available ways;
 * More than 100 configuration options, customizable for any type of zombie or for all at once by default;
+
+Other features:
+* Vehicle sustains damage upon colliding with zombies, players, and animals;
+* Vehicle decelerates according to the law of conservation of momentum upon colliding with zombies, players, and animals;
+* Depending on the speed, corresponding collision sounds of the vehicle with zombies, players, or animals are played;
+* Bears can attack both elements of the vehicle and the player inside it, while wolves can only attack the player if they break the glass, or if the vehicle is not equipped with glass in its design;
+* You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 
 # Configuration file
 
@@ -1287,11 +1298,11 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.DamageToZombieFromHotItemsHp
 
-** This parameter will be introduced with the update on November 1, 2023. **
-
 Using this parameter, you can specify the HP damage a zombie will receive when it hits a hazardous object (bonfire, fireworks).
 
 The default value is 10 HP.
+
+In vanilla game, zombies have 100 HP by default. In PvZ mod, zombies have 10000 HP by default.
 
 This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
@@ -1354,8 +1365,6 @@ This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActiv
 
 ### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMelee
 
-** This parameter will be introduced with the update on November 1, 2023. **
-
 Threshold of shock damage in HP for melee attacks.
 
 If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
@@ -1365,8 +1374,6 @@ This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActiv
 ***
 
 ### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdRange
-
-** This parameter will be introduced with the update on November 1, 2023. **
 
 Threshold of shock damage in HP for range attacks.
 
