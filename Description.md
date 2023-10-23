@@ -33,6 +33,8 @@ New zombies features:
 * They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly;
 * You can configure damage multipliers against zombies for any type of weapon;
 * You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
+* You can modify the damage for any weapon for any type of zombie;
+* You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 * To get loot from zombie - player needs to search zombie body;
 * Zombie speed can be limited in both search and chase modes;
 * Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
@@ -45,7 +47,6 @@ Other features:
 * Vehicle decelerates according to the law of conservation of momentum upon colliding with zombies, players, and animals;
 * Depending on the speed, corresponding collision sounds of the vehicle with zombies, players, or animals are played;
 * Bears can attack both elements of the vehicle and the player inside it, while wolves can only attack the player if they break the glass, or if the vehicle is not equipped with glass in its design;
-* You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 
 # Configuration file
 
