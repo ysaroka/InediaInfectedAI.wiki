@@ -543,6 +543,14 @@ Percentage of damage to window when it is hit by zombie or animals (bears, wolve
 
 ***
 
+### Zombies.AttackCarDoorDamagePercent
+
+** NOT IMPLEMENTED YET **
+
+Percentage of damage to car door when it is hit by zombie or animals (bears, wolves).
+
+***
+
 ### Zombies.AttackCarRadiatorDamagePercent
 
 Percentage of damage to radiator when it is hit by zombie or animals (bears, wolves).
