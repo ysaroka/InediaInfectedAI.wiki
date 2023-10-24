@@ -36,3 +36,29 @@ Naturally, to test compatibility, the wipe must be done on test server, since th
 ### Where can I view the default configuration file?
 
 If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
+
+### How does the logic of vehicle attack work?
+
+Damage to a vehicle can be of two types:
+* Damage from collisions with entities;
+* Damage from entity strikes;
+
+**Damage from collisions with entities.**
+
+Damage is distributed randomly among the vehicle's components. Initially, protective elements of the vehicle (such as bumpers, fenders, and the hood) take the damage. Only after these elements are completely destroyed, damage is applied to important components of the vehicle (engine, radiator, car battery, spark plug, fuel tank, etc.).
+
+Protective elements essentially act as the vehicle's armor, which must be maintained in good condition to prevent damage to important vehicle components.
+
+Vehicle doors, including the rear door, are not damaged in collisions with entities and are neither protective nor important components. However, they play a crucial role in player protection, which will be explained below.
+
+**Damage from entity strikes.**
+
+In this case, the entity searches for the player or elements to attack within a radius of "Zombies.AttackCarElementsDistanceMeters" around itself.
+
+If the player is found and there are no doors in the path to the player, the player is attacked.
+
+If there are doors in the path to the player and there is glass on the doors, the door glass is attacked first, and only after that, the door and the player. The door itself plays a crucial role in protecting the player because if the door is not destroyed, there is a 50% chance that the damage intended for the player will be redirected to the door, damaging it.
+
+If the door is destroyed, the player will receive damage with a 100% probability.
+
+If no player is found within the radius of "Zombies.AttackCarElementsDistanceMeters" around the entity, all possible vehicle components for attack within this radius are considered. Components are attacked based on the collision logic described above, starting with protective components and then important ones.
