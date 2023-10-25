@@ -37,6 +37,21 @@ Naturally, to test compatibility, the wipe must be done on test server, since th
 
 If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
 
+### How to make zombies less sensitive to player noise?
+
+In this modification, zombies can react to player noise and enter search mode through multiple methods:
+
+1. Reacting to player's vanilla noise;
+2. Reacting to the irritant specific to this mod, activated by the player when moving every 5 seconds, with a radius that depends on the type of movement;
+
+In the first case, you can try adjusting the  "[Players.NoiseMultiplier*](/Description#playersnoisemultiplierday)" parameters.
+
+This multiplier is not dependent on the zombie type and only modifies the vanilla sounds produced by the player. The default value in the vanilla version of the game is "1". In this modification, the default value is set to "2", which means that the vanilla noise produced by the player is twice as loud, and consequently, zombies react to this vanilla player noise twice as effectively as in the standard version of the game.
+
+For the second case, there is a flexible configuration for the response of any zombie type to the sound of footsteps during different player movement types.
+
+You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](/Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned "Players.NoiseMultiplier*" and should be adjusted independently.
+
 ### How does the logic of vehicle attack work?
 
 ** NOT IMPLEMENTED YET ** At the moment, the logic for attacking vehicle doors is not implemented, so if the door window is broken, the damage goes directly to the player, bypassing the door. Everything else works as described.
