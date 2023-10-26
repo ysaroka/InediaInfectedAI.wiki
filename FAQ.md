@@ -1,3 +1,7 @@
+* [I set some parameters in configuration file, but server ignores them](FAQ#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
+
+***
+
 ### I set some parameters in configuration file, but server ignores them
 
 If there is an parse error in configuration file, the server will ignore all parameters from the configuration file and will use the default parameters.
