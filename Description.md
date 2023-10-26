@@ -1859,6 +1859,10 @@ You can do it [here](https://github.com/ysaroka/InediaInfectedAI/issues) by crea
 
 Or report to e-mail: [inedia49@gmail.com](mailto:inedia49@gmail.com)
 
+Before reporting a bug, it is very important to read this:
+* [I set some parameters in configuration file, but server ignores them](https://github.com/ysaroka/InediaInfectedAI/issues)
+* [I have a conflict with other mods](FAQ#i-have-a-conflict-with-other-mods)
+
 # Support the author
 
 [boosty.to](https://boosty.to/johnkind/donate)
