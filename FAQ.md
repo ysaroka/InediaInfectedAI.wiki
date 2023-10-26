@@ -1,4 +1,8 @@
-* [I set some parameters in configuration file, but server ignores them](FAQ#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
+* [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
+* [I have a conflict with other mods](#i-have-a-conflict-with-other-mods)
+* [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
+* [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
+* [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
 
 ***
 
