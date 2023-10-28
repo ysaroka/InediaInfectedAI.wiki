@@ -610,6 +610,14 @@ Percentage of damage to car door when it is hit by zombie or animals (bears, wol
 
 ***
 
+### Zombies.AttackCarDoorChancePercent
+
+** NOT IMPLEMENTED YET **
+
+The chance that when attacking the player, a zombie will damage a door, thus the door will act as a shield for the player, absorbing damage on their behalf.
+
+***
+
 ### Zombies.AttackCarRadiatorDamagePercent
 
 Percentage of damage to radiator when it is hit by zombie or animals (bears, wolves).
