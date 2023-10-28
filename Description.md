@@ -868,7 +868,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ** NOT IMPLEMENTED YET **
 
-Zombie response to the radio introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
+Zombie response to the radio sound introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -878,7 +878,7 @@ Zombie response to the radio introduced into the game by the [YK Radio](https://
 
 ** NOT IMPLEMENTED YET **
 
-Zombie response to the car radio introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
+Zombie response to the car radio sound introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
