@@ -862,6 +862,26 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ***
 
+### Zombies.ReactYKRadioNoise
+
+** NOT IMPLEMENTED YET **
+
+Zombie response to the radio introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactYKCarRadioNoise
+
+** NOT IMPLEMENTED YET **
+
+Zombie response to the car radio introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
 ### Zombies.ReactFootstepsJogDayNoise
 
 Zombie reaction to noise of player jogging at daytime.
@@ -1231,6 +1251,26 @@ If the _Zombies.ReactKitchenTimerNoise_ option is zero - this option will also n
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSmokeGrenadeVisual_.
 
 If the _Zombies.ReactSmokeGrenadeVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyYKRadioNoise
+
+** NOT IMPLEMENTED YET **
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactYKRadioNoise_.
+
+If the _Zombies.ReactYKRadioNoise_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyYKCarRadioNoise
+
+** NOT IMPLEMENTED YET **
+
+Whether zombies, whose reaction to the car radio's sound is configured in the _Zombies.ReactYKCarRadioNoise_  parameter, can destroy this car.
+
+If the _Zombies.ReactYKCarRadioNoise_ option is zero - this option will also not work.
 
 ***
 
