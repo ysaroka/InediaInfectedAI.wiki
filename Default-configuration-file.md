@@ -37,6 +37,19 @@
                     "ZmbM_usSoldier_Officer_Desert"
                 ]
             },
+            "CustomIrritants": {
+                "matches": {
+                    "Classes": [
+                        "Single_Match",
+                        "New_Candle"
+                    ],
+                    "RadiusOutdoorDay": 0.0,
+                    "RadiusOutdoorNight": 25.0,
+                    "RadiusIndoorDay": 0.0,
+                    "RadiusIndoorNight": 5.0,
+                    "Priority": 1.0
+                }
+            },
             "BreakingDoorsHandlerIsActive": {
                 "all": 1
             },
@@ -176,13 +189,16 @@
                     "OffroadHatchback": 0.800000011920929,
                     "Truck_01_Covered": 0.3499999940395355,
                     "OffroadHatchback_White": 0.800000011920929,
+                    "Offroad_02": 0.20000000298023225,
                     "Truck_01_Covered_Blue": 0.3499999940395355,
-                    "Truck_01_Covered_Orange": 0.3499999940395355,
-                    "Offroad_02": 0.20000000298023225
+                    "Truck_01_Covered_Orange": 0.3499999940395355
                 }
             },
             "AttackCarWindowDamagePercent": {
                 "all": 25.0
+            },
+            "AttackCarDoorDamagePercent": {
+                "all": 20.0
             },
             "AttackCarRadiatorDamagePercent": {
                 "all": 10.0
@@ -280,6 +296,12 @@
             "ReactWeaponShotNoise": {
                 "all": 1.0
             },
+            "ReactYKRadioNoise": {
+                "all": 1.0
+            },
+            "ReactYKCarRadioNoise": {
+                "all": 1.0
+            },
             "ReactFootstepsJogDayNoise": {
                 "all": 1.0
             },
@@ -318,6 +340,14 @@
             },
             "ReactVanillaMindstateChange": {
                 "all": 1.0
+            },
+            "ReactCustomIrritants": {
+                "all": {
+                    "matches": {
+                        "React": 1.0,
+                        "Destroy": 1
+                    }
+                }
             },
             "ReactAndDestroyFlashlightsVisual": {
                 "all": 1
@@ -365,6 +395,12 @@
                 "all": 1
             },
             "ReactAndDestroySmokeGrenadeVisual": {
+                "all": 1
+            },
+            "ReactAndDestroyYKRadioNoise": {
+                "all": 1
+            },
+            "ReactAndDestroyYKCarRadioNoise": {
                 "all": 1
             },
             "DamageToPlayerHandlerIsActive": {
@@ -605,11 +641,11 @@
             "CamoClothingVisibilityMultipliers": {
                 "all": 1.0,
                 "GhillieHood_Tan": 0.800000011920929,
-                "GhillieTop_Mossy": 0.800000011920929,
+                "GhillieHood_Woodland": 0.800000011920929,
                 "GhillieTop_Woodland": 0.800000011920929,
                 "GhillieSuit_Mossy": 0.800000011920929,
                 "GhillieHood_Mossy": 0.800000011920929,
-                "GhillieHood_Woodland": 0.800000011920929,
+                "GhillieTop_Mossy": 0.800000011920929,
                 "GhillieSuit_Tan": 0.800000011920929,
                 "GhillieSuit_Woodland": 0.800000011920929,
                 "GhillieTop_Tan": 0.800000011920929
@@ -650,5 +686,7 @@
         "SoundInHouseMultiplier": 0.6000000238418579,
         "SaveConfigAfterInit": 0,
         "NavMeshChernarusFixes": [],
-        "NavMeshEnochFixes": []
+        "NavMeshEnochFixes": [],
+        "InediaInfectedAI_ConfigClass": "",
+        "InediaInfectedAI_ConfigVariable": ""
     }
