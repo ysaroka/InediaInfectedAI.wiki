@@ -82,7 +82,7 @@ In this case, the entity searches for the player or elements to attack within a 
 
 If the player is found and there are no doors in the path to the player, the player is attacked.
 
-If there are doors in the path to the player and there is glass on the doors, the door glass is attacked first, and only after that, the door and the player. The door itself plays a crucial role in protecting the player because if the door is not destroyed, there is a 50% chance that the damage intended for the player will be redirected to the door, damaging it.
+If there are doors in the path to the player and there is glass on the doors, the door glass is attacked first, and only after that, the door and the player. The door itself plays a crucial role in protecting the player because if the door is not destroyed, there is a "Zombies.AttackCarDoorChancePercent"% chance that the damage intended for the player will be redirected to the door, damaging it.
 
 If the door is destroyed, the player will receive damage with a 100% probability.
 
