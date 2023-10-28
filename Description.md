@@ -1756,7 +1756,7 @@ Originally, I didn't plan to introduce this parameter because I was completely s
 Unfortunately, when the zombie was already in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation caused by footstep noise and change the search goal.
 That's precisely why this mechanic was introduced, allowing you to change the zombie's goal independently of the vanilla mindstate mode.
 
-Keep in mind that by disabling this parameter, your zombies will no longer react to footsteps in the MINDSTATE_ALERTED mode. For example, zombies will run towards gunshots or any other irritant and will not react to the vanilla footstep noise for some time (while in MINDSTATE_ALERTED mode). These are the trade-offs of disabling this parameter.
+Keep in mind that by disabling this parameter, your zombies will stop reacting to footsteps noise in the MINDSTATE_ALERTED mode for some time (while they remain in the MINDSTATE_ALERTED mode). For example, a zombie will run towards a gunshot or any other irritant and won't react to the vanilla footsteps noise for some time. These are the trade-offs of disabling this parameter.
 
 ***
 
