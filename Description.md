@@ -185,13 +185,25 @@ For example, this is how you can add custom irritant items like matches and cand
                 "RadiusIndoorDay": 0.0,
                 "RadiusIndoorNight": 5.0,
                 "Priority": 1.0
+            },
+            "customirritantname": {
+                "Classes": [
+                    "Class1",
+                    "Class2",
+                    "Class3"
+                ],
+                "RadiusOutdoorDay": 50,
+                "RadiusOutdoorNight": 50,
+                "RadiusIndoorDay": 10,
+                "RadiusIndoorNight": 10,
+                "Priority": 1.0
             }
         },
         ...
     }
 
 Where:
-* "_matches_" - the irritant's name, it must be unique among other irritants. It can be used to configure the reaction to the irritant for a specific type of zombie.
+* "_matches, customirritantname_" - the irritant's name, it must be unique among other irritants. It can be used to configure the reaction to the irritant for a specific type of zombie.
 * "_Classes_" - item classes related to this irritant, for which the irritant's radius and priority settings will apply.
 * "_RadiusOutdoorDay_", "_RadiusOutdoorNight_", "_RadiusIndoorDay_", "_RadiusIndoorNight_" - the radius of effect for the irritant under different conditions (day, night, indoors, or outdoors).
 * "Priority" - an integer, the irritant's priority. The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
