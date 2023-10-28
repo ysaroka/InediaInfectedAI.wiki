@@ -215,7 +215,7 @@ By default, irritants in the game have the following priorities:
 * Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock - *2*;
 * Chemlight, Bodyfall, Bodyfall Backstab - *1*;
 
-You can configure a specific type of zombie's reaction to these irritants in the "Zombies.ReactCustomIrritants" parameter.
+Configuring the reaction of a specific type of zombie to custom irritants can be done in the "Zombies.ReactCustomIrritants" parameter.
 
 ***
 
