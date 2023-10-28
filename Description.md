@@ -211,8 +211,8 @@ Where:
 By default, irritants in the game have the following priorities:
 * Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps, Zombie Scream - *777*;
 * Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds - *4*;
-* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade - *3*;
-* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock - *2*;
+* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade, YK Car Radio - *3*;
+* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock, YK Radio - *2*;
 * Chemlight, Bodyfall, Bodyfall Backstab - *1*;
 
 Configuring the reaction of a specific type of zombie to custom irritants can be done in the "Zombies.ReactCustomIrritants" parameter.
@@ -1069,6 +1069,8 @@ Fixed range (meters) for various irritants:
 * Power generator, day+night = 80
 * Alarm clock, day+night = 40
 * Kitchen timer, day+night = 40
+* YK Radio, day+night = 50
+* YK Car Radio, day+night = 80
 * Car engine, day+night = depending on engine RPM and settings in _Vehicles.Noise_
 * Car horn, day+night = 100
 * Car light, day = 0, night = 120
@@ -1735,6 +1737,14 @@ By default, the parameter value is set to 1000.
 Enabling or disabling mechanics of irritating zombies with footsteps noise.
 
 Disable it if it is causing any performance issues or if your zombies reaction to footsteps noise is disabled.
+
+If you disable this parameter, the "Zombies.ReactFootsteps*" settings will not work.
+
+Originally, I didn't plan to introduce this parameter because I was completely satisfied with activating the search mode when zombies react to the vanilla footstep noise.
+Unfortunately, when the zombie was already in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation caused by footstep noise and change the search goal.
+That's precisely why this mechanic was introduced, allowing you to change the zombie's goal independently of the vanilla mindstate mode.
+
+Keep in mind that by disabling this parameter, your zombies will no longer react to footsteps in the MINDSTATE_ALERTED mode. For example, zombies will run towards gunshots or any other irritant and will not react to the vanilla footstep noise. These are the trade-offs of disabling this parameter.
 
 ***
 
