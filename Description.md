@@ -870,7 +870,7 @@ Zombie reaction to noise of player jogging at daytime.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-This parameter will not function if the "Players.FootstepsNoiseHandlerIsActive" parameter is disabled.
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -882,7 +882,7 @@ Zombie reaction to noise of player jogging at night.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-This parameter will not function if the "Players.FootstepsNoiseHandlerIsActive" parameter is disabled.
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -894,7 +894,7 @@ Zombie reaction to noise of player crouch sprinting at daytiime.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-This parameter will not function if the "Players.FootstepsNoiseHandlerIsActive" parameter is disabled.
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -906,7 +906,7 @@ Zombie reaction to noise of player crouch sprinting at night.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-This parameter will not function if the "Players.FootstepsNoiseHandlerIsActive" parameter is disabled.
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -918,7 +918,7 @@ Zombie reaction to noise of player sprinting at daytiime.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-This parameter will not function if the "Players.FootstepsNoiseHandlerIsActive" parameter is disabled.
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -930,7 +930,7 @@ Zombie reaction to noise of player sprinting at night.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-This parameter will not function if the "Players.FootstepsNoiseHandlerIsActive" parameter is disabled.
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
