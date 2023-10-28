@@ -162,6 +162,51 @@ By default - there are three groups, military, police and medic:
 
 ***
 
+### Zombies.CustomIrritants
+
+** NOT IMPLEMENTED YET **
+
+Here you can define a list of custom zombie irritant items.
+
+A mandatory condition is that the item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
+
+For example, this is how you can add custom irritant items like matches and candles from the "SimpleMatch" modification:
+
+    "Zombies": {
+        ...
+        "CustomIrritants": {
+            "matches": {
+                "Classes": [
+                    "Single_Match",
+                    "New_Candle"
+                ],
+                "RadiusOutdoorDay": 0.0,
+                "RadiusOutdoorNight": 25.0,
+                "RadiusIndoorDay": 0.0,
+                "RadiusIndoorNight": 5.0,
+                "Priority": 1.0
+            }
+        },
+        ...
+    }
+
+Where:
+* "_matches_" - the irritant's name, it must be unique among other irritants. It can be used to configure the reaction to the irritant for a specific type of zombie.
+* "_Classes_" - item classes related to this irritant, for which the irritant's radius and priority settings will apply.
+* "_RadiusOutdoorDay_", "_RadiusOutdoorNight_", "_RadiusIndoorDay_", "_RadiusIndoorNight_" - the radius of effect for the irritant under different conditions (day, night, indoors, or outdoors).
+* "Priority" - an integer, the irritant's priority. The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
+
+By default, irritants in the game have the following priorities:
+* Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps, Zombie Scream - *777*;
+* Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds - *4*;
+* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade - *3*;
+* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock - *2*;
+* Chemlight, Bodyfall, Bodyfall Backstab - *1*;
+
+You can configure a specific type of zombie's reaction to these irritants in the "Zombies.ReactCustomIrritants" parameter.
+
+***
+
 ### Zombies.BreakingDoorsHandlerIsActive
 
 Enable or disable door breaking handler.
@@ -958,6 +1003,34 @@ This parameter does not limit the radius of action of any irritant described in 
 I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters."
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactCustomIrritants
+
+** NOT IMPLEMENTED YET **
+
+With this parameter, you can configure the reaction to custom irritants for a specific type of zombie.
+
+For example, you can configure a zombie's reaction to matches and candles from the "SimpleMatch" modification as follows:
+
+    "Zombies": {
+        ...
+        "ReactCustomIrritants": {
+            "all": {
+                "matches": {
+                    "React": 1,
+                    "Destroy": 1
+                }
+            }
+        },
+        ...
+    }
+
+Where:
+* "_matches_" - the name of the irritant for which we want to configure the reaction. Irritants are defined in the "Zombies.CustomIrritants" parameter;
+* "_React_" - takes a fractional value from 0 to 1, which will be multiplied by the radius of action of the irritant specified in "Zombies.CustomIrritants." If set to "0," the zombie will stop reacting to the irritant; if set to "1," it will react with the radius specified in "Zombies.CustomIrritants" for that irritant;
+* "_Destroy_" - whether the zombie will destroy the irritant item when it gets close. It only has two possible values, "0" and "1.";
 
 ***
 
