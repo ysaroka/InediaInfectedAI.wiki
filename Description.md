@@ -28,6 +28,8 @@ New zombies features:
 * At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
 * They can react to noise objects (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
+* They can react to irritants from custom mods, currently supporting [SimpleMatch](https://steamcommunity.com/sharedfiles/filedetails/?id=2848676009) and [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601);
+* You can configure your own irritating items to which they will react;
 * They can react to player's smells;
 * They can react to noise of other zombies bodies falling;
 * They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly;
