@@ -200,6 +200,9 @@
             "AttackCarDoorDamagePercent": {
                 "all": 20.0
             },
+            "AttackCarDoorChancePercent": {
+                "all": 60.0
+            },
             "AttackCarRadiatorDamagePercent": {
                 "all": 10.0
             },
@@ -686,7 +689,5 @@
         "SoundInHouseMultiplier": 0.6000000238418579,
         "SaveConfigAfterInit": 0,
         "NavMeshChernarusFixes": [],
-        "NavMeshEnochFixes": [],
-        "InediaInfectedAI_ConfigClass": "",
-        "InediaInfectedAI_ConfigVariable": ""
+        "NavMeshEnochFixes": []
     }
