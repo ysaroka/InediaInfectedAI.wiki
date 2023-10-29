@@ -1280,6 +1280,10 @@ If the _Zombies.ReactYKRadioNoise_ option is zero - this option will also not wo
 
 Whether zombies, whose reaction to the car radio's sound is configured in the _Zombies.ReactYKCarRadioNoise_  parameter, can destroy this car.
 
+If this parameter is enabled, zombies will attack a car playing YK Car Radio until they destroy the car battery and the sound is disabled.
+
+If this parameter is disabled, zombies will not attack a car playing YK Car Radio.
+
 If the _Zombies.ReactYKCarRadioNoise_ option is zero - this option will also not work.
 
 ***
