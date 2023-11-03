@@ -1,1 +1,137 @@
-X
+* [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
+* [I have a conflict with other mods](#i-have-a-conflict-with-other-mods)
+* [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
+* [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
+* [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
+
+***
+
+### I set some parameters in configuration file, but server ignores them
+
+If there is an parse error in configuration file, the server will ignore all parameters from the configuration file and will use the default parameters.
+
+If for some reason server ignores parameters from configuration file - check content of the config file using:
+
+JSON validator: https://jsonlint.com
+
+Just copy contents of the file, paste it into text area and click "Validate JSON" button, the validator will output errors if there are any.
+
+You can also check server crash reports, there may be errors in json files:
+
+`%DayZserverDir%/profiles/crash_*.log` or `%DayZserverDir%/profiles/script_*.log`
+
+### I have a conflict with other mods
+
+Usually, after installing new mods, admins wipe the server, because the game gets access to context variables on a sequential basis. When installing new mods, the sequence is broken and mods may either break or behave strangely.
+
+If you don't wipe server, then it's lottery. If you're lucky, nothing will break.
+
+You need to test compatibility after wiping the server. And if the problem is reproduced after the wipe, then you can claim that the problem is exists.
+
+Why can’t we say anything about incompatibility without making server wipe?
+
+Because in the game all mods use the same context with context variables. And access to them occurs according to the principle of sequence. Accordingly, if a new mod is added or an old one is removed, the sequence is broken. One mod starts using the variables of another - it's absolute randomness, everything will break, or certain functions will break, or nothing will break.
+This is architecture of the game, nothing can be done about it.
+
+Server wipe clears the context variables, after which each mod creates new ones in correct sequence without conflicts.
+
+To wipe, you need to delete the directory:
+
+`%DayZserverDir%\mpmissions\map.name\storage_1`
+
+Naturally, to test compatibility, the wipe must be done on test server, since this will **DESTROY ALL PLAYERS DATA**.
+
+### Where can I view the default configuration file?
+
+If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
+
+### How to make zombies less sensitive to player noise?
+
+In this modification, zombies can react to player noise and enter search mode through multiple methods:
+
+1. Reacting to player's vanilla noise;
+2. Reacting to the irritant specific to this mod, activated by the player when moving every 5 seconds, with a radius that depends on the type of movement;
+
+In the first case, you can try adjusting the  "[Players.NoiseMultiplier*](Description#playersnoisemultiplierday)" parameters.
+
+This multiplier is not dependent on the zombie type and only modifies the vanilla sounds produced by the player. The default value in the vanilla version of the game is "1". In this modification, the default value is set to "2", which means that the vanilla noise produced by the player is twice as loud, and consequently, zombies react to this vanilla player noise twice as effectively as in the standard version of the game.
+
+For the second case, there is a flexible configuration for the response of any zombie type to the sound of footsteps during different player movement types.
+
+You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned "Players.NoiseMultiplier*" and should be adjusted independently.
+
+### How does the logic of vehicle attack work?
+
+Damage to a vehicle can be of two types:
+* Damage from collisions with entities;
+* Damage from entity strikes;
+
+**Damage from collisions with entities.**
+
+Damage is distributed randomly among the vehicle's components. Initially, protective elements of the vehicle (such as bumpers, fenders, and the hood) take the damage. Only after these elements are completely destroyed, damage is applied to important components of the vehicle (engine, radiator, car battery, spark plug, fuel tank, etc.).
+
+Protective elements essentially act as the vehicle's armor, which must be maintained in good condition to prevent damage to important vehicle components.
+
+Vehicle doors, including the rear door, are not damaged in collisions with entities and are neither protective nor important components. However, they play a crucial role in player protection, which will be explained below.
+
+**Damage from entity strikes.**
+
+In this case, the entity searches for the player or elements to attack within a radius of "Zombies.AttackCarElementsDistanceMeters" around itself.
+
+If the player is found and there are no doors in the path to the player, the player is attacked.
+
+If there are doors in the path to the player and there is glass on the doors, the door glass is attacked first, and only after that, the door and the player. The door itself plays a crucial role in protecting the player because if the door is not destroyed, there is a "Zombies.AttackCarDoorChancePercent"% chance that the damage intended for the player will be redirected to the door, damaging it.
+
+If the door is destroyed, the player will receive damage with a 100% probability.
+
+If no player is found within the radius of "Zombies.AttackCarElementsDistanceMeters" around the entity, all possible vehicle components for attack within this radius are considered. Components are attacked based on the collision logic described above, starting with protective components and then important ones.
+
+### How does the blood and bleeding system work?
+
+It's quite simple.
+
+Unlike players, entities have only one parameter, which is the bleeding rate in seconds.
+
+The initial blood volume in an entity is determined based on its weight:
+WeightKG * 0.07
+
+For regular infected, it's approximately 5000 ml, for a bear, it's 11000 ml, deer - 14000 ml, cow - 40000 ml.
+
+After taking damage from a weapon that causes bleeding, the bleeding rate per second is determined by the formula:
+BleedingRatePerSecond = DamageTakenHP * 0.3
+Upon receiving the next hit, the existing bleeding rate is increased by the value determined by this formula.
+
+If after taking damage, the bleeding rate is lower than "Zombies.BloodLossRateMinMl", it's set to "Zombies.BloodLossRateMinMl".
+If after taking damage, the bleeding rate becomes higher than "Zombies.BloodLossRateMaxMl", it's set to "Zombies.BloodLossRateMaxMl".
+
+Every second, the bleeding rate decreases by "Zombies.BloodLossRateRegenMl", meaning the wounds are healing.
+
+Let's look at an example:
+
+An infected entity takes 30HP damage from a CZ75 pistol.
+It starts bleeding at a rate of 30HP * 0.3 = 10 ml/sec.
+Then, it's immediately hit for another 25 HP, so the bleeding rate becomes:
+10 ml/sec + 25HP * 0.3 = 17.5 ml/sec
+
+Consequently, the entity loses 17.5 ml of blood every second.
+And wounds heal every second, subtracting "Zombies.BloodLossRateRegenMl" from this value. By default, it's set to 0.2 ml, so with default settings, the current wounds will heal in:
+17.5 / 0.2 = 87.5 seconds
+
+If an entity or infected loses more than 40% of its blood within this time, they will die.
+
+If an animal loses more than 30% of its blood, it will switch to a trot, allowing players to catch or run away from it without sprinting.
+
+If an infected loses more than 20% of its blood, it won't be able to run quickly.
+If an infected loses more than 30% of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
+
+### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
+
+There are several ways to address this issue.
+
+You can disable the bleeding system for the specific boss/mutant by setting the parameter "Zombies.BloodHandlerIsActive" to 0.
+
+If you don't want to disable the bleeding system, you can try increasing the blood volume with "Zombies.BloodVolumeMl". The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
+
+Alternatively, you can reduce "Zombies.BloodLossRateMaxMl". The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
+
+You can find more detailed information about how the blood and bleeding system works (here).
