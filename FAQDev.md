@@ -145,4 +145,4 @@ If you don't want to disable the bleeding system, you can try increasing the blo
 
 Alternatively, you can reduce "Zombies.BloodLossRateMaxMl". The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
 
-You can find more detailed information about how the blood and bleeding system works (here).
+You can find more detailed information about how the blood and bleeding system works [here](#how-does-the-blood-and-bleeding-system-work).
