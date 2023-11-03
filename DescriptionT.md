@@ -1,1 +1,2037 @@
-X
+# Introduction
+
+Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
+
+Video with description of the modification: [YouTube](https://www.youtube.com/watch?v=bjz2MtyO4Co)
+
+Discord link: [Discord](https://discord.gg/y2kF9PjPts)
+
+Frequently Asked Questions: [FAQ](FAQ)
+
+The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
+
+New zombies features:
+* They have search mode in which they search for a target for a very long time;
+* They can kick and break down (door can no longer be closed) doors;
+* They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in config);
+* At night they see much worse than during the day, but still hear well;
+* They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
+* They can deal shock damage to player in block and can cause unconsciousness;
+* They can attack unconscious players;
+* They can attack wolves, bears (disabled by default, enabled in config) and other animals;
+* They can jump up and down obstacles (jump height - configurable);
+* While jumping, they can knock the player off an elevation they are sitting on;
+* They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block;
+* They can attack vehicle and player in it if they break window glass;
+* Vehicle is damaged when colliding with zombies;
+* They can react to car headlights at night, car engine sound (radius depends on rpm), car horn;
+* At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
+* They can react to noise objects (power generator, alarm clock, fireworks, etc.);
+* They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
+* They can react to irritants from custom mods, currently supporting [SimpleMatch](https://steamcommunity.com/sharedfiles/filedetails/?id=2848676009) and [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601);
+* You can configure your own irritating items to which they will react;
+* They can react to player's smells;
+* They can react to noise of other zombies bodies falling;
+* They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly;
+* You can configure damage multipliers against zombies for any type of weapon;
+* You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
+* You can modify the damage for any weapon for any type of zombie;
+* You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
+* To get loot from zombie - player needs to search zombie body;
+* Zombie speed can be limited in both search and chase modes;
+* Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
+* They can ignore damage from toxic zones (only enabled for NBC Zombies by default);
+* They no longer get stuck at house window if they see a player, but run to him through doors or other available ways;
+* More than 100 configuration options, customizable for any type of zombie or for all at once by default;
+
+Other features:
+* Vehicle sustains damage upon colliding with zombies, players, and animals;
+* Vehicle decelerates according to the law of conservation of momentum upon colliding with zombies, players, and animals;
+* Depending on the speed, corresponding collision sounds of the vehicle with zombies, players, or animals are played;
+* Bears can attack both elements of the vehicle and the player inside it, while wolves can only attack the player if they break the glass, or if the vehicle is not equipped with glass in its design;
+
+# Configuration file
+
+The configuration file is available here (created after server starts):
+`%DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json`
+
+If there is an parse error in the configuration file, the server will ignore all parameters from the configuration file and will use the default parameters.
+
+If for some reason server ignores parameters from configuration file - check content of the config file using : [JSON validator](https://jsonlint.com/).
+Just copy contents of the file, paste it into text area and click "Validate JSON" button, the validator will output errors if there are any.
+
+Or you can check the server crash reports, there may be errors in json files:
+`%DayZserverDir%/profiles/crash_*.log` or `%DayZserverDir%/profiles/script_*.log`
+
+You don't need to update the configuration after the update. If certain parameters are not present, default values will be used. You should only add new parameters if you want to change the default value if it doesn't suit your needs.
+
+Additionally, there is a parameter "SaveConfigAfterInit" that allows automatic addition of new parameters to the file after the update.
+
+I believe that auto-editing your configuration file after an update is a bad practice, so you should enable this feature yourself, but please read the description carefully:
+
+[SaveConfigAfterInit](#saveconfigafterinit)
+
+# Configuration options
+
+Any configuration parameter can be set for all or for a specific zombie class or group.
+
+The class name of the zombie is case-sensitive.
+
+For example, this is how you can set resistance to toxic zones only for NBC zombies:
+
+    "Zombies": {
+        ...
+        "ResistContaminatedEffect": {
+            "all": 0,
+            "ZmbM_NBC_Grey": 1,
+            "ZmbM_NBC_Yellow": 1
+        },
+        ...
+    }
+
+In this case - NBC zombies will be immune to toxic zones, while all other zombies will not.
+
+You can also set parameter for specific group of zombies.
+
+For example, this is how you can give all military zombies immunity to toxic zones:
+
+    "Zombies": {
+        ...
+        "ResistContaminatedEffect": {
+            "all": 0,
+            "military": 1
+        },
+        ...
+    }
+
+Exact zombie class name takes precedence over group, and group takes precedence over "all".
+
+By default - there are three groups:
+* military
+* police
+* medic
+
+You can change them or add your own groups in _Zombies.Groups_ parameter.
+
+***
+
+### Zombies.Groups
+
+Groups of zombies that can be used in config parameters instead of specifying exact zombie class (class name is case-sensitive).
+
+By default - there are three groups, military, police and medic:
+
+    "Zombies": {
+        ...
+        "Groups": {
+            "military": [
+                "ZmbM_usSoldier_normal_Woodland",
+                "ZmbM_usSoldier_normal_Desert",
+                "ZmbM_usSoldier_Heavy_Woodland",
+                "ZmbM_SoldierNormal",
+                "ZmbM_PatrolNormal_PautRev",
+                "ZmbM_PatrolNormal_Autumn",
+                "ZmbM_PatrolNormal_Flat",
+                "ZmbM_PatrolNormal_Summer",
+                "ZmbM_NBC_Grey",
+                "ZmbM_usSoldier_Officer_Convoy",
+                "ZmbM_usSoldier_Officer_Desert"
+            ],
+            "police": [
+                "ZmbM_PolicemanFat",
+                "ZmbF_PoliceWomanNormal",
+                "ZmbM_PolicemanSpecForce",
+                "ZmbM_PolicemanSpecForce_Heavy"
+            ],
+            "medic": [
+                "ZmbM_ParamedicNormal_Blue",
+                "ZmbM_ParamedicNormal_Green",
+                "ZmbM_ParamedicNormal_Red",
+                "ZmbM_ParamedicNormal_Black",
+                "ZmbF_ParamedicNormal_Blue",
+                "ZmbF_ParamedicNormal_Green",
+                "ZmbF_ParamedicNormal_Red",
+                "ZmbF_DoctorSkinny",
+                "ZmbM_DoctorFat",
+                "ZmbF_NurseFat",
+                "ZmbF_PatientOld",
+                "ZmbM_PatientSkinny",
+                "ZmbM_NBC_Yellow"
+            ]
+        },
+        ...
+    }
+
+***
+
+### Zombies.CustomIrritants
+
+** NOT IMPLEMENTED YET **
+
+Here you can define a list of custom zombie irritant items.
+
+A mandatory condition is that the item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
+
+For example, this is how you can add custom irritant items like matches and candles from the "SimpleMatch" modification:
+
+    "Zombies": {
+        ...
+        "CustomIrritants": {
+            "matches": {
+                "Classes": [
+                    "Single_Match",
+                    "New_Candle"
+                ],
+                "RadiusOutdoorDay": 0.0,
+                "RadiusOutdoorNight": 25.0,
+                "RadiusIndoorDay": 0.0,
+                "RadiusIndoorNight": 5.0,
+                "Priority": 1.0
+            },
+            "othercustomirritantname": {
+                "Classes": [
+                    "Class1",
+                    "Class2",
+                    "Class3"
+                ],
+                "RadiusOutdoorDay": 50,
+                "RadiusOutdoorNight": 50,
+                "RadiusIndoorDay": 10,
+                "RadiusIndoorNight": 10,
+                "Priority": 1.0
+            }
+        },
+        ...
+    }
+
+Where:
+* "_matches, othercustomirritantname_" - the irritant's name, it must be unique among other irritants. It can be used to configure the reaction to the irritant for a specific type of zombie.
+* "_Classes_" - item classes related to this irritant, for which the irritant's radius and priority settings will apply.
+* "_RadiusOutdoorDay_", "_RadiusOutdoorNight_", "_RadiusIndoorDay_", "_RadiusIndoorNight_" - the radius of effect for the irritant under different conditions (day, night, indoors, or outdoors).
+* "Priority" - an integer, the irritant's priority. The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
+
+By default, irritants in the game have the following priorities:
+* Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps, Zombie Scream - *777*;
+* Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds - *4*;
+* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade, YK Car Radio - *3*;
+* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock, YK Radio - *2*;
+* Chemlight, Bodyfall, Bodyfall Backstab - *1*;
+
+Configuring the reaction of a specific type of zombie to custom irritants can be done in the "Zombies.ReactCustomIrritants" parameter.
+
+***
+
+### Zombies.BreakingDoorsHandlerIsActive
+
+Enable or disable door breaking handler.
+
+***
+
+### Zombies.BreakingDoorsRestrictedDoors
+
+Here you can specify doors that zombies cannot break down.
+
+In this case, zombies will still try to break down such doors, but will not be able to knock them down and will lose interest in it, just as they lose interest when trying to break down a door locked with lockpick.
+
+Example:
+
+    "Zombies": {
+        ...
+        "BreakingDoorsRestrictedDoors": {
+            "all": {
+                "land_house_1w07": []
+            },
+            "police": {
+                "land_house_1w07": [2, 0, 1],
+                "land_factory_lathes": [1]
+            },
+            "military": {}
+        },
+        ...
+    }
+
+Explanation of logic in the example above:
+* Military zombies - can knock down any door of any building;
+* Police zombies are prohibited from knocking down doors with indexes "0", "1", "2" in building "land_house_1w07", as well as door with index "1" in building "land_factory_lathes", they are allowed to knock down all other doors of other buildings;
+* Rest of zombies are prohibited from knocking down all doors of building "land_house_1w07" (if the array of door indexes is left empty, this will mean "all doors"). They are allowed to knock down all doors of other buildings;
+
+In case you are using modifications that add custom doors, for example "Custom Keycards" or "KeyCard-Rooms Standalone" - just add door class as a building (since all custom doors are buildings), and leave door indexes array empty, example:
+
+    "Zombies": {
+        ...
+        "BreakingDoorsRestrictedDoors": {
+            "all": {
+                "Land_KlimaX_T1Door": [],
+                "Land_KlimaX_T2Door": [],
+                "Land_KlimaX_T3Door": []
+            }
+        },
+        ...
+    }
+
+The class name of the building is not case-sensitive.
+
+***
+
+### Zombies.BreakingDoorsDestroyAfterOpenChancePercent
+
+Chance that door will be broken when opened and can no longer be closed.
+
+***
+
+### Zombies.BreakingDoorsOpenChancePercent
+
+Chance that when hitting door - it will be opened.
+
+***
+
+### Zombies.BreakingDoorsOpenLockPickChancePercent
+
+Chance that when hitting a door locked with lockpick - it will be opened.
+
+***
+
+### Zombies.BreakingDoorsLossInterestAfterHitChancePercent
+
+Chance that after hitting a door  - zombie will lose interest in its current goal and choose a new goal.
+
+This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
+
+***
+
+### Zombies.BreakingDoorsLossInterestAfterHitLockPickChancePercent
+
+Chance that after hitting a door closed with lockpick - zombie will lose interest in its current goal and choose a new goal.
+
+This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
+
+***
+
+### Zombies.BreakingDoorsBuildingSearchRangeMeters
+
+In what radius to look for buildings nearby to find a door.
+
+In most cases - this parameter is best left untouched.
+
+***
+
+### Zombies.BreakingDoorsDoorSearchRangeMeters
+
+At what distance from the door zombie will start knocking it out.
+
+In most cases - this parameter is best left untouched.
+
+***
+
+### Zombies.AttackPlayersUnconscious
+
+Whether to attack unconscious players.
+
+***
+
+### Zombies.AttackAnimalsHandlerIsActive
+
+Disables all Zombies.AttackAnimal* functions.
+
+Disable this if it is being handled by another mod.
+
+***
+
+### Zombies.AttackAnimalsWolfs
+
+Whether zombies can attack wolves.
+
+***
+
+### Zombies.AttackAnimalsBears
+
+Whether zombies can attack bears.
+
+***
+
+### Zombies.AttackAnimalsCow
+
+Whether zombies can attack cows.
+
+***
+
+### Zombies.AttackAnimalsPig
+
+Whether zombies can attack pigs.
+
+***
+
+### Zombies.AttackAnimalsSheep
+
+Whether zombies can attack sheeps.
+
+***
+
+### Zombies.AttackAnimalsGoat
+
+Whether zombies can attack goats.
+
+***
+
+### Zombies.AttackAnimalsWildBoar
+
+Whether zombies can attack wild boars.
+
+***
+
+### Zombies.AttackAnimalsDeer
+
+Whether zombies can attack deers.
+
+***
+
+### Zombies.AttackAnimalsRoeDeer
+
+Whether zombies can attack roe deers.
+
+***
+
+### Zombies.SearchHandlerIsActive
+
+Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (breaking doors, reaction to light, noise, smells, screams) will not work.
+
+***
+
+### Zombies.SearchSphereRadiusIncreaseEverySeconds
+
+By how many meters will radius of search sphere increase every second.
+
+***
+
+### Zombies.SearchSphereDistanceToRadiusMultiplier
+
+The multiplier by which distance from zombie to source of irritation will be multiplied and as a result radius of search sphere will be obtained.
+
+***
+
+### Zombies.SearchSphereRadiusMin
+
+Minimum radius of search sphere.
+
+***
+
+### Zombies.SearchSphereRadiusMax
+
+The maximum radius of search sphere. If this radius is exceeded, the sphere bursts and zombie goes into vanilla calm mode.
+
+***
+
+### Zombies.SpeedHandlerIsActive
+
+Switches zombie speed processing to vanilla mode.
+
+If vanilla mechanics are required or zombie speed is handled by another mod - set this parameter to "0".
+
+***
+
+### Zombies.SpeedLimitInSearchMode
+
+Limit maximum speed of zombie in search mode.
+
+Value of this parameter probably depends on zombie model you are using, but for standard models the value ranges from 0...3.
+
+Based on my tests, these values correspond to the following types of movement:
+* "1" - walking
+* "2.1" - jogging
+* "3" - sprinting
+
+If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.SpeedLimitInChaseMode
+
+Limit maximum speed of zombie in chase mode.
+
+Value of this parameter probably depends on zombie model you are using, but for standard models the value ranges from 0...3.
+
+Based on my tests, these values correspond to the following types of movement:
+* "1" - walking
+* "2.1" - jogging
+* "3" - sprinting
+
+If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.SmellsHandlerIsActive
+
+Whether smells handler is active. If "1" - zombie will react to players smells.
+
+***
+
+### Zombies.SmellsSphereRadius
+
+The radius of sphere around zombie that it smells inside.
+
+***
+
+### Zombies.UpJumpHandlerIsActive
+
+Whether zombies can jump on obstacles up.
+
+***
+
+### Zombies.UpJumpHeightMax
+
+Maximum height a zombie can jump.
+
+***
+
+### Zombies.UpJumpImpulseDamageChancePercent
+
+With this parameter, you can set the percentage chance that a zombie, during the moment of collision with a player while jumping, will inflict damage on them.
+
+***
+
+### Zombies.DownJumpHandlerIsActive
+
+Whether zombies can jump on obstacles down.
+
+***
+
+### Zombies.DownJumpHeightMax
+
+Maximum height a zombie can jump from.
+
+***
+
+### Zombies.AttackCarHandlerIsActive
+
+If "0" - disables all "Zombies.AttackCar*" functions.
+
+All "Zombies.AttackCar*" parameters can also accept animal classes alongside zombie classes.
+
+Predator animal classes:
+* Wolves: Animal_CanisLupus_White, Animal_CanisLupus_Grey
+* Bear: Animal_UrsusArctos
+
+***
+
+### Zombies.AttackCarPlayersIsActive
+
+Whether zombies or animals (bears, wolves) can attack players in car.
+
+***
+
+### Zombies.AttackCarPlayersDistanceMeters
+
+Distance at which zombie or animals (bears, wolves) can attack player (if there are no doors with intact glass on the way).
+
+***
+
+### Zombies.AttackCarElementsIsActive
+
+Whether zombies or animals (bears, wolves) can attack car elements (fenders, bumbers, engine, etc.).
+
+***
+
+### Zombies.AttackCarElementsDistanceMeters
+
+Distance at which zombie or animals (bears, wolves) can attack car elements (fenders, bumbers, engine, etc.).
+
+***
+
+### Zombies.AttackCarElementsGlobalDamageMultiplier
+
+Global damage multiplier for car elements when receiving damage from zombies or animals (bears, wolves).
+
+The resulting damage that the car element will sustain is calculated using the formula:
+
+`Zombies.AttackCar#ELEMENT#DamagePercent * Zombies.AttackCarElementsGlobalDamageMultiplier * Zombies.AttackCarElementsMultiplierByCarClassId`
+
+For example, if:
+* Radiator takes damage (Zombies.AttackCarRadiatorDamagePercent = 10%);
+* Zombies.AttackCarElementsGlobalDamageMultiplier = 1;
+* For this car Zombies.AttackCarElementsMultiplierByCarClassId = 0.35;
+
+In this case, the radiator will take damage:
+
+`10% x 1 x 0.35 = 3.5%`
+
+***
+
+### Zombies.AttackCarElementsByCollisionsIsActive
+
+Whether car can be damaged by a collision with zombies or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier
+
+Global damage multiplier for car elements when colliding with zombies or animals (bears, wolves).
+
+The resulting damage that the car element will sustain is calculated using the formula:
+
+`Zombies.AttackCar#ELEMENT#DamagePercent * 0.05 * ZombieDamageReceivedInHP * Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier * Zombies.AttackCarElementsMultiplierByCarClassId`
+
+For example, if:
+* Radiator takes damage during a collision (Zombies.AttackCarRadiatorDamagePercent = 10%);
+* Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier = 1;
+* Zombie takes 27 HP damage (ZombieDamageReceivedInHP);
+* For this car Zombies.AttackCarElementsMultiplierByCarClassId = 0.35;
+
+In this case, the radiator will take damage after collision:
+
+`10% x 0.05 x 27 x 1 x 0.35 = 4.725%`
+
+***
+
+### Zombies.AttackCarElementsMultiplierByCarClassId
+
+Damage multiplier of zombies or animals (bears, wolves) against a specific class of vehicle.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a vehicle receives from attacker 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+You cannot specify base class, only exact name of the vehicle class.
+
+Class name is case-sensitive.
+
+***
+
+### Zombies.AttackCarWindowDamagePercent
+
+Percentage of damage to window when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarDoorDamagePercent
+
+** NOT IMPLEMENTED YET **
+
+Percentage of damage to car door when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarDoorChancePercent
+
+** NOT IMPLEMENTED YET **
+
+The chance that when attacking the player, a zombie will damage a door, thus the door will act as a shield for the player, absorbing damage on their behalf.
+
+***
+
+### Zombies.AttackCarRadiatorDamagePercent
+
+Percentage of damage to radiator when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarCarBatteryDamagePercent
+
+Percentage of damage to car battery when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarPlugDamagePercent
+
+Percentage of damage to spark or glow plug when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarEngineDamagePercent
+
+Percentage of damage to car engine when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarLightsDamagePercent
+
+Percentage of damage to car headlight when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarFenderDamagePercent
+
+Percentage of damage to fender when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarBumperDamagePercent
+
+Percentage of damage to bumper when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarHoodDamagePercent
+
+Percentage of damage to hood when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.AttackCarFuelTankDamagePercent
+
+Percentage of damage to fuel tank when it is hit by zombie or animals (bears, wolves).
+
+***
+
+### Zombies.ReactHandlerIsActive
+
+If "0" - disables all _Zombies.React*_ functions.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFireplaceVisual
+
+Zombie reaction to fireplace at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactFireplaceDayVisual
+
+Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactFlashlightsVisual
+
+Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactHeadtorchRedVisual
+
+Zombie reaction to red headtorch at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactRoadflareVisual
+
+Zombie reaction to roadflare at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactChemlightVisual
+
+Zombie reaction to chemlight at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactChemlightRedVisual
+
+Zombie reaction to red chemlight at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactPortableGasLampVisual
+
+Zombie reaction to portable gas lamp at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactFlammablesVisual
+
+Zombie reaction to flammable items (torches, burning broom) at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactSpotlightVisual
+
+Zombie reaction to spotlight at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactCarLightVisual
+
+Zombie reaction to car headlights at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactPowerGeneratorNoise
+
+Zombie reaction to power generator noise.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactCarHornNoise
+
+Zombie reaction to car horn noise.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactKitchenTimerNoise
+
+Zombie reaction to kitchen timer noise.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactAlarmClockNoise
+
+Zombie reaction to alarm clock noise.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFuelStationNoise
+
+Zombie reaction to fuel station explosion noise.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactFireworksNoise
+
+Zombie reaction to fireworks explosions noise.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactExplosiveItemNoise
+
+Zombie reaction to grenade and other explosive items explosion noise.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactCarEngineNoise
+
+Zombie reaction to car engine noise.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactSmokeGrenadeVisual
+
+Zombie reaction to smoke from smoke grenades.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactScreamNoise
+
+Zombie reaction to other zombies screams.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactWeaponShotNoise
+
+Zombie reaction to weapon shot noise.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactYKRadioNoise
+
+** NOT IMPLEMENTED YET **
+
+Zombie response to the radio sound introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactYKCarRadioNoise
+
+** NOT IMPLEMENTED YET **
+
+Zombie response to the car radio sound introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactFootstepsJogDayNoise
+
+Zombie reaction to noise of player jogging at daytime.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactFootstepsJogNightNoise
+
+Zombie reaction to noise of player jogging at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactFootstepsCrouchSprintDayNoise
+
+Zombie reaction to noise of player crouch sprinting at daytiime.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactFootstepsCrouchSprintNightNoise
+
+Zombie reaction to noise of player crouch sprinting at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactFootstepsSprintDayNoise
+
+Zombie reaction to noise of player sprinting at daytiime.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactFootstepsSprintNightNoise
+
+Zombie reaction to noise of player sprinting at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactDoorsDayNoise
+
+When you kill a zombie, its body makes a noise when it falls. This parameter allows you to configure the zombie's reaction to this sound.
+
+The parameter only works during the day.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactDoorsNightNoise
+
+Zombie reaction to noise made by doors when player opens or closes them at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactBodyfallDayNoise
+
+When you kill zombie, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+
+The parameter only works during the day.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactBodyfallNightNoise
+
+When you kill zombie, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+
+The parameter only works at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactBodyfallBackstabDayNoise
+
+When you kill zombie with backstab, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+
+The parameter only works during the day.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactBodyfallBackstabNightNoise
+
+When you kill zombie with backstab, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+
+Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+
+The parameter only works at night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Zombies.ReactVanillaMindstateChange
+
+In the modification to trigger zombies into search mode, I use my custom triggers. Each irritant has its own activation trigger. For any reaction described in the "Zombies.React*" parameters, there is its own dedicated trigger.
+
+However, there is also vanilla mechanic that should transition zombies into search mode. To activate the search mode in the vanilla mechanic, I monitor the zombies mindstate. If it increases from MINDSTATE_CALM to MINDSTATE_DISTURBED/MINDSTATE_ALERTED, and at the same time, a target appears for the zombie, I switch the zombie to search mode.
+
+In some cases, this switching to search mode based on vanilla triggers can create certain issues. For example, the "Zombies.ReactWeaponShotNoise" parameter loses its meaning because zombies continue to transition into search mode, being triggered by the player's gunshot.
+
+To address this, the "Zombies.ReactVanillaMindstateChange" parameter was introduced. It allows limiting the trigger activation radius for the search mode based on vanilla mechanics. The default radius is set to 200 meters. So, by setting this parameter to, for example, "0.3", we get a search mode activation radius in the event of vanilla mechanics triggering, which is 60 meters. All zombies located beyond 60 meters will not activate the search mode upon a gunshot but will behave entirely vanilla. However, please note that even in vanilla mode, they continue running for a while after a gunshot. If they run into the search mode activation zone, they will trigger it.
+
+This parameter does not limit the radius of action of any irritant described in the 'Zombies.React*' parameters. It only restricts the radius of activation for the search mode in response to vanilla irritants.
+
+I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters."
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+***
+
+### Zombies.ReactCustomIrritants
+
+** NOT IMPLEMENTED YET **
+
+With this parameter, you can configure the reaction to custom irritants for a specific type of zombie.
+
+For example, you can configure a zombie's reaction to matches and candles from the "SimpleMatch" modification as follows:
+
+    "Zombies": {
+        ...
+        "ReactCustomIrritants": {
+            "all": {
+                "matches": {
+                    "React": 1,
+                    "Destroy": 1
+                }
+            }
+        },
+        ...
+    }
+
+Where:
+* "_matches_" - the name of the irritant for which we want to configure the reaction. Irritants are defined in the "Zombies.CustomIrritants" parameter;
+* "_React_" - takes a fractional value from "0" to "1", which will be multiplied by the radius of action of the irritant specified in "Zombies.CustomIrritants." If set to "0", the zombie will stop reacting to the irritant; if set to "1", it will react with the radius specified in "Zombies.CustomIrritants" for that irritant;
+* "_Destroy_" - whether the zombie will destroy the irritant item when it gets close. It only has two possible values, "0" and "1";
+
+***
+
+### More information about _Zombies.React\#IRRITANT\#*_ parameters
+
+This is floating value from "0" to "1" that determines distance at which zombie will react to irritant.
+
+Each irritant has fixed range of action. For example, for flashlight it is 40 meters.
+
+Accordingly, by setting this parameter to "0.5", the zombie will react only from distance of _40 * 0.5 = 20_ meters.
+
+In this way, it is possible to create zombies that are less or more sensitive to various irritants, such as red light flashlight or footsteps noise.
+
+You cannot specify a value greater than "1", since zombie cannot react outside range of irritant beacon.
+
+If you set this value to "0", zombie will stop reacting to this irritant and will not attack it.
+
+Fixed range (meters) for various irritants:
+* Explosive grenade, day+night = 120
+* Flash grenade, day = 80, night = 120
+* Smoke grenade, day = 60, night = 0
+* Fireworks launcher, day+night = 120
+* Fuelstation explosion, day+night = 120
+* Power generator, day+night = 80
+* Alarm clock, day+night = 40
+* Kitchen timer, day+night = 40
+* YK Radio, day+night = 50
+* YK Car Radio, day+night = 80
+* Car engine, day+night = depending on engine RPM and settings in _Vehicles.Noise_
+* Car horn, day+night = 100
+* Car light, day = 0, night = 120
+* Weapon shot, day+night = depending on weapon type and silencer, data is taken from game configuration
+* Flashlights (all), day = 0, night = 40
+* Roadflare, day = 0, night = 60
+* Chemlight, day = 0, night = 30
+* Portable gas lamp, day = 0, night = 60
+* Torch, day = 0, night = 60
+* Broom, day = 0, night = 40
+* Spotlight, day = 0, night = 100
+* Fireplace, day = 40, night = 80
+* Footsteps noise when jogging, day+night = 30 (depends on the surface, with grass being 20% less and gravel being 20% more)
+* Footsteps noise when crouch sprinting, day+night = 15 (depends on the surface, with grass being 20% less and gravel being 20% more)
+* Footsteps noise when sprinting, day+night = 40 (depends on the surface, with grass being 20% less and gravel being 20% more)
+* Opening door noise, day+night = 20
+* Closing door noise, day+night = 30
+* Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
+* Zombie body fall noise, day+night = 30
+* Vanilla mindstate change, day+night = 200 (it depends on nothing but the "Zombies.ReactVanillaMindstateChange" parameter)
+
+***
+
+### Zombies.ReactAndDestroyFlashlightsVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFlashlightsVisual_.
+
+If the _Zombies.ReactFlashlightsVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyHeadtorchRedVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactHeadtorchRedVisual_.
+
+If the _Zombies.ReactHeadtorchRedVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyRoadflareVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactRoadflareVisual_.
+
+If the _Zombies.ReactRoadflareVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyChemlightVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightVisual_.
+
+If the _Zombies.ReactChemlightVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyChemlightRedVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightRedVisual_.
+
+If the _Zombies.ReactChemlightRedVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyPortableGasLampVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactPortableGasLampVisual_.
+
+If the _Zombies.ReactPortableGasLampVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyFlammablesVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFlammablesVisual_.
+
+If the _Zombies.ReactFlammablesVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroySpotlightVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSpotlightVisual_.
+
+If the _Zombies.ReactSpotlightVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyFireplaceVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceVisual_.
+
+If the _Zombies.ReactFireplaceVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyFireplaceDayVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceDayVisual_.
+
+If the _Zombies.ReactFireplaceDayVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyCarLightVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactCarLightVisual_.
+
+If the _Zombies.ReactCarLightVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyFireworksNoise
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireworksNoise_.
+
+If the _Zombies.ReactFireworksNoise_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyPowerGeneratorNoise
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactPowerGeneratorNoise_.
+
+If the _Zombies.ReactPowerGeneratorNoise_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyAlarmClockNoise
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactAlarmClockNoise_.
+
+If the _Zombies.ReactAlarmClockNoise_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyKitchenTimerNoise
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactKitchenTimerNoise_.
+
+If the _Zombies.ReactKitchenTimerNoise_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroySmokeGrenadeVisual
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSmokeGrenadeVisual_.
+
+If the _Zombies.ReactSmokeGrenadeVisual_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyYKRadioNoise
+
+** NOT IMPLEMENTED YET **
+
+Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactYKRadioNoise_.
+
+If the _Zombies.ReactYKRadioNoise_ option is zero - this option will also not work.
+
+***
+
+### Zombies.ReactAndDestroyYKCarRadioNoise
+
+** NOT IMPLEMENTED YET **
+
+Whether zombies, whose reaction to the car radio's sound is configured in the _Zombies.ReactYKCarRadioNoise_  parameter, can destroy this car.
+
+If this parameter is enabled, zombies will attack a car playing YK Car Radio until they destroy the car battery and the sound is disabled.
+
+If this parameter is disabled, zombies will not attack a car playing YK Car Radio.
+
+If the _Zombies.ReactYKCarRadioNoise_ option is zero - this option will also not work.
+
+***
+
+### Zombies.DamageToPlayerHandlerIsActive
+
+Disables all Zombies.DamageToPlayer* functions.
+
+Disable this if it is being handled by another mod.
+
+***
+
+### Zombies.DamageToPlayerHealthMultiplier
+
+Multiplier for health damage dealt by zombie to player.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a player receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToPlayerShockMultiplier
+
+Multiplier for shock damage dealt by zombie to player.
+
+"1" is the vanilla shock multiplier.
+
+In other words, if, for example, a player receives 10 HP of vanilla shock damage, then if you set the multiplier to "2", it will receive 10 * 2 = 20 HP of shock damage.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToPlayerBleedingHandlerIsActive
+
+Enables or disables bleed handler when attacked by zombies.
+
+If this parameter is disabled, vanilla bleeding processing will be used, otherwise, vanilla mechanics will be disabled and bleeding will be processed by InediaInfectedAI mod.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled. And in this case - vanilla bleeding mechanics will be used.
+
+***
+
+### Zombies.DamageToPlayerBleedingChancePercent
+
+Percent chance that player is bleeding when zombie hits them.
+
+This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
+
+***
+
+### Zombies.DamageToPlayerInBlockHealth
+
+Health damage dealt by zombie to player when player is in block. Vanilla damage = 0.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToPlayerInBlockShock
+
+Shock damage dealt by zombie to player when player is in block. Vanilla damage = 0.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToPlayerInBlockBleedingChancePercent
+
+Percent chance that player in block is bleeding when zombie hits them. Vanilla chance = 0%.
+
+This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
+
+***
+
+### Zombies.StunToPlayerChancePercent
+
+In this parameter, the percentage chance is set that when hit from zombie, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
+
+***
+
+### Zombies.StunToPlayerInBlockChancePercent
+
+In this parameter, the percentage chance is set that when taking damage from zombie to the block, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
+
+***
+
+### Zombies.DamageToZombieHandlerIsActive
+
+Disables all Zombies.DamageToZombie* functions.
+
+Disable if this is being handled by another mod.
+
+***
+
+### Zombies.DamageToZombieHeadMeleeMultiplier
+
+Zombie head taken damage from melee weapons, multiplier.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToZombieHeadRangeMultiplier
+
+Zombie head taken damage from range weapons, multiplier.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToZombieBodyMeleeMultiplier
+
+Zombie body taken damage from melee weapons, multiplier.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToZombieBodyRangeMultiplier
+
+Zombie body taken damage from range weapons, multiplier.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToZombieFromCarsMultiplier
+
+Damage multiplier when zombie collides with a car.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+For car collision damage - this option ignores other multipliers.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToZombieFromExplosionsMultiplier
+
+Damage multiplier when zombies take explosion damage.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+For explosions - this option ignores other multipliers.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToZombieFromHotItemsHp
+
+Using this parameter, you can specify the HP damage a zombie will receive when it hits a hazardous object (bonfire, fireworks).
+
+The default value is 10 HP.
+
+In vanilla game, zombies have 100 HP by default. In PvZ mod, zombies have 10000 HP by default.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToZombieShockToStunHandlerIsActive
+
+When receiving various types of damage, zombies will become stunned (pushed back). If this parameter is turned off, vanilla stun mechanics will be used.
+
+Otherwise, the mechanics of this mod will be used, the description of which can be found in the "Zombies.DamageToZombieShockToStunThresholdMelee" and "Zombies.DamageToZombieShockToStunThresholdRange" parameters.
+
+***
+
+### Zombies.DamageToZombieShockToStunThresholdMelee, Zombies.DamageToZombieShockToStunThresholdRange
+
+Using these parameters, you can configure the threshold value of shock damage that zombies receive, upon exceeding which, the zombies become stunned.
+
+If the inflicted shock damage is below the specified threshold, the zombies do not become stunned, i.e., they do not experience any pushing effect at all.
+
+Important to remember that this parameters does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
+
+How it works.
+
+For example, we have set "Zombies.DamageToZombieShockToStunThresholdRange = 100".
+
+The CZ75 pistol inflicts 38 units of shock damage upon hitting. Therefore, when shooting a zombie with the CZ75, the zombie will not be stunned because 38 is less than the value we have set, which is 100.
+
+However, for instance, the SKS inflicts 110 shock damage, so zombies will become stunned when hit by SKS shots.
+
+The shock damage thresholds are set separately for melee and range damage.
+
+Here is a list of range weapons and the vanilla shock damage they inflict, so you can roughly assess how to configure this parameter.
+Remember that this is the maximum shock damage at close range. As the distance from the target increases, the damage decreases:
+* MKII = 20
+* MP133 Shotgun (buckshot, red) = 35
+* CZ75, Glock = 38
+* MP5K = 40
+* AKS74U = 72
+* Deagle = 88
+* AK74 = 89
+* AKM = 106
+* M16A2 = 107
+* MP133 Shotgun (bullet, green) = 110
+* SKS, Scout = 110
+* Mosin9130 = 150
+
+Here is a list of melee weapons and the vanilla shock damage (Light/Heavy attack) they inflict, so you can roughly assess how to configure this parameter:
+* Kitchen Knife = 8 / 14
+* Machete = 10 / 16
+* Empty hands = 12 / 17
+* Combat Knife, Hunting Knife = 12 / 18
+* Firefighter Axe = 14 / 20
+* Hammer = 15 / 25
+* Baseball Bat 18 / 40
+* SledgeHammer = 30 / 75
+
+This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMelee
+
+Threshold of shock damage in HP for melee attacks.
+
+If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
+
+This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdRange
+
+Threshold of shock damage in HP for range attacks.
+
+If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
+
+This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.DamageToZombieWeaponsMultipliers
+
+Here, you can specify damage multipliers for any type of weapon, increasing or decreasing the damage for that weapon type.
+
+How it works.
+
+Let's assume we add "AS VAL" and set a damage multiplier of "0.5":
+
+    "Zombies": {
+        ...
+        "DamageToZombieWeaponsMultipliers": {
+            "all": {
+                "all": 1.0,
+                "ASVAL": 0.5
+            }
+        },
+        ...
+    }
+
+In this case, if a zombie takes 80 HP of damage from the "AS VAL" weapon, the resulting damage it will receive will not be 80 HP, but 80 * 0.5 = 40 HP.
+
+However, if you set the multiplier to, for example, "100," then it will receive 80 * 100 = 8000 HP of damage. This way, we can make any weapon a one-shot-kill weapon.
+
+You can specify any weapon, whether it's melee or ranged.
+
+Additionally, you can set the pseudo-class "PlayerBase," which refers to all attacks the player makes with their bare hands or when holding an item instead of a weapon.
+
+You can only specify the exact name of the weapon class, base classes will not work.
+
+Class name is case-sensitive.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.ResistContaminatedEffectHandlerIsActive
+
+Disables ResistContaminatedEffect handler.
+
+Set "0" if resistance to toxic zones is handled by another mod.
+
+***
+
+### Zombies.ResistContaminatedEffect
+
+If "1" - the toxic zone will not damage zombies, otherwise - yes.
+
+This parameter will not work if "Zombies.ResistContaminatedEffectHandlerIsActive" is disabled.
+
+***
+
+### Zombies.AllowCrawling
+
+Whether zombie are allowed to switch to crawl mode when taking damage to their legs.
+
+This parameter does not affect zombies spawning in a crawling state (parameter "Zombies.RespawnInCrawlingChancePercent").
+
+***
+
+### Zombies.RespawnInCrawlingChancePercent
+
+Using this parameter, you can specify the percentage chance of spawning zombies in crawling state.
+
+The "Zombies.AllowCrawling" parameter does not affect the spawning of zombies in crawling state when the chance is triggered.
+
+***
+
+### Zombies.ScreamHandlerIsActive
+
+Set "0" to disable attraction zombies by other zombies screaming. In this case - vanilla scream mechanic will be used.
+
+***
+
+### Zombies.ScreamAttractsZombiesInRadius
+
+If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters go into search mode, center of which is at the player's position.
+
+***
+
+### Zombies.ScreamChancePercent
+
+Chance that when a player is detected - the zombie will scream.
+
+***
+
+### Zombies.SearchBodyToViewCargo
+
+If "1" - loot in zombie becomes visible only after searching his body.
+
+This only applies to loot in the cargo. Inventory slots (hat, backpack, etc.) are available without searching.
+
+***
+
+### Zombies.SearchBodyToViewCargoSeconds
+
+Time in seconds that player will spend searching the body of zombie.
+
+***
+
+### Zombies.SearchBodyOnlyEmptyHands
+
+Set this parameter to "1" if you want to enable body search on zombies only when the player performing the search has nothing in their hands.
+
+***
+
+### Zombies.SearchBodyWithoutGlovesBloodyHandsChancePercent
+
+Chance that when searching body of zombie without gloves, player will receive effect of bloody hands.
+
+***
+
+### Zombies.SearchBodyWithoutMaskVomitChancePercent
+
+Chance that when searching body of zombie without mask, player will vomit.
+
+***
+
+### Zombies.CanBeButchered
+
+If "1" - zombie body can be butchered in the same way as animals.
+
+***
+
+### Zombies.ButcheringSeconds
+
+Time in seconds that player will spend butchering body of zombie.
+
+***
+
+### Zombies.ButcheringWithoutGlovesBloodyHandsChancePercent
+
+Chance that when butchering zombie body without gloves, player will receive effect of bloody hands.
+
+***
+
+### Zombies.ButcheringWithoutMaskVomitChancePercent
+
+Chance that when butchering zombie body without mask, player will vomit.
+
+***
+
+### Zombies.ItemsAfterButchering
+
+List of items that player will receive after butchering body of zombie.
+
+Items example:
+
+    "Zombies": {
+        ...
+        "ItemsAfterButchering": {
+            "all": [
+                ...
+                {
+                    "ClassId": "Guts",
+                    "DropChancePercent": 100.0,
+                    "QuantityInStackFromPercent": 30.0,
+                    "QuantityInStackToPercent": 100.0,
+                    "ConditionFrom": 2,
+                    "ConditionTo": 3
+                },
+                {
+                    "ClassId": "Guts",
+                    "DropChancePercent": 50.0,
+                    "QuantityInStackFromPercent": 30.0,
+                    "QuantityInStackToPercent": 100.0,
+                    "ConditionFrom": 2,
+                    "ConditionTo": 3
+                },
+                ...
+            ]
+        },
+        ...
+    }
+
+
+Where:
+* _ClassId_ - Item class name (ID), case-sensitive;
+* _DropChancePercent_ - chance that this item will drop after butchering zombie;
+* _QuantityInStackFromPercent_, _QuantityInStackToPercent_ - item quantity percentage relative to stack, random value from and to. For example, for matches 30% would mean 30 pieces, since there are 100 pieces in the stack (matchbox);
+* _ConditionFrom_, _ConditionTo_ - item condition, random value from and to. Conditions: **0** - _PRISTINE_, **1** - _WORN_, **2** - _DAMAGED_, **3** - _BADLY_DAMAGED_, **4** - _RUINED_;
+
+***
+
+### Zombies.CanBeBackstabbedHandlerIsActive
+
+Disables CanBeBackstabbed handler.
+
+Set to "0" if backstab is handled by another mod or if you want to use vanilla mechanics.
+
+***
+
+### Zombies.CanBeBackstabbed
+
+If "1" - zombies can be killed with backstab, otherwise - not.
+
+This parameter will not work if "Zombies.CanBeBackstabbedHandlerIsActive" is disabled.
+
+***
+
+### Zombies.VisionRangeMultiplierDay
+
+Zombie vision range multiplier at day time. Vanilla vision range multiplier = 1.
+
+***
+
+### Zombies.VisionRangeMultiplierNight
+
+Zombie vision range multiplier at night time. Vanilla vision range multiplier = 1.
+
+***
+
+### Zombies.SizeHandlerIsActive
+
+Enabling or disabling the zombie size handler.
+
+Disable it if another mod handles this functionality.
+
+***
+
+### Zombies.SizeFromMultiplier, Zombies.SizeToMultiplier
+
+Using these parameters, you can specify the range of sizes in which zombies will spawn.
+
+The vanilla size is '1'.
+
+For example, if you set "Zombies.SizeFromMultiplier" to "0.9" and "Zombies.SizeToMultiplier" to "1.1", zombies will spawn with a size range from 90% to 110% of the vanilla size.
+
+If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will not work.
+
+***
+
+### Players.SmellsHandlerIsActive
+
+Whether smells handler is active. If "0" - players will not create smells, and smells will not be processed by server.
+
+***
+
+### Players.SmellLifetimeSeconds
+
+Lifetime of player smell in seconds.
+
+***
+
+### Players.SmellsCountOnMapLimit
+
+The maximum number of players smells that can be present on the map. If this limit is reached, new smells will not be added until the old ones expire. If the smell mechanic is causing performance issues, you can try reducing this parameter. However, make sure that it is indeed the smell mechanic causing the problems. To do so, you can attempt to disable the smell handler by setting "Players.SmellsHandlerIsActive" to "0" and test the functionality with the smell mechanic completely turned off. Only after that, you can attempt to reduce this parameter.
+
+The parameter only accepts positive whole numbers.
+
+By default, the parameter value is set to 1000.
+
+***
+
+### Players.FootstepsNoiseHandlerIsActive
+
+Enabling or disabling mechanics of irritating zombies with footsteps noise.
+
+Disable it if it is causing any performance issues or if your zombies reaction to footsteps noise is disabled.
+
+If you disable this parameter, the "Zombies.ReactFootsteps*" settings will not work.
+
+Originally, I didn't plan to introduce this parameter because I was completely satisfied with activating the search mode when zombies react to the vanilla footstep noise.
+Unfortunately, when the zombie was already in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation caused by footstep noise and change the search goal.
+That's precisely why this mechanic was introduced, allowing you to change the zombie's goal independently of the vanilla mindstate mode.
+
+Keep in mind that by disabling this parameter, your zombies will stop reacting to footsteps noise in the MINDSTATE_ALERTED mode for some time (while they remain in the MINDSTATE_ALERTED mode). For example, a zombie will run towards a gunshot or any other irritant and won't react to the vanilla footsteps noise for some time. These are the trade-offs of disabling this parameter.
+
+***
+
+### Players.SearchBodyToViewCargo
+
+If "1" - loot in players corpses becomes visible only after searching their bodies.
+
+***
+
+### Players.SearchBodyToViewCargoSeconds
+
+Time in seconds that a player will spend looting another player's corpse.
+
+***
+
+### Players.SearchBodyOnlyEmptyHands
+
+Set this parameter to "1" if you want to enable body search on players only when the player performing the search has nothing in their hands.
+
+***
+
+### Players.QuietDoorOpeningMechanicIsActive
+
+Using this parameter, you can completely disable the door noise mechanics.
+
+If disabled, player will not be able to quietly open or close doors, and zombies will no longer respond to door noises.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Players.QuietDoorOpeningMechanicSeconds
+
+Time in seconds that player will spend silently opening or closing doors.
+
+***
+
+### Players.NoiseMultiplierDay
+
+Player noise level multiplier at day time. Vanilla noise multiplier = 1.
+
+***
+
+### Players.NoiseMultiplierNight
+
+Player noise level multiplier at night time. Vanilla noise multiplier = 1.
+
+***
+
+### Players.CamoClothingVisibilityMultipliers
+
+Using this parameter, you can define a list of camouflage clothing. If a player is wearing such clothing, they will receive a bonus to invisibility, or conversely, become more visible.
+
+How it works.
+
+For example, you add "Ghillie Hood Tan" to this list:
+
+    "Players": {
+        ...
+        "CamoClothingVisibilityMultipliers": {
+            "all": 1.0,
+            "GhillieHood_Tan": 0.5
+        },
+        ...
+    }
+
+Let's imagine that the radius at which zombies can hear or see a player is 40 meters. When a player wears "Ghillie Hood Tan," the detection and audibility radius for zombies is reduced to 40 * 0.5 = 20 meters.
+
+If you set the multiplier to "0," zombies will completely stop detecting such a player.
+
+You can specify almost anything that a player can wear as clothing: "Vest," "Body," "Hips," "Legs," "Back," "Headgear," "Mask," "Eyewear," "Gloves," "Feet," "Armband."
+
+The multiplier can be greater than "1," and in this case, the detection radius for zombies will increase, making such clothing anti-camouflage.
+
+If you are wearing multiple camouflage clothing items, their multipliers will multiply.
+
+For example, if you are simultaneously wearing clothing with a multiplier of 0.5 and clothing with a multiplier of 0.8, the resulting multiplier will be: 0.5 * 0.8 = 0.4.
+
+You cannot specify the base class, only the exact name of the clothing class.
+
+Class name is case-sensitive.
+
+***
+
+### Vehicles.Noise
+
+This parameter allows you to configure radius of attracting zombies with engine noise for each vehicle separately.
+
+Example:
+
+    "Vehicles": {
+        "Noise": {
+            "all": {
+                "RpmMaxMeters": 120.0,
+                "RpmIdleMeters": 40.0
+            },
+            "Offroad_02": {
+                "RpmMaxMeters": 140.0,
+                "RpmIdleMeters": 50.0
+            }
+        }
+    }
+
+Where:
+* _RpmIdleMeters_ - radius of attracting zombies by engine noise at idle speed;
+* _RpmMaxMeters_ - radius of attracting zombies by engine noise at maximum speed;
+
+If _Vehicles_ or _Noise_ option is missing in configuration, the following parameters will be set for all vehicles:
+_RpmIdleMeters_ = 40
+_RpmMaxMeters_ = 120
+
+The class name of the vehicle is case-sensitive.
+
+***
+
+### Vehicles.CollisionsSoundThreshold
+
+Using this parameter, you can set vehicle speed threshold in km/h, after which sound of vehicle colliding with targets (zombies, animals, players) will be loud, before this threshold it will be quiet.
+
+If you set this parameter to "0", the zombie collision sounds with vehicle will be disabled for that vehicle.
+
+Default value for this parameter is 30 km/h.
+
+The class name of the vehicle is case-sensitive.
+
+***
+
+### Vehicles.CollisionsSpeedReductionMultiplier
+
+Using this parameter, you can influence the reduction in speed that the vehicle receives from collisions with zombies.
+
+Speed of the vehicle after collision is calculated according to the law of conservation of momentum, final speed of the vehicle after collision with zombie is calculated by formula:
+
+`vehicleSpeedAfterCollisionKmH = (vehicleWeightKg - targetWeightKg) * vehicleSpeedBeforeCollisionKmH / (vehicleWeightKg + targetWeightKg)`
+
+With this parameter you can reduce this impact since the resulting impact on speed is calculated using this formula:
+
+`(vehicleSpeedAfterCollisionKmH - vehicleSpeedBeforeCollisionKmH) * Vehicles.CollisionsSpeedReductionMultiplier`
+
+Thus, if you set this parameter to 0, there will be no speed reduction.
+
+If this parameter is equal to "1", a realistic effect on speed will be used according to the formula above.
+
+If this parameter is less than “1”, effect on speed will decrease, i.e. lower the parameter value, the less the vehicle will lose speed when colliding with zombies.
+
+If this parameter is greater than “1”, influence will increase, i.e. higher value of parameter, the more the vehicle will lose speed when colliding with zombies.
+
+Default value for this parameter is "1".
+
+The class name of the vehicle is case-sensitive.
+
+[Short video showing how it now works](https://www.youtube.com/watch?v=WJggWQo-uaU).
+
+***
+
+### LossInterestToIrritantAfterSeconds
+
+Number of seconds after which zombie loses interest to lighting or noisy item if it cannot reach it.
+
+***
+
+### LightInHouseMultiplier
+
+Range multiplier for all luminous items inside building.
+
+***
+
+### SoundInHouseMultiplier
+
+Range multiplier for all noisy items inside building.
+
+***
+
+### SaveConfigAfterInit
+
+If this parameter is enabled - the configuration file on disk will be synchronized with the configuration file in the server memory after the server starts.
+
+This means that all parameters missing from the configuration file on disk will be added to the file after the server starts.
+
+This will not overwrite the parameters you have already configured, it will only add missing ones.
+
+The functionality has not been tested, use it at your own risk. I also recommend saving your current configuration file before use, just in case.
+
+By default, this parameter is disabled.
+
+To enable, set this parameter to "1" and restart the server. All parameters that are missing in the configuration file will appear in it.
+
+***
+
+### NavMeshChernarusFixes
+
+For emergency cases when you need to make certain fixes in the navmesh.
+These options will not be described yet.
+
+***
+
+### NavMeshEnochFixes
+
+For emergency cases when you need to make certain fixes in the navmesh.
+These options will not be described yet.
+
+***
+
+# Reporting bugs
+
+Before reporting a bug, it is very important to read this:
+* [I set some parameters in configuration file, but server ignores them](FAQ#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
+* [I have a conflict with other mods](FAQ#i-have-a-conflict-with-other-mods)
+
+When writing a report, please mention that you have read these points in the FAQ, otherwise you will be asked to review them.
+
+You can report a bug [here](https://github.com/ysaroka/InediaInfectedAI/issues) by creating a issue.
+
+Or report to e-mail: [inedia49@gmail.com](mailto:inedia49@gmail.com)
+
+# Support the author
+
+[boosty.to](https://boosty.to/johnkind/donate)
+
+[![support the author](https://github.com/ysaroka/InediaInfectedAI/blob/main/johnkind-donate.png)](https://boosty.to/johnkind/donate)
+
+# You can use this mod on your server, but repack and re-uploading is not allowed.
+
+Copyright [johnkind](https://steamcommunity.com/id/johnkind/). This item is not authorized for posting on Steam, except under the Steam account [johnkind](https://steamcommunity.com/id/johnkind/).
