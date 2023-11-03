@@ -62,8 +62,6 @@ You can try configuring the response of specific zombies to footsteps using the 
 
 ### How does the logic of vehicle attack work?
 
-** NOT IMPLEMENTED YET ** At the moment, the logic for attacking vehicle doors is not implemented, so if the door window is broken, the damage goes directly to the player, bypassing the door. Everything else works as described.
-
 Damage to a vehicle can be of two types:
 * Damage from collisions with entities;
 * Damage from entity strikes;
