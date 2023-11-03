@@ -1566,6 +1566,8 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 If the parameter is enabled, the zombie will be able to bleed like a player.
 
+For more information about the blood and bleeding mechanics, you can find it [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+
 If it's disabled, the vanilla mechanic will be used, meaning no bleeding, not even visually.
 
 ***
@@ -1578,6 +1580,8 @@ If this parameter is set to "0", the blood volume in liters will be determined f
 
 weightKg * 0.07
 
+For more information about the blood and bleeding mechanics, you can find it [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+
 If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
 
 ***
@@ -1586,7 +1590,7 @@ If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will
 
 This parameter defines the minimum blood loss rate when a wound is sustained.
 
-For more information on the mechanics of blood and bleeding, you can learn more (here).
+For more information about the blood and bleeding mechanics, you can find it [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
 If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
 
@@ -1596,7 +1600,7 @@ If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will
 
 This parameter defines the maximum blood loss rate when receiving a wound.
 
-For more information about the blood and bleeding mechanics, you can find it (here).
+For more information about the blood and bleeding mechanics, you can find it [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
 If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
 
@@ -1608,7 +1612,7 @@ This parameter allows you to set the bleeding reduction rate, which is the speed
 
 This should not be confused with the blood regeneration rate, which is always set to "0" for infected and "0.5" for animals.
 
-For more information about the blood and bleeding mechanics, you can find it (here).
+For more information about the blood and bleeding mechanics, you can find it [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
 If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
 
