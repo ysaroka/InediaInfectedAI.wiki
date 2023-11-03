@@ -166,8 +166,6 @@ By default - there are three groups, military, police and medic:
 
 ### Zombies.CustomIrritants
 
-** NOT IMPLEMENTED YET **
-
 Here you can define a list of custom zombie irritant items.
 
 A mandatory condition is that the item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
@@ -604,15 +602,11 @@ Percentage of damage to window when it is hit by zombie or animals (bears, wolve
 
 ### Zombies.AttackCarDoorDamagePercent
 
-** NOT IMPLEMENTED YET **
-
 Percentage of damage to car door when it is hit by zombie or animals (bears, wolves).
 
 ***
 
 ### Zombies.AttackCarDoorChancePercent
-
-** NOT IMPLEMENTED YET **
 
 The chance that when attacking the player, a zombie will damage a door, thus the door will act as a shield for the player, absorbing damage on their behalf.
 
@@ -874,8 +868,6 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.ReactYKRadioNoise
 
-** NOT IMPLEMENTED YET **
-
 Zombie response to the radio sound introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
@@ -883,8 +875,6 @@ Zombie response to the radio sound introduced into the game by the [YK Radio](ht
 ***
 
 ### Zombies.ReactYKCarRadioNoise
-
-** NOT IMPLEMENTED YET **
 
 Zombie response to the car radio sound introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
 
@@ -1061,8 +1051,6 @@ I do not recommend disabling this parameter completely because there are other v
 ***
 
 ### Zombies.ReactCustomIrritants
-
-** NOT IMPLEMENTED YET **
 
 With this parameter, you can configure the reaction to custom irritants for a specific type of zombie.
 
@@ -1266,8 +1254,6 @@ If the _Zombies.ReactSmokeGrenadeVisual_ option is zero - this option will also 
 
 ### Zombies.ReactAndDestroyYKRadioNoise
 
-** NOT IMPLEMENTED YET **
-
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactYKRadioNoise_.
 
 If the _Zombies.ReactYKRadioNoise_ option is zero - this option will also not work.
@@ -1275,8 +1261,6 @@ If the _Zombies.ReactYKRadioNoise_ option is zero - this option will also not wo
 ***
 
 ### Zombies.ReactAndDestroyYKCarRadioNoise
-
-** NOT IMPLEMENTED YET **
 
 Whether zombies, whose reaction to the car radio's sound is configured in the _Zombies.ReactYKCarRadioNoise_  parameter, can destroy this car.
 
@@ -1577,6 +1561,56 @@ You can only specify the exact name of the weapon class, base classes will not w
 Class name is case-sensitive.
 
 This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+### Zombies.BloodHandlerIsActive
+
+If the parameter is enabled, the zombie will be able to bleed like a player.
+
+If it's disabled, the vanilla mechanic will be used, meaning no bleeding, not even visually.
+
+***
+
+### Zombies.BloodVolumeMl
+
+The volume of blood contained in an infected or animal.
+
+If this parameter is set to "0", the blood volume in liters will be determined from the entity weight using the formula:
+
+weightKg * 0.07
+
+If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
+
+***
+
+### Zombies.BloodLossRateMinMl
+
+This parameter defines the minimum blood loss rate when a wound is sustained.
+
+For more information on the mechanics of blood and bleeding, you can learn more (here).
+
+If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
+
+***
+
+### Zombies.BloodLossRateMaxMl
+
+This parameter defines the maximum blood loss rate when receiving a wound.
+
+For more information about the blood and bleeding mechanics, you can find it (here).
+
+If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
+
+***
+
+### Zombies.BloodLossRateRegenMl
+
+This parameter allows you to set the bleeding reduction rate, which is the speed at which the current bleeding rate will decrease.
+
+This should not be confused with the blood regeneration rate, which is always set to "0" for infected and "0.5" for animals.
+
+For more information about the blood and bleeding mechanics, you can find it (here).
+
+If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
 
 ***
 
