@@ -112,7 +112,7 @@ If after taking damage, the bleeding rate becomes higher than "Zombies.BloodLoss
 
 Every second, the bleeding rate decreases by "Zombies.BloodLossRateRegenMl", meaning the wounds are healing.
 
-Let's look at an example:
+**Let's look at an example:**
 
 An infected entity takes 30HP damage from a CZ75 pistol.
 
@@ -128,18 +128,18 @@ And wounds heal every second, subtracting "Zombies.BloodLossRateRegenMl" from th
 
 `17.5 / 0.2 = 87.5 seconds`
 
-If an entity or infected loses more than *40%* of its blood within this time, they will die.
+If an entity or infected loses more than **40%** of its blood within this time, they will die.
 
-If an animal loses more than *30%* of its blood, it will switch to a trot, allowing players to catch or run away from it without sprinting.
+If an animal loses more than **30%** of its blood, it will switch to a trot, allowing players to catch or run away from it without sprinting.
 
-If an infected loses more than *20%* of its blood, it won't be able to run quickly.
-If an infected loses more than *30%* of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
+If an infected loses more than **20%** of its blood, it won't be able to run quickly.
+If an infected loses more than **30%** of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
 
 ### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
 
 There are several ways to address this issue.
 
-You can disable the bleeding system for the specific boss/mutant by setting the parameter "Zombies.BloodHandlerIsActive" to 0.
+You can disable the bleeding system for the specific boss/mutant by setting the parameter "Zombies.BloodHandlerIsActive" to "0".
 
 If you don't want to disable the bleeding system, you can try increasing the blood volume with "Zombies.BloodVolumeMl". The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
 
