@@ -2,7 +2,11 @@
 
 Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 
-Video with description of the modification: [YouTube](https://www.youtube.com/watch?v=bjz2MtyO4Co)
+Videos showcasing the description and features of the modification:
+* [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
+* [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
+* [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
+* [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
 
 Discord link: [Discord](https://discord.gg/y2kF9PjPts)
 
@@ -36,6 +40,7 @@ New zombies features:
 * You can configure damage multipliers against zombies for any type of weapon;
 * You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
 * You can modify the damage for any weapon for any type of zombie;
+* They can die from blood loss, if you have mutants or bosses on your server, read [this](https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this);
 * You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 * To get loot from zombie - player needs to search zombie body;
 * Zombie speed can be limited in both search and chase modes;
@@ -49,6 +54,7 @@ Other features:
 * Vehicle decelerates according to the law of conservation of momentum upon colliding with zombies, players, and animals;
 * Depending on the speed, corresponding collision sounds of the vehicle with zombies, players, or animals are played;
 * Bears can attack both elements of the vehicle and the player inside it, while wolves can only attack the player if they break the glass, or if the vehicle is not equipped with glass in its design;
+* Animals can die from blood loss, if you have mutants or bosses on your server, read [this](https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this);
 
 # Configuration file
 
