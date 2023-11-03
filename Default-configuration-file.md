@@ -504,6 +504,21 @@
                     "all": 1.0
                 }
             },
+            "BloodHandlerIsActive": {
+                "all": 1
+            },
+            "BloodVolumeMl": {
+                "all": 0.0
+            },
+            "BloodLossRateMinMl": {
+                "all": 5.0
+            },
+            "BloodLossRateMaxMl": {
+                "all": 50.0
+            },
+            "BloodLossRateRegenMl": {
+                "all": 0.20000000298023225
+            },
             "ResistContaminatedEffectHandlerIsActive": {
                 "all": 1
             },
