@@ -70,6 +70,8 @@ Or you can check the server crash reports, there may be errors in json files:
 
 You don't need to update the configuration after the update. If certain parameters are not present, default values will be used. You should only add new parameters if you want to change the default value if it doesn't suit your needs.
 
+You can always check the default parameters [here](Default-configuration-file). This file is updated after each modification update.
+
 Additionally, there is a parameter "SaveConfigAfterInit" that allows automatic addition of new parameters to the file after the update.
 
 I believe that auto-editing your configuration file after an update is a bad practice, so you should enable this feature yourself, but please read the description carefully:
