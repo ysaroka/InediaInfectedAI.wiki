@@ -32,7 +32,7 @@ New zombies features:
 * At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
 * They can react to noise objects (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
-* They can react to irritants from custom mods, for this, you should configure [your own](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiescustomirritants) irritating items to which they will react;
+* They can react to irritants from custom mods, for this, you should configure [your own](#zombiescustomirritants) irritating items to which they will react;
 * They can react to player's smells;
 * They can react to noise of other zombies bodies falling;
 * They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly;
