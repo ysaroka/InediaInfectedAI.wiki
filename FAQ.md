@@ -88,6 +88,18 @@ If the door is destroyed, the player will receive damage with a 100% probability
 
 If no player is found within the radius of "Zombies.AttackCarElementsDistanceMeters" around the entity, all possible vehicle components for attack within this radius are considered. Components are attacked based on the collision logic described above, starting with protective components and then important ones.
 
+### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
+
+There are several ways to address this issue.
+
+You can disable the bleeding system for the specific boss/mutant by setting the parameter "Zombies.BloodHandlerIsActive" to "0".
+
+If you don't want to disable the bleeding system, you can try increasing the blood volume with "Zombies.BloodVolumeMl". The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
+
+Alternatively, you can reduce "Zombies.BloodLossRateMaxMl". The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
+
+You can find more detailed information about how the blood and bleeding system works [here](#how-does-the-blood-and-bleeding-system-work).
+
 ### How does the blood and bleeding system work?
 
 It's quite simple.
@@ -136,15 +148,3 @@ If an infected loses more than **20%** of its blood, it won't be able to run qui
 If an infected loses more than **30%** of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
 
 Speed reduction will not work if "Zombies.SpeedHandlerIsActive " is disabled ("0").
-
-### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
-
-There are several ways to address this issue.
-
-You can disable the bleeding system for the specific boss/mutant by setting the parameter "Zombies.BloodHandlerIsActive" to "0".
-
-If you don't want to disable the bleeding system, you can try increasing the blood volume with "Zombies.BloodVolumeMl". The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
-
-Alternatively, you can reduce "Zombies.BloodLossRateMaxMl". The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
-
-You can find more detailed information about how the blood and bleeding system works [here](#how-does-the-blood-and-bleeding-system-work).
