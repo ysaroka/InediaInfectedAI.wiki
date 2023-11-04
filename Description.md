@@ -39,7 +39,7 @@ New zombies features:
 * You can configure damage multipliers against zombies for any type of weapon;
 * You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
 * You can modify the damage for any weapon for any type of zombie;
-* They can die from blood loss, if you have mutants or bosses on your server, read [this](https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this);
+* They can die from blood loss. If you have mutants or bosses on your server, read [this](https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this);
 * You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 * To get loot from zombie - player needs to search zombie body;
 * Zombie speed can be limited in both search and chase modes;
