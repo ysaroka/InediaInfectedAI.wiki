@@ -3,6 +3,8 @@
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
+* [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
+* [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 
 ***
 
@@ -85,3 +87,64 @@ If there are doors in the path to the player and there is glass on the doors, th
 If the door is destroyed, the player will receive damage with a 100% probability.
 
 If no player is found within the radius of "Zombies.AttackCarElementsDistanceMeters" around the entity, all possible vehicle components for attack within this radius are considered. Components are attacked based on the collision logic described above, starting with protective components and then important ones.
+
+### How does the blood and bleeding system work?
+
+It's quite simple.
+
+Unlike players, entities have only one parameter, which is the bleeding rate in seconds.
+
+The initial blood volume in an entity is determined based on its weight:
+
+`WeightKG * 0.07`
+
+For regular infected, it's approximately 5000 ml, for a bear, it's 11000 ml, deer - 14000 ml, cow - 40000 ml.
+
+After taking damage from a weapon that causes bleeding, the bleeding rate per second is determined by the formula:
+
+`BleedingRatePerSecond = DamageTakenHP * 0.3`
+
+Upon receiving the next hit, the existing bleeding rate is increased by the value determined by this formula.
+
+If after taking damage, the bleeding rate is lower than "Zombies.BloodLossRateMinMl", it's set to "Zombies.BloodLossRateMinMl".
+
+If after taking damage, the bleeding rate becomes higher than "Zombies.BloodLossRateMaxMl", it's set to "Zombies.BloodLossRateMaxMl".
+
+Every second, the bleeding rate decreases by "Zombies.BloodLossRateRegenMl", meaning the wounds are healing.
+
+**Let's look at an example:**
+
+An infected entity takes 30HP damage from a CZ75 pistol.
+
+It starts bleeding at a rate of `30HP * 0.3 = 10 ml/sec`.
+
+Then, it's immediately hit for another 25 HP, so the bleeding rate becomes:
+
+`10 ml/sec + 25HP * 0.3 = 17.5 ml/sec`
+
+Consequently, the entity loses 17.5 ml of blood every second.
+
+And wounds heal every second, subtracting "Zombies.BloodLossRateRegenMl" from this value. By default, it's set to 0.2 ml, so with default settings, the current wounds will heal in:
+
+`17.5 / 0.2 = 87.5 seconds`
+
+If an entity or infected loses more than **40%** of its blood within this time, they will die.
+
+If an animal loses more than **30%** of its blood, it will switch to a trot, allowing players to catch or run away from it without sprinting.
+
+If an infected loses more than **20%** of its blood, it won't be able to run quickly.
+If an infected loses more than **30%** of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
+
+Speed reduction will not work if "Zombies.SpeedHandlerIsActive " is disabled ("0").
+
+### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
+
+There are several ways to address this issue.
+
+You can disable the bleeding system for the specific boss/mutant by setting the parameter "Zombies.BloodHandlerIsActive" to "0".
+
+If you don't want to disable the bleeding system, you can try increasing the blood volume with "Zombies.BloodVolumeMl". The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
+
+Alternatively, you can reduce "Zombies.BloodLossRateMaxMl". The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
+
+You can find more detailed information about how the blood and bleeding system works [here](#how-does-the-blood-and-bleeding-system-work).
