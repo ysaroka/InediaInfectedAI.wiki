@@ -272,6 +272,8 @@ In case you are using modifications that add custom doors, for example "Custom K
         ...
     }
 
+You cannot specify the base building class, only the exact class name.
+
 The class name of the building is not case-sensitive.
 
 ***
