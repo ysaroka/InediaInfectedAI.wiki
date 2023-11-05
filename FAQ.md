@@ -108,7 +108,7 @@ It's quite simple.
 
 Unlike players, entities have only one parameter, which is the bleeding rate in seconds.
 
-The initial blood volume in an entity is determined based on its weight:
+The initial blood volume (liters) in an entity is determined based on its weight:
 
 `WeightKG * 0.07`
 
