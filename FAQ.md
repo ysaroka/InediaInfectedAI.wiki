@@ -70,9 +70,8 @@ First of all, you need to realize that there are several irritants that you migh
 * Reaction to the fall of the bullet if you shoot into a bush, ground or wall - the infected hear it well and react;
 
 If it's not about these irritants, consider how the vanilla mechanics of infected irritation work. In vanilla mechanics, zombies have a cumulative irritation scale. If you shoot with a silencer too often - it will reach a critical level and irritation will occur. Try to shoot once every 5 seconds - and there will be no problems, because the irritation scale is lowered if there are no sounds.
-My trigger reacts to vanilla irritation mechanic and triggers when:
 
-The infected's mindstate changes from CALM to ALERTED/DISTURBED and the infected has a target.
+My trigger reacts to vanilla irritation mechanic and triggers when the infected's mindstate changes from CALM to ALERTED/DISTURBED and the infected has a target.
 
 If in a vanilla game you shoot 3-4 times very quickly with a silencer, this is exactly what will happen.
 
