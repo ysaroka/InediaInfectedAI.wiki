@@ -71,10 +71,15 @@ First of all, you need to realize that there are several irritants that you migh
 
 If it's not about these irritants, consider how the vanilla mechanics of infected irritation work. In vanilla mechanics, zombies have a cumulative irritation scale. If you shoot with a silencer too often - it will reach a critical level and irritation will occur. Try to shoot once every 5 seconds - and there will be no problems, because the irritation scale is lowered if there are no sounds.
 My trigger reacts to vanilla irritation mechanic and triggers when:
+
 The infected's mindstate changes from CALM to ALERTED/DISTURBED and the infected has a target.
+
 If in a vanilla game you shoot 3-4 times very quickly with a silencer, this is exactly what will happen.
+
 The MKII and AS VAL are the quietest weapons in the game, so they raise the infected's irritation scale very slowly, however if you fire the MKII long like a machine gun they will react the same way, well, maybe the irritation radius will be a little smaller.
+
 After the irritation happens - in my modification they run to the source of irritation, in vanilla they can run in different directions, so they don't run to you and you don't have the whole city of infected. That's the difference.
+
 But they get irritated in both cases.
 
 To prevent the entire infected city from flocking to you after such shots, you can try adjusting the "[Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange)" parameter. Learn how it works by clicking the link. However, I do not recommend setting its value below "0.3".
