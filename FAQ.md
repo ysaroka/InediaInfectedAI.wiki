@@ -74,7 +74,7 @@ My trigger reacts to vanilla irritation mechanic and triggers when:
 The infected's mindstate changes from CALM to ALERTED/DISTURBED and the infected has a target.
 If in a vanilla game you shoot 3-4 times very quickly with a silencer, this is exactly what will happen.
 The MKII and AS VAL are the quietest weapons in the game, so they raise the infected's irritation scale very slowly, however if you fire the MKII long like a machine gun they will react the same way, well, maybe the irritation radius will be a little smaller.
-In my modification they run to the source of irritation, in vanilla they can run in different directions, so they don't run to you and you don't have the whole city of infected. That's the difference.
+After the irritation happens - in my modification they run to the source of irritation, in vanilla they can run in different directions, so they don't run to you and you don't have the whole city of infected. That's the difference.
 But they get irritated in both cases.
 
 To prevent the entire infected city from flocking to you after such shots, you can try adjusting the "[Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange)" parameter. Learn how it works by clicking the link. However, I do not recommend setting its value below "0.3".
