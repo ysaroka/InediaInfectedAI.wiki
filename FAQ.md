@@ -2,6 +2,7 @@
 * [I have a conflict with other mods](#i-have-a-conflict-with-other-mods)
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
+* [The infected can hear the silencer shot very well. Why is that?](#XXX)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
@@ -61,6 +62,22 @@ This multiplier is not dependent on the zombie type and only modifies the vanill
 For the second case, there is a flexible configuration for the response of any zombie type to the sound of footsteps during different player movement types.
 
 You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned "Players.NoiseMultiplier*" and should be adjusted independently.
+
+### The infected can hear the silencer shot very well. Why is that?
+
+First of all, you need to realize that there are several irritants that you might have confused with the reaction of infected to a shot from a silencer:
+* Reaction to the fall of another infected's body (about 15 meters radius from where the body falls by default);
+* Reaction to the fall of the bullet if you shoot into a bush, ground or wall - the infected hear it well and react;
+
+If it's not about these irritants, consider how the vanilla mechanics of infected irritation work. In vanilla mechanics, zombies have a cumulative irritation scale. If you shoot with a silencer too often - it will reach a critical level and irritation will occur. Try to shoot once every 5 seconds - and there will be no problems, because the irritation scale is lowered if there are no sounds.
+My trigger reacts to vanilla irritation mechanic and triggers when:
+The infected's mindstate changes from CALM to ALERTED/DISTURBED and the infected has a target.
+If in a vanilla game you shoot 3-4 times very quickly with a silencer, this is exactly what will happen.
+The MKII and AS VAL are the quietest weapons in the game, so they raise the infected's irritation scale very slowly, however if you fire the MKII long like a machine gun they will react the same way, well, maybe the irritation radius will be a little smaller.
+In my modification they run to the source of irritation, in vanilla they can run in different directions, so they don't run to you and you don't have the whole city of infected. That's the difference.
+But they get irritated in both cases.
+
+To prevent the entire infected city from flocking to you after such shots, you can try adjusting the "[Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange)" parameter. Learn how it works by clicking the link. However, I do not recommend setting its value below "0.3".
 
 ### How does the logic of vehicle attack work?
 
