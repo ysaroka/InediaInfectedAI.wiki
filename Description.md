@@ -216,8 +216,8 @@ Where:
 By default, irritants in the game have the following priorities:
 * Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps, Zombie Scream - *777*;
 * Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds - *4*;
-* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade, YK Car Radio - *3*;
-* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock, YK Radio - *2*;
+* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade;
+* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock;
 * Chemlight, Bodyfall, Bodyfall Backstab - *1*;
 
 Configuring the reaction of a specific type of zombie to custom irritants can be done in the "Zombies.ReactCustomIrritants" parameter.
@@ -873,22 +873,6 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ***
 
-### Zombies.ReactYKRadioNoise
-
-Zombie response to the radio sound introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
-
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-***
-
-### Zombies.ReactYKCarRadioNoise
-
-Zombie response to the car radio sound introduced into the game by the [YK Radio](https://steamcommunity.com/sharedfiles/filedetails/?id=2551386601) modification.
-
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-***
-
 ### Zombies.ReactFootstepsJogDayNoise
 
 Zombie reaction to noise of player jogging at daytime.
@@ -1106,8 +1090,6 @@ Fixed range (meters) for various irritants:
 * Power generator, day+night = 80
 * Alarm clock, day+night = 40
 * Kitchen timer, day+night = 40
-* YK Radio, day+night = 50
-* YK Car Radio, day+night = 80
 * Car engine, day+night = depending on engine RPM and settings in _Vehicles.Noise_
 * Car horn, day+night = 100
 * Car light, day = 0, night = 120
@@ -1256,26 +1238,6 @@ If the _Zombies.ReactKitchenTimerNoise_ option is zero - this option will also n
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSmokeGrenadeVisual_.
 
 If the _Zombies.ReactSmokeGrenadeVisual_ option is zero - this option will also not work.
-
-***
-
-### Zombies.ReactAndDestroyYKRadioNoise
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactYKRadioNoise_.
-
-If the _Zombies.ReactYKRadioNoise_ option is zero - this option will also not work.
-
-***
-
-### Zombies.ReactAndDestroyYKCarRadioNoise
-
-Whether zombies, whose reaction to the car radio's sound is configured in the _Zombies.ReactYKCarRadioNoise_  parameter, can destroy this car.
-
-If this parameter is enabled, zombies will attack a car playing YK Car Radio until they destroy the car battery and the sound is disabled.
-
-If this parameter is disabled, zombies will not attack a car playing YK Car Radio.
-
-If the _Zombies.ReactYKCarRadioNoise_ option is zero - this option will also not work.
 
 ***
 
