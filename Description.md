@@ -494,6 +494,22 @@ With this parameter, you can set the percentage chance that a zombie, during the
 
 ***
 
+### Zombies.UpJumpChancePercent
+
+With this parameter, you can specify the chance in percent that the infected will jump when given the opportunity.
+
+This parameter works well in conjunction with the "Zombies.UpJumpCooldownSeconds" parameter, which allows you to specify a cooldown in seconds during which the infected is not allowed to jump after making a jump.
+
+***
+
+### Zombies.UpJumpCooldownSeconds
+
+With this parameter you can specify the cooldown in seconds during which the infected is not allowed to jump after making a jump.
+
+The cooldown is activated anyway, even if the jump chance failed due to the "Zombies.UpJumpChancePercent" parameter being less than 100%.
+
+***
+
 ### Zombies.DownJumpHandlerIsActive
 
 Whether zombies can jump on obstacles down.
