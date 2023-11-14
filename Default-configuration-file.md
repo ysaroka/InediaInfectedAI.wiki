@@ -149,6 +149,12 @@
             "UpJumpImpulseDamageChancePercent": {
                 "all": 50.0
             },
+            "UpJumpChancePercent": {
+                "all": 100.0
+            },
+            "UpJumpCooldownSeconds": {
+                "all": 0.0
+            },
             "DownJumpHandlerIsActive": {
                 "all": 1
             },
@@ -299,12 +305,6 @@
             "ReactWeaponShotNoise": {
                 "all": 1.0
             },
-            "ReactYKRadioNoise": {
-                "all": 1.0
-            },
-            "ReactYKCarRadioNoise": {
-                "all": 1.0
-            },
             "ReactFootstepsJogDayNoise": {
                 "all": 1.0
             },
@@ -398,12 +398,6 @@
                 "all": 1
             },
             "ReactAndDestroySmokeGrenadeVisual": {
-                "all": 1
-            },
-            "ReactAndDestroyYKRadioNoise": {
-                "all": 1
-            },
-            "ReactAndDestroyYKCarRadioNoise": {
                 "all": 1
             },
             "DamageToPlayerHandlerIsActive": {
