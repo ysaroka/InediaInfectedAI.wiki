@@ -159,7 +159,7 @@
                 "all": 1
             },
             "DownJumpHeightMax": {
-                "all": 15.0
+                "all": 30.0
             },
             "FallHandlerIsActive": {
                 "all": 1
