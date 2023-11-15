@@ -496,11 +496,15 @@ Whether zombies can jump on obstacles up.
 
 Maximum height a zombie can jump.
 
+This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
+
 ***
 
 ### Zombies.UpJumpImpulseDamageChancePercent
 
 With this parameter, you can set the percentage chance that a zombie, during the moment of collision with a player while jumping, will inflict damage on them.
+
+This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
 
 ***
 
@@ -510,6 +514,8 @@ With this parameter, you can specify the chance in percent that the infected wil
 
 This parameter works well in conjunction with the "Zombies.UpJumpCooldownSeconds" parameter, which allows you to specify a cooldown in seconds during which the infected is not allowed to jump after making a jump.
 
+This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
+
 ***
 
 ### Zombies.UpJumpCooldownSeconds
@@ -517,6 +523,8 @@ This parameter works well in conjunction with the "Zombies.UpJumpCooldownSeconds
 With this parameter you can specify the cooldown in seconds during which the infected is not allowed to jump after making a jump.
 
 The cooldown is activated anyway, even if the jump chance failed due to the "Zombies.UpJumpChancePercent" parameter being less than 100%.
+
+This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
 
 ***
 
@@ -529,6 +537,62 @@ Whether zombies can jump on obstacles down.
 ### Zombies.DownJumpHeightMax
 
 Maximum height a zombie can jump from.
+
+This parameter will not work if "Zombies.DownJumpHandlerIsActive" is disabled.
+
+***
+
+### Zombies.FallHandlerIsActive
+
+If this option is enabled - the infected may break legs when falling and even die if the height is sufficient.
+
+***
+
+### Zombies.FallHandlerLegBreakHeightMin
+
+The minimum fall height, after exceeding which the infected has a chance of breaking their legs.
+
+The percentage chance that an infected will break their legs is calculated using a formula:
+
+`100 * (#FALL_HEIGHT# - Zombies.FallHandlerLegBreakHeightMin) / (Zombies.FallHandlerLegBreakHeightMax - Zombies.FallHandlerLegBreakHeightMin)`
+
+This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
+
+***
+
+### Zombies.FallHandlerLegBreakHeightMax
+
+The height of the fall, after exceeding which the infected will break their legs with a 100% chance.
+
+The percentage chance that an infected will break their legs is calculated using a formula:
+
+`100 * (#FALL_HEIGHT# - Zombies.FallHandlerLegBreakHeightMin) / (Zombies.FallHandlerLegBreakHeightMax - Zombies.FallHandlerLegBreakHeightMin)`
+
+This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
+
+***
+
+### Zombies.FallHandlerDeathHeightMin
+
+The minimum fall height, after exceeding which the infected has a chance of dying.
+
+The percentage chance that an infected will die is calculated using a formula:
+
+`100 * (#FALL_HEIGHT# - Zombies.FallHandlerDeathHeightMin) / (Zombies.FallHandlerDeathHeightMax - Zombies.FallHandlerDeathHeightMin)`
+
+This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
+
+***
+
+### Zombies.FallHandlerDeathHeightMax
+
+The height of the fall, after exceeding which the infected will die with a 100% chance.
+
+The percentage chance that an infected will die is calculated using a formula:
+
+`100 * (#FALL_HEIGHT# - Zombies.FallHandlerDeathHeightMin) / (Zombies.FallHandlerDeathHeightMax - Zombies.FallHandlerDeathHeightMin)`
+
+This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
 
 ***
 
