@@ -332,6 +332,16 @@ In most cases - this parameter is best left untouched.
 
 Whether to attack unconscious players.
 
+If this option is disabled - the infected will behave like in vanilla game, i.e. run away from the unconscious player.
+
+I'll describe how losing interest in an unconscious player works now, to avoid unnecessary questions and misunderstandings:
+
+After losing consciousness - the player becomes a beacon, which every 5 seconds puts all infected within a radius of 50 meters - in vanilla mode for 5 seconds, thus keeping in vanilla mode all the infected around, including those who have entered the area of the beacon again.
+
+Since in vanilla mode the infected don't kick down doors and don't search for players - here it is possible to abuse, when one player is unconscious and the other player kills the infected safely.
+
+To prevent this, the above logic of switching infected to vanilla mode will not work if there is another player within 30 meters of the unconscious player.
+
 ***
 
 ### Zombies.AttackAnimalsHandlerIsActive
