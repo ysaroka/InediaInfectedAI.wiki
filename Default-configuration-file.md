@@ -161,6 +161,21 @@
             "DownJumpHeightMax": {
                 "all": 15.0
             },
+            "FallHandlerIsActive": {
+                "all": 1
+            },
+            "FallHandlerLegBreakHeightMin": {
+                "all": 3.0
+            },
+            "FallHandlerLegBreakHeightMax": {
+                "all": 15.0
+            },
+            "FallHandlerDeathHeightMin": {
+                "all": 10.0
+            },
+            "FallHandlerDeathHeightMax": {
+                "all": 20.0
+            },
             "AttackCarHandlerIsActive": {
                 "all": 1
             },
