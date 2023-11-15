@@ -556,6 +556,8 @@ The percentage chance that an infected will break their legs is calculated using
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerLegBreakHeightMin) / (Zombies.FallHandlerLegBreakHeightMax - Zombies.FallHandlerLegBreakHeightMin)`
 
+If "Zombies.FallHandlerLegBreakHeightMax" and "Zombies.FallHandlerLegBreakHeightMin" are equal, then if the jump height is less than "Zombies.FallHandlerLegBreakHeightMax" - the chance will be 0%, and if greater than or equal - 100%.
+
 This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
 
 ***
@@ -567,6 +569,8 @@ The height of the fall, after exceeding which the infected will break their legs
 The percentage chance that an infected will break their legs is calculated using a formula:
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerLegBreakHeightMin) / (Zombies.FallHandlerLegBreakHeightMax - Zombies.FallHandlerLegBreakHeightMin)`
+
+If "Zombies.FallHandlerLegBreakHeightMax" and "Zombies.FallHandlerLegBreakHeightMin" are equal, then if the jump height is less than "Zombies.FallHandlerLegBreakHeightMax" - the chance will be 0%, and if greater than or equal - 100%.
 
 This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
 
@@ -580,6 +584,8 @@ The percentage chance that an infected will die is calculated using a formula:
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerDeathHeightMin) / (Zombies.FallHandlerDeathHeightMax - Zombies.FallHandlerDeathHeightMin)`
 
+If "Zombies.FallHandlerDeathHeightMax" and "Zombies.FallHandlerDeathHeightMin" are equal, then if the jump height is less than "Zombies.FallHandlerDeathHeightMax" - the chance will be 0%, and if greater than or equal - 100%.
+
 This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
 
 ***
@@ -591,6 +597,8 @@ The height of the fall, after exceeding which the infected will die with a 100% 
 The percentage chance that an infected will die is calculated using a formula:
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerDeathHeightMin) / (Zombies.FallHandlerDeathHeightMax - Zombies.FallHandlerDeathHeightMin)`
+
+If "Zombies.FallHandlerDeathHeightMax" and "Zombies.FallHandlerDeathHeightMin" are equal, then if the jump height is less than "Zombies.FallHandlerDeathHeightMax" - the chance will be 0%, and if greater than or equal - 100%.
 
 This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
 
