@@ -10,6 +10,7 @@ Videos showcasing the description and features of the modification:
 * [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
 * [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
 * [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
+* [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
 * [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
 
 The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
