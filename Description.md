@@ -1139,7 +1139,7 @@ This parameter does not limit the radius of action of any irritant described in 
 
 I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters."
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take. Unlike other Zombies.React* parameters - this parameter can take values greater than "1".
 
 ***
 
@@ -1171,7 +1171,7 @@ Where:
 
 ### More information about _Zombies.React\#IRRITANT\#*_ parameters
 
-This is floating value from "0" to "1" that determines distance at which zombie will react to irritant.
+This is floating value from "0" to "1" that determines distance at which zombie will react to irritant. The only exception is the "Zombies.ReactVanillaMindstateChange" parameter, which can take values greater than "1".
 
 Each irritant has fixed range of action. For example, for flashlight it is 40 meters.
 
