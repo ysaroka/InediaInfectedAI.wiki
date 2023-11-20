@@ -85,7 +85,16 @@ But they get irritated in both cases.
 To prevent the entire infected city from flocking to you after such shots, you can try adjusting the "[Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange)" parameter. Learn how it works by clicking the link. However, I do not recommend setting its value below "0.3".
 
 ### Key card doors can be opened with the quiet door open function. How to fix it?
-X
+
+The modification doesn't have information about custom doors to exclude them.
+
+So custom doors locked with a key card - will open with the quiet door opening feature.
+
+The exclusion of such doors can be done by the server owner using a configuration parameter specifically introduced for this purpose:
+[Zombies.BreakingDoorsRestrictedDoors](Description#zombiesbreakingdoorsrestricteddoors)
+
+Or you can completely deactivate the quiet door opening functionality with a parameter:
+[Players.QuietDoorOpeningMechanicIsActive](Description#playersquietdooropeningmechanicisactive)
 
 ### How does the logic of vehicle attack work?
 
