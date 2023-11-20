@@ -36,7 +36,7 @@ New zombies features:
 * They can react to irritants from custom mods, for this, you should configure [your own](#zombiescustomirritants) irritating items to which they will react;
 * They can react to player's smells;
 * They can react to noise of other zombies bodies falling;
-* They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly (Attention! If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-with-the-quiet-door-open-function-how-to-fix-it);
+* They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly (Attention! If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-with-the-quiet-door-open-function-how-to-fix-it));
 * You can configure damage multipliers against zombies for any type of weapon;
 * You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
 * You can modify the damage for any weapon for any type of zombie;
