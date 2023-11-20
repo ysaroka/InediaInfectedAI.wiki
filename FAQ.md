@@ -3,6 +3,7 @@
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
+* [Key card doors can be opened with the quiet door open function. How to fix it?](#)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
@@ -82,6 +83,9 @@ After the irritation happens - in my modification they run to the source of irri
 But they get irritated in both cases.
 
 To prevent the entire infected city from flocking to you after such shots, you can try adjusting the "[Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange)" parameter. Learn how it works by clicking the link. However, I do not recommend setting its value below "0.3".
+
+### Key card doors can be opened with the quiet door open function. How to fix it?
+X
 
 ### How does the logic of vehicle attack work?
 
