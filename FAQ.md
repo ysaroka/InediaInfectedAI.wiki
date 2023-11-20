@@ -91,10 +91,10 @@ The modification doesn't have information about custom doors to exclude them.
 So custom doors locked with a key card - will open with the quiet door opening feature.
 
 The exclusion of such doors can be done by the server owner using a configuration parameter specifically introduced for this purpose:
-[Zombies.BreakingDoorsRestrictedDoors](Description#zombiesbreakingdoorsrestricteddoors)
+* [Zombies.BreakingDoorsRestrictedDoors](Description#zombiesbreakingdoorsrestricteddoors)
 
 Or you can completely deactivate the quiet door opening functionality with a parameter:
-[Players.QuietDoorOpeningMechanicIsActive](Description#playersquietdooropeningmechanicisactive)
+* [Players.QuietDoorOpeningMechanicIsActive](Description#playersquietdooropeningmechanicisactive)
 
 ### How does the logic of vehicle attack work?
 
