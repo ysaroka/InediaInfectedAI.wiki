@@ -17,7 +17,7 @@ The modification changes zombies AI and some characteristics and mechanics (all 
 
 New zombies features:
 * They have search mode in which they search for a target for a very long time;
-* They can kick and break down (door can no longer be closed) doors;
+* They can kick and break down (door can no longer be closed) doors (Attention! If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it));
 * They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in config);
 * At night they see much worse than during the day, but still hear well;
 * They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
@@ -36,7 +36,7 @@ New zombies features:
 * They can react to irritants from custom mods, for this, you should configure [your own](#zombiescustomirritants) irritating items to which they will react;
 * They can react to player's smells;
 * They can react to noise of other zombies bodies falling;
-* They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly (Attention! If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-with-the-quiet-door-open-function-how-to-fix-it));
+* They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly (Attention! If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it));
 * You can configure damage multipliers against zombies for any type of weapon;
 * You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
 * You can modify the damage for any weapon for any type of zombie;
