@@ -90,9 +90,15 @@ The modification doesn't have information about custom doors to exclude them.
 
 So custom doors locked with a key card - will open with the quiet door opening feature.
 
-The exclusion of such doors can be done by the server owner using a configuration parameter specifically introduced for this purpose: [Zombies.BreakingDoorsRestrictedDoors](Description#zombiesbreakingdoorsrestricteddoors)
+In this case, it depends on the modification that adds custom doors and how it closes these doors. If this modification closes them with a lock pick - then everything will be fine, because the function of quiet door opening - does not open doors closed with a lock. If it uses its own mechanisms for closing doors, InediaInfectedAI does not know anything about such mechanisms, and therefore such doors will be opened by the quiet door opening function.
 
-Or you can completely deactivate the quiet door opening functionality with a parameter: [Players.QuietDoorOpeningMechanicIsActive](Description#playersquietdooropeningmechanicisactive)
+Perhaps in the future a configuration parameter will be added to disable the quiet door opening functionality for any door, but at the moment there is no such option.
+
+In extreme case - you can completely disable the function of quiet door opening with the following parameter: [Players.QuietDoorOpeningMechanicIsActive](Description#playersquietdooropeningMechanicisactive)
+
+As for the situation where the infected are kicking in key-card locked doors.
+
+As mentioned above, InediaInfectedAI knows nothing about such doors. The exclusion of such doors can be done by the server owner using a configuration parameter specifically introduced for this purpose: [Zombies.BreakingDoorsRestrictedDoors](Description#zombiesbreakingdoorsrestricteddoors)
 
 ### How does the logic of vehicle attack work?
 
