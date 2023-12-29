@@ -1959,13 +1959,25 @@ Time in seconds that player will spend silently opening or closing doors.
 
 ### Players.NoiseMultiplierDay
 
-Player noise level multiplier at day time. Vanilla noise multiplier = 1.
+Player noise level multiplier at day time (all states except crouching). Vanilla noise multiplier = 1.
 
 ***
 
 ### Players.NoiseMultiplierNight
 
-Player noise level multiplier at night time. Vanilla noise multiplier = 1.
+Player noise level multiplier at night time (all states except crouching). Vanilla noise multiplier = 1.
+
+***
+
+### Players.NoiseMultiplierCrouchDay
+
+Multiplier of the vanilla noise emitted by the player while crouched at day time. Vanilla noise multiplier = 1.
+
+***
+
+### Players.NoiseMultiplierCrouchNight
+
+Multiplier of the vanilla noise emitted by the player while crouched at night time. Vanilla noise multiplier = 1.
 
 ***
 
