@@ -474,6 +474,8 @@ Based on my tests, these values correspond to the following types of movement:
 
 If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
 
+***
+
 ### Zombies.SpeedNoLimitsFromDistanceMeters
 
 This parameter allows specifying the distance in meters between the player and the infected, within which there will be no speed restrictions for the infected.
