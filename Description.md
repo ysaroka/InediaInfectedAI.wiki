@@ -1812,15 +1812,17 @@ Items example:
                     "QuantityInStackFromPercent": 30.0,
                     "QuantityInStackToPercent": 100.0,
                     "ConditionFrom": 2,
-                    "ConditionTo": 3
+                    "ConditionTo": 3,
+                    "Foodstages": []
                 },
                 {
-                    "ClassId": "Guts",
-                    "DropChancePercent": 50.0,
+                    "ClassId": "HumanSteakMeat",
+                    "DropChancePercent": 100.0,
                     "QuantityInStackFromPercent": 30.0,
                     "QuantityInStackToPercent": 100.0,
                     "ConditionFrom": 2,
-                    "ConditionTo": 3
+                    "ConditionTo": 3,
+                    "Foodstages": [6]
                 },
                 ...
             ]
@@ -1834,6 +1836,7 @@ Where:
 * _DropChancePercent_ - chance that this item will drop after butchering zombie;
 * _QuantityInStackFromPercent_, _QuantityInStackToPercent_ - item quantity percentage relative to stack, random value from and to. For example, for matches 30% would mean 30 pieces, since there are 100 pieces in the stack (matchbox);
 * _ConditionFrom_, _ConditionTo_ - item condition, random value from and to. Conditions: **0** - _PRISTINE_, **1** - _WORN_, **2** - _DAMAGED_, **3** - _BADLY_DAMAGED_, **4** - _RUINED_;
+* _Foodstages_ - if the item is food, there is an option to specify an array of food stage identifiers for it. From this array, a random stage will be selected. Stages: **1** - _RAW_, **2** - _BAKED_, **3** - _BOILED_, **4** - _DRIED_, **5** - _BURNED_, **6** - _ROTTEN_;
 
 ***
 
