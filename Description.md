@@ -1970,6 +1970,36 @@ Time in seconds that player will spend silently opening or closing doors.
 
 ***
 
+### Players.QuietDoorOpeningMechanicRestrictedBuildings
+
+Here you can specify a list of buildings for which the quiet door opening function will not work.
+
+In case you are using modifications that add custom doors, for example "Custom Keycards" or "KeyCard-Rooms Standalone" - just add door class as a building (since all custom doors are buildings), and leave door indexes array empty, example:
+
+What is this for?
+The thing is, there are modifications that add custom doors to the game, which can only be opened with special keys. The quiet door opening function is not aware of such doors, so these doors would open using this function, which is not ideal and creates the potential for abuse of this mechanic.
+
+Since any custom door is a building, simply add the classes of the custom doors introduced by your modification to this list, and the quiet door opening function will not work for them.
+Here's an example (for modification "KeyCard-Rooms Standalone"):
+
+    "Players": {
+        ...
+        "QuietDoorOpeningMechanicRestrictedBuildings": [
+            "Land_KlimaX_T1Door",
+            "Land_KlimaX_T2Door",
+            "Land_KlimaX_T3Door"
+        ],
+        ...
+    }
+
+After this, the quiet door opening function will not work for doors "Land_KlimaX_*Door".
+
+You cannot specify the base building class, only the exact class name.
+
+The class name of the building is not case-sensitive.
+
+***
+
 ### Players.NoiseMultiplierDay
 
 Player noise level multiplier at day time (all states except crouching). Vanilla noise multiplier = 1.
