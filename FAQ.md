@@ -92,9 +92,9 @@ So custom doors locked with a key card - will open with the quiet door opening f
 
 In this case, it depends on the modification that adds custom doors and how it closes these doors. If this modification closes them with a lock pick - then everything will be fine, because the function of quiet door opening - does not open doors closed with a lock. If it uses its own mechanisms for closing doors, InediaInfectedAI does not know anything about such mechanisms, and therefore such doors will be opened by the quiet door opening function.
 
-Perhaps in the future a configuration parameter will be added to disable the quiet door opening functionality for any door, but at the moment there is no such option.
+In order for the quiet door opening function not to work for such doors, a special parameter [Players.QuietDoorOpeningMechanicRestrictedBuildings](Description#playersquietdooropeningmechanicrestrictedbuildings) has been created, allowing their exclusion.
 
-In extreme case - you can completely disable the function of quiet door opening with the following parameter: [Players.QuietDoorOpeningMechanicIsActive](Description#playersquietdooropeningMechanicisactive)
+In extreme case - you can completely disable the function of quiet door opening for all server doors with the following parameter: [Players.QuietDoorOpeningMechanicIsActive](Description#playersquietdooropeningMechanicisactive)
 
 As for the situation where the infected are kicking in key-card locked doors.
 
