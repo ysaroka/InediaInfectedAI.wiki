@@ -1,5 +1,5 @@
 # InediaInfectedAIConfig.json 
-    {
+{
         "Zombies": {
             "Groups": {
                 "police": [
@@ -133,6 +133,9 @@
             },
             "SpeedLimitInChaseMode": {
                 "all": 3.0
+            },
+            "SpeedNoLimitsFromDistanceMeters": {
+                "all": 0.0
             },
             "SmellsHandlerIsActive": {
                 "all": 1
@@ -587,7 +590,8 @@
                         "QuantityInStackFromPercent": 16.0,
                         "QuantityInStackToPercent": 84.0,
                         "ConditionFrom": 2,
-                        "ConditionTo": 3
+                        "ConditionTo": 3,
+                        "Foodstages": []
                     },
                     {
                         "ClassId": "Rag",
@@ -595,7 +599,8 @@
                         "QuantityInStackFromPercent": 9.0,
                         "QuantityInStackToPercent": 74.0,
                         "ConditionFrom": 2,
-                        "ConditionTo": 3
+                        "ConditionTo": 3,
+                        "Foodstages": []
                     },
                     {
                         "ClassId": "Guts",
@@ -603,7 +608,8 @@
                         "QuantityInStackFromPercent": 30.0,
                         "QuantityInStackToPercent": 100.0,
                         "ConditionFrom": 2,
-                        "ConditionTo": 3
+                        "ConditionTo": 3,
+                        "Foodstages": []
                     },
                     {
                         "ClassId": "Guts",
@@ -611,7 +617,8 @@
                         "QuantityInStackFromPercent": 30.0,
                         "QuantityInStackToPercent": 100.0,
                         "ConditionFrom": 2,
-                        "ConditionTo": 3
+                        "ConditionTo": 3,
+                        "Foodstages": []
                     },
                     {
                         "ClassId": "HumanSteakMeat",
@@ -619,7 +626,10 @@
                         "QuantityInStackFromPercent": 30.0,
                         "QuantityInStackToPercent": 100.0,
                         "ConditionFrom": 2,
-                        "ConditionTo": 3
+                        "ConditionTo": 3,
+                        "Foodstages": [
+                            6
+                        ]
                     },
                     {
                         "ClassId": "HumanSteakMeat",
@@ -627,7 +637,10 @@
                         "QuantityInStackFromPercent": 30.0,
                         "QuantityInStackToPercent": 100.0,
                         "ConditionFrom": 2,
-                        "ConditionTo": 3
+                        "ConditionTo": 3,
+                        "Foodstages": [
+                            6
+                        ]
                     }
                 ]
             },
@@ -663,8 +676,11 @@
             "SearchBodyOnlyEmptyHands": 0,
             "QuietDoorOpeningMechanicIsActive": 1,
             "QuietDoorOpeningMechanicSeconds": 2.0,
+            "QuietDoorOpeningMechanicRestrictedBuildings": [],
             "NoiseMultiplierDay": 2.0,
             "NoiseMultiplierNight": 2.0,
+            "NoiseMultiplierCrouchDay": 1.0,
+            "NoiseMultiplierCrouchNight": 1.0,
             "CamoClothingVisibilityMultipliers": {
                 "all": 1.0,
                 "GhillieHood_Tan": 0.800000011920929,
