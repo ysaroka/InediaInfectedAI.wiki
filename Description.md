@@ -1974,7 +1974,7 @@ Time in seconds that player will spend silently opening or closing doors.
 
 Here you can specify a list of buildings for which the quiet door opening function will not work.
 
-In case you are using modifications that add custom doors, for example "Custom Keycards" or "KeyCard-Rooms Standalone" - just add door class as a building (since all custom doors are buildings), and leave door indexes array empty, example:
+In case you are using modifications that add custom doors, for example "Custom Keycards" or "KeyCard-Rooms Standalone" - just add door class as a building (since all custom doors are buildings).
 
 What is this for?
 The thing is, there are modifications that add custom doors to the game, which can only be opened with special keys. The quiet door opening function is not aware of such doors, so these doors would open using this function, which is not ideal and creates the potential for abuse of this mechanic.
