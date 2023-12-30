@@ -1994,6 +1994,8 @@ Here's an example (for modification "KeyCard-Rooms Standalone"):
 
 After this, the quiet door opening function will not work for doors "Land_KlimaX_*Door".
 
+You can find the door classes in the documentation of the modification that adds them or by contacting the mod's author.
+
 You cannot specify the base building class, only the exact class name.
 
 The class name of the building is not case-sensitive.
