@@ -1,5 +1,5 @@
 # InediaInfectedAIConfig.json 
-{
+    {
         "Zombies": {
             "Groups": {
                 "police": [
