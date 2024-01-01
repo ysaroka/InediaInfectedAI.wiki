@@ -86,7 +86,9 @@ To prevent the entire infected city from flocking to you after such shots, you c
 
 ### Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?
 
-The modification doesn't have information about custom doors to exclude them.
+Currently, InediaInfectedAI supports the following modifications that add doors with keycards: DNA Keycards, Custom Keycards, KeyCard-Rooms. If you are using them, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
+
+As for other modifications - InediaInfectedAI doesn't have information about custom doors to exclude them.
 
 So custom doors locked with a key card - will open with the quiet door opening feature.
 
