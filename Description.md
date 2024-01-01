@@ -1200,18 +1200,18 @@ Fixed range (meters) for various irritants:
 * Fireworks launcher, day+night = 120
 * Fuelstation explosion, day+night = 120
 * Power generator, day+night = 80
-* Alarm clock, day+night = 40
-* Kitchen timer, day+night = 40
+* Alarm clock, day+night = 50
+* Kitchen timer, day+night = 50
 * Car engine, day+night = depending on engine RPM and settings in _Vehicles.Noise_
 * Car horn, day+night = 100
 * Car light, day = 0, night = 120
 * Weapon shot, day+night = depending on weapon type and silencer, data is taken from game configuration
-* Flashlights (all), day = 0, night = 40
+* Flashlights (all), day = 0, night = 50
 * Roadflare, day = 0, night = 60
-* Chemlight, day = 0, night = 30
+* Chemlight, day = 0, night = 40
 * Portable gas lamp, day = 0, night = 60
 * Torch, day = 0, night = 60
-* Broom, day = 0, night = 40
+* Broom, day = 0, night = 50
 * Spotlight, day = 0, night = 100
 * Fireplace, day = 40, night = 80
 * Footsteps noise when jogging, day+night = 30 (depends on the surface, with grass being 20% less and gravel being 20% more)
