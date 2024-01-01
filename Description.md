@@ -1183,9 +1183,9 @@ Where:
 
 This is floating value from "0" to "1" that determines distance at which zombie will react to irritant. The only exception is the "Zombies.ReactVanillaMindstateChange" parameter, which can take values greater than "1".
 
-Each irritant has fixed range of action. For example, for flashlight it is 40 meters.
+Each irritant has fixed range of action. For example, for flashlight it is 50 meters.
 
-Accordingly, by setting this parameter to "0.5", the zombie will react only from distance of _40 * 0.5 = 20_ meters.
+Accordingly, by setting this parameter to "0.5", the zombie will react only from distance of _50 * 0.5 = 25_ meters.
 
 In this way, it is possible to create zombies that are less or more sensitive to various irritants, such as red light flashlight or footsteps noise.
 
