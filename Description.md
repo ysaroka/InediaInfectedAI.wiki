@@ -260,19 +260,21 @@ Explanation of logic in the example above:
 * Police zombies are prohibited from knocking down doors with indexes "0", "1", "2" in building "land_house_1w07", as well as door with index "1" in building "land_factory_lathes", they are allowed to knock down all other doors of other buildings;
 * Rest of zombies are prohibited from knocking down all doors of building "land_house_1w07" (if the array of door indexes is left empty, this will mean "all doors"). They are allowed to knock down all doors of other buildings;
 
-In case you are using modifications that add custom doors, for example "Custom Keycards" or "KeyCard-Rooms Standalone" - just add door class as a building (since all custom doors are buildings), and leave door indexes array empty, example:
+In case you are using modifications that add custom doors - just add door class as a building (since all custom doors are buildings), and leave door indexes array empty, example:
 
     "Zombies": {
         ...
         "BreakingDoorsRestrictedDoors": {
             "all": {
-                "Land_KlimaX_T1Door": [],
-                "Land_KlimaX_T2Door": [],
-                "Land_KlimaX_T3Door": []
+                "CustomDoorClass1": [],
+                "CustomDoorClass2": [],
+                "CustomDoorClass3": []
             }
         },
         ...
     }
+
+By default, support for the following mods has been added: DNA Keycards, Custom Keycards, KeyCard-Rooms. If you are using any of these mods, there is no need to add anything, InediaInfectedAI supports them out of the box.
 
 You cannot specify the base building class, only the exact class name.
 
@@ -1635,7 +1637,7 @@ However, if you set the multiplier to, for example, "100", then it will receive 
 
 You can specify any weapon, whether it's melee or ranged.
 
-Additionally, you can set the pseudo-class "PlayerBase," which refers to all attacks the player makes with their bare hands or when holding an item instead of a weapon.
+Additionally, you can set the pseudo-class "SurvivorBase," which refers to all attacks the player makes with their bare hands or when holding an item instead of a weapon.
 
 You can only specify the exact name of the weapon class, base classes will not work.
 
@@ -1974,27 +1976,29 @@ Time in seconds that player will spend silently opening or closing doors.
 
 Here you can specify a list of buildings for which the quiet door opening function will not work.
 
-In case you are using modifications that add custom doors, for example "Custom Keycards" or "KeyCard-Rooms Standalone" - just add door class as a building (since all custom doors are buildings).
+In case you are using modifications that add custom keycard doors - just add door class as a building (since all custom doors are buildings).
 
 What is this for?
 The thing is, there are modifications that add custom doors to the game, which can only be opened with special keys. The quiet door opening function is not aware of such doors, so these doors would open using this function, which is not ideal and creates the potential for abuse of this mechanic.
 
 Since any custom door is a building, simply add the classes of the custom doors introduced by your modification to this list, and the quiet door opening function will not work for them.
-Here's an example (for modification "KeyCard-Rooms Standalone"):
+Here's an example:
 
     "Players": {
         ...
         "QuietDoorOpeningMechanicRestrictedBuildings": [
-            "Land_KlimaX_T1Door",
-            "Land_KlimaX_T2Door",
-            "Land_KlimaX_T3Door"
+            "CustomDoorClass1",
+            "CustomDoorClass2",
+            "CustomDoorClass3"
         ],
         ...
     }
 
-After this, the quiet door opening function will not work for doors "Land_KlimaX_*Door".
+After this, the quiet door opening function will not work for doors "CustomDoorClass*".
 
 You can find the door classes in the documentation of the modification that adds them or by contacting the author of that modification.
+
+By default, support for the following mods has been added: DNA Keycards, Custom Keycards, KeyCard-Rooms. If you are using any of these mods, there is no need to add anything, InediaInfectedAI supports them out of the box.
 
 You cannot specify the base building class, only the exact class name.
 
