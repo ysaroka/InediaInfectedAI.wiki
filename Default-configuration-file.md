@@ -44,9 +44,9 @@
                         "New_Candle"
                     ],
                     "RadiusOutdoorDay": 0.0,
-                    "RadiusOutdoorNight": 25.0,
+                    "RadiusOutdoorNight": 40.0,
                     "RadiusIndoorDay": 0.0,
-                    "RadiusIndoorNight": 5.0,
+                    "RadiusIndoorNight": 8.0,
                     "Priority": 1.0
                 }
             },
@@ -54,7 +54,18 @@
                 "all": 1
             },
             "BreakingDoorsRestrictedDoors": {
-                "all": {}
+                "all": {
+                    "evg_outsideDoor": [],
+                    "evg_gate": [],
+                    "KeyCard_Door_Base": [],
+                    "evg_barDoor": [],
+                    "evg_simpleDoor1": [],
+                    "DNA_Lockout_ColourBase": [],
+                    "DNA_Strongroom_ColourBase": [],
+                    "evg_simpleDoor2": [],
+                    "DNA_Door_NoLock_ColourBase": [],
+                    "evg_simpleDoor3": []
+                }
             },
             "BreakingDoorsDestroyAfterOpenChancePercent": {
                 "all": 25.0
@@ -208,14 +219,10 @@
             },
             "AttackCarElementsMultiplierByCarClassId": {
                 "all": {
-                    "all": 1.0,
-                    "OffroadHatchback_Blue": 0.800000011920929,
-                    "OffroadHatchback": 0.800000011920929,
                     "Truck_01_Covered": 0.3499999940395355,
-                    "OffroadHatchback_White": 0.800000011920929,
+                    "all": 1.0,
                     "Offroad_02": 0.20000000298023225,
-                    "Truck_01_Covered_Blue": 0.3499999940395355,
-                    "Truck_01_Covered_Orange": 0.3499999940395355
+                    "OffroadHatchback": 0.800000011920929
                 }
             },
             "AttackCarWindowDamagePercent": {
@@ -676,30 +683,31 @@
             "SearchBodyOnlyEmptyHands": 0,
             "QuietDoorOpeningMechanicIsActive": 1,
             "QuietDoorOpeningMechanicSeconds": 2.0,
-            "QuietDoorOpeningMechanicRestrictedBuildings": [],
+            "QuietDoorOpeningMechanicRestrictedBuildings": [
+                "DNA_Door_NoLock_ColourBase",
+                "DNA_Lockout_ColourBase",
+                "DNA_Strongroom_ColourBase",
+                "KeyCard_Door_Base",
+                "evg_simpleDoor1",
+                "evg_simpleDoor2",
+                "evg_simpleDoor3",
+                "evg_outsideDoor",
+                "evg_barDoor",
+                "evg_gate"
+            ],
             "NoiseMultiplierDay": 2.0,
             "NoiseMultiplierNight": 2.0,
             "NoiseMultiplierCrouchDay": 1.0,
             "NoiseMultiplierCrouchNight": 1.0,
             "CamoClothingVisibilityMultipliers": {
+                "GhillieSuit_ColorBase": 0.800000011920929,
                 "all": 1.0,
-                "GhillieHood_Tan": 0.800000011920929,
-                "GhillieHood_Woodland": 0.800000011920929,
-                "GhillieTop_Woodland": 0.800000011920929,
-                "GhillieSuit_Mossy": 0.800000011920929,
-                "GhillieHood_Mossy": 0.800000011920929,
-                "GhillieTop_Mossy": 0.800000011920929,
-                "GhillieSuit_Tan": 0.800000011920929,
-                "GhillieSuit_Woodland": 0.800000011920929,
-                "GhillieTop_Tan": 0.800000011920929
+                "GhillieTop_ColorBase": 0.800000011920929,
+                "GhillieHood_ColorBase": 0.800000011920929
             }
         },
         "Vehicles": {
             "Noise": {
-                "Truck_01_Covered": {
-                    "RpmMaxMeters": 150.0,
-                    "RpmIdleMeters": 60.0
-                },
                 "all": {
                     "RpmMaxMeters": 120.0,
                     "RpmIdleMeters": 40.0
@@ -708,13 +716,13 @@
                     "RpmMaxMeters": 140.0,
                     "RpmIdleMeters": 50.0
                 },
-                "Truck_01_Covered_Blue": {
+                "Truck_01_Base": {
                     "RpmMaxMeters": 150.0,
                     "RpmIdleMeters": 60.0
                 },
-                "Truck_01_Covered_Orange": {
-                    "RpmMaxMeters": 150.0,
-                    "RpmIdleMeters": 60.0
+                "Bicycle_Base": {
+                    "RpmMaxMeters": 40.0,
+                    "RpmIdleMeters": 20.0
                 }
             },
             "CollisionsSoundThreshold": {
