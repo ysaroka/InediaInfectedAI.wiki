@@ -211,7 +211,7 @@ For example, this is how you can add custom irritant items like matches and cand
 
 Where:
 * "_matches, othercustomirritantname_" - the irritant's name, it must be unique among other irritants. It can be used to configure the reaction to the irritant for a specific type of zombie.
-* "_Classes_" - item classes related to this irritant, for which the irritant's radius and priority settings will apply.
+* "_Classes_" - item classes related to this irritant, for which the irritant's radius and priority settings will apply. You can specify not only the exact class name but also the name of the base class from which it inherits. The class name is not case-sensitive.
 * "_RadiusOutdoorDay_", "_RadiusOutdoorNight_", "_RadiusIndoorDay_", "_RadiusIndoorNight_" - the radius of effect for the irritant under different conditions (day, night, indoors, or outdoors).
 * "Priority" - an integer, the irritant's priority. The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
 
@@ -274,9 +274,11 @@ In case you are using modifications that add custom doors - just add door class 
         ...
     }
 
+You can find the door classes in the documentation of the modification that adds them or by contacting the author of that modification.
+
 By default, support for the following mods has been added: DNA Keycards, Custom Keycards, KeyCard-Rooms. If you are using any of these mods, there is no need to add anything, InediaInfectedAI supports them out of the box.
 
-You cannot specify the base building class, only the exact class name.
+You can specify not only the exact class name but also the name of the base class from which it inherits.
 
 The class name of the building is not case-sensitive.
 
@@ -709,9 +711,9 @@ Damage multiplier of zombies or animals (bears, wolves) against a specific class
 
 In other words, if, for example, a vehicle receives from attacker 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
-You cannot specify base class, only exact name of the vehicle class.
+You can specify not only the exact class name but also the name of the base class from which it inherits.
 
-Class name is case-sensitive.
+Class name is not case-sensitive.
 
 ***
 
@@ -1637,13 +1639,15 @@ However, if you set the multiplier to, for example, "100", then it will receive 
 
 You can specify any weapon, whether it's melee or ranged.
 
-Additionally, you can set the pseudo-class "SurvivorBase," which refers to all attacks the player makes with their bare hands or when holding an item instead of a weapon.
+Additionally, you can set the pseudo-class "SurvivorBase," which refers to all attacks the player makes with their bare hands.
 
-You can only specify the exact name of the weapon class, base classes will not work.
+You can specify not only the exact class name but also the name of the base class from which it inherits.
 
-Class name is case-sensitive.
+Class name is not case-sensitive.
 
 This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
 
 ### Zombies.BloodHandlerIsActive
 
@@ -1834,7 +1838,7 @@ Items example:
                     "QuantityInStackToPercent": 100.0,
                     "ConditionFrom": 2,
                     "ConditionTo": 3,
-                    "Foodstages": [6]
+                    "Foodstages": [1, 6]
                 },
                 ...
             ]
@@ -2000,7 +2004,7 @@ You can find the door classes in the documentation of the modification that adds
 
 By default, support for the following mods has been added: DNA Keycards, Custom Keycards, KeyCard-Rooms. If you are using any of these mods, there is no need to add anything, InediaInfectedAI supports them out of the box.
 
-You cannot specify the base building class, only the exact class name.
+You can specify not only the exact class name but also the name of the base class from which it inherits.
 
 The class name of the building is not case-sensitive.
 
@@ -2042,26 +2046,26 @@ For example, you add "Ghillie Hood Tan" to this list:
         ...
         "CamoClothingVisibilityMultipliers": {
             "all": 1.0,
-            "GhillieHood_Tan": 0.5
+            "GhillieHood_ColorBase": 0.5
         },
         ...
     }
 
-Let's imagine that the radius at which zombies can hear or see a player is 40 meters. When a player wears "Ghillie Hood Tan," the detection and audibility radius for zombies is reduced to 40 * 0.5 = 20 meters.
+Let's imagine that the radius at which zombies can hear or see a player is 40 meters. When a player wears "Ghillie Hood", the detection and audibility radius for zombies is reduced to 40 * 0.5 = 20 meters.
 
-If you set the multiplier to "0," zombies will completely stop detecting such a player.
+If you set the multiplier to "0", zombies will completely stop detecting such a player.
 
 You can specify almost anything that a player can wear as clothing: "Vest," "Body," "Hips," "Legs," "Back," "Headgear," "Mask," "Eyewear," "Gloves," "Feet," "Armband."
 
-The multiplier can be greater than "1," and in this case, the detection radius for zombies will increase, making such clothing anti-camouflage.
+The multiplier can be greater than "1", and in this case, the detection radius for zombies will increase, making such clothing anti-camouflage.
 
 If you are wearing multiple camouflage clothing items, their multipliers will multiply.
 
 For example, if you are simultaneously wearing clothing with a multiplier of 0.5 and clothing with a multiplier of 0.8, the resulting multiplier will be: 0.5 * 0.8 = 0.4.
 
-You cannot specify the base class, only the exact name of the clothing class.
+You can specify not only the exact class name but also the name of the base class from which it inherits.
 
-Class name is case-sensitive.
+Class name is not case-sensitive.
 
 ***
 
@@ -2077,9 +2081,9 @@ Example:
                 "RpmMaxMeters": 120.0,
                 "RpmIdleMeters": 40.0
             },
-            "Offroad_02": {
-                "RpmMaxMeters": 140.0,
-                "RpmIdleMeters": 50.0
+            "Truck_01_Base": {
+                "RpmMaxMeters": 150.0,
+                "RpmIdleMeters": 60.0
             }
         }
     }
@@ -2092,7 +2096,9 @@ If _Vehicles_ or _Noise_ option is missing in configuration, the following param
 _RpmIdleMeters_ = 40
 _RpmMaxMeters_ = 120
 
-The class name of the vehicle is case-sensitive.
+You can specify not only the exact class name but also the name of the base class from which it inherits.
+
+The class name of the vehicle is not case-sensitive.
 
 ***
 
@@ -2104,7 +2110,9 @@ If you set this parameter to "0", the zombie collision sounds with vehicle will 
 
 Default value for this parameter is 30 km/h.
 
-The class name of the vehicle is case-sensitive.
+You can specify not only the exact class name but also the name of the base class from which it inherits.
+
+The class name of the vehicle is not case-sensitive.
 
 ***
 
@@ -2120,17 +2128,19 @@ With this parameter you can reduce this impact since the resulting impact on spe
 
 `(vehicleSpeedAfterCollisionKmH - vehicleSpeedBeforeCollisionKmH) * Vehicles.CollisionsSpeedReductionMultiplier`
 
-Thus, if you set this parameter to 0, there will be no speed reduction.
+Thus, if you set this parameter to "0", there will be no speed reduction.
 
 If this parameter is equal to "1", a realistic effect on speed will be used according to the formula above.
 
-If this parameter is less than “1”, effect on speed will decrease, i.e. lower the parameter value, the less the vehicle will lose speed when colliding with zombies.
+If this parameter is less than "1", effect on speed will decrease, i.e. lower the parameter value, the less the vehicle will lose speed when colliding with zombies.
 
-If this parameter is greater than “1”, influence will increase, i.e. higher value of parameter, the more the vehicle will lose speed when colliding with zombies.
+If this parameter is greater than "1", influence will increase, i.e. higher value of parameter, the more the vehicle will lose speed when colliding with zombies.
 
 Default value for this parameter is "1".
 
-The class name of the vehicle is case-sensitive.
+You can specify not only the exact class name but also the name of the base class from which it inherits.
+
+The class name of the vehicle is not case-sensitive.
 
 [Short video showing how it now works](https://www.youtube.com/watch?v=WJggWQo-uaU).
 
