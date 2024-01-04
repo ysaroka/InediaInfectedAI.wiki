@@ -1181,6 +1181,8 @@ Where:
 * "_React_" - takes a fractional value from "0" to "1", which will be multiplied by the radius of action of the irritant specified in "Zombies.CustomIrritants." If set to "0", the zombie will stop reacting to the irritant; if set to "1", it will react with the radius specified in "Zombies.CustomIrritants" for that irritant;
 * "_Destroy_" - whether the zombie will destroy the irritant item when it gets close. It only has two possible values, "0" and "1";
 
+If some irritant is not listed in this configuration - default parameters "React = 1" and "Destroy = 1" will be used for it. Therefore, when adding new irritants, there is no need to list them all in this parameter. This should only be done if a specific type of zombie requires a different reaction radius than the others.
+
 ***
 
 ### More information about _Zombies.React\#IRRITANT\#*_ parameters
