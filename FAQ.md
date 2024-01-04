@@ -42,7 +42,7 @@ To wipe, you need to delete the directory:
 
 `%DayZserverDir%\mpmissions\map.name\storage_1`
 
-Naturally, to test compatibility, the wipe must be done on test server, since this will **DESTROY ALL PLAYERS DATA**.
+Naturally, for testing and issue identification, the wipe must be done on test server, since this will **DESTROY ALL PLAYERS DATA**.
 
 ### Where can I view the default configuration file?
 
