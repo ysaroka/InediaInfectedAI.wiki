@@ -2200,7 +2200,7 @@ These options will not be described yet.
 
 Before reporting a bug, it is very important to read this:
 * [I set some parameters in configuration file, but server ignores them](FAQ#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
-* [I have a conflict with other mods](FAQ#problems-after-installationserver-fps-drop)
+* [Problems after installation/Server FPS drop](FAQ#problems-after-installationserver-fps-drop)
 
 When writing a report, please mention that you have read these points in the FAQ, otherwise you will be asked to review them.
 
