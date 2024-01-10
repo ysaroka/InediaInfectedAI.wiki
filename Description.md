@@ -1906,6 +1906,38 @@ If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will 
 
 ***
 
+### Zombies.SizeDamageScalingIsActive
+
+** NOT IMPLEMENTED YET **
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, the size of the infected, determined by the "Zombies.Size(From/To)Multiplier" parameters, will affect the damage the infected receive from the player, as well as the damage the infected inflict on the player.
+
+The larger the size of the infected, the more damage they inflict and the less they receive.
+
+If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will not work.
+
+If the "Zombies.DamageToPlayerHandlerIsActive" parameter is disabled, the damage multiplier to the player will not function.
+
+If the "Zombies.DamageToZombieHandlerIsActive" parameter is disabled, the damage multiplier to the infected will not function.
+
+***
+
+### Zombies.SizeBloodVolumeScalingIsActive
+
+** NOT IMPLEMENTED YET **
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, the size of the infected, determined by the "Zombies.Size(From/To)Multiplier" parameters, will affect the volume of the infected's blood.
+
+The larger the size of the infected, the greater their blood volume.
+
+If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will not work.
+
+***
+
 ### Players.SmellsHandlerIsActive
 
 Whether smells handler is active. If "0" - players will not create smells, and smells will not be processed by server.
