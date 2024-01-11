@@ -1063,9 +1063,7 @@ If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter
 
 ### Zombies.ReactDoorsDayNoise
 
-When you kill a zombie, its body makes a noise when it falls. This parameter allows you to configure the zombie's reaction to this sound.
-
-The parameter only works during the day.
+Zombie reaction to noise made by doors when player opens or closes them at daytime.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
