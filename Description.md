@@ -528,7 +528,7 @@ This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
 
 With this parameter, you can specify the chance in percent that the infected will jump when given the opportunity.
 
-This parameter works well in conjunction with the "Zombies.UpJumpCooldownSeconds" parameter, which allows you to specify a cooldown in seconds during which the infected is not allowed to jump after making a jump.
+This parameter works well in conjunction with the "Zombies.UpJumpCooldownSeconds" parameter, allowing you to specify a cooldown in seconds. During this cooldown, the infected is not allowed to jump, whether it is after successfully executing a jump or experiencing a failed attempt.
 
 This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
 
@@ -536,7 +536,7 @@ This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
 
 ### Zombies.UpJumpCooldownSeconds
 
-With this parameter you can specify the cooldown in seconds during which the infected is not allowed to jump after making a jump.
+With this parameter, you can specify the cooldown in seconds, during which the infected is not allowed to jump after either successfully executing a jump or experiencing a failed attempt.
 
 The cooldown is activated anyway, even if the jump chance failed due to the "Zombies.UpJumpChancePercent" parameter being less than 100%.
 
