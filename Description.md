@@ -2072,7 +2072,7 @@ Using this parameter, you can define a list of camouflage clothing. If a player 
 
 How it works.
 
-For example, you add "Ghillie Hood Tan" to this list:
+For example, you add "Ghillie Hood" to this list:
 
     "Players": {
         ...
