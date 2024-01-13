@@ -68,7 +68,7 @@
                 }
             },
             "BreakingDoorsDestroyAfterOpenChancePercent": {
-                "all": 25.0
+                "all": 0
             },
             "BreakingDoorsOpenChancePercent": {
                 "all": 25.0
@@ -77,16 +77,10 @@
                 "all": 5.0
             },
             "BreakingDoorsLossInterestAfterHitChancePercent": {
-                "all": 5.0
+                "all": 0
             },
             "BreakingDoorsLossInterestAfterHitLockPickChancePercent": {
                 "all": 25.0
-            },
-            "BreakingDoorsBuildingSearchRangeMeters": {
-                "all": 30.0
-            },
-            "BreakingDoorsDoorSearchRangeMeters": {
-                "all": 2.0
             },
             "AttackPlayersUnconscious": {
                 "all": 1
@@ -671,6 +665,12 @@
             },
             "SizeToMultiplier": {
                 "all": 1.100000023841858
+            },
+            "SizeDamageScalingIsActive": {
+                "all": 0
+            },
+            "SizeBloodVolumeScalingIsActive": {
+                "all": 1
             }
         },
         "Players": {
