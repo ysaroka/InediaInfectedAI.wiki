@@ -484,6 +484,20 @@ Whether smells handler is active. If "1" - zombie will react to players smells.
 
 The radius of sphere around zombie that it smells inside.
 
+If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+** NOT IMPLEMENTED YET **
+
+### Zombies.SmellsAllowStealthKills
+
+The parameter takes a boolean value, "0" or "1".
+
+If the parameter is enabled, the infected will not react to the player smell when they are nearby from behind the infected. This eliminates situations where the infected would respond to the scent of a stealthy player attempting a stealth kill, preventing them from completing it. Now, performing a stealth kill will be much easier.
+
+If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.UpJumpHandlerIsActive
