@@ -488,9 +488,9 @@ If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will no
 
 ***
 
-** NOT IMPLEMENTED YET **
-
 ### Zombies.SmellsAllowStealthKills
+
+** NOT IMPLEMENTED YET **
 
 The parameter takes a boolean value, "0" or "1".
 
