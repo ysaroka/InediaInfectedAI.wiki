@@ -781,11 +781,29 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ***
 
+### Zombies.Zombies.ReactBehindMultiplier
+
+This is floating value from "0" to "1".
+
+The parameter allows specifying a multiplier for the radius of the object irritation if it is located behind the infected. That is, shining a light in the face and in the back of the infected will have a different effect.
+
+For example, the radius of the flashlight irritation is 50 meters. If you set this multiplier to "0.5," the irritation radius in the face of the infected will be 50 meters, and in the back it will be 50 * 0.5 = 25 meters.
+
+The same applies to sounds and other irritants.
+
+This only affects the irritation mechanics of this mod and does not affect the vanilla sound irritation mechanics.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
+***
+
 ### Zombies.ReactFireplaceVisual
 
 Zombie reaction to fireplace at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -795,6 +813,8 @@ Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactFlashlightsVisual
@@ -802,6 +822,8 @@ Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
 Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -811,6 +833,8 @@ Zombie reaction to red headtorch at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactRoadflareVisual
@@ -818,6 +842,8 @@ Zombie reaction to red headtorch at night.
 Zombie reaction to roadflare at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -827,6 +853,8 @@ Zombie reaction to chemlight at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactChemlightRedVisual
@@ -834,6 +862,8 @@ Zombie reaction to chemlight at night.
 Zombie reaction to red chemlight at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -843,6 +873,8 @@ Zombie reaction to portable gas lamp at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactFlammablesVisual
@@ -850,6 +882,8 @@ Zombie reaction to portable gas lamp at night.
 Zombie reaction to flammable items (torches, burning broom) at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -859,6 +893,8 @@ Zombie reaction to spotlight at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactCarLightVisual
@@ -867,6 +903,8 @@ Zombie reaction to car headlights at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactPowerGeneratorNoise
@@ -874,6 +912,8 @@ Zombie reaction to car headlights at night.
 Zombie reaction to power generator noise.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -885,6 +925,8 @@ Zombie reaction to car horn noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactKitchenTimerNoise
@@ -894,6 +936,8 @@ Zombie reaction to kitchen timer noise.
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -905,6 +949,8 @@ Zombie reaction to alarm clock noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactFuelStationNoise
@@ -914,6 +960,8 @@ Zombie reaction to fuel station explosion noise.
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -925,6 +973,8 @@ Zombie reaction to fireworks explosions noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactExplosiveItemNoise
@@ -934,6 +984,8 @@ Zombie reaction to grenade and other explosive items explosion noise.
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -945,6 +997,8 @@ Zombie reaction to car engine noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactSmokeGrenadeVisual
@@ -953,6 +1007,8 @@ Zombie reaction to smoke from smoke grenades.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactScreamNoise
@@ -960,6 +1016,8 @@ Zombie reaction to smoke from smoke grenades.
 Zombie reaction to other zombies screams.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -970,6 +1028,8 @@ Zombie reaction to weapon shot noise.
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -983,6 +1043,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactFootstepsJogNightNoise
@@ -994,6 +1056,8 @@ Zombie reaction to noise of player jogging at night.
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1007,6 +1071,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactFootstepsCrouchSprintNightNoise
@@ -1018,6 +1084,8 @@ Zombie reaction to noise of player crouch sprinting at night.
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1031,6 +1099,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactFootstepsSprintNightNoise
@@ -1043,6 +1113,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactDoorsDayNoise
@@ -1053,6 +1125,8 @@ Zombie reaction to noise made by doors when player opens or closes them at dayti
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactDoorsNightNoise
@@ -1062,6 +1136,8 @@ Zombie reaction to noise made by doors when player opens or closes them at night
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1077,6 +1153,8 @@ The parameter only works during the day.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactBodyfallNightNoise
@@ -1090,6 +1168,8 @@ The parameter only works at night.
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1105,6 +1185,8 @@ The parameter only works during the day.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactBodyfallBackstabNightNoise
@@ -1118,6 +1200,8 @@ The parameter only works at night.
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1136,6 +1220,8 @@ This parameter does not limit the radius of action of any irritant described in 
 I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters."
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take. Unlike other Zombies.React* parameters - this parameter can take values greater than "1".
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1164,6 +1250,8 @@ Where:
 * "_Destroy_" - whether the zombie will destroy the irritant item when it gets close. It only has two possible values, "0" and "1";
 
 If some irritant is not listed in this configuration - default parameters "React = 1" and "Destroy = 1" will be used for it. Therefore, when adding new irritants, there is no need to list them all in this parameter. This should only be done if a specific type of zombie requires a different reaction radius than the others.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1219,6 +1307,8 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactFlashlightsVisual_ option is zero - this option will also not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactAndDestroyHeadtorchRedVisual
@@ -1226,6 +1316,8 @@ If the _Zombies.ReactFlashlightsVisual_ option is zero - this option will also n
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactHeadtorchRedVisual_.
 
 If the _Zombies.ReactHeadtorchRedVisual_ option is zero - this option will also not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1235,6 +1327,8 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactRoadflareVisual_ option is zero - this option will also not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactAndDestroyChemlightVisual
@@ -1242,6 +1336,8 @@ If the _Zombies.ReactRoadflareVisual_ option is zero - this option will also not
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightVisual_.
 
 If the _Zombies.ReactChemlightVisual_ option is zero - this option will also not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1251,6 +1347,8 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactChemlightRedVisual_ option is zero - this option will also not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactAndDestroyPortableGasLampVisual
@@ -1258,6 +1356,8 @@ If the _Zombies.ReactChemlightRedVisual_ option is zero - this option will also 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactPortableGasLampVisual_.
 
 If the _Zombies.ReactPortableGasLampVisual_ option is zero - this option will also not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1267,6 +1367,8 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactFlammablesVisual_ option is zero - this option will also not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactAndDestroySpotlightVisual
@@ -1274,6 +1376,8 @@ If the _Zombies.ReactFlammablesVisual_ option is zero - this option will also no
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSpotlightVisual_.
 
 If the _Zombies.ReactSpotlightVisual_ option is zero - this option will also not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1283,6 +1387,8 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactFireplaceVisual_ option is zero - this option will also not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactAndDestroyFireplaceDayVisual
@@ -1290,6 +1396,8 @@ If the _Zombies.ReactFireplaceVisual_ option is zero - this option will also not
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceDayVisual_.
 
 If the _Zombies.ReactFireplaceDayVisual_ option is zero - this option will also not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1299,6 +1407,8 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactCarLightVisual_ option is zero - this option will also not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactAndDestroyFireworksNoise
@@ -1306,6 +1416,8 @@ If the _Zombies.ReactCarLightVisual_ option is zero - this option will also not 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireworksNoise_.
 
 If the _Zombies.ReactFireworksNoise_ option is zero - this option will also not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1315,6 +1427,8 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactPowerGeneratorNoise_ option is zero - this option will also not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactAndDestroyAlarmClockNoise
@@ -1322,6 +1436,8 @@ If the _Zombies.ReactPowerGeneratorNoise_ option is zero - this option will also
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactAlarmClockNoise_.
 
 If the _Zombies.ReactAlarmClockNoise_ option is zero - this option will also not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1331,6 +1447,8 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactKitchenTimerNoise_ option is zero - this option will also not work.
 
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.ReactAndDestroySmokeGrenadeVisual
@@ -1338,6 +1456,8 @@ If the _Zombies.ReactKitchenTimerNoise_ option is zero - this option will also n
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSmokeGrenadeVisual_.
 
 If the _Zombies.ReactSmokeGrenadeVisual_ option is zero - this option will also not work.
+
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
 
 ***
 
