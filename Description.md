@@ -783,6 +783,8 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ### Zombies.Zombies.ReactBehindMultiplier
 
+** NOT IMPLEMENTED YET **
+
 This is floating value from "0" to "1".
 
 The parameter allows specifying a multiplier for the radius of the object irritation if it is located behind the infected. That is, shining a light in the face and in the back of the infected will have a different effect.
