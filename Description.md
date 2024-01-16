@@ -496,6 +496,8 @@ The parameter takes a boolean value, "0" or "1".
 
 If the parameter is enabled, the infected will not react to the player smell when they are nearby from behind the infected. This eliminates situations where the infected would respond to the scent of a stealthy player attempting a stealth kill, preventing them from completing it. Now, performing a stealth kill will be much easier.
 
+The player being nearby means being within a distance less than "Zombies.SmellsSphereRadius * 3" meters.
+
 If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
