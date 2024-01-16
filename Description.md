@@ -789,7 +789,7 @@ This is floating value from "0" to "1".
 
 The parameter allows specifying a multiplier for the radius of the object irritation if it is located behind the infected. That is, shining a light in the face and in the back of the infected will have a different effect.
 
-For example, the radius of the flashlight irritation is 50 meters. If you set this multiplier to "0.5," the irritation radius in the face of the infected will be 50 meters, and in the back it will be 50 * 0.5 = 25 meters.
+For example, the radius of the flashlight irritation is 50 meters. If you set this multiplier to "0.5", the irritation radius in the face of the infected will be 50 meters, and in the back it will be 50 * 0.5 = 25 meters.
 
 The same applies to sounds and other irritants.
 
@@ -1219,7 +1219,7 @@ To address this, the "Zombies.ReactVanillaMindstateChange" parameter was introdu
 
 This parameter does not limit the radius of action of any irritant described in the 'Zombies.React*' parameters. It only restricts the radius of activation for the search mode in response to vanilla irritants.
 
-I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters."
+I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take. Unlike other Zombies.React* parameters - this parameter can take values greater than "1".
 
@@ -1248,7 +1248,7 @@ For example, you can configure a zombie's reaction to matches and candles from t
 
 Where:
 * "_matches_" - the name of the irritant for which we want to configure the reaction. Irritants are defined in the "Zombies.CustomIrritants" parameter;
-* "_React_" - takes a fractional value from "0" to "1", which will be multiplied by the radius of action of the irritant specified in "Zombies.CustomIrritants." If set to "0", the zombie will stop reacting to the irritant; if set to "1", it will react with the radius specified in "Zombies.CustomIrritants" for that irritant;
+* "_React_" - takes a fractional value from "0" to "1", which will be multiplied by the radius of action of the irritant specified in "Zombies.CustomIrritants". If set to "0", the zombie will stop reacting to the irritant; if set to "1", it will react with the radius specified in "Zombies.CustomIrritants" for that irritant;
 * "_Destroy_" - whether the zombie will destroy the irritant item when it gets close. It only has two possible values, "0" and "1";
 
 If some irritant is not listed in this configuration - default parameters "React = 1" and "Destroy = 1" will be used for it. Therefore, when adding new irritants, there is no need to list them all in this parameter. This should only be done if a specific type of zombie requires a different reaction radius than the others.
@@ -1745,7 +1745,7 @@ However, if you set the multiplier to, for example, "100", then it will receive 
 
 You can specify any weapon, whether it's melee or ranged.
 
-Additionally, you can set the pseudo-class "SurvivorBase," which refers to all attacks the player makes with their bare hands.
+Additionally, you can set the pseudo-class "SurvivorBase", which refers to all attacks the player makes with their bare hands.
 
 You can specify not only the exact class name but also the name of the base class from which it inherits.
 
@@ -2197,7 +2197,7 @@ Let's imagine that the radius at which zombies can hear or see a player is 40 me
 
 If you set the multiplier to "0", zombies will completely stop detecting such a player.
 
-You can specify almost anything that a player can wear as clothing: "Vest," "Body," "Hips," "Legs," "Back," "Headgear," "Mask," "Eyewear," "Gloves," "Feet," "Armband."
+You can specify almost anything that a player can wear as clothing: "Vest", "Body", "Hips", "Legs", "Back", "Headgear", "Mask", "Eyewear", "Gloves", "Feet", "Armband".
 
 The multiplier can be greater than "1", and in this case, the detection radius for zombies will increase, making such clothing anti-camouflage.
 
