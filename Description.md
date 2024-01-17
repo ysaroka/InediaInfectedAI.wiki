@@ -142,6 +142,8 @@ The contents of the groups can be viewed in the [default configuration file](Def
 
 Here you can define a list of custom zombie irritant items.
 
+You cannot set vanilla irritants here (flashlights, chemlights, etc.). The radii of vanilla irritants are fixed and cannot be affected at this time. Information on vanilla irritants radii can be found [here](Description#more-information-about-zombiesreactirritant-parameters).
+
 A mandatory condition is that the item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
 
 For example, this is how you can add custom irritant items like matches and candles from the "SimpleMatch" modification:
@@ -457,8 +459,6 @@ If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will no
 
 ### Zombies.SmellsAllowStealthKills
 
-** NOT IMPLEMENTED YET **
-
 The parameter takes a boolean value, "0" or "1".
 
 If the parameter is enabled, the infected will not react to the player smell when they are nearby from behind the infected. This eliminates situations where the infected would respond to the smell of a player attempting a stealth kill, preventing them from completing it. Now, performing a stealth kill will be much easier.
@@ -765,8 +765,6 @@ Disables only search mode activation, this does not affect vanilla functionality
 ***
 
 ### Zombies.Zombies.ReactBehindMultiplier
-
-** NOT IMPLEMENTED YET **
 
 This is floating value from "0" to "1".
 
@@ -1999,8 +1997,6 @@ If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will 
 
 ### Zombies.SizeDamageScalingIsActive
 
-** NOT IMPLEMENTED YET **
-
 The parameter takes a boolean value, "0" or "1".
 
 If this parameter is enabled, the size of the infected, determined by the "Zombies.Size(From/To)Multiplier" parameters, will affect the damage the infected receive from the player, as well as the damage the infected inflict on the player.
@@ -2016,8 +2012,6 @@ If the "Zombies.DamageToZombieHandlerIsActive" parameter is disabled, the damage
 ***
 
 ### Zombies.SizeBloodVolumeScalingIsActive
-
-** NOT IMPLEMENTED YET **
 
 The parameter takes a boolean value, "0" or "1".
 
