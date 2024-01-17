@@ -142,7 +142,7 @@ The contents of the groups can be viewed in the [default configuration file](Def
 
 Here you can define a list of custom zombie irritant items.
 
-You cannot set vanilla irritants here (flashlights, chemlights, etc.). The radii of vanilla irritants are fixed and cannot be affected at this time. Information on vanilla irritants radii can be found [here](Description#more-information-about-zombiesreactirritant-parameters).
+You can't specify vanilla irritants (flashlights, chemlight, etc.) and the mod objects that inherit from them here. The radii of vanilla irritants are fixed and cannot be affected at this time. Information on vanilla irritants radii can be found [here](Description#more-information-about-zombiesreactirritant-parameters).
 
 A mandatory condition is that the item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
 
