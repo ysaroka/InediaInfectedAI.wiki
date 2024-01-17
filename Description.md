@@ -768,15 +768,15 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 This is floating value from "0" to "1".
 
-The parameters allows specifying a multiplier for the radius of the object irritation if it is located behind the infected. That is, shining a light in the face and in the back of the infected will have a different effect.
+The parameters allow specifying a multiplier for the radius of the object irritation if it is located behind the infected. That is, shining a light in the face and in the back of the infected will have a different effect.
 
 For example, the radius of the flashlight irritation is 50 meters. If you set "Zombies.ReactBehindVisualMultiplier" to "0.2", the irritation radius in the face of the infected will be 50 meters, and in the back it will be 50 * 0.2 = 10 meters.
 
-The same applies to noise irritants, parameter "Zombies.ReactBehindNoiseMultiplier".
+The same applies to noise irritants, the parameter "Zombies.ReactBehindNoiseMultiplier".
 
 This only affects the irritation mechanics of this mod and does not affect the vanilla sound irritation mechanics.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameters will not work.
+If "Zombies.ReactHandlerIsActive" parameter is disabled, these parameters will not work.
 
 ***
 
