@@ -113,6 +113,10 @@ For example, this is how you can give all military zombies immunity to toxic zon
 
 Exact zombie class name takes precedence over group, and group takes precedence over "all".
 
+In the event that a zombie belongs to multiple groups simultaneously, the multiplier of the first encountered group will be selected. Currently, there is no implemented priority between groups, and due to the peculiarities of the JSON parser's operation, the priority is independent of the sequence, thus, a completely random group may be selected.
+
+Therefore, if a zombie belongs to multiple groups, the optimal solution would be to specify the multiplier for the precise class of that zombie, as the specific class takes precedence over the group.
+
 By default - there are three groups:
 * military
 * police
