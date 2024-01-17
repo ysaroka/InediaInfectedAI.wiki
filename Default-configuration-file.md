@@ -47,6 +47,7 @@
                     "RadiusOutdoorNight": 40.0,
                     "RadiusIndoorDay": 0.0,
                     "RadiusIndoorNight": 8.0,
+                    "Type": 0.0,
                     "Priority": 1.0
                 }
             },
@@ -68,7 +69,7 @@
                 }
             },
             "BreakingDoorsDestroyAfterOpenChancePercent": {
-                "all": 0
+                "all": 25.0
             },
             "BreakingDoorsOpenChancePercent": {
                 "all": 25.0
@@ -77,7 +78,7 @@
                 "all": 5.0
             },
             "BreakingDoorsLossInterestAfterHitChancePercent": {
-                "all": 0
+                "all": 5.0
             },
             "BreakingDoorsLossInterestAfterHitLockPickChancePercent": {
                 "all": 25.0
@@ -147,6 +148,9 @@
             },
             "SmellsSphereRadius": {
                 "all": 2.0
+            },
+            "SmellsAllowStealthKills": {
+                "all": 1
             },
             "UpJumpHandlerIsActive": {
                 "all": 1
@@ -257,6 +261,12 @@
             },
             "ReactHandlerIsActive": {
                 "all": 1
+            },
+            "ReactBehindVisualMultiplier": {
+                "all": 0.20000000298023225
+            },
+            "ReactBehindNoiseMultiplier": {
+                "all": 0.6000000238418579
             },
             "ReactFireplaceVisual": {
                 "all": 1.0
