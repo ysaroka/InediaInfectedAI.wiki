@@ -160,7 +160,7 @@ For example, this is how you can add custom irritant items like matches and cand
                 "RadiusOutdoorNight": 25.0,
                 "RadiusIndoorDay": 0.0,
                 "RadiusIndoorNight": 5.0,
-                "Priority": 1.0
+                "Priority": 1
             },
             "othercustomirritantname": {
                 "Classes": [
@@ -172,7 +172,7 @@ For example, this is how you can add custom irritant items like matches and cand
                 "RadiusOutdoorNight": 50,
                 "RadiusIndoorDay": 10,
                 "RadiusIndoorNight": 10,
-                "Priority": 1.0
+                "Priority": 1
             }
         },
         ...
@@ -764,19 +764,20 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ***
 
-### Zombies.Zombies.ReactBehindMultiplier
+### Zombies.ReactBehindVisualMultiplier
+### Zombies.ReactBehindNoiseMultiplier
 
 This is floating value from "0" to "1".
 
-The parameter allows specifying a multiplier for the radius of the object irritation if it is located behind the infected. That is, shining a light in the face and in the back of the infected will have a different effect.
+The parameters allows specifying a multiplier for the radius of the object irritation if it is located behind the infected. That is, shining a light in the face and in the back of the infected will have a different effect.
 
-For example, the radius of the flashlight irritation is 50 meters. If you set this multiplier to "0.5", the irritation radius in the face of the infected will be 50 meters, and in the back it will be 50 * 0.5 = 25 meters.
+For example, the radius of the flashlight irritation is 50 meters. If you set "Zombies.ReactBehindVisualMultiplier" to "0.2", the irritation radius in the face of the infected will be 50 meters, and in the back it will be 50 * 0.2 = 10 meters.
 
-The same applies to sounds and other irritants.
+The same applies to noise irritants, parameter "Zombies.ReactBehindNoiseMultiplier".
 
 This only affects the irritation mechanics of this mod and does not affect the vanilla sound irritation mechanics.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameters will not work.
 
 ***
 
