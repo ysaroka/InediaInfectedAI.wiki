@@ -122,6 +122,8 @@ By default - there are three groups:
 * police
 * medic
 
+The contents of the groups can be viewed in the [default configuration file](Default-configuration-file).
+
 You can change them or add your own groups in _Zombies.Groups_ parameter.
 
 ***
@@ -130,48 +132,9 @@ You can change them or add your own groups in _Zombies.Groups_ parameter.
 
 Groups of zombies that can be used in config parameters instead of specifying exact zombie class (class name is case-sensitive).
 
-By default - there are three groups, military, police and medic:
+By default - there are three groups, military, police and medic.
 
-    "Zombies": {
-        ...
-        "Groups": {
-            "military": [
-                "ZmbM_usSoldier_normal_Woodland",
-                "ZmbM_usSoldier_normal_Desert",
-                "ZmbM_usSoldier_Heavy_Woodland",
-                "ZmbM_SoldierNormal",
-                "ZmbM_PatrolNormal_PautRev",
-                "ZmbM_PatrolNormal_Autumn",
-                "ZmbM_PatrolNormal_Flat",
-                "ZmbM_PatrolNormal_Summer",
-                "ZmbM_NBC_Grey",
-                "ZmbM_usSoldier_Officer_Convoy",
-                "ZmbM_usSoldier_Officer_Desert"
-            ],
-            "police": [
-                "ZmbM_PolicemanFat",
-                "ZmbF_PoliceWomanNormal",
-                "ZmbM_PolicemanSpecForce",
-                "ZmbM_PolicemanSpecForce_Heavy"
-            ],
-            "medic": [
-                "ZmbM_ParamedicNormal_Blue",
-                "ZmbM_ParamedicNormal_Green",
-                "ZmbM_ParamedicNormal_Red",
-                "ZmbM_ParamedicNormal_Black",
-                "ZmbF_ParamedicNormal_Blue",
-                "ZmbF_ParamedicNormal_Green",
-                "ZmbF_ParamedicNormal_Red",
-                "ZmbF_DoctorSkinny",
-                "ZmbM_DoctorFat",
-                "ZmbF_NurseFat",
-                "ZmbF_PatientOld",
-                "ZmbM_PatientSkinny",
-                "ZmbM_NBC_Yellow"
-            ]
-        },
-        ...
-    }
+The contents of the groups can be viewed in the [default configuration file](Default-configuration-file).
 
 ***
 
