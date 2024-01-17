@@ -61,7 +61,7 @@ This multipliers is not dependent on the zombie type and only modifies the vanil
 
 For the second case, there is a flexible configuration for the response of any zombie type to the sound of footsteps during different player movement types.
 
-You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned "Players.NoiseMultiplier*" and should be adjusted independently.
+You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned _Players.NoiseMultiplier*_ and should be adjusted independently.
 
 ### The infected can hear the silencer shot very well. Why is that?
 
@@ -117,25 +117,25 @@ Vehicle doors, including the rear door, are not damaged in collisions with entit
 
 **Damage from entity strikes.**
 
-In this case, the entity searches for the player or elements to attack within a radius of "Zombies.AttackCarElementsDistanceMeters" around itself.
+In this case, the entity searches for the player or elements to attack within a radius of _Zombies.AttackCarElementsDistanceMeters_ around itself.
 
 If the player is found and there are no doors in the path to the player, the player is attacked.
 
-If there are doors in the path to the player and there is glass on the doors, the door glass is attacked first, and only after that, the door and the player. The door itself plays a crucial role in protecting the player because if the door is not destroyed, there is a "Zombies.AttackCarDoorChancePercent"% chance that the damage intended for the player will be redirected to the door, damaging it.
+If there are doors in the path to the player and there is glass on the doors, the door glass is attacked first, and only after that, the door and the player. The door itself plays a crucial role in protecting the player because if the door is not destroyed, there is a _Zombies.AttackCarDoorChancePercent_% chance that the damage intended for the player will be redirected to the door, damaging it.
 
 If the door is destroyed, the player will receive damage with a 100% probability.
 
-If no player is found within the radius of "Zombies.AttackCarElementsDistanceMeters" around the entity, all possible vehicle components for attack within this radius are considered. Components are attacked based on the collision logic described above, starting with protective components and then important ones.
+If no player is found within the radius of _Zombies.AttackCarElementsDistanceMeters_ around the entity, all possible vehicle components for attack within this radius are considered. Components are attacked based on the collision logic described above, starting with protective components and then important ones.
 
 ### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
 
 There are several ways to address this issue.
 
-You can disable the bleeding system for the specific boss/mutant by setting the parameter "Zombies.BloodHandlerIsActive" to "0".
+You can disable the bleeding system for the specific boss/mutant by setting the parameter _Zombies.BloodHandlerIsActive_ to "0".
 
-If you don't want to disable the bleeding system, you can try increasing the blood volume with "Zombies.BloodVolumeMl". The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
+If you don't want to disable the bleeding system, you can try increasing the blood volume with _Zombies.BloodVolumeMl_. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
 
-Alternatively, you can reduce "Zombies.BloodLossRateMaxMl". The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
+Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
 
 You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
 
@@ -159,11 +159,11 @@ After taking damage from a weapon that causes bleeding, the bleeding rate per se
 
 Upon receiving the next hit, the existing bleeding rate is increased by the value determined by this formula.
 
-If after taking damage, the bleeding rate is lower than "Zombies.BloodLossRateMinMl", it's set to "Zombies.BloodLossRateMinMl".
+If after taking damage, the bleeding rate is lower than _Zombies.BloodLossRateMinMl_, it's set to _Zombies.BloodLossRateMinMl_.
 
-If after taking damage, the bleeding rate becomes higher than "Zombies.BloodLossRateMaxMl", it's set to "Zombies.BloodLossRateMaxMl".
+If after taking damage, the bleeding rate becomes higher than _Zombies.BloodLossRateMaxMl_, it's set to _Zombies.BloodLossRateMaxMl_.
 
-Every second, the bleeding rate decreases by "Zombies.BloodLossRateRegenMl", meaning the wounds are healing.
+Every second, the bleeding rate decreases by _Zombies.BloodLossRateRegenMl_, meaning the wounds are healing.
 
 **Let's look at an example:**
 
@@ -177,7 +177,7 @@ Then, it's immediately hit for another 25 HP, so the bleeding rate becomes:
 
 Consequently, the entity loses 17.5 ml of blood every second.
 
-And wounds heal every second, subtracting "Zombies.BloodLossRateRegenMl" from this value. By default, it's set to 0.2 ml, so with default settings, the current wounds will heal in:
+And wounds heal every second, subtracting _Zombies.BloodLossRateRegenMl_ from this value. By default, it's set to 0.2 ml, so with default settings, the current wounds will heal in:
 
 `17.5 / 0.2 = 87.5 seconds`
 
@@ -188,4 +188,4 @@ If an animal loses more than **30%** of its blood, it will switch to a trot, all
 If an infected loses more than **20%** of its blood, it won't be able to run quickly.
 If an infected loses more than **30%** of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
 
-Speed reduction will not work if "Zombies.SpeedHandlerIsActive " is disabled ("0").
+Speed reduction will not work if _Zombies.SpeedHandlerIsActive_ is disabled ("0").
