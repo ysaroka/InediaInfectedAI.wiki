@@ -191,7 +191,7 @@ By default, irritants in the game have the following priorities:
 * Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock;
 * Chemlight, Bodyfall, Bodyfall Backstab - *1*;
 
-Configuring the reaction of a specific type of zombie to custom irritants can be done in the "Zombies.ReactCustomIrritants" parameter.
+Configuring the reaction of a specific type of zombie to custom irritants can be done in the _Zombies.ReactCustomIrritants_ parameter.
 
 ***
 
@@ -463,7 +463,7 @@ The parameter takes a boolean value, "0" or "1".
 
 If the parameter is enabled, the infected will not react to the player smell when they are nearby from behind the infected. This eliminates situations where the infected would respond to the smell of a player attempting a stealth kill, preventing them from completing it. Now, performing a stealth kill will be much easier.
 
-The player being nearby means being within a distance less than "Zombies.SmellsSphereRadius * 3" meters.
+The player being nearby means being within a distance less than _Zombies.SmellsSphereRadius_ * 3 meters.
 
 If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -479,7 +479,7 @@ Whether zombies can jump on obstacles up.
 
 Maximum height a zombie can jump.
 
-This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 ***
 
@@ -487,7 +487,7 @@ This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
 
 With this parameter, you can set the percentage chance that a zombie, during the moment of collision with a player while jumping, will inflict damage on them.
 
-This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 ***
 
@@ -495,9 +495,9 @@ This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
 
 With this parameter, you can specify the chance in percent that the infected will jump when given the opportunity.
 
-This parameter works well in conjunction with the "Zombies.UpJumpCooldownSeconds" parameter, allowing you to specify a cooldown in seconds. During this cooldown, the infected is not allowed to jump, whether it is after successfully executing a jump or experiencing a failed attempt.
+This parameter works well in conjunction with the _Zombies.UpJumpCooldownSeconds_ parameter, allowing you to specify a cooldown in seconds. During this cooldown, the infected is not allowed to jump, whether it is after successfully executing a jump or experiencing a failed attempt.
 
-This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 ***
 
@@ -505,9 +505,9 @@ This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
 
 With this parameter, you can specify the cooldown in seconds, during which the infected is not allowed to jump after either successfully executing a jump or experiencing a failed attempt.
 
-The cooldown is activated anyway, even if the jump chance failed due to the "Zombies.UpJumpChancePercent" parameter being less than 100%.
+The cooldown is activated anyway, even if the jump chance failed due to the _Zombies.UpJumpChancePercent_ parameter being less than 100%.
 
-This parameter will not work if "Zombies.UpJumpHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 ***
 
@@ -521,7 +521,7 @@ Whether zombies can jump on obstacles down.
 
 Maximum height a zombie can jump from.
 
-This parameter will not work if "Zombies.DownJumpHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.DownJumpHandlerIsActive_ is disabled.
 
 ***
 
@@ -541,9 +541,9 @@ The percentage chance that an infected will break their legs is calculated using
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerLegBreakHeightMin) / (Zombies.FallHandlerLegBreakHeightMax - Zombies.FallHandlerLegBreakHeightMin)`
 
-If "Zombies.FallHandlerLegBreakHeightMax" and "Zombies.FallHandlerLegBreakHeightMin" are equal, then if the jump height is less than "Zombies.FallHandlerLegBreakHeightMax" - the chance will be 0%, and if greater than or equal - 100%.
+If _Zombies.FallHandlerLegBreakHeightMax_ and _Zombies.FallHandlerLegBreakHeightMin_ are equal, then if the jump height is less than _Zombies.FallHandlerLegBreakHeightMax_ - the chance will be 0%, and if greater than or equal - 100%.
 
-This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
 
 ***
 
@@ -555,9 +555,9 @@ The percentage chance that an infected will break their legs is calculated using
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerLegBreakHeightMin) / (Zombies.FallHandlerLegBreakHeightMax - Zombies.FallHandlerLegBreakHeightMin)`
 
-If "Zombies.FallHandlerLegBreakHeightMax" and "Zombies.FallHandlerLegBreakHeightMin" are equal, then if the jump height is less than "Zombies.FallHandlerLegBreakHeightMax" - the chance will be 0%, and if greater than or equal - 100%.
+If _Zombies.FallHandlerLegBreakHeightMax_ and _Zombies.FallHandlerLegBreakHeightMin_ are equal, then if the jump height is less than _Zombies.FallHandlerLegBreakHeightMax_ - the chance will be 0%, and if greater than or equal - 100%.
 
-This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
 
 ***
 
@@ -569,9 +569,9 @@ The percentage chance that an infected will die is calculated using a formula:
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerDeathHeightMin) / (Zombies.FallHandlerDeathHeightMax - Zombies.FallHandlerDeathHeightMin)`
 
-If "Zombies.FallHandlerDeathHeightMax" and "Zombies.FallHandlerDeathHeightMin" are equal, then if the jump height is less than "Zombies.FallHandlerDeathHeightMax" - the chance will be 0%, and if greater than or equal - 100%.
+If _Zombies.FallHandlerDeathHeightMax_ and _Zombies.FallHandlerDeathHeightMin_ are equal, then if the jump height is less than _Zombies.FallHandlerDeathHeightMax_ - the chance will be 0%, and if greater than or equal - 100%.
 
-This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
 
 ***
 
@@ -583,17 +583,17 @@ The percentage chance that an infected will die is calculated using a formula:
 
 `100 * (#FALL_HEIGHT# - Zombies.FallHandlerDeathHeightMin) / (Zombies.FallHandlerDeathHeightMax - Zombies.FallHandlerDeathHeightMin)`
 
-If "Zombies.FallHandlerDeathHeightMax" and "Zombies.FallHandlerDeathHeightMin" are equal, then if the jump height is less than "Zombies.FallHandlerDeathHeightMax" - the chance will be 0%, and if greater than or equal - 100%.
+If _Zombies.FallHandlerDeathHeightMax_ and _Zombies.FallHandlerDeathHeightMin_ are equal, then if the jump height is less than _Zombies.FallHandlerDeathHeightMax_ - the chance will be 0%, and if greater than or equal - 100%.
 
-This parameter will not work if "Zombies.FallHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
 
 ***
 
 ### Zombies.AttackCarHandlerIsActive
 
-If "0" - disables all "Zombies.AttackCar*" functions.
+If "0" - disables all _Zombies.AttackCar*_ functions.
 
-All "Zombies.AttackCar*" parameters can also accept animal classes alongside zombie classes.
+All _Zombies.AttackCar*_ parameters can also accept animal classes alongside zombie classes.
 
 Predator animal classes:
 * Wolves: Animal_CanisLupus_White, Animal_CanisLupus_Grey
@@ -770,13 +770,13 @@ This is floating value from "0" to "1".
 
 The parameters allow specifying a multiplier for the radius of the object irritation if it is located behind the infected. That is, shining a light in the face and in the back of the infected will have a different effect.
 
-For example, the radius of the flashlight irritation is 50 meters. If you set "Zombies.ReactBehindVisualMultiplier" to "0.2", the irritation radius in the face of the infected will be 50 meters, and in the back it will be 50 * 0.2 = 10 meters.
+For example, the radius of the flashlight irritation is 50 meters. If you set _Zombies.ReactBehindVisualMultiplier_ to "0.2", the irritation radius in the face of the infected will be 50 meters, and in the back it will be 50 * 0.2 = 10 meters.
 
-The same applies to noise irritants, the parameter "Zombies.ReactBehindNoiseMultiplier".
+The same applies to noise irritants, the parameter _Zombies.ReactBehindNoiseMultiplier_.
 
 This only affects the irritation mechanics of this mod and does not affect the vanilla sound irritation mechanics.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, these parameters will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, these parameters will not work.
 
 ***
 
@@ -786,7 +786,7 @@ Zombie reaction to fireplace at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -796,7 +796,7 @@ Zombie reaction to fireplace (smoke, crackling fire, etc.) at daytime.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -806,7 +806,7 @@ Zombie reaction to flashlights (flashlight, headtorch, weapon flashlights) at ni
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -816,7 +816,7 @@ Zombie reaction to red headtorch at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -826,7 +826,7 @@ Zombie reaction to roadflare at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -836,7 +836,7 @@ Zombie reaction to chemlight at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -846,7 +846,7 @@ Zombie reaction to red chemlight at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -856,7 +856,7 @@ Zombie reaction to portable gas lamp at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -866,7 +866,7 @@ Zombie reaction to flammable items (torches, burning broom) at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -876,7 +876,7 @@ Zombie reaction to spotlight at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -886,7 +886,7 @@ Zombie reaction to car headlights at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -896,7 +896,7 @@ Zombie reaction to power generator noise.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -908,7 +908,7 @@ Zombie reaction to car horn noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -920,7 +920,7 @@ Zombie reaction to kitchen timer noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -932,7 +932,7 @@ Zombie reaction to alarm clock noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -944,7 +944,7 @@ Zombie reaction to fuel station explosion noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -956,7 +956,7 @@ Zombie reaction to fireworks explosions noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -968,7 +968,7 @@ Zombie reaction to grenade and other explosive items explosion noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -980,7 +980,7 @@ Zombie reaction to car engine noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -990,7 +990,7 @@ Zombie reaction to smoke from smoke grenades.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1000,7 +1000,7 @@ Zombie reaction to other zombies screams.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1012,7 +1012,7 @@ Zombie reaction to weapon shot noise.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1024,9 +1024,9 @@ Zombie reaction to noise of player jogging at daytime.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1038,9 +1038,9 @@ Zombie reaction to noise of player jogging at night.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1052,9 +1052,9 @@ Zombie reaction to noise of player crouch sprinting at daytiime.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1066,9 +1066,9 @@ Zombie reaction to noise of player crouch sprinting at night.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1080,9 +1080,9 @@ Zombie reaction to noise of player sprinting at daytiime.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1094,9 +1094,9 @@ Zombie reaction to noise of player sprinting at night.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Players.FootstepsNoiseHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1108,7 +1108,7 @@ Zombie reaction to noise made by doors when player opens or closes them at dayti
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1120,7 +1120,7 @@ Zombie reaction to noise made by doors when player opens or closes them at night
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1136,7 +1136,7 @@ The parameter only works during the day.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1152,7 +1152,7 @@ The parameter only works at night.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1168,7 +1168,7 @@ The parameter only works during the day.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1184,19 +1184,19 @@ The parameter only works at night.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
 ### Zombies.ReactVanillaMindstateChange
 
-In the modification to trigger zombies into search mode, I use my custom triggers. Each irritant has its own activation trigger. For any reaction described in the "Zombies.React*" parameters, there is its own dedicated trigger.
+In the modification to trigger zombies into search mode, I use my custom triggers. Each irritant has its own activation trigger. For any reaction described in the _Zombies.React*_ parameters, there is its own dedicated trigger.
 
 However, there is also vanilla mechanic that should transition zombies into search mode. To activate the search mode in the vanilla mechanic, I monitor the zombies mindstate. If it increases from MINDSTATE_CALM to MINDSTATE_DISTURBED/MINDSTATE_ALERTED, and at the same time, a target appears for the zombie, I switch the zombie to search mode.
 
-In some cases, this switching to search mode based on vanilla triggers can create certain issues. For example, the "Zombies.ReactWeaponShotNoise" parameter loses its meaning because zombies continue to transition into search mode, being triggered by the player's gunshot.
+In some cases, this switching to search mode based on vanilla triggers can create certain issues. For example, the _Zombies.ReactWeaponShotNoise_ parameter loses its meaning because zombies continue to transition into search mode, being triggered by the player's gunshot.
 
-To address this, the "Zombies.ReactVanillaMindstateChange" parameter was introduced. It allows limiting the trigger activation radius for the search mode based on vanilla mechanics. The default radius is set to 200 meters. So, by setting this parameter to, for example, `0.3`, we get a search mode activation radius in the event of vanilla mechanics triggering, which is `200 * 0.3 = 60 meters`. All zombies located beyond 60 meters will not activate the search mode upon a gunshot but will behave entirely vanilla. However, please note that even in vanilla mode, they continue running for a while after a gunshot. If they run into the search mode activation zone, they will trigger it.
+To address this, the _Zombies.ReactVanillaMindstateChange_ parameter was introduced. It allows limiting the trigger activation radius for the search mode based on vanilla mechanics. The default radius is set to 200 meters. So, by setting this parameter to, for example, `0.3`, we get a search mode activation radius in the event of vanilla mechanics triggering, which is `200 * 0.3 = 60 meters`. All zombies located beyond 60 meters will not activate the search mode upon a gunshot but will behave entirely vanilla. However, please note that even in vanilla mode, they continue running for a while after a gunshot. If they run into the search mode activation zone, they will trigger it.
 
 This parameter does not limit the radius of action of any irritant described in the 'Zombies.React*' parameters. It only restricts the radius of activation for the search mode in response to vanilla irritants.
 
@@ -1204,7 +1204,7 @@ I do not recommend disabling this parameter completely because there are other v
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take. Unlike other Zombies.React* parameters - this parameter can take values greater than "1".
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1228,19 +1228,19 @@ For example, you can configure a zombie's reaction to matches and candles from t
     }
 
 Where:
-* "_matches_" - the name of the irritant for which we want to configure the reaction. Irritants are defined in the "Zombies.CustomIrritants" parameter;
-* "_React_" - takes a fractional value from "0" to "1", which will be multiplied by the radius of action of the irritant specified in "Zombies.CustomIrritants". If set to "0", the zombie will stop reacting to the irritant; if set to "1", it will react with the radius specified in "Zombies.CustomIrritants" for that irritant;
+* "_matches_" - the name of the irritant for which we want to configure the reaction. Irritants are defined in the _Zombies.CustomIrritants_ parameter;
+* "_React_" - takes a fractional value from "0" to "1", which will be multiplied by the radius of action of the irritant specified in _Zombies.CustomIrritants_. If set to "0", the zombie will stop reacting to the irritant; if set to "1", it will react with the radius specified in _Zombies.CustomIrritants_ for that irritant;
 * "_Destroy_" - whether the zombie will destroy the irritant item when it gets close. It only has two possible values, "0" and "1";
 
 If some irritant is not listed in this configuration - default parameters "React = 1" and "Destroy = 1" will be used for it. Therefore, when adding new irritants, there is no need to list them all in this parameter. This should only be done if a specific type of zombie requires a different reaction radius than the others.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
 ### More information about _Zombies.React\#IRRITANT\#*_ parameters
 
-This is floating value from "0" to "1" that determines distance at which zombie will react to irritant. The only exception is the "Zombies.ReactVanillaMindstateChange" parameter, which can take values greater than "1".
+This is floating value from "0" to "1" that determines distance at which zombie will react to irritant. The only exception is the _Zombies.ReactVanillaMindstateChange_ parameter, which can take values greater than "1".
 
 Each irritant has fixed range of action. For example, for flashlight it is 50 meters.
 
@@ -1280,7 +1280,7 @@ Fixed range (meters) for various irritants:
 * Closing door noise, day+night = 30
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
 * Zombie body fall noise, day+night = 30
-* Vanilla mindstate change, day+night = 200 (it depends on nothing but the "Zombies.ReactVanillaMindstateChange" parameter)
+* Vanilla mindstate change, day+night = 200 (it depends on nothing but the _Zombies.ReactVanillaMindstateChange_ parameter)
 
 ***
 
@@ -1290,7 +1290,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactFlashlightsVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1300,7 +1300,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactHeadtorchRedVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1310,7 +1310,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactRoadflareVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1320,7 +1320,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactChemlightVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1330,7 +1330,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactChemlightRedVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1340,7 +1340,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactPortableGasLampVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1350,7 +1350,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactFlammablesVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1360,7 +1360,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactSpotlightVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1370,7 +1370,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactFireplaceVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1380,7 +1380,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactFireplaceDayVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1390,7 +1390,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactCarLightVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1400,7 +1400,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactFireworksNoise_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1410,7 +1410,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactPowerGeneratorNoise_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1420,7 +1420,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactAlarmClockNoise_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1430,7 +1430,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactKitchenTimerNoise_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1440,7 +1440,7 @@ Whether zombie can destroy item that irritates him, reaction to which is activat
 
 If the _Zombies.ReactSmokeGrenadeVisual_ option is zero - this option will also not work.
 
-If "Zombies.ReactHandlerIsActive" parameter is disabled, this parameter will not work.
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1630,7 +1630,7 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 When receiving various types of damage, zombies will become stunned (pushed back). If this parameter is turned off, vanilla stun mechanics will be used.
 
-Otherwise, the mechanics of this mod will be used, the description of which can be found in the "Zombies.DamageToZombieShockToStunThresholdMelee" and "Zombies.DamageToZombieShockToStunThresholdRange" parameters.
+Otherwise, the mechanics of this mod will be used, the description of which can be found in the _Zombies.DamageToZombieShockToStunThresholdMelee_ and _Zombies.DamageToZombieShockToStunThresholdRange_ parameters.
 
 ***
 
@@ -1644,7 +1644,7 @@ Important to remember that this parameters does not affect zombies in the CALM s
 
 How it works.
 
-For example, we have set "Zombies.DamageToZombieShockToStunThresholdRange = 100".
+For example, we have set _Zombies.DamageToZombieShockToStunThresholdRange_ = 100.
 
 The CZ75 pistol inflicts 38 units of shock damage upon hitting. Therefore, when shooting a zombie with the CZ75, the zombie will not be stunned because 38 is less than the value we have set, which is 100.
 
@@ -1756,7 +1756,7 @@ weightKg * 0.07
 
 For more information about the blood and bleeding mechanics, you can find it [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
-If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
+If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
 
 ***
 
@@ -1766,7 +1766,7 @@ This parameter defines the minimum blood loss rate when a wound is sustained.
 
 For more information about the blood and bleeding mechanics, you can find it [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
-If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
+If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
 
 ***
 
@@ -1776,7 +1776,7 @@ This parameter defines the maximum blood loss rate when receiving a wound.
 
 For more information about the blood and bleeding mechanics, you can find it [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
-If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
+If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
 
 ***
 
@@ -1788,7 +1788,7 @@ This should not be confused with the blood regeneration rate, which is always se
 
 For more information about the blood and bleeding mechanics, you can find it [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
-If the "Zombies.BloodHandlerIsActive" parameter is disabled, this parameter will also not function.
+If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
 
 ***
 
@@ -1804,7 +1804,7 @@ Set "0" if resistance to toxic zones is handled by another mod.
 
 If "1" - the toxic zone will not damage zombies, otherwise - yes.
 
-This parameter will not work if "Zombies.ResistContaminatedEffectHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.ResistContaminatedEffectHandlerIsActive_ is disabled.
 
 ***
 
@@ -1812,7 +1812,7 @@ This parameter will not work if "Zombies.ResistContaminatedEffectHandlerIsActive
 
 Whether zombie are allowed to switch to crawl mode when taking damage to their legs.
 
-This parameter does not affect zombies spawning in a crawling state (parameter "Zombies.RespawnInCrawlingChancePercent").
+This parameter does not affect zombies spawning in a crawling state (parameter _Zombies.RespawnInCrawlingChancePercent_).
 
 ***
 
@@ -1820,7 +1820,7 @@ This parameter does not affect zombies spawning in a crawling state (parameter "
 
 Using this parameter, you can specify the percentage chance of spawning zombies in crawling state.
 
-The "Zombies.AllowCrawling" parameter does not affect the spawning of zombies in crawling state when the chance is triggered.
+The _Zombies.AllowCrawling_ parameter does not affect the spawning of zombies in crawling state when the chance is triggered.
 
 ***
 
@@ -1959,7 +1959,7 @@ Set to "0" if backstab is handled by another mod or if you want to use vanilla m
 
 If "1" - zombies can be killed with backstab, otherwise - not.
 
-This parameter will not work if "Zombies.CanBeBackstabbedHandlerIsActive" is disabled.
+This parameter will not work if _Zombies.CanBeBackstabbedHandlerIsActive_ is disabled.
 
 ***
 
@@ -1989,9 +1989,9 @@ Using these parameters, you can specify the range of sizes in which zombies will
 
 The vanilla size is '1'.
 
-For example, if you set "Zombies.SizeFromMultiplier" to "0.9" and "Zombies.SizeToMultiplier" to "1.1", zombies will spawn with a size range from 90% to 110% of the vanilla size.
+For example, if you set _Zombies.SizeFromMultiplier_ to "0.9" and _Zombies.SizeToMultiplier_ to "1.1", zombies will spawn with a size range from 90% to 110% of the vanilla size.
 
-If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will not work.
+If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will not work.
 
 ***
 
@@ -1999,15 +1999,15 @@ If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will 
 
 The parameter takes a boolean value, "0" or "1".
 
-If this parameter is enabled, the size of the infected, determined by the "Zombies.Size(From/To)Multiplier" parameters, will affect the damage the infected receive from the player, as well as the damage the infected inflict on the player.
+If this parameter is enabled, the size of the infected, determined by the _Zombies.Size(From/To)Multiplier_ parameters, will affect the damage the infected receive from the player, as well as the damage the infected inflict on the player.
 
 The larger the size of the infected, the more damage they inflict and the less they receive.
 
-If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will not work.
+If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will not work.
 
-If the "Zombies.DamageToPlayerHandlerIsActive" parameter is disabled, the damage multiplier to the player will not function.
+If the _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled, the damage multiplier to the player will not function.
 
-If the "Zombies.DamageToZombieHandlerIsActive" parameter is disabled, the damage multiplier to the infected will not function.
+If the _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled, the damage multiplier to the infected will not function.
 
 ***
 
@@ -2015,11 +2015,11 @@ If the "Zombies.DamageToZombieHandlerIsActive" parameter is disabled, the damage
 
 The parameter takes a boolean value, "0" or "1".
 
-If this parameter is enabled, the size of the infected, determined by the "Zombies.Size(From/To)Multiplier" parameters, will affect the volume of the infected's blood.
+If this parameter is enabled, the size of the infected, determined by the _Zombies.Size(From/To)Multiplier_ parameters, will affect the volume of the infected's blood.
 
 The larger the size of the infected, the greater their blood volume.
 
-If the "Zombies.SizeHandlerIsActive" parameter is disabled, these settings will not work.
+If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will not work.
 
 ***
 
@@ -2037,7 +2037,7 @@ Lifetime of player smell in seconds.
 
 ### Players.SmellsCountOnMapLimit
 
-The maximum number of players smells that can be present on the map. If this limit is reached, new smells will not be added until the old ones expire. If the smell mechanic is causing performance issues, you can try reducing this parameter. However, make sure that it is indeed the smell mechanic causing the problems. To do so, you can attempt to disable the smell handler by setting "Players.SmellsHandlerIsActive" to "0" and test the functionality with the smell mechanic completely turned off. Only after that, you can attempt to reduce this parameter.
+The maximum number of players smells that can be present on the map. If this limit is reached, new smells will not be added until the old ones expire. If the smell mechanic is causing performance issues, you can try reducing this parameter. However, make sure that it is indeed the smell mechanic causing the problems. To do so, you can attempt to disable the smell handler by setting _Players.SmellsHandlerIsActive_ to "0" and test the functionality with the smell mechanic completely turned off. Only after that, you can attempt to reduce this parameter.
 
 The parameter only accepts positive whole numbers.
 
@@ -2051,7 +2051,7 @@ Enabling or disabling mechanics of irritating zombies with footsteps noise.
 
 Disable it if it is causing any performance issues or if your zombies reaction to footsteps noise is disabled.
 
-If you disable this parameter, the "Zombies.ReactFootsteps*" settings will not work.
+If you disable this parameter, the _Zombies.ReactFootsteps*_ settings will not work.
 
 Originally, I didn't plan to introduce this parameter because I was completely satisfied with activating the search mode when zombies react to the vanilla footstep noise.
 Unfortunately, when the zombie was already in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation caused by footstep noise and change the search goal.
