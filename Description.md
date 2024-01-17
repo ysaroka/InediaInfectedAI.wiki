@@ -764,8 +764,7 @@ Disables only search mode activation, this does not affect vanilla functionality
 
 ***
 
-### Zombies.ReactBehindVisualMultiplier
-### Zombies.ReactBehindNoiseMultiplier
+### Zombies.ReactBehindVisualMultiplier, Zombies.ReactBehindNoiseMultiplier
 
 This is floating value from "0" to "1".
 
