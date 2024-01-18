@@ -194,7 +194,7 @@ By default, irritants in the game have the following priorities:
 * Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock;
 * Chemlight, Bodyfall, Bodyfall Backstab - *1*;
 
-The "LightInHouseMultiplier" and "SoundInHouseMultiplier" parameters have no effect on custom irritants, this effect is configured in the irritant itself (RadiusOutdoor*, RadiusIndoor*).
+The _LightInHouseMultiplier_ and _SoundInHouseMultiplier_ parameters have no effect on custom irritants, this effect is configured in the irritant itself (_RadiusOutdoor*_, _RadiusIndoor*_).
 
 Configuring the reaction of a specific type of zombie to custom irritants can be done in the _Zombies.ReactCustomIrritants_ parameter.
 
