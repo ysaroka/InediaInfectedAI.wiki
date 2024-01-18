@@ -144,7 +144,7 @@ Here you can define a list of custom zombie irritant items.
 
 You can't specify vanilla irritants (flashlights, chemlight, etc.) and the mod objects that inherit from them here. The radii of vanilla irritants are fixed and cannot be affected at this time. Information on vanilla irritants radii can be found [here](Description#more-information-about-zombiesreactirritant-parameters).
 
-A mandatory condition is that the item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
+A mandatory condition is that the irritant item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
 
 For example, this is how you can add custom irritant items like matches and candles from the "SimpleMatch" modification:
 
@@ -193,6 +193,8 @@ By default, irritants in the game have the following priorities:
 * Roadflare, Torch, Portable Gas Lamp, Smoke Grenade;
 * Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock;
 * Chemlight, Bodyfall, Bodyfall Backstab - *1*;
+
+The "LightInHouseMultiplier" and "SoundInHouseMultiplier" parameters have no effect on custom irritants, this effect is configured in the irritant itself (RadiusOutdoor*, RadiusIndoor*).
 
 Configuring the reaction of a specific type of zombie to custom irritants can be done in the _Zombies.ReactCustomIrritants_ parameter.
 
