@@ -187,7 +187,7 @@ Where:
 * "Type" - an integer, type of irritant. "0" - visual irritant, "1" - noise irritant. The type of irritant determines whether certain features will affect the radius of irritation. For example, noise irritants can be heard worse when it is raining. Also, the type of irritant affects the mechanics of the _Zombies.ReactBehind*Multiplier_ multipliers.
 * "Priority" - an integer, the irritant's priority. The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
 
-By default, irritants in the game have the following priorities:
+By default, vanilla irritants in the game have the following priorities:
 * Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps, Zombie Scream - *777*;
 * Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds - *4*;
 * Roadflare, Torch, Portable Gas Lamp, Smoke Grenade;
