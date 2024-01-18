@@ -341,10 +341,10 @@
                 "all": 1.0
             },
             "ReactFootstepsCrouchSprintDayNoise": {
-                "all": 1.0
+                "all": 0.699999988079071
             },
             "ReactFootstepsCrouchSprintNightNoise": {
-                "all": 1.0
+                "all": 0.699999988079071
             },
             "ReactFootstepsSprintDayNoise": {
                 "all": 1.0
