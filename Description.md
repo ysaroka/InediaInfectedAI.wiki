@@ -1277,7 +1277,7 @@ Fixed range (meters) for various irritants:
 * Spotlight, day = 0, night = 100
 * Fireplace, day = 40, night = 80
 * Footsteps noise when jogging, day+night = 30 (depends on the surface, with grass being 20% less and gravel being 20% more)
-* Footsteps noise when crouch sprinting, day+night = 10 (depends on the surface, with grass being 20% less and gravel being 20% more)
+* Footsteps noise when crouch sprinting, day+night = 15 (depends on the surface, with grass being 20% less and gravel being 20% more)
 * Footsteps noise when sprinting, day+night = 40 (depends on the surface, with grass being 20% less and gravel being 20% more)
 * Opening door noise, day+night = 20
 * Closing door noise, day+night = 30
