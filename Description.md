@@ -188,11 +188,11 @@ Where:
 * "Priority" - an integer, the irritant's priority. The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
 
 By default, vanilla irritants in the game have the following priorities:
-* Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps, Zombie Scream - *777*;
-* Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds - *4*;
-* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade - *3*;
-* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock - *2*;
-* Chemlight, Bodyfall, Bodyfall Backstab - *1*;
+* Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps, Zombie Scream - **777**;
+* Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds - **4**;
+* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade - **3**;
+* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock - **2**;
+* Chemlight, Bodyfall, Bodyfall Backstab - **1**;
 
 The _LightInHouseMultiplier_ and _SoundInHouseMultiplier_ parameters have no effect on custom irritants, this effect is configured in the irritant itself (_RadiusOutdoor*_, _RadiusIndoor*_).
 
