@@ -190,8 +190,8 @@ Where:
 By default, vanilla irritants in the game have the following priorities:
 * Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps, Zombie Scream - *777*;
 * Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds - *4*;
-* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade;
-* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock;
+* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade - *3*;
+* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock - *2*;
 * Chemlight, Bodyfall, Bodyfall Backstab - *1*;
 
 The _LightInHouseMultiplier_ and _SoundInHouseMultiplier_ parameters have no effect on custom irritants, this effect is configured in the irritant itself (_RadiusOutdoor*_, _RadiusIndoor*_).
