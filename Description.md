@@ -1837,9 +1837,11 @@ Set "0" to disable attraction zombies by other zombies screaming. In this case -
 
 ### Zombies.ScreamAttractsZombiesInRadius
 
-If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters go into search mode, center of which is at the player's position.
+If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters from the zombie go into search mode, center of which is at the player's position.
 
 All zombies who have been attracted by screaming - cannot scream for 3 minutes.
+
+This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
 
 ***
 
@@ -1847,7 +1849,13 @@ All zombies who have been attracted by screaming - cannot scream for 3 minutes.
 
 Chance that when a player is detected - the zombie will scream.
 
+If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters from the zombie go into search mode, center of which is at the player's position.
+
 Once the zombie has made an attempt to scream (even if unsuccessful) - he cannot scream for 3 minutes.
+
+All zombies who have been attracted by screaming - cannot scream for 3 minutes.
+
+This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
 
 ***
 
