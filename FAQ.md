@@ -24,6 +24,8 @@ Also be sure to check the server crash report, as the online validator cannot de
 
 `%DayZserverDir%/profiles/crash_*.log`
 
+***
+
 ### Problems after installation/Server FPS drop
 
 Usually, after installing new mods or game updates, admins wipe the server, because the game gets access to context variables on a sequential basis. When installing new mods, the sequence is broken and mods may either break or behave strangely.
@@ -44,9 +46,13 @@ To wipe, you need to delete the directory:
 
 Naturally, for testing and issue identification, the wipe must be done on test server, since this will **DESTROY ALL PLAYERS DATA**.
 
+***
+
 ### Where can I view the default configuration file?
 
 If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
+
+***
 
 ### How to make zombies less sensitive to player noise?
 
@@ -62,6 +68,8 @@ This multipliers is not dependent on the zombie type and only modifies the vanil
 For the second case, there is a flexible configuration for the response of any zombie type to the sound of footsteps during different player movement types.
 
 You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned _Players.NoiseMultiplier*_ and should be adjusted independently.
+
+***
 
 ### The infected can hear the silencer shot very well. Why is that?
 
@@ -83,6 +91,8 @@ But they get irritated in both cases.
 
 To prevent the entire infected city from flocking to you after such shots, you can try adjusting the "[Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange)" parameter. Learn how it works by clicking the link. However, I do not recommend setting its value below "0.3".
 
+***
+
 ### Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?
 
 Currently, InediaInfectedAI supports the following modifications that add doors with keycards: DNA Keycards, Custom Keycards, KeyCard-Rooms. If you are using them, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
@@ -100,6 +110,8 @@ In extreme case - you can completely disable the function of quiet door opening 
 As for the situation where the infected are kicking in key-card locked doors.
 
 As mentioned above, InediaInfectedAI knows nothing about such doors. The exclusion of such doors can be done by the server owner using a configuration parameter specifically introduced for this purpose: [Zombies.BreakingDoorsRestrictedDoors](Description#zombiesbreakingdoorsrestricteddoors)
+
+***
 
 ### How does the logic of vehicle attack work?
 
@@ -127,6 +139,8 @@ If the door is destroyed, the player will receive damage with a 100% probability
 
 If no player is found within the radius of _Zombies.AttackCarElementsDistanceMeters_ around the entity, all possible vehicle components for attack within this radius are considered. Components are attacked based on the collision logic described above, starting with protective components and then important ones.
 
+***
+
 ### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
 
 There are several ways to address this issue.
@@ -140,6 +154,8 @@ Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. The default value is
 You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
 
 More information on how the blood and bleeding system works can be found [here](#how-does-the-blood-and-bleeding-system-work).
+
+***
 
 ### How does the blood and bleeding system work?
 
@@ -189,3 +205,5 @@ If an infected loses more than **20%** of its blood, it won't be able to run qui
 If an infected loses more than **30%** of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
 
 Speed reduction will not work if _Zombies.SpeedHandlerIsActive_ is disabled ("0").
+
+***
