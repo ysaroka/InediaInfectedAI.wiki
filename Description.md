@@ -82,7 +82,7 @@ I believe that auto-editing your configuration file after an update is a bad pra
 
 Any configuration parameter can be set for all or for a specific zombie class or group.
 
-The class name of the zombie is case-sensitive.
+The class name of the zombie is case-sensitive. Base classes are not supported.
 
 For example, this is how you can set resistance to toxic zones only for NBC zombies:
 
@@ -124,17 +124,21 @@ By default - there are three groups:
 
 The contents of the groups can be viewed in the [default configuration file](Default-configuration-file).
 
+The zombie classes in the group are case-sensitive. Base classes are not supported.
+
 You can change them or add your own groups in _Zombies.Groups_ parameter.
 
 ***
 
 ### Zombies.Groups
 
-Groups of zombies that can be used in config parameters instead of specifying exact zombie class (class name is case-sensitive).
+Groups of zombies that can be used in config parameters instead of specifying exact zombie class.
 
 By default - there are three groups, military, police and medic.
 
 The contents of the groups can be viewed in the [default configuration file](Default-configuration-file).
+
+The zombie classes in the group are case-sensitive. Base classes are not supported.
 
 ***
 
