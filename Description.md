@@ -1,17 +1,17 @@
 # Introduction
 
-Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
+🎮 Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 
-Discord link: [Discord](https://discord.gg/y2kF9PjPts)
+💬 Discord link: [Discord](https://discord.gg/y2kF9PjPts)
 
-Frequently Asked Questions: [FAQ](FAQ)
+❓ Frequently Asked Questions: [FAQ](FAQ)
 
 Videos showcasing the description and features of the modification:
-* [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
-* [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
-* [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
-* [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
-* [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
+* 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
+* 🎬 [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
+* 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
+* 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
+* 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
 
 The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
 
@@ -55,7 +55,7 @@ Other features:
 * Vehicle decelerates according to the law of conservation of momentum upon colliding with zombies, players, and animals;
 * Depending on the speed, corresponding collision sounds of the vehicle with zombies, players, or animals are played;
 * Bears can attack both elements of the vehicle and the player inside it, while wolves can only attack the player if they break the glass, or if the vehicle is not equipped with glass in its design;
-* Animals can die from blood loss, if you have mutants or bosses on your server, read [this](https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this);
+* Animals can die from blood loss (⚠️ If you have mutants or bosses on your server, read [this](https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this));
 
 # Configuration file
 
