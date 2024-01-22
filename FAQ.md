@@ -129,7 +129,7 @@ Vehicle doors, including the rear door, are not damaged in collisions with entit
 
 **Damage from entity strikes.**
 
-In this case, the entity searches for the player or elements to attack within a radius of _Zombies.AttackCarElementsDistanceMeters_ around itself.
+In this case, the entity searches nearby for a player (radius _Zombies.AttackCarPlayersDistanceMeters_) or car elements (radius _Zombies.AttackCarElementsDistanceMeters_) to attack.
 
 If the player is found and there are no doors in the path to the player, the player is attacked.
 
@@ -137,7 +137,7 @@ If there are doors in the path to the player and there is glass on the doors, th
 
 If the door is destroyed, the player will receive damage with a 100% probability.
 
-If no player is found within the radius of _Zombies.AttackCarElementsDistanceMeters_ around the entity, all possible vehicle components for attack within this radius are considered. Components are attacked based on the collision logic described above, starting with protective components and then important ones.
+If no players are detected around the entity, all possible elements of the vehicle are considered for attack. Elements are attacked based on the collision logic described above, starting with protective elements and then important ones.
 
 ***
 
