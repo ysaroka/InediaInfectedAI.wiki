@@ -206,4 +206,6 @@ If an infected loses more than **30%** of its blood, it won't be able to run at 
 
 Speed reduction will not work if _Zombies.SpeedHandlerIsActive_ is disabled ("0").
 
+X
+
 ***
