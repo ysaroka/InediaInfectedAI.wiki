@@ -204,7 +204,7 @@ If an animal loses more than **30%** of its blood, it will switch to a trot, all
 If an infected loses more than **20%** of its blood, it won't be able to run quickly.
 If an infected loses more than **30%** of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
 
-The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the weapon damage used in the above formulas.
+The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the weapon damage (DamageTakenHP) used in the above formulas.
 
 Speed reduction will not work if _Zombies.SpeedHandlerIsActive_ is disabled ("0").
 
