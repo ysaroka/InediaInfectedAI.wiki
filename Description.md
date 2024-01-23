@@ -1,10 +1,14 @@
 # Introduction
 
+The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
+
+[⚠️⚠️⚠️ Before installation, be sure to read this ⚠️⚠️⚠️](FAQ#problems-after-installationserver-fps-drop)
+
 🎮 Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 
-💬 Discord link: [Discord](https://discord.gg/y2kF9PjPts)
-
 ❓ Frequently Asked Questions: [FAQ](FAQ)
+
+💬 Discord link: [Discord](https://discord.gg/y2kF9PjPts)
 
 Videos showcasing the description and features of the modification:
 * 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
@@ -12,8 +16,6 @@ Videos showcasing the description and features of the modification:
 * 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
 * 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
 * 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
-
-The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
 
 New zombies features:
 * They have search mode in which they search for a target for a very long time;
