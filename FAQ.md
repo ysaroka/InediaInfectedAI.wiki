@@ -5,8 +5,11 @@
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
+* [When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?](#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this)
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
+* [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
+* [How does the injury and debuff system work?](#how-does-the-injury-and-debuff-system-work)
 
 ***
 
@@ -95,7 +98,7 @@ To prevent the entire infected city from flocking to you after such shots, you c
 
 ### Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?
 
-Currently, InediaInfectedAI supports the following modifications that add doors with keycards: DNA Keycards, Custom Keycards, KeyCard-Rooms. If you are using them, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
+Currently, InediaInfectedAI supports the following modifications that add doors with keycards: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms". If you are using them and you have an updated configuration file, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
 
 As for other modifications - InediaInfectedAI doesn't have information about custom doors to exclude them.
 
@@ -141,13 +144,65 @@ If no players are detected around the entity, all possible elements of the vehic
 
 ***
 
+### When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?
+
+**Stun mechanic.**
+
+The purpose of this mechanic is to prevent players from easily engaging in close-quarters combat alone against a large number of infected. While facing a single infected may not pose much of a problem, dealing with three or more simultaneously may make players think twice before entering such a battle, just as they would in real life.
+
+The essence of the mechanic is that when dealing damage, there is a chance that the infected may stun the player. The stun lasts for approximately a second, interrupting any player animation, whether it be climbing a ladder, reloading, entering a vehicle, block, or any other action, and deprives the player of the ability to do anything. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
+
+The stun chance is adjustable in the parameters _Zombies.StunToPlayerChancePercent_ and _Zombies.StunToPlayerInBlockChancePercent_. Set the value of these parameters to "0" to disable this mechanic or choose a value that suits your preferences.
+
+**Pain mechanic.**
+
+Upon taking damage to any body part (arm, leg, torso), the player has a chance to receive a specific debuff corresponding to that body part.
+
+When taking damage to the arm:
+* Movement speed is slightly reduced, and the player experiences tremors, hindering aiming.
+
+When taking damage to the torso:
+* Movement speed is slightly reduced, and stamina regeneration ceases.
+
+When taking damage to the leg:
+* The player's speed is significantly reduced, and they also lose the ability to jump and leap over high obstacles.
+
+The chance of receiving a debuff for any of these three body parts during regular attacks and attacks by infected while blocking is configured in the parameters:
+* _Zombies.PainToPlayerArmsChancePercent_
+* _Zombies.PainToPlayerArmsInBlockChancePercent_
+* _Zombies.PainToPlayerTorsoChancePercent_
+* _Zombies.PainToPlayerTorsoInBlockChancePercent_
+* _Zombies.PainToPlayerLegsChancePercent_
+* _Zombies.PainToPlayerLegsInBlockChancePercent_
+
+Set the value of any of these parameters to "0" to disable the mechanic, or choose a value that aligns with your preferences.
+
+Additionally, there is an option to adjust the duration of any of the debuffs. This is done using the parameters (time specified in seconds):
+* _Zombies.PainToPlayerArmsDurationSeconds_
+* _Zombies.PainToPlayerTorsoDurationSeconds_
+* _Zombies.PainToPlayerLegsDurationSeconds_
+
+By default, the duration is set to 30 seconds for all types of debuffs. There is no point in setting these values too high, as the debuff states are not stored in the player's database, so the debuffs will expire after a player logs out and logs back in.
+
+The main idea is to create a short-term pain shock from infected attacks, which can pose challenges when dealing with a large number of infected, preventing actions such as escaping or jumping over a fence, for example.
+
+The effects of drugs, such as adrenaline and painkillers, reduce debuffs. For example, in the case of leg injuries, the player gains the ability to climb high obstacles, and the speed reduction is not as severe.
+
+For debuffs affecting other injured body parts, the drugs function similarly. For instance, in the case of arm injuries, tremors are reduced, and for torso injuries, stamina begins to regenerate again.
+
+Thus, previously almost useless painkiller pills, which last for 5 minutes, now become more valuable.
+
+If morphine is used, during its effects, no debuffs will work at all.
+
+***
+
 ### Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?
 
 There are several ways to address this issue.
 
-You can disable the bleeding system for the specific boss/mutant by setting the parameter _Zombies.BloodHandlerIsActive_ to "0".
+You can disable the bleeding system entirely for the specific boss/mutant by setting the parameter _Zombies.BloodHandlerIsActive_ to "0".
 
-If you don't want to disable the bleeding system, you can try increasing the blood volume with _Zombies.BloodVolumeMl_. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
+If you don't want to disable the bleeding system entirely, you can try increasing the blood volume with _Zombies.BloodVolumeMl_. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
 
 Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
 
@@ -172,6 +227,8 @@ For regular infected, it's approximately 5000 ml, for a bear, it's 11000 ml, dee
 After taking damage from a weapon that causes bleeding, the bleeding rate per second is determined by the formula:
 
 `BleedingRatePerSecond = DamageTakenHP * 0.3`
+
+The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the incurred damage used in the calculation.
 
 Upon receiving the next hit, the existing bleeding rate is increased by the value determined by this formula.
 
@@ -204,8 +261,52 @@ If an animal loses more than **30%** of its blood, it will switch to a trot, all
 If an infected loses more than **20%** of its blood, it won't be able to run quickly.
 If an infected loses more than **30%** of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
 
-The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the weapon damage (DamageTakenHP) used in the above formulas.
+Damage reduction will not work if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled.
 
-Speed reduction will not work if _Zombies.SpeedHandlerIsActive_ is disabled ("0").
+Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
+
+***
+
+### Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?
+
+There are several ways to address this issue.
+
+You can disable the injury system entirely for the specific boss/mutant by setting the parameter _Zombies.InjuryHandlerIsActive_ to "0".
+
+If you don't want to disable the injury system entirely, you can try increasing the amount of damage the infected needs to incur limb injury (parameters _InjuryHandlerDamageThresholdToInjury(Arm/Leg)_). By default, it is set to 30 HP, but you can adjust it to 500 HP, 1000 HP, and beyond.
+
+You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
+
+Alternatively, you can influence the effects of the debuffs themselves. You can read more about the effects and the injury system itself [here](#how-does-the-injury-and-debuff-system-work).
+
+***
+
+### How does the injury and debuff system work?
+
+When taking sufficient damage to a limb, the infected incurs limb injury.
+
+Injury occurs if the damage to the limb exceeds _Zombies.InjuryHandlerDamageThresholdToInjuryArm_ for arms and _Zombies.InjuryHandlerDamageThresholdToInjuryLeg_ for legs.
+
+The parameter _Zombies.InjuryHandlerDamageThresholdToInjury(Arm/Leg)_ sets the damage that the arm/leg needs to accumulate to sustain an injury.
+
+For example, if the infected arm receives several hits, one for 10 HP and another for 15 HP, and the value of this parameter is 20 HP, then the arm will be injured because (10 + 15) > 20.
+
+The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the incurred damage used in the calculation.
+
+After a limb has been injured, the following debuffs are applied:
+* If only one of the arms is injured, multiplier _Zombies.InjuryHandlerInjuredOneArmAttackMultiplier_ is applied to the damage (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0.5);
+* If both arms are injured, multiplier _Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier_ is applied to the damage (default - 0.2), multiplier _Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0);
+* If only one leg is injured, the speed of the infected is limited to _Zombies.InjuryHandlerInjuredOneLegSpeedLimit_ (default - 2.1) and multiplier of _Zombies.InjuryHandlerInjuredOneLegJumpHeightMultiplier_ is applied to the maximum jump height of the infected (default - 0.5);
+* If both legs are injured, the speed of the infected is limited to _Zombies.InjuryHandlerInjuredBothLegsSpeedLimit_ (default - 1) and multiplier of _Zombies.InjuryHandlerInjuredBothLegsJumpHeightMultiplier_ is applied to the maximum jump height of the infected (default - 0);
+
+It is possible to specify which of the infected limbs will be damaged upon its spawn (parameters _Zombies.InjuryHandlerSpawnWithInjured(OneArm|BothArms|OneLeg|BothLegs)ChancePercent_).
+
+There is also an option to set the time in seconds, after which the limb of the infected will completely regenerate after being damaged (parameters _Zombies.InjuryHandlerRestoreInjured(Arm|Leg)AfterSeconds_).
+
+Injury system works for animals too, but in a simplified form, only parameters _Zombies.InjuryHandlerIsActive_ and _Zombies.InjuryHandlerDamageThresholdToInjuryLeg_ are configurable. Accordingly, only one debuff works for animals - the speed limit on leg damage.
+
+Damage reduction will not work if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled.
+
+Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
 
 ***

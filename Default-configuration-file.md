@@ -1,4 +1,4 @@
-# InediaInfectedAIConfig.json 
+# InediaInfectedAIConfig.json
     {
         "Zombies": {
             "Groups": {
@@ -56,16 +56,19 @@
             },
             "BreakingDoorsRestrictedDoors": {
                 "all": {
-                    "evg_outsideDoor": [],
-                    "evg_gate": [],
-                    "KeyCard_Door_Base": [],
-                    "evg_barDoor": [],
-                    "evg_simpleDoor1": [],
+                    "DNA_Lockout_OneWayDoor": [],
+                    "DNA_Lockout_Dbl_ColourBase": [],
                     "DNA_Lockout_ColourBase": [],
                     "DNA_Strongroom_ColourBase": [],
-                    "evg_simpleDoor2": [],
-                    "DNA_Door_NoLock_ColourBase": [],
-                    "evg_simpleDoor3": []
+                    "Land_KlimaX_T3Door": [],
+                    "EVG_KeycardDoor": [],
+                    "DNA_Strongroom_Open_Base": [],
+                    "DNA_WarpDoor_NoLock": [],
+                    "DNA_Door_NoLock_Dbl_ColourBase": [],
+                    "Land_KlimaX_T1Door": [],
+                    "DNA_LockoutSteel_ColourBase": [],
+                    "Land_KlimaX_T2Door": [],
+                    "DNA_Door_NoLock_ColourBase": []
                 }
             },
             "BreakingDoorsDestroyAfterOpenChancePercent": {
@@ -116,6 +119,11 @@
             "AttackAnimalsCow": {
                 "all": 1
             },
+            "AttackAnimalsCustom": {
+                "all": {
+                    "all": 0
+                }
+            },
             "SearchHandlerIsActive": {
                 "all": 1
             },
@@ -129,6 +137,9 @@
                 "all": 0.0
             },
             "SearchSphereRadiusMax": {
+                "all": 50.0
+            },
+            "SearchSphereRadiusBurst": {
                 "all": 60.0
             },
             "SpeedHandlerIsActive": {
@@ -151,6 +162,9 @@
             },
             "SmellsAllowStealthKills": {
                 "all": 1
+            },
+            "SmellsLossInterestAfterReactionForSeconds": {
+                "all": 0.0
             },
             "UpJumpHandlerIsActive": {
                 "all": 1
@@ -187,6 +201,64 @@
             },
             "FallHandlerDeathHeightMax": {
                 "all": 20.0
+            },
+            "InjuryHandlerIsActive": {
+                "all": 1
+            },
+            "InjuryHandlerDamageThresholdToInjuryArm": {
+                "all": 30.0
+            },
+            "InjuryHandlerRestoreInjuredArmAfterSeconds": {
+                "all": 0.0
+            },
+            "InjuryHandlerInjuredOneArmAttackMultiplier": {
+                "all": 0.5
+            },
+            "InjuryHandlerInjuredBothArmsAttackMultiplier": {
+                "all": 0.20000000298023225
+            },
+            "InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier": {
+                "all": 0.5
+            },
+            "InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier": {
+                "all": 0.0
+            },
+            "InjuryHandlerInjuredOneArmStunChanceMultiplier": {
+                "all": 0.5
+            },
+            "InjuryHandlerInjuredBothArmsStunChanceMultiplier": {
+                "all": 0.0
+            },
+            "InjuryHandlerSpawnWithInjuredOneArmChancePercent": {
+                "all": 0.0
+            },
+            "InjuryHandlerSpawnWithInjuredBothArmsChancePercent": {
+                "all": 0.0
+            },
+            "InjuryHandlerDamageThresholdToInjuryLeg": {
+                "all": 30.0,
+                "Animal_UrsusArctos": 50.0
+            },
+            "InjuryHandlerRestoreInjuredLegAfterSeconds": {
+                "all": 0.0
+            },
+            "InjuryHandlerInjuredOneLegSpeedLimit": {
+                "all": 2.0999999046325685
+            },
+            "InjuryHandlerInjuredBothLegsSpeedLimit": {
+                "all": 1.0
+            },
+            "InjuryHandlerInjuredOneLegJumpHeightMultiplier": {
+                "all": 0.5
+            },
+            "InjuryHandlerInjuredBothLegsJumpHeightMultiplier": {
+                "all": 0.0
+            },
+            "InjuryHandlerSpawnWithInjuredOneLegChancePercent": {
+                "all": 0.0
+            },
+            "InjuryHandlerSpawnWithInjuredBothLegsChancePercent": {
+                "all": 0.0
             },
             "AttackCarHandlerIsActive": {
                 "all": 1
@@ -444,6 +516,9 @@
                 "medic": 2.5,
                 "military": 3.0
             },
+            "DamageToPlayerStaminaPercent": {
+                "all": 30.0
+            },
             "DamageToPlayerBleedingHandlerIsActive": {
                 "all": 1
             },
@@ -457,10 +532,13 @@
                 "all": 0.0
             },
             "DamageToPlayerInBlockShock": {
-                "police": 25.0,
-                "all": 20.0,
-                "medic": 25.0,
-                "military": 30.0
+                "police": 15.0,
+                "all": 10.0,
+                "medic": 15.0,
+                "military": 20.0
+            },
+            "DamageToPlayerInBlockStaminaPercent": {
+                "all": 5.0
             },
             "DamageToPlayerInBlockBleedingChancePercent": {
                 "all": 0.0
@@ -470,6 +548,33 @@
             },
             "StunToPlayerInBlockChancePercent": {
                 "all": 15.0
+            },
+            "PainToPlayerArmsChancePercent": {
+                "all": 30.0
+            },
+            "PainToPlayerArmsInBlockChancePercent": {
+                "all": 5.0
+            },
+            "PainToPlayerArmsDurationSeconds": {
+                "all": 30.0
+            },
+            "PainToPlayerTorsoChancePercent": {
+                "all": 30.0
+            },
+            "PainToPlayerTorsoInBlockChancePercent": {
+                "all": 5.0
+            },
+            "PainToPlayerTorsoDurationSeconds": {
+                "all": 30.0
+            },
+            "PainToPlayerLegsChancePercent": {
+                "all": 30.0
+            },
+            "PainToPlayerLegsInBlockChancePercent": {
+                "all": 5.0
+            },
+            "PainToPlayerLegsDurationSeconds": {
+                "all": 30.0
             },
             "DamageToZombieHandlerIsActive": {
                 "all": 1
@@ -681,6 +786,9 @@
             },
             "SizeBloodVolumeScalingIsActive": {
                 "all": 1
+            },
+            "PreventClustering": {
+                "all": 1
             }
         },
         "Players": {
@@ -694,16 +802,19 @@
             "QuietDoorOpeningMechanicIsActive": 1,
             "QuietDoorOpeningMechanicSeconds": 2.0,
             "QuietDoorOpeningMechanicRestrictedBuildings": [
-                "DNA_Door_NoLock_ColourBase",
-                "DNA_Lockout_ColourBase",
                 "DNA_Strongroom_ColourBase",
-                "KeyCard_Door_Base",
-                "evg_simpleDoor1",
-                "evg_simpleDoor2",
-                "evg_simpleDoor3",
-                "evg_outsideDoor",
-                "evg_barDoor",
-                "evg_gate"
+                "DNA_Strongroom_Open_Base",
+                "DNA_Lockout_ColourBase",
+                "DNA_Lockout_OneWayDoor",
+                "DNA_Door_NoLock_ColourBase",
+                "DNA_WarpDoor_NoLock",
+                "DNA_Lockout_Dbl_ColourBase",
+                "DNA_Door_NoLock_Dbl_ColourBase",
+                "DNA_LockoutSteel_ColourBase",
+                "Land_KlimaX_T1Door",
+                "Land_KlimaX_T2Door",
+                "Land_KlimaX_T3Door",
+                "EVG_KeycardDoor"
             ],
             "NoiseMultiplierDay": 2.0,
             "NoiseMultiplierNight": 2.0,
