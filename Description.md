@@ -2783,7 +2783,7 @@ Or report to e-mail: [inedia49@gmail.com](mailto:inedia49@gmail.com)
 
 # Support the author
 
-Crypto wallets:
+Crypto wallets (you can create a wallet [here](https://trustwallet.com/)):
 * Bitcoin (BTC): bc1qnqvuagdarelv00wksm3wzp0e4apsphsuss9q4a
 * Ethereum (ETH) (ERC20): 0x641070fD9BAD05987159fF45994ba68eB3CE8D2F
 * Tether (USDT) (ERC20): 0x641070fD9BAD05987159fF45994ba68eB3CE8D2F
