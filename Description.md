@@ -2793,6 +2793,8 @@ Boosty:
 
 [![support the author](https://github.com/ysaroka/InediaInfectedAI/blob/main/johnkind-donate.png)](https://boosty.to/johnkind/donate)
 
+***
+
 # You can use this mod on your server, but repack and re-uploading is not allowed.
 
 Copyright [johnkind](https://steamcommunity.com/id/johnkind/). This item is not authorized for posting on Steam, except under the Steam account [johnkind](https://steamcommunity.com/id/johnkind/).
