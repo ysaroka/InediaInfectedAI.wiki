@@ -2783,6 +2783,12 @@ Or report to e-mail: [inedia49@gmail.com](mailto:inedia49@gmail.com)
 
 # Support the author
 
+Crypto wallets:
+* Bitcoin (BTC): bc1qnqvuagdarelv00wksm3wzp0e4apsphsuss9q4a
+* Ethereum (ETH) (ERC20): 0x641070fD9BAD05987159fF45994ba68eB3CE8D2F
+* Tether (USDT) (ERC20): 0x641070fD9BAD05987159fF45994ba68eB3CE8D2F
+
+Boosty:
 [boosty.to](https://boosty.to/johnkind/donate)
 
 [![support the author](https://github.com/ysaroka/InediaInfectedAI/blob/main/johnkind-donate.png)](https://boosty.to/johnkind/donate)
