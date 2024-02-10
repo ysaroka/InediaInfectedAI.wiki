@@ -142,6 +142,16 @@ With this parameter, you can specify the SteamIDs of administrators for whom the
 * \iiaigm - Activates/deactivates god mode for the current player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function;
 * \iiaigm \<playerName|playerSteamID\> - Activates/deactivates god mode for the specified player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function;
 
+⚠️ It's important that the SteamID is a string, otherwise, the configuration file will be completely ignored.
+
+✅ Correct:
+
+    "AdminsSteamIds": ["77777777777777777", "78888888888888888"],
+
+❌ Incorrect:
+
+    "AdminsSteamIds": [77777777777777777, 78888888888888888],
+
 ***
 
 ### Zombies.Groups
