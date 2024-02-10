@@ -1,5 +1,6 @@
 # InediaInfectedAIConfig.json
     {
+        "AdminsSteamIds": [],
         "Zombies": {
             "Groups": {
                 "police": [
@@ -58,11 +59,16 @@
                 "all": {
                     "DNA_Lockout_OneWayDoor": [],
                     "DNA_Lockout_Dbl_ColourBase": [],
+                    "land_bunker_entrance": [],
+                    "land_bunker_entrance1": [],
+                    "land_bunker_entrance2": [],
                     "DNA_Lockout_ColourBase": [],
                     "DNA_Strongroom_ColourBase": [],
+                    "land_bunker_door_base": [],
                     "Land_KlimaX_T3Door": [],
                     "EVG_KeycardDoor": [],
                     "DNA_Strongroom_Open_Base": [],
+                    "land_bunker_door_area04": [],
                     "DNA_WarpDoor_NoLock": [],
                     "DNA_Door_NoLock_Dbl_ColourBase": [],
                     "Land_KlimaX_T1Door": [],
@@ -123,6 +129,9 @@
                 "all": {
                     "all": 0
                 }
+            },
+            "FriendlyNPC": {
+                "all": []
             },
             "SearchHandlerIsActive": {
                 "all": 1
@@ -227,6 +236,18 @@
                 "all": 0.5
             },
             "InjuryHandlerInjuredBothArmsStunChanceMultiplier": {
+                "all": 0.0
+            },
+            "InjuryHandlerInjuredOneArmPainChanceMultiplier": {
+                "all": 0.5
+            },
+            "InjuryHandlerInjuredBothArmsPainChanceMultiplier": {
+                "all": 0.0
+            },
+            "InjuryHandlerInjuredOneArmBleedingChanceMultiplier": {
+                "all": 0.5
+            },
+            "InjuryHandlerInjuredBothArmsBleedingChanceMultiplier": {
                 "all": 0.0
             },
             "InjuryHandlerSpawnWithInjuredOneArmChancePercent": {
@@ -517,16 +538,19 @@
                 "military": 3.0
             },
             "DamageToPlayerStaminaPercent": {
-                "all": 30.0
+                "police": 20.0,
+                "all": 15.0,
+                "medic": 20.0,
+                "military": 25.0
             },
             "DamageToPlayerBleedingHandlerIsActive": {
                 "all": 1
             },
             "DamageToPlayerBleedingChancePercent": {
-                "police": 30.0,
-                "all": 20.0,
-                "medic": 30.0,
-                "military": 50.0
+                "police": 15.0,
+                "all": 10.0,
+                "medic": 15.0,
+                "military": 20.0
             },
             "DamageToPlayerInBlockHealth": {
                 "all": 0.0
@@ -549,32 +573,56 @@
             "StunToPlayerInBlockChancePercent": {
                 "all": 15.0
             },
+            "CameraShakeToPlayerIntensity": {
+                "all": 10.0
+            },
+            "PainToPlayerHandlerIsActive": {
+                "all": 1
+            },
             "PainToPlayerArmsChancePercent": {
-                "all": 30.0
+                "police": 30.0,
+                "all": 20.0,
+                "medic": 30.0,
+                "military": 40.0
             },
             "PainToPlayerArmsInBlockChancePercent": {
-                "all": 5.0
+                "police": 10.0,
+                "all": 5.0,
+                "medic": 10.0,
+                "military": 15.0
             },
             "PainToPlayerArmsDurationSeconds": {
-                "all": 30.0
+                "all": 60.0
             },
             "PainToPlayerTorsoChancePercent": {
-                "all": 30.0
+                "police": 30.0,
+                "all": 20.0,
+                "medic": 30.0,
+                "military": 40.0
             },
             "PainToPlayerTorsoInBlockChancePercent": {
-                "all": 5.0
+                "police": 10.0,
+                "all": 5.0,
+                "medic": 10.0,
+                "military": 15.0
             },
             "PainToPlayerTorsoDurationSeconds": {
-                "all": 30.0
+                "all": 60.0
             },
             "PainToPlayerLegsChancePercent": {
-                "all": 30.0
+                "police": 30.0,
+                "all": 20.0,
+                "medic": 30.0,
+                "military": 40.0
             },
             "PainToPlayerLegsInBlockChancePercent": {
-                "all": 5.0
+                "police": 10.0,
+                "all": 5.0,
+                "medic": 10.0,
+                "military": 15.0
             },
             "PainToPlayerLegsDurationSeconds": {
-                "all": 30.0
+                "all": 60.0
             },
             "DamageToZombieHandlerIsActive": {
                 "all": 1
@@ -814,8 +862,14 @@
                 "Land_KlimaX_T1Door",
                 "Land_KlimaX_T2Door",
                 "Land_KlimaX_T3Door",
-                "EVG_KeycardDoor"
+                "EVG_KeycardDoor",
+                "land_bunker_door_base",
+                "land_bunker_entrance",
+                "land_bunker_entrance1",
+                "land_bunker_entrance2",
+                "land_bunker_door_area04"
             ],
+            "ShowPainBadges": 1,
             "NoiseMultiplierDay": 2.0,
             "NoiseMultiplierNight": 2.0,
             "NoiseMultiplierCrouchDay": 1.0,

@@ -136,6 +136,14 @@ You can change them or add your own groups in _Zombies.Groups_ parameter.
 
 ***
 
+### AdminsSteamIds
+
+With this parameter, you can specify the SteamIDs of administrators for whom the following commands will be available:
+* \iiaigm - Activates/deactivates god mode for the current player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function;
+* \iiaigm \<playerName|playerSteamID\> - Activates/deactivates god mode for the specified player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function;
+
+***
+
 ### Zombies.Groups
 
 Groups of zombies that can be used in config parameters instead of specifying exact zombie class.
@@ -216,7 +224,7 @@ Enable or disable door breaking handler.
 
 This parameter should only be disabled if you are using door-breaking functionality from another mod. If you disable this functionality without connecting the features of another mod, the infected will get stuck at the doors for a long time, attempting to pass through.
 
-If you are not using other mods but still want to disable the door-breaking feature, do it through parameters _Zombies.BreakingDoorsOpenChancePercent_ and _Zombies.BreakingDoorsOpenLockPickChancePercent_ by setting the door-breaking chance to 0%. In this case, the infected will lose interest in doors after one hit, and everything will work correctly.
+If you are not using other mods but still want to disable the door-breaking feature, do it through parameters _Zombies.BreakingDoorsOpenChancePercent_ and _Zombies.BreakingDoorsOpenLockPickChancePercent_ by setting the door-breaking chance to 0%. In this case, the infected will lose interest in the door after one hit, change the target and everything will work correctly.
 
 ***
 
@@ -270,7 +278,7 @@ In case you are using modifications that add custom doors - just add door class 
 
 You can find the door classes in the documentation of the modification that adds them or by contacting the author of that modification.
 
-By default, I have already included support for the following mods in the config file: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms". So if you are using any of these mods and you have an up-to-date config file, you don't need to add anything. If you have an old configuration file, the current list of doors can be found in the default configuration file, which is available at [this link](Default-configuration-file).
+By default, I have already included support for the following mods in the config file: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov". So if you are using any of these mods and you have an up-to-date config file, you don't need to add anything. If you have an old configuration file, the current list of doors can be found in the default configuration file, which is available at [this link](Default-configuration-file).
 
 You can specify not only the exact class name but also the name of the base class from which it inherits.
 
@@ -330,7 +338,7 @@ To prevent this, the above logic of switching infected to vanilla mode will not 
 
 ### Zombies.AttackAnimalsHandlerIsActive
 
-Disables all Zombies.AttackAnimal* functions.
+Disables all _Zombies.AttackAnimal*_ functions.
 
 I recommend disabling this parameter only if the processing of relationships between infected and animals is handled by another mod, otherwise, by disabling this parameter, all infected and animals will default to being enemies.
 
@@ -457,6 +465,33 @@ The class name of a custom animal can take either the exact class name or the na
 If a custom animal is not present in the list and is not inherited from any of the vanilla animal classes, it will use the "all" value. In the example above, this value is set to "0", meaning that such an animal will be friendly with infected.
 
 If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.FriendlyNPC
+
+With this parameter, you can specify the classes of survivor NPCs (including AI bots) that infected will not attack. They will also not react to the irritants of these NPCs, such as shots, smells, noise, and light. An important condition is that the NPC class must be a descendant of "SurvivorBase".
+
+Thus, it becomes possible to make certain infected friendly towards NPCs, while leaving others hostile.
+
+Currently, NPC support from the "DayZ-Expansion-AI" modification is fully implemented. This means that if an NPC from this modification is specified, not only will the infected  cease attacking it, but the NPC will also stop attacking the infected.
+
+As for other modifications, it's hard to say. Most likely, using this parameter will disable attacks by infected on NPCs, but not vice versa. This is because to disable attacks by NPCs on infected, one would need to study and modify the specific mod. This has been done for "DayZ-Expansion-AI" but not for other mods.
+
+Here's an example of how to make multiple survivor NPCs from "DayZ-Expansion-AI" friendly to infected:
+
+    "Zombies": {
+        ...
+        "FriendlyNPC": {
+            "all": [
+                "eAI_SurvivorM_Boris",
+                "eAI_SurvivorM_Mirek"
+            ]
+        },
+        ...
+    }
+
+If you want to make an infected friendly towards all NPCs on the server, use the "SurvivorBase" class.
 
 ***
 
@@ -710,7 +745,9 @@ This parameter will not work if _Zombies.FallHandlerIsActive_ is disabled.
 
 ### Zombies.InjuryHandlerIsActive
 
-If this option is enabled, the infected will be susceptible to various debuffs when taking damage. For instance, their attacks may become weaker when their arm is damaged, or they may experience difficulty running and jumping when their legs are injured.
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, the infected will be susceptible to various debuffs when taking damage. For instance, their attacks may become weaker when their arm is damaged, or they may experience difficulty running and jumping when their legs are injured.
 
 This parameter can be set not only for infected classes, but also for animals.
 
@@ -801,6 +838,50 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier
 
 Chance multiplier for stunning the player (_Zombies.StunToPlayer*_ mechanic), applied when both arms of the infected are damaged.
+
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+
+This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.InjuryHandlerInjuredOneArmPainChanceMultiplier
+
+A multiplier for the chance of causing pain to a player (_Zombies.PainToPlayer*_ mechanic), applied when only one of the infected's arms is damaged.
+
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+
+This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.InjuryHandlerInjuredBothArmsPainChanceMultiplier
+
+A multiplier for the chance of causing pain to a player (_Zombies.PainToPlayer*_ mechanic), applied when both arms of the infected are damaged.
+
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+
+This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier
+
+A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPlayerBleeding*_ mechanic), applied when only one of the infected's arms is damaged.
+
+This will only work with the bleeding mechanics introduced by this mod (parameters _Zombies.DamageToPlayerBleeding*_) and will not work with the vanilla mechanics.
+
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+
+This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.InjuryHandlerInjuredBothArmsBleedingChanceMultiplier
+
+A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPlayerBleeding*_ mechanic), applied when both arms of the infected are damaged.
+
+This will only work with the bleeding mechanics introduced by this mod (parameters _Zombies.DamageToPlayerBleeding*_) and will not work with the vanilla mechanics.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
@@ -1088,6 +1169,8 @@ Percentage of damage to fuel tank when it is hit by zombie or animals (bears, wo
 
 If "0" - disables all _Zombies.React*_ functions.
 
+Be careful when disabling this parameter, as it will also disable the _Zombies.ReactWeaponShotNoise_ and _Zombies.ReactFootsteps*_ settings. This means that infected in ALERTED mode won't react to player footsteps and gunshots until they exit this mode and calm down. For more details, refer to the description of the "Players.FootstepsNoiseHandlerIsActive" parameter.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 ***
@@ -1338,6 +1421,8 @@ Zombie reaction to weapon shot noise.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player shots noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter. The reasons why you should not disable this parameter are similar to the reasons why it is dangerous to disable the reaction to the noise of footsteps.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1349,6 +1434,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 Zombie reaction to noise of player jogging at daytime.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1364,6 +1451,8 @@ Zombie reaction to noise of player jogging at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1377,6 +1466,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 Zombie reaction to noise of player crouch sprinting at daytiime.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1392,6 +1483,8 @@ Zombie reaction to noise of player crouch sprinting at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1406,6 +1499,8 @@ Zombie reaction to noise of player sprinting at daytiime.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1419,6 +1514,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 Zombie reaction to noise of player sprinting at night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1774,7 +1871,7 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 ### Zombies.DamageToPlayerHandlerIsActive
 
-Disables all Zombies.DamageToPlayer* functions.
+Disables all _Zombies.DamageToPlayer*_ functions.
 
 Disable this if it is being handled by another mod.
 
@@ -1874,23 +1971,47 @@ In this parameter, the percentage chance is set that when taking damage from zom
 
 ***
 
+### Zombies.CameraShakeToPlayerIntensity
+
+Parameter accepts float values from 0 to infinity.
+
+Using this parameter, you can set the level of player's camera (screen) shake when player receiving hit from an infected.
+
+The default level is set to "10".
+
+Set this value to "0" to disable player's camera shake.
+
+***
+
+### Zombies.PainToPlayerHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+Disables all _Zombies.PainToPlayer*_ functions.
+
+***
+
 ### Zombies.PainToPlayerArmsChancePercent
 
-This parameter allows you to set the percentage chance that when taking damage to the arm from an infected, the player will experience a pain shock, resulting in tremors that impede aiming. Additionally, the player experiences a slight reduction in movement speed.
+This parameter allows you to set the percentage chance that when taking damage to the arm from an infected, the player will experience a pain shock, resulting in tremors that impede aiming. Additionally, the player experiences a slight reduction in movement speed, and the damage from the player's melee attacks is halved. The player's damage to infected will not be reduced if parameter _Zombies.DamageToZombieHandlerIsActive_ is disabled.
 
-The adrenaline effect and painkillers during their duration remove the speed debuff and halve the tremors.
+The adrenaline effect and painkillers during their duration remove the speed debuff, halve the tremors and the damage will slightly increase.
 
 The morphine effect during its duration removes all debuffs as if they never existed.
+
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
 ### Zombies.PainToPlayerArmsInBlockChancePercent
 
-This parameter allows you to set a percentage chance that when the player blocks damage to the arm from an infected, they will experience a pain shock. This pain shock results in the player having tremors that interfere with aiming. Additionally, the player experiences a slight reduction in movement speed.
+This parameter allows you to set a percentage chance that when the player blocks damage to the arm from an infected, they will experience a pain shock. This pain shock results in the player having tremors that interfere with aiming. Additionally, the player experiences a slight reduction in movement speed, and the damage from the player's melee attacks is halved. The player's damage to infected will not be reduced if parameter _Zombies.DamageToZombieHandlerIsActive_ is disabled.
 
-The adrenaline effect and painkillers during their duration remove the speed debuff and halve the tremors.
+The adrenaline effect and painkillers during their duration remove the speed debuff, halve the tremors and the damage will slightly increase.
 
 The morphine effect during its duration removes all debuffs as if they never existed.
+
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -1899,6 +2020,8 @@ The morphine effect during its duration removes all debuffs as if they never exi
 This parameter allows you to set the duration of the debuff that the player receives when sustaining damage to the arm from an infected.
 
 The chance of receiving a debuff is set in the parameters _Zombies.PainToPlayerArmsChancePercent_ and _Zombies.PainToPlayerArmsInBlockChancePercent_.
+
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -1910,6 +2033,8 @@ The adrenaline and painkiller effects, during their duration, remove the speed d
 
 The morphine effect, during its duration, removes all debuffs as if they never existed.
 
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.PainToPlayerTorsoInBlockChancePercent
@@ -1920,6 +2045,8 @@ The adrenaline and painkiller effects, during their duration, remove the speed d
 
 The morphine effect, during its duration, removes all debuffs as if they never existed.
 
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.PainToPlayerTorsoDurationSeconds
@@ -1927,6 +2054,8 @@ The morphine effect, during its duration, removes all debuffs as if they never e
 Using this parameter, you can set the duration of the debuff that the player receives when sustaining damage to the torso from an infected.
 
 The chance of receiving a debuff is set in the parameters _Zombies.PainToPlayerTorsoChancePercent_ and _Zombies.PainToPlayerTorsoInBlockChancePercent_.
+
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -1938,6 +2067,8 @@ The effects of adrenaline and painkillers, during their duration, partially rest
 
 The morphine effect, during its duration, removes all debuffs as if they never existed.
 
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.PainToPlayerLegsInBlockChancePercent
@@ -1948,6 +2079,8 @@ The effects of adrenaline and painkillers, during their duration, partially rest
 
 The morphine effect, during its duration, removes all debuffs as if they never existed.
 
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.PainToPlayerLegsDurationSeconds
@@ -1956,11 +2089,13 @@ Using this parameter, you can set the duration of the debuff that the player rec
 
 The chance of receiving a debuff is set in the parameters _Zombies.PainToPlayerLegsChancePercent_ and _Zombies.PainToPlayerLegsInBlockChancePercent_.
 
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
+
 ***
 
 ### Zombies.DamageToZombieHandlerIsActive
 
-Disables all Zombies.DamageToZombie* functions.
+Disables all _Zombies.DamageToZombie*_ functions.
 
 Disable if this is being handled by another mod.
 
@@ -2575,11 +2710,23 @@ After this, the quiet door opening function will not work for doors "DNA Keycard
 
 You can find the door classes in the documentation of the modification that adds them or by contacting the author of that modification.
 
-By default, I have already included support for the following mods in the config file: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms". So if you are using any of these mods and you have an up-to-date config file, you don't need to add anything. If you have an old configuration file, the current list of doors can be found in the default configuration file, which is available at [this link](Default-configuration-file).
+By default, I have already included support for the following mods in the config file: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov". So if you are using any of these mods and you have an up-to-date config file, you don't need to add anything. If you have an old configuration file, the current list of doors can be found in the default configuration file, which is available at [this link](Default-configuration-file).
 
 You can specify not only the exact class name but also the name of the base class from which it inherits.
 
 The class name of the building is not case-sensitive.
+
+***
+
+### Players.ShowPainBadges
+
+The parameter takes a boolean value, "0" or "1".
+
+By using this parameter, you can disable debuff badges introduced by the _Zombies.PainToPlayer*_ mechanics.
+
+Please note that this will not disable the mechanics itself or the debuffs, it only disables the visual representation of debuffs.
+
+To disable the mechanics itself, refer to the _Zombies.PainToPlayer*_ parameters.
 
 ***
 

@@ -3,6 +3,8 @@
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
+* [Is there a way to make infected and NPCs (AI Bots) friendly towards each other?](#is-there-a-way-to-make-infected-and-npcs-ai-bots-friendly-towards-each-other)
+* [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
 * [When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?](#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this)
@@ -96,9 +98,36 @@ To prevent the entire infected city from flocking to you after such shots, you c
 
 ***
 
+### Is there a way to make infected and NPCs (AI Bots) friendly towards each other?
+
+Yes, you can do it using parameter "[Zombies.FriendlyNPC](Description#zombiesfriendlynpc)", but not all mods introducing NPCs are available.
+
+***
+
+### Infected walk in water and underwater. How can this be fixed?
+
+This is designed this way in this modification, they are allowed to build a path under any water.
+
+It's toggled via the game config, so this mod cannot provide a setting for toggling it off.
+
+However, you can modify the game config by adding this to config.cpp:
+
+    class PathGraphFilters {
+        class ZombieAlerted {
+            class Flags {
+                include[] = {"walk", "door", "inside", "jump", "climb"};
+            };
+        };
+    };
+
+
+Alternatively, you can use [this mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3119213010) (repackaging is allowed) that will do this for you.
+
+***
+
 ### Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?
 
-Currently, InediaInfectedAI supports the following modifications that add doors with keycards: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms". If you are using them and you have an updated configuration file, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
+Currently, InediaInfectedAI supports the following modifications that add doors with keycards: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov". If you are using them and you have an updated configuration file, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
 
 As for other modifications - InediaInfectedAI doesn't have information about custom doors to exclude them.
 
@@ -158,8 +187,10 @@ The stun chance is adjustable in the parameters _Zombies.StunToPlayerChancePerce
 
 Upon taking damage to any body part (arm, leg, torso), the player has a chance to receive a specific debuff corresponding to that body part.
 
+When a debuff is received, a red icon corresponding to the body part will be displayed in the bottom right corner.
+
 When taking damage to the arm:
-* Movement speed is slightly reduced, and the player experiences tremors, hindering aiming.
+* Movement speed is slightly reduced, and the player experiences tremors, hindering aiming. Additionally, the player's melee attack damage is halved. The player's damage to infected will not be reduced if parameter _Zombies.DamageToZombieHandlerIsActive_ is disabled.
 
 When taking damage to the torso:
 * Movement speed is slightly reduced, and stamina regeneration ceases.
@@ -182,17 +213,21 @@ Additionally, there is an option to adjust the duration of any of the debuffs. T
 * _Zombies.PainToPlayerTorsoDurationSeconds_
 * _Zombies.PainToPlayerLegsDurationSeconds_
 
-By default, the duration is set to 30 seconds for all types of debuffs. There is no point in setting these values too high, as the debuff states are not stored in the player's database, so the debuffs will expire after a player logs out and logs back in.
+By default, the duration is set to 60 seconds for all types of debuffs. There is no point in setting these values too high, as the debuff states are not stored in the player's database, so the debuffs will expire after a player logs out and logs back in.
 
 The main idea is to create a short-term pain shock from infected attacks, which can pose challenges when dealing with a large number of infected, preventing actions such as escaping or jumping over a fence, for example.
 
 The effects of drugs, such as adrenaline and painkillers, reduce debuffs. For example, in the case of leg injuries, the player gains the ability to climb high obstacles, and the speed reduction is not as severe.
 
-For debuffs affecting other injured body parts, the drugs function similarly. For instance, in the case of arm injuries, tremors are reduced, and for torso injuries, stamina begins to regenerate again.
+For debuffs affecting other injured body parts, the drugs function similarly. For instance, in the case of arm injuries, tremors are reduced and damage will slightly return to normal, and for torso injuries, stamina begins to regenerate again.
 
 Thus, previously almost useless painkiller pills, which last for 5 minutes, now become more valuable.
 
 If morphine is used, during its effects, no debuffs will work at all.
+
+If you want to completely disable the pain mechanic, use parameter _Zombies.PainToPlayerHandlerIsActive_.
+
+If you want to keep the pain system and debuffs but only disable debuff badges, use parameter _Players.ShowPainBadges_.
 
 ***
 
@@ -294,8 +329,8 @@ For example, if the infected arm receives several hits, one for 10 HP and anothe
 The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the incurred damage used in the calculation.
 
 After a limb has been injured, the following debuffs are applied:
-* If only one of the arms is injured, multiplier _Zombies.InjuryHandlerInjuredOneArmAttackMultiplier_ is applied to the damage (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0.5);
-* If both arms are injured, multiplier _Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier_ is applied to the damage (default - 0.2), multiplier _Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0);
+* If only one of the arms is injured, multiplier _Zombies.InjuryHandlerInjuredOneArmAttackMultiplier_ is applied to the damage (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmPainChanceMultiplier_ is applied to the player's pain chance, introduced by the mechanics of parameters _Zombies.PainToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier_ is applied to the player's bleeding chance, introduced by the mechanics of parameters _Zombies.DamageToPlayerBleeding*_ (default - 0.5);
+* If both arms are injured, multiplier _Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier_ is applied to the damage (default - 0.2), multiplier _Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsPainChanceMultiplier_ is applied to the player's pain chance, introduced by the mechanics of parameters _Zombies.PainToPlayer*_ (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsBleedingChanceMultiplier_ is applied to the player's bleeding chance, introduced by the mechanics of parameters _Zombies.DamageToPlayerBleeding*_ (default - 0);
 * If only one leg is injured, the speed of the infected is limited to _Zombies.InjuryHandlerInjuredOneLegSpeedLimit_ (default - 2.1) and multiplier of _Zombies.InjuryHandlerInjuredOneLegJumpHeightMultiplier_ is applied to the maximum jump height of the infected (default - 0.5);
 * If both legs are injured, the speed of the infected is limited to _Zombies.InjuryHandlerInjuredBothLegsSpeedLimit_ (default - 1) and multiplier of _Zombies.InjuryHandlerInjuredBothLegsJumpHeightMultiplier_ is applied to the maximum jump height of the infected (default - 0);
 
@@ -306,6 +341,8 @@ There is also an option to set the time in seconds, after which the limb of the 
 Injury system works for animals too, but in a simplified form, only parameters _Zombies.InjuryHandlerIsActive_ and _Zombies.InjuryHandlerDamageThresholdToInjuryLeg_ are configurable. Accordingly, only one debuff works for animals - the speed limit on leg damage.
 
 Damage reduction will not work if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled.
+
+The bleeding chance will not decrease if parameter _Zombies.DamageToPlayerBleedingHandlerIsActive_ is disabled.
 
 Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
 
