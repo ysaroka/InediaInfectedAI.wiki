@@ -1169,7 +1169,7 @@ Percentage of damage to fuel tank when it is hit by zombie or animals (bears, wo
 
 If "0" - disables all _Zombies.React*_ functions.
 
-Be careful when disabling this parameter, as it will also disable the _Zombies.ReactWeaponShotNoise_ and _Zombies.ReactFootsteps*_ settings. This means that infected in ALERTED mode won't react to player footsteps and gunshots until they exit this mode and calm down. For more details, refer to the description of the "Players.FootstepsNoiseHandlerIsActive" parameter.
+Be careful when disabling this parameter, as it will also disable the _Zombies.ReactWeaponShotNoise_ and _Zombies.ReactFootsteps*_ settings. This means that infected in ALERTED mode won't react to player footsteps and gunshots until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter. Its description states the reason why they won't react to the sounds of gunshots and footsteps if you disable the reaction settings.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
