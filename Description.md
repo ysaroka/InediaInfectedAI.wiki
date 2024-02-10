@@ -2301,7 +2301,7 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.BloodHandlerIsActive
 
-If the parameter is enabled, the zombie will be able to bleed like a player.
+If the parameter is enabled, the infected or animal will be able to bleed like a player.
 
 You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
