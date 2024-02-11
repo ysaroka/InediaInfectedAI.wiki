@@ -564,6 +564,8 @@ Based on my tests, these values correspond to the following types of movement:
 * "2.1" - jogging
 * "3" - sprinting
 
+These three velocity values have no intermediate values, i.e., any number will be converted to walking, slow jogging, or sprinting. Therefore, use precise and validated values above, corresponding to one of the three types of movement of standard infected. Why did I introduce a float parameter instead of an enum of three speed options? Because I'm not confident that these numbers correspond to the three types of movement of any custom modded infected models.
+
 If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
@@ -578,6 +580,8 @@ Based on my tests, these values correspond to the following types of movement:
 * "1" - walking
 * "2.1" - jogging
 * "3" - sprinting
+
+These three velocity values have no intermediate values, i.e., any number will be converted to walking, slow jogging, or sprinting. Therefore, use precise and validated values above, corresponding to one of the three types of movement of standard infected. Why did I introduce a float parameter instead of an enum of three speed options? Because I'm not confident that these numbers correspond to the three types of movement of any custom modded infected models.
 
 If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -940,6 +944,8 @@ Based on my tests, these values correspond to the following types of movement:
 * "2.1" - jogging
 * "3" - sprinting
 
+These three velocity values have no intermediate values, i.e., any number will be converted to walking, slow jogging, or sprinting. Therefore, use precise and validated values above, corresponding to one of the three types of movement of standard infected. Why did I introduce a float parameter instead of an enum of three speed options? Because I'm not confident that these numbers correspond to the three types of movement of any custom modded infected models.
+
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
 This parameter will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
@@ -958,6 +964,8 @@ Based on my tests, these values correspond to the following types of movement:
 * "1" - walking
 * "2.1" - jogging
 * "3" - sprinting
+
+These three velocity values have no intermediate values, i.e., any number will be converted to walking, slow jogging, or sprinting. Therefore, use precise and validated values above, corresponding to one of the three types of movement of standard infected. Why did I introduce a float parameter instead of an enum of three speed options? Because I'm not confident that these numbers correspond to the three types of movement of any custom modded infected models.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
