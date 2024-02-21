@@ -9,6 +9,9 @@
                     "ZmbM_PolicemanSpecForce",
                     "ZmbM_PolicemanSpecForce_Heavy"
                 ],
+                "bears": [
+                    "Animal_UrsusArctos"
+                ],
                 "medic": [
                     "ZmbM_ParamedicNormal_Blue",
                     "ZmbM_ParamedicNormal_Green",
@@ -23,6 +26,10 @@
                     "ZmbF_PatientOld",
                     "ZmbM_PatientSkinny",
                     "ZmbM_NBC_Yellow"
+                ],
+                "wolves": [
+                    "Animal_CanisLupus_White",
+                    "Animal_CanisLupus_Grey"
                 ],
                 "military": [
                     "ZmbM_usSoldier_normal_Woodland",
@@ -214,6 +221,9 @@
             "InjuryHandlerIsActive": {
                 "all": 1
             },
+            "InjuryHandlerInjuryOnExplosiveDamageChancePercent": {
+                "all": 100.0
+            },
             "InjuryHandlerDamageThresholdToInjuryArm": {
                 "all": 30.0
             },
@@ -238,10 +248,10 @@
             "InjuryHandlerInjuredBothArmsStunChanceMultiplier": {
                 "all": 0.0
             },
-            "InjuryHandlerInjuredOneArmPainChanceMultiplier": {
+            "InjuryHandlerInjuredOneArmPainMultiplier": {
                 "all": 0.5
             },
-            "InjuryHandlerInjuredBothArmsPainChanceMultiplier": {
+            "InjuryHandlerInjuredBothArmsPainMultiplier": {
                 "all": 0.0
             },
             "InjuryHandlerInjuredOneArmBleedingChanceMultiplier": {
@@ -258,7 +268,7 @@
             },
             "InjuryHandlerDamageThresholdToInjuryLeg": {
                 "all": 30.0,
-                "Animal_UrsusArctos": 50.0
+                "bears": 50.0
             },
             "InjuryHandlerRestoreInjuredLegAfterSeconds": {
                 "all": 0.0
@@ -291,16 +301,15 @@
                 "all": 2.0
             },
             "AttackCarElementsIsActive": {
-                "Animal_CanisLupus_White": 0,
-                "all": 1,
-                "Animal_CanisLupus_Grey": 0
+                "wolves": 0,
+                "all": 1
             },
             "AttackCarElementsDistanceMeters": {
                 "all": 2.0
             },
             "AttackCarElementsGlobalDamageMultiplier": {
                 "all": 1.0,
-                "Animal_UrsusArctos": 3.0
+                "bears": 3.0
             },
             "AttackCarElementsByCollisionsIsActive": {
                 "all": 1
@@ -526,43 +535,49 @@
                 "all": 1
             },
             "DamageToPlayerHealthMultiplier": {
-                "police": 2.5,
-                "all": 2.0,
-                "medic": 2.5,
-                "military": 3.0
+                "police": 1.7999999523162842,
+                "all": 1.399999976158142,
+                "medic": 1.600000023841858,
+                "military": 2.0
             },
             "DamageToPlayerShockMultiplier": {
-                "police": 2.5,
-                "all": 2.0,
-                "medic": 2.5,
-                "military": 3.0
+                "police": 1.7999999523162842,
+                "all": 1.399999976158142,
+                "medic": 1.600000023841858,
+                "military": 2.0
             },
             "DamageToPlayerStaminaPercent": {
                 "police": 20.0,
                 "all": 15.0,
-                "medic": 20.0,
+                "medic": 18.0,
                 "military": 25.0
             },
             "DamageToPlayerBleedingHandlerIsActive": {
                 "all": 1
             },
             "DamageToPlayerBleedingChancePercent": {
-                "police": 15.0,
+                "police": 14.0,
                 "all": 10.0,
-                "medic": 15.0,
-                "military": 20.0
+                "medic": 12.0,
+                "military": 16.0
             },
-            "DamageToPlayerInBlockHealth": {
-                "all": 0.0
+            "DamageToPlayerInBlockHealthMultiplier": {
+                "police": 0.14000000059604646,
+                "all": 0.10000000149011612,
+                "medic": 0.11999999731779099,
+                "military": 0.1599999964237213
             },
-            "DamageToPlayerInBlockShock": {
-                "police": 15.0,
-                "all": 10.0,
-                "medic": 15.0,
-                "military": 20.0
+            "DamageToPlayerInBlockShockMultiplier": {
+                "police": 0.6000000238418579,
+                "all": 0.4000000059604645,
+                "medic": 0.5,
+                "military": 0.699999988079071
             },
             "DamageToPlayerInBlockStaminaPercent": {
-                "all": 5.0
+                "police": 7.0,
+                "all": 5.0,
+                "medic": 6.0,
+                "military": 8.0
             },
             "DamageToPlayerInBlockBleedingChancePercent": {
                 "all": 0.0
@@ -579,50 +594,61 @@
             "PainToPlayerHandlerIsActive": {
                 "all": 1
             },
-            "PainToPlayerArmsChancePercent": {
-                "police": 30.0,
-                "all": 20.0,
-                "medic": 30.0,
-                "military": 40.0
+            "PainToPlayerHeadMultiplier": {
+                "police": 1.7999999523162842,
+                "all": 1.399999976158142,
+                "medic": 1.600000023841858,
+                "SurvivorBase": 1.0,
+                "military": 2.0
             },
-            "PainToPlayerArmsInBlockChancePercent": {
-                "police": 10.0,
-                "all": 5.0,
-                "medic": 10.0,
-                "military": 15.0
+            "PainToPlayerHeadInBlockMultiplier": {
+                "police": 0.6000000238418579,
+                "all": 0.4000000059604645,
+                "medic": 0.5,
+                "SurvivorBase": 0.5,
+                "military": 0.699999988079071
             },
-            "PainToPlayerArmsDurationSeconds": {
-                "all": 60.0
+            "PainToPlayerArmsMultiplier": {
+                "police": 1.7999999523162842,
+                "all": 1.399999976158142,
+                "medic": 1.600000023841858,
+                "SurvivorBase": 1.0,
+                "military": 2.0
             },
-            "PainToPlayerTorsoChancePercent": {
-                "police": 30.0,
-                "all": 20.0,
-                "medic": 30.0,
-                "military": 40.0
+            "PainToPlayerArmsInBlockMultiplier": {
+                "police": 0.6000000238418579,
+                "all": 0.4000000059604645,
+                "medic": 0.5,
+                "SurvivorBase": 0.5,
+                "military": 0.699999988079071
             },
-            "PainToPlayerTorsoInBlockChancePercent": {
-                "police": 10.0,
-                "all": 5.0,
-                "medic": 10.0,
-                "military": 15.0
+            "PainToPlayerLegsMultiplier": {
+                "police": 1.7999999523162842,
+                "all": 1.399999976158142,
+                "medic": 1.600000023841858,
+                "SurvivorBase": 1.0,
+                "military": 2.0
             },
-            "PainToPlayerTorsoDurationSeconds": {
-                "all": 60.0
+            "PainToPlayerLegsInBlockMultiplier": {
+                "police": 0.6000000238418579,
+                "all": 0.4000000059604645,
+                "medic": 0.5,
+                "SurvivorBase": 0.5,
+                "military": 0.699999988079071
             },
-            "PainToPlayerLegsChancePercent": {
-                "police": 30.0,
-                "all": 20.0,
-                "medic": 30.0,
-                "military": 40.0
+            "PainToPlayerTorsoMultiplier": {
+                "police": 1.7999999523162842,
+                "all": 1.399999976158142,
+                "medic": 1.600000023841858,
+                "SurvivorBase": 1.0,
+                "military": 2.0
             },
-            "PainToPlayerLegsInBlockChancePercent": {
-                "police": 10.0,
-                "all": 5.0,
-                "medic": 10.0,
-                "military": 15.0
-            },
-            "PainToPlayerLegsDurationSeconds": {
-                "all": 60.0
+            "PainToPlayerTorsoInBlockMultiplier": {
+                "police": 0.6000000238418579,
+                "all": 0.4000000059604645,
+                "medic": 0.5,
+                "SurvivorBase": 0.5,
+                "military": 0.699999988079071
             },
             "DamageToZombieHandlerIsActive": {
                 "all": 1
@@ -694,6 +720,9 @@
             },
             "BloodLossRateRegenMl": {
                 "all": 0.20000000298023225
+            },
+            "BloodOnExplosiveDamageChancePercent": {
+                "all": 50.0
             },
             "ResistContaminatedEffectHandlerIsActive": {
                 "all": 1
@@ -870,6 +899,21 @@
                 "land_bunker_door_area04"
             ],
             "ShowPainBadges": 1,
+            "PainHealingRatePerSecondPercent": 0.10000000149011612,
+            "HealthDrainWithOverPainedLimbPerSecondPercent": 0.10000000149011612,
+            "DisableVanillaLegsDamageSystem": 1,
+            "ShowPainBlur": 1,
+            "UnconsciousWhenOverPainedHeadReceivingHits": 1,
+            "BreakOverPainedLegsWhenReceivingHits": 1,
+            "BreakOverPainedLegsWhenOtherFactors": 1,
+            "CrouchWhenOverPainedTorsoReceivingHits": 1,
+            "ArmsLowerWhenAimingWithInjuredArms": 1,
+            "ArmsLowerWhenOverPainedArmsReceivingHits": 1,
+            "AuditoryHallucinationsWithPainedHead": 1,
+            "PainArmsWhenHitWithoutGloves": 1,
+            "ShockIfRunsWithPainedLegs": 1,
+            "ShockIfAttackingWithPainedArms": 1,
+            "AllowPainFromGrenades": 1,
             "NoiseMultiplierDay": 2.0,
             "NoiseMultiplierNight": 2.0,
             "NoiseMultiplierCrouchDay": 1.0,

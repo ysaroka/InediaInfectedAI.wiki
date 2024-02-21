@@ -4,19 +4,19 @@ The modification changes zombies AI and some characteristics and mechanics (all 
 
 ⚠️⚠️⚠️ Before installation, be sure to read [this FAQ item](FAQ#problems-after-installationserver-fps-drop) ⚠️⚠️⚠️
 
-🎮 Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
+�� Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 
 ❓ Frequently Asked Questions: [FAQ](FAQ)
 
-💬 Discord link: [Discord](https://discord.gg/y2kF9PjPts)
+�� Discord link: [Discord](https://discord.gg/y2kF9PjPts)
 
 Videos showcasing the description and features of the modification:
-* 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
-* 🎬 [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
-* 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
-* 🎬 [@InediaInfectedAI - Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
-* 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
-* 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
+* �� [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
+* �� [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
+* �� [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
+* �� [@InediaInfectedAI - Infected and animals Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
+* �� [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
+* �� [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
 
 New zombies features:
 * They have search mode in which they search for a target for a very long time;
@@ -123,10 +123,14 @@ In the event that a zombie belongs to multiple groups simultaneously, the multip
 
 Therefore, if a zombie belongs to multiple groups, the optimal solution would be to specify the multiplier for the precise class of that zombie, as the specific class takes precedence over the group.
 
-By default - there are three groups:
+The default is three groups of infected:
 * military
 * police
 * medic
+
+Some parameters (this is indicated in their description) are also configured for animals, so two groups of predatory animals have been added:
+* bears
+* wolves
 
 The contents of the groups can be viewed in the [default configuration file](Default-configuration-file).
 
@@ -141,6 +145,8 @@ You can change them or add your own groups in _Zombies.Groups_ parameter.
 With this parameter, you can specify the SteamIDs of administrators for whom the following commands will be available:
 * \iiaigm - Activates/deactivates god mode for the current player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function;
 * \iiaigm \<playerName|playerSteamID\> - Activates/deactivates god mode for the specified player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function;
+* \iiaiheal- Heals the current player, including this mod's specialized debuffs;
+* \iiaiheal \<playerName|playerSteamID\> - Heals the player, including this mod's specialized debuffs;
 
 ⚠️ It's important that the SteamID is a string, otherwise, the configuration file will be completely ignored.
 
@@ -156,9 +162,9 @@ With this parameter, you can specify the SteamIDs of administrators for whom the
 
 ### Zombies.Groups
 
-Groups of zombies that can be used in config parameters instead of specifying exact zombie class.
+Creature groups that can be used in configuration options instead of specifying the exact class of the creature.
 
-By default - there are three groups, military, police and medic.
+By default there are three groups of infected: military, police and medics, and two groups of predatory animals: bears and wolves.
 
 The contents of the groups can be viewed in the [default configuration file](Default-configuration-file).
 
@@ -170,9 +176,11 @@ The zombie classes in the group are case-sensitive. Base classes are not support
 
 Here you can define a list of custom zombie irritant items.
 
-You can't specify vanilla irritants (flashlights, chemlight, etc.) and the mod objects that inherit from them here. The radii of vanilla irritants are fixed and cannot be affected at this time. Information on vanilla irritants radii can be found [here](Description#more-information-about-zombiesreactirritant-parameters).
+You can't specify vanilla irritants (flashlights, chemlight, etc.) and the mod objects that inherit from them here. The reaction to vanilla irritants is adjusted by  parameters _Zombies.React#IRRITANT#_ and _Zombies.ReactAndDestroy#IRRITANT#_. The radii of vanilla irritants are fixed and cannot be affected at this time. Information on vanilla irritants radii can be found [here](Description#more-information-about-zombiesreactirritant-parameters).
 
-A mandatory condition is that the irritant item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
+Now, about custom irritants...
+
+A mandatory condition is that the custom irritant item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
 
 For example, this is how you can add custom irritant items like matches and candles from the "SimpleMatch" modification:
 
@@ -367,6 +375,8 @@ Whether zombies can attack wolves.
 This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
 
 If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+Yes, there is a grammatical error in the parameter name, but fixing it would mean breaking the current functioning configurations :)
 
 ***
 
@@ -769,6 +779,16 @@ You can find more detailed information about the injury mechanics [here](FAQ#how
 
 ***
 
+### Zombies.InjuryHandlerInjuryOnExplosiveDamageChancePercent
+
+With this parameter, you can adjust the chance that a creature takes limb injury when it takes explosion damage.
+
+This parameter can be set not only for infected classes, but also for animals.
+
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+
+***
+
 ### Zombies.InjuryHandlerDamageThresholdToInjuryArm
 
 This parameter sets the damage that the arm needs to accumulate to sustain an injury. The accumulated damage is compared to this parameter.
@@ -859,9 +879,9 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 
 ***
 
-### Zombies.InjuryHandlerInjuredOneArmPainChanceMultiplier
+### Zombies.InjuryHandlerInjuredOneArmPainMultiplier
 
-A multiplier for the chance of causing pain to a player (_Zombies.PainToPlayer*_ mechanic), applied when only one of the infected's arms is damaged.
+A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when only one of the infected's arms is damaged.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
@@ -869,9 +889,9 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 
 ***
 
-### Zombies.InjuryHandlerInjuredBothArmsPainChanceMultiplier
+### Zombies.InjuryHandlerInjuredBothArmsPainMultiplier
 
-A multiplier for the chance of causing pain to a player (_Zombies.PainToPlayer*_ mechanic), applied when both arms of the infected are damaged.
+A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when both arms of the infected are damaged.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
@@ -1020,11 +1040,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 
 If "0" - disables all _Zombies.AttackCar*_ functions.
 
-All _Zombies.AttackCar*_ parameters can also accept animal classes alongside zombie classes.
-
-Predator animal classes:
-* Wolves: Animal_CanisLupus_White, Animal_CanisLupus_Grey
-* Bear: Animal_UrsusArctos
+All _Zombies.AttackCar*_ parameters can also accept animals (predator classes groups: "bears", "wolves") alongside zombie classes.
 
 ***
 
@@ -1032,11 +1048,15 @@ Predator animal classes:
 
 Whether zombies or animals (bears, wolves) can attack players in car.
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarPlayersDistanceMeters
 
 Distance at which zombie or animals (bears, wolves) can attack player (if there are no doors with intact glass on the way).
+
+This parameter can be configured not only for infected but also for animals.
 
 ***
 
@@ -1044,11 +1064,15 @@ Distance at which zombie or animals (bears, wolves) can attack player (if there 
 
 Whether zombies or animals (bears, wolves) can attack car elements (fenders, bumbers, engine, etc.).
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarElementsDistanceMeters
 
 Distance at which zombie or animals (bears, wolves) can attack car elements (fenders, bumbers, engine, etc.).
+
+This parameter can be configured not only for infected but also for animals.
 
 ***
 
@@ -1069,11 +1093,15 @@ In this case, the radiator will take damage:
 
 `10% x 1 x 0.35 = 3.5%`
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarElementsByCollisionsIsActive
 
 Whether car can be damaged by a collision with zombies or animals (bears, wolves).
+
+This parameter can be configured not only for infected but also for animals.
 
 ***
 
@@ -1095,6 +1123,8 @@ In this case, the radiator will take damage after collision:
 
 `10% x 0.05 x 27 x 1 x 0.35 = 4.725%`
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarElementsMultiplierByCarClassId
@@ -1109,11 +1139,15 @@ You can specify not only the exact class name but also the name of the base clas
 
 Class name is not case-sensitive.
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarWindowDamagePercent
 
 Percentage of damage to window when it is hit by zombie or animals (bears, wolves).
+
+This parameter can be configured not only for infected but also for animals.
 
 ***
 
@@ -1121,11 +1155,15 @@ Percentage of damage to window when it is hit by zombie or animals (bears, wolve
 
 Percentage of damage to car door when it is hit by zombie or animals (bears, wolves).
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarDoorChancePercent
 
 The chance that when attacking the player, a zombie will damage a door, thus the door will act as a shield for the player, absorbing damage on their behalf.
+
+This parameter can be configured not only for infected but also for animals.
 
 ***
 
@@ -1133,11 +1171,15 @@ The chance that when attacking the player, a zombie will damage a door, thus the
 
 Percentage of damage to radiator when it is hit by zombie or animals (bears, wolves).
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarCarBatteryDamagePercent
 
 Percentage of damage to car battery when it is hit by zombie or animals (bears, wolves).
+
+This parameter can be configured not only for infected but also for animals.
 
 ***
 
@@ -1145,11 +1187,15 @@ Percentage of damage to car battery when it is hit by zombie or animals (bears, 
 
 Percentage of damage to spark or glow plug when it is hit by zombie or animals (bears, wolves).
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarEngineDamagePercent
 
 Percentage of damage to car engine when it is hit by zombie or animals (bears, wolves).
+
+This parameter can be configured not only for infected but also for animals.
 
 ***
 
@@ -1157,11 +1203,15 @@ Percentage of damage to car engine when it is hit by zombie or animals (bears, w
 
 Percentage of damage to car headlight when it is hit by zombie or animals (bears, wolves).
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarFenderDamagePercent
 
 Percentage of damage to fender when it is hit by zombie or animals (bears, wolves).
+
+This parameter can be configured not only for infected but also for animals.
 
 ***
 
@@ -1169,17 +1219,23 @@ Percentage of damage to fender when it is hit by zombie or animals (bears, wolve
 
 Percentage of damage to bumper when it is hit by zombie or animals (bears, wolves).
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarHoodDamagePercent
 
 Percentage of damage to hood when it is hit by zombie or animals (bears, wolves).
 
+This parameter can be configured not only for infected but also for animals.
+
 ***
 
 ### Zombies.AttackCarFuelTankDamagePercent
 
 Percentage of damage to fuel tank when it is hit by zombie or animals (bears, wolves).
+
+This parameter can be configured not only for infected but also for animals.
 
 ***
 
@@ -1731,6 +1787,8 @@ Fixed range (meters) for various irritants:
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFlashlightsVisual_.
 
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
+
 If the _Zombies.ReactFlashlightsVisual_ option is zero - this option will also not work.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1740,6 +1798,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ### Zombies.ReactAndDestroyHeadtorchRedVisual
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactHeadtorchRedVisual_.
+
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
 
 If the _Zombies.ReactHeadtorchRedVisual_ option is zero - this option will also not work.
 
@@ -1751,6 +1811,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactRoadflareVisual_.
 
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
+
 If the _Zombies.ReactRoadflareVisual_ option is zero - this option will also not work.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1760,6 +1822,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ### Zombies.ReactAndDestroyChemlightVisual
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightVisual_.
+
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
 
 If the _Zombies.ReactChemlightVisual_ option is zero - this option will also not work.
 
@@ -1771,6 +1835,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightRedVisual_.
 
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
+
 If the _Zombies.ReactChemlightRedVisual_ option is zero - this option will also not work.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1780,6 +1846,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ### Zombies.ReactAndDestroyPortableGasLampVisual
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactPortableGasLampVisual_.
+
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
 
 If the _Zombies.ReactPortableGasLampVisual_ option is zero - this option will also not work.
 
@@ -1791,6 +1859,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFlammablesVisual_.
 
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
+
 If the _Zombies.ReactFlammablesVisual_ option is zero - this option will also not work.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1800,6 +1870,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ### Zombies.ReactAndDestroySpotlightVisual
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSpotlightVisual_.
+
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
 
 If the _Zombies.ReactSpotlightVisual_ option is zero - this option will also not work.
 
@@ -1811,6 +1883,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceVisual_.
 
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
+
 If the _Zombies.ReactFireplaceVisual_ option is zero - this option will also not work.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1820,6 +1894,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ### Zombies.ReactAndDestroyFireplaceDayVisual
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceDayVisual_.
+
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
 
 If the _Zombies.ReactFireplaceDayVisual_ option is zero - this option will also not work.
 
@@ -1831,6 +1907,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactCarLightVisual_.
 
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
+
 If the _Zombies.ReactCarLightVisual_ option is zero - this option will also not work.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1840,6 +1918,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ### Zombies.ReactAndDestroyFireworksNoise
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireworksNoise_.
+
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
 
 If the _Zombies.ReactFireworksNoise_ option is zero - this option will also not work.
 
@@ -1851,6 +1931,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactPowerGeneratorNoise_.
 
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
+
 If the _Zombies.ReactPowerGeneratorNoise_ option is zero - this option will also not work.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1860,6 +1942,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ### Zombies.ReactAndDestroyAlarmClockNoise
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactAlarmClockNoise_.
+
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
 
 If the _Zombies.ReactAlarmClockNoise_ option is zero - this option will also not work.
 
@@ -1871,6 +1955,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactKitchenTimerNoise_.
 
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
+
 If the _Zombies.ReactKitchenTimerNoise_ option is zero - this option will also not work.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1880,6 +1966,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ### Zombies.ReactAndDestroySmokeGrenadeVisual
 
 Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSmokeGrenadeVisual_.
+
+This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
 
 If the _Zombies.ReactSmokeGrenadeVisual_ option is zero - this option will also not work.
 
@@ -1901,7 +1989,7 @@ Multiplier for health damage dealt by zombie to player.
 
 "1" is the vanilla damage multiplier.
 
-In other words, if, for example, a player receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+In other words, if, for example, a player receives 80 HP of vanilla health damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
 
@@ -1945,17 +2033,25 @@ This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ 
 
 ***
 
-### Zombies.DamageToPlayerInBlockHealth
+### Zombies.DamageToPlayerInBlockHealthMultiplier
 
-Health damage dealt by zombie to player when player is in block. Vanilla damage = 0.
+Multiplier for health damage dealt by zombie to player when the player is in a block.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a player on the block receives 80 HP of vanilla health damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
-### Zombies.DamageToPlayerInBlockShock
+### Zombies.DamageToPlayerInBlockShockMultiplier
 
-Shock damage dealt by zombie to player when player is in block. Vanilla damage = 0.
+Multiplier for shock damage dealt by zombie to player when the player is in a block.
+
+"1" is the vanilla shock multiplier.
+
+In other words, if, for example, a player on the block receives 80 HP of vanilla shock damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
 This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
 
@@ -2005,107 +2101,37 @@ Set this value to "0" to disable player's camera shake.
 
 The parameter takes a boolean value, "0" or "1".
 
-Disables all _Zombies.PainToPlayer*_ functions.
+Completely disables the pain system and debuffs, accordingly, when this parameter is disabled, all _Zombies.PainToPlayer*_ parameters will cease to function.
+
+If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable this parameter for the class "SurvivorBase":
+
+    "PainToPlayerHandlerIsActive": {
+        "all": 1,
+        "SurvivorBase": 0
+    },
+
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 ***
 
-### Zombies.PainToPlayerArmsChancePercent
+### Zombies.PainToPlayerHeadMultiplier
+### Zombies.PainToPlayerHeadInBlockMultiplier
+### Zombies.PainToPlayerArmsMultiplier
+### Zombies.PainToPlayerArmsInBlockMultiplier
+### Zombies.PainToPlayerLegsMultiplier
+### Zombies.PainToPlayerLegsInBlockMultiplier
+### Zombies.PainToPlayerTorsoMultiplier
+### Zombies.PainToPlayerTorsoInBlockMultiplier
 
-This parameter allows you to set the percentage chance that when taking damage to the arm from an infected, the player will experience a pain shock, resulting in tremors that impede aiming. Additionally, the player experiences a slight reduction in movement speed, and the damage from the player's melee attacks is halved. The player's damage to infected will not be reduced if parameter _Zombies.DamageToZombieHandlerIsActive_ is disabled.
+Upon receiving shock damage, the player incurs injury (pain) to the limb that was hit.
 
-The adrenaline effect and painkillers during their duration remove the speed debuff, halve the tremors and the damage will slightly increase.
+With this parameter, you can specify the multiplier for this injury, or set the parameter value to "0" to completely disable injury to a specific limb.
 
-The morphine effect during its duration removes all debuffs as if they never existed.
+The _Zombies.PainToPlayer#LIMB#InBlockMultiplier_ multipliers only work for melee damage. If a character takes ranged damage, the _Zombies.PainToPlayer#LIMB#Multiplier_ multipliers are always used, even if the character is in a block.
 
-This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
+You can read more about the pain system [here](FAQ#how-does-the-player-pain-system-work).
 
-***
-
-### Zombies.PainToPlayerArmsInBlockChancePercent
-
-This parameter allows you to set a percentage chance that when the player blocks damage to the arm from an infected, they will experience a pain shock. This pain shock results in the player having tremors that interfere with aiming. Additionally, the player experiences a slight reduction in movement speed, and the damage from the player's melee attacks is halved. The player's damage to infected will not be reduced if parameter _Zombies.DamageToZombieHandlerIsActive_ is disabled.
-
-The adrenaline effect and painkillers during their duration remove the speed debuff, halve the tremors and the damage will slightly increase.
-
-The morphine effect during its duration removes all debuffs as if they never existed.
-
-This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.PainToPlayerArmsDurationSeconds
-
-This parameter allows you to set the duration of the debuff that the player receives when sustaining damage to the arm from an infected.
-
-The chance of receiving a debuff is set in the parameters _Zombies.PainToPlayerArmsChancePercent_ and _Zombies.PainToPlayerArmsInBlockChancePercent_.
-
-This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.PainToPlayerTorsoChancePercent
-
-Using this parameter, you can set the percentage chance that when receiving damage to the torso from an infected, the player will experience a pain shock, causing stamina regeneration to cease. Additionally, the player experiences a slight reduction in movement speed.
-
-The adrenaline and painkiller effects, during their duration, remove the speed debuff and enable stamina to regenerate again.
-
-The morphine effect, during its duration, removes all debuffs as if they never existed.
-
-This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.PainToPlayerTorsoInBlockChancePercent
-
-Using this parameter, you can set the percentage chance that when blocking damage to the torso from an infected, the player will experience a pain shock, causing stamina regeneration to cease. Additionally, the player experiences a slight reduction in movement speed.
-
-The adrenaline and painkiller effects, during their duration, remove the speed debuff and enable stamina to regenerate again.
-
-The morphine effect, during its duration, removes all debuffs as if they never existed.
-
-This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.PainToPlayerTorsoDurationSeconds
-
-Using this parameter, you can set the duration of the debuff that the player receives when sustaining damage to the torso from an infected.
-
-The chance of receiving a debuff is set in the parameters _Zombies.PainToPlayerTorsoChancePercent_ and _Zombies.PainToPlayerTorsoInBlockChancePercent_.
-
-This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.PainToPlayerLegsChancePercent
-
-Using this parameter, you can set the percentage chance that when the player takes damage to the leg from an infected, they will experience a pain shock, resulting in a significant reduction in movement speed and the inability to jump over high obstacles.
-
-The effects of adrenaline and painkillers, during their duration, partially restore speed, but not completely. Additionally, the ability to jump over high obstacles is regained.
-
-The morphine effect, during its duration, removes all debuffs as if they never existed.
-
-This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.PainToPlayerLegsInBlockChancePercent
-
-Using this parameter, you can set the percentage chance that when the player blocks damage to the leg from an infected, they will experience a pain shock, resulting in a significant reduction in movement speed and the inability to jump over high obstacles.
-
-The effects of adrenaline and painkillers, during their duration, partially restore speed, but not completely. Additionally, the ability to jump over high obstacles is regained.
-
-The morphine effect, during its duration, removes all debuffs as if they never existed.
-
-This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.PainToPlayerLegsDurationSeconds
-
-Using this parameter, you can set the duration of the debuff that the player receives when sustaining damage to the leg from an infected.
-
-The chance of receiving a debuff is set in the parameters _Zombies.PainToPlayerLegsChancePercent_ and _Zombies.PainToPlayerLegsInBlockChancePercent_.
+This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
 
@@ -2307,7 +2333,7 @@ However, if you set the multiplier to, for example, "100", then it will receive 
 
 You can specify any weapon, whether it's melee or ranged.
 
-Additionally, you can set the pseudo-class "SurvivorBase", which refers to all attacks the player makes with their bare hands.
+Additionally, you can set the class "SurvivorBase", which refers to all attacks the player makes with their bare hands.
 
 You can specify not only the exact class name but also the name of the base class from which it inherits.
 
@@ -2337,6 +2363,8 @@ weightKg * 0.07
 
 You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
+This parameter can be configured not only for infected but also for animals.
+
 If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
 
 ***
@@ -2346,6 +2374,8 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 This parameter defines the minimum blood loss rate when a wound is sustained.
 
 You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+
+This parameter can be configured not only for infected but also for animals.
 
 If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
 
@@ -2357,6 +2387,8 @@ This parameter defines the maximum blood loss rate when receiving a wound.
 
 You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
 
+This parameter can be configured not only for infected but also for animals.
+
 If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
 
 ***
@@ -2365,9 +2397,23 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 This parameter allows you to set the bleeding reduction rate, which is the speed at which the current bleeding rate will decrease.
 
-This should not be confused with the blood regeneration rate, which is always set to "0" for infected and "0.5" for animals.
+This should not be confused with the blood regeneration rate, which is a fixed value, "0" for infected and "0.5" for animals.
 
 You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+
+This parameter can be configured not only for infected but also for animals.
+
+If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
+
+***
+
+### Zombies.BloodOnExplosiveDamageChancePercent
+
+With this parameter, you can adjust the chance that a creature will bleed when it takes damage from an explosion.
+
+You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
+
+This parameter can be configured not only for infected but also for animals.
 
 If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
 
@@ -2748,6 +2794,134 @@ To disable the mechanics itself, refer to the _Zombies.PainToPlayer*_ parameters
 
 ***
 
+### Players.PainHealingRatePerSecondPercent
+
+The parameter takes a float value >0.
+
+With this parameter, you can specify the percentage by which any injured limb (InediaInfectedAI pain system) will heal every second.
+
+***
+
+### Players.HealthDrainWithOverPainedLimbPerSecondPercent
+
+The parameter takes a float value >=0.
+
+Using this parameter, you can specify the percentage of health a character will lose per second if their limb is damaged by more than 90% (InediaInfectedAI pain system).
+
+This value is cumulative for each limb. For example, if it is set to 0.1%, then when both arms and legs are damaged by more than 90%, the total health loss rate would be 0.1% + 0.1% = 0.2% per second.
+
+***
+
+### Players.DisableVanillaLegsDamageSystem
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable vanilla leg injury (the white icon of a damaged leg will no longer be displayed), for example, from falling or from trap damage.
+
+***
+
+### Players.ShowPainBlur
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable the blur effect that occurs when a player's limbs are injured.
+
+***
+
+### Players.UnconsciousWhenOverPainedHeadReceivingHits
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, when head injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will lose consciousness for a long time.
+
+***
+
+### Players.BreakOverPainedLegsWhenReceivingHits
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, when leg injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will suffer a leg fracture.
+
+***
+
+### Players.BreakOverPainedLegsWhenOtherFactors
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, when leg damage exceeds 90% (InediaInfectedAI pain system) from falls and traps, the character will suffer a leg fracture.
+
+***
+
+### Players.CrouchWhenOverPainedTorsoReceivingHits
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, when torso injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will be forced to crouch.
+
+***
+
+### Players.ArmsLowerWhenAimingWithInjuredArms
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is active, then if the character looks through the sight of the weapon, holding it with injured arms, he will lower his arms after some time has passed. The time the character can hold the weapon depends on the weight of the weapon and the level of arm injury.
+
+This debuff will not take effect if the character is lying down.
+
+***
+
+### Players.ArmsLowerWhenOverPainedArmsReceivingHits
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, when arms injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, then if the character takes aim, he will lower his arms.
+
+This debuff will not take effect if the character is lying down.
+
+***
+
+### Players.AuditoryHallucinationsWithPainedHead
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable auditory hallucinations caused by head injury (InediaInfectedAI pain system).
+
+***
+
+### Players.PainArmsWhenHitWithoutGloves
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable arm injury (pain, not vanilla, but in the InediaInfectedAI pain system) that the character incurs when dealing damage without gloves to entities or walls.
+
+***
+
+### Players.ShockIfRunsWithPainedLegs
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable the shock that the character receives when trying to run with severely damaged legs (InediaInfectedAI pain system).
+
+***
+
+### Players.ShockIfAttackingWithPainedArms
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable the shock that the character receives when attempting a melee attack with damaged arms (InediaInfectedAI pain system).
+
+***
+
+### Players.AllowPainFromGrenades
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can enable limb damage (InediaInfectedAI pain system) to the character from grenade explosions.
+
+The head is always damaged (concussed). The other zones are damaged randomly.
+
+***
+
 ### Players.NoiseMultiplierDay
 
 Player noise level multiplier at day time (all states except crouching). Vanilla noise multiplier = 1.
@@ -2852,6 +3026,8 @@ You can specify not only the exact class name but also the name of the base clas
 
 The class name of the vehicle is not case-sensitive.
 
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
 ***
 
 ### Vehicles.CollisionsSpeedReductionMultiplier
@@ -2879,6 +3055,8 @@ Default value for this parameter is "1".
 You can specify not only the exact class name but also the name of the base class from which it inherits.
 
 The class name of the vehicle is not case-sensitive.
+
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 [Short video showing how it now works](https://www.youtube.com/watch?v=WJggWQo-uaU).
 

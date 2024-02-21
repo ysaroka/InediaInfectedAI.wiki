@@ -8,6 +8,7 @@
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
 * [When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?](#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this)
+* [How does the player pain system work?](#how-does-the-player-pain-system-work)
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
 * [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
@@ -187,49 +188,140 @@ The stun chance is adjustable in the parameters _Zombies.StunToPlayerChancePerce
 
 **Pain mechanic.**
 
-Upon taking damage to any body part (arm, leg, torso), the player has a chance to receive a specific debuff corresponding to that body part.
+When receiving damage to any part of the body (head, arms, legs, torso), the player incurs injuries (pain) that apply a specific debuff corresponding to that body part.
 
-When a debuff is received, a red icon corresponding to the body part will be displayed in the bottom right corner.
+You can completely disable the pain system by setting the parameter _Zombies.PainToPlayerHandlerIsActive_ to "0".
 
-When taking damage to the arm:
-* Movement speed is slightly reduced, and the player experiences tremors, hindering aiming. Additionally, the player's melee attack damage is halved. The player's damage to infected will not be reduced if parameter _Zombies.DamageToZombieHandlerIsActive_ is disabled.
+If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase":
 
-When taking damage to the torso:
-* Movement speed is slightly reduced, and stamina regeneration ceases.
+    "PainToPlayerHandlerIsActive": {
+        "all": 1,
+        "SurvivorBase": 0
+    },
 
-When taking damage to the leg:
-* The player's speed is significantly reduced, and they also lose the ability to jump and leap over high obstacles.
+You can find information on how to configure the parameter for different types of entities [here](Description#configuration-options).
 
-The chance of receiving a debuff for any of these three body parts during regular attacks and attacks by infected while blocking is configured in the parameters:
-* _Zombies.PainToPlayerArmsChancePercent_
-* _Zombies.PainToPlayerArmsInBlockChancePercent_
-* _Zombies.PainToPlayerTorsoChancePercent_
-* _Zombies.PainToPlayerTorsoInBlockChancePercent_
-* _Zombies.PainToPlayerLegsChancePercent_
-* _Zombies.PainToPlayerLegsInBlockChancePercent_
+Alternatively, you can customize it by increasing limb recovery time or reducing limb damage. You can read more about the player pain system [here](#how-does-the-player-pain-system-work).
 
-Set the value of any of these parameters to "0" to disable the mechanic, or choose a value that aligns with your preferences.
+***
 
-Additionally, there is an option to adjust the duration of any of the debuffs. This is done using the parameters (time specified in seconds):
-* _Zombies.PainToPlayerArmsDurationSeconds_
-* _Zombies.PainToPlayerTorsoDurationSeconds_
-* _Zombies.PainToPlayerLegsDurationSeconds_
+### How does the player pain system work?
 
-By default, the duration is set to 60 seconds for all types of debuffs. There is no point in setting these values too high, as the debuff states are not stored in the player's database, so the debuffs will expire after a player logs out and logs back in.
+When receiving shock damage to any limb (head, arms, legs, torso), the player incurs injuries (pain) that apply a specific debuff corresponding to that body part.
 
-The main idea is to create a short-term pain shock from infected attacks, which can pose challenges when dealing with a large number of infected, preventing actions such as escaping or jumping over a fence, for example.
+This can be any damage, damage from infected, from animals, from players, as well as from explosions (explosions always damage the head, and can also damage multiple limbs at the same time). Hitting walls and creatures with your bare hands will also cause damage to your hands, and falling from heights will cause damage to your legs.
 
-The effects of drugs, such as adrenaline and painkillers, reduce debuffs. For example, in the case of leg injuries, the player gains the ability to climb high obstacles, and the speed reduction is not as severe.
+When damage is received, the corresponding icon appears at the bottom right of the screen. The color of the icon changes depending on the intensity of the pain, ranging from yellow to red.
 
-For debuffs affecting other injured body parts, the drugs function similarly. For instance, in the case of arm injuries, tremors are reduced and damage will slightly return to normal, and for torso injuries, stamina begins to regenerate again.
+Each limb has a percentage of injury (pain) ranging from 0% to 100%. When an injury is sustained to a limb, the percentage increases.
 
-Thus, previously almost useless painkiller pills, which last for 5 minutes, now become more valuable.
+The injury received by limbs depends on the character's armor, so it makes sense to wear a helmet and vest even on PvE servers to reduce pain and injuries. There is also the possibility to influence the resulting damage for any type of infected using multipliers, parameters _Zombies.PainToPlayer#LIMB#Multiplier_ and _Zombies.PainToPlayer#LIMB#InBlockMultiplier_. If you want to disable injury to a particular limb, simply set this multiplier to "0".
 
-If morphine is used, during its effects, no debuffs will work at all.
+If you want to completely disable the pain system, set parameter _Zombies.PainToPlayerHandlerIsActive_ to "0". If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase".
 
-If you want to completely disable the pain mechanic, use parameter _Zombies.PainToPlayerHandlerIsActive_.
+Each limb naturally regenerates by 0.1% per second by default, but this can be adjusted using parameter _Players.PainHealingRatePerSecondPercent_. If you need to accelerate limb recovery (debuffs will be active for less time), simply increase the value of this parameter.
+
+There are 3 levels of limb injury:
+* Level 1 (yellow icon) - limb is injured from 10% to 30%;
+* Level 2 (orange icon) - limb is injured from 30% to 50%;
+* Level 3 (red icon) - limb is injured from 50% to 100%;
+
+Depending on the level of damage, corresponding debuffs are applied to the limb:
+
+**Head Damage**
+* Level 1 (yellow icon):
+    * With a 0.1% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes);
+* Level 2 (orange icon):
+    * With a 0.3% chance per second, the player hears auditory hallucinations;
+    * Slight decrease in movement speed;
+* Level 3 (red icon):
+    * With a 0.5% chance per second, the player hears auditory hallucinations;
+    * Slight decrease in movement speed;
+    * 5 times increased chance of bleeding upon head damage;
+
+\* When receiving head damage, surrounding sounds are muted by 95%, and the player hears ringing in their ears, but no more than once every 30 seconds.
+
+\* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to the arms.
+
+\* If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time.
+
+**Arms Damage**
+* Level 1 (yellow icon):
+    * Slight hand tremors when aiming;
+    * Close combat damage reduced by 10%;
+    * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
+    * The character's arms lower after a certain duration (a large amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
+* Level 2 (orange icon):
+    * Slight decrease in movement speed;
+    * Moderate hand tremors when aiming;
+    * Close combat damage reduced by 30%;
+    * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
+    * Performing close combat attacks causes the character to receive minor shock damage;
+    * The character's arms lower after a certain duration (a moderate amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
+* Level 3 (red icon):
+    * Slight decrease in movement speed;
+    * Strong hand tremors when aiming;
+    * Close combat damage reduced by 50%;
+    * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
+    * Performing close combat attacks causes the character to receive minor shock damage;
+    * The character's arms lower after a certain duration (a small amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
+    * 5 times increased chance of bleeding upon arm damage;
+
+\* If the percentage of damage to the arms exceeds 90% after receiving damage, then if the character takes aim, he will lower his arms.
+
+\* If the character is lying down, the debuff of lowering the weapon, as well as the debuff of tremors in the arms, do not apply.
+
+**Legs Damage**
+* Level 1 (yellow icon):
+    * Slight decrease in movement speed;
+* Level 2 (orange icon):
+    * Significant decrease in movement speed;
+    * Incurs minor shock damage while running;
+* Level 3 (red icon):
+    * Significant decrease in movement speed;
+    * Incurs minor shock damage while running;
+    * 5 times increased chance of bleeding upon leg damage;
+
+\* If the percentage of leg injury exceeds 90% after receiving damage, the character incurs a fracture.
+
+**Torso Damage**
+* Level 1 (yellow icon):
+    * 5% chance per second of completely draining stamina;
+* Level 2 (orange icon):
+    * Slight decrease in movement speed;
+    * 10% chance per second of completely draining stamina;
+* Level 3 (red icon):
+    * Slight decrease in movement speed;
+    * 15% chance per second of completely draining stamina;
+    * 5 times increased chance of bleeding upon torso damage;
+
+\* If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch.
+
+Notes:
+* For the bleeding chance to increase by 5 times at level 3, parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero.
+
+Painkillers and adrenaline reduce limb damage (pain) percentage by 30% during their effect. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
+
+Morphine reduces limb damage (pain) percentage by 100% during its effect, meaning it removes all debuffs.
+
+Remember, these medications do not heal the limb but only temporarily reduce its injury (pain) level. After the medication's effect wears off, the pain will return (unless the limb naturally heals itself by that time).
 
 If you want to keep the pain system and debuffs but only disable debuff badges, use parameter _Players.ShowPainBadges_.
+
+There are also parameters that allow you to influence the characteristics of debuffs, you can read about them in the wiki documentation:
+* [Players.HealthDrainWithOverPainedLimbPerSecondPercent](Description#playershealthdrainwithoverpainedlimbpersecondpercent)
+* [Players.ShowPainBlur](Description#playersshowpainblur)
+* [Players.UnconsciousWhenOverPainedHeadReceivingHits](Description#playersunconsciouswhenoverpainedheadreceivinghits)
+* [Players.BreakOverPainedLegsWhenReceivingHits](Description#playersbreakoverpainedlegswhenreceivinghits)
+* [Players.BreakOverPainedLegsWhenOtherFactors](Description#playersbreakoverpainedlegswhenotherfactors)
+* [Players.CrouchWhenOverPainedTorsoReceivingHits](Description#playerscrouchwhenoverpainedtorsoreceivinghits)
+* [Players.ArmsLowerWhenAimingWithInjuredArms](Description#playersarmslowerwhenaimingwithinjuredarms)
+* [Players.ArmsLowerWhenOverPainedArmsReceivingHits](Description#playersarmslowerwhenoverpainedarmsreceivinghits)
+* [Players.AuditoryHallucinationsWithPainedHead](Description#playersauditoryhallucinationswithpainedhead)
+* [Players.PainArmsWhenHitWithoutGloves](Description#playerspainarmswhenhitwithoutgloves)
+* [Players.ShockIfRunsWithPainedLegs](Description#playersshockifrunswithpainedlegs)
+* [Players.ShockIfAttackingWithPainedArms](Description#playersshockifattackingwithpainedarms)
+* [Players.AllowPainFromGrenades](Description#playersallowpainfromgrenades)
 
 ***
 
@@ -298,6 +390,8 @@ If an animal loses more than **30%** of its blood, it will switch to a trot, all
 If an infected loses more than **20%** of its blood, it won't be able to run quickly.
 If an infected loses more than **30%** of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
 
+With the _Zombies.BloodOnExplosiveDamageChancePercent_ parameter, you can adjust the chance that a creature will bleed when it takes damage from an explosion.
+
 Damage reduction will not work if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled.
 
 Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
@@ -331,14 +425,16 @@ For example, if the infected arm receives several hits, one for 10 HP and anothe
 The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the incurred damage used in the calculation.
 
 After a limb has been injured, the following debuffs are applied:
-* If only one of the arms is injured, multiplier _Zombies.InjuryHandlerInjuredOneArmAttackMultiplier_ is applied to the damage (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmPainChanceMultiplier_ is applied to the player's pain chance, introduced by the mechanics of parameters _Zombies.PainToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier_ is applied to the player's bleeding chance, introduced by the mechanics of parameters _Zombies.DamageToPlayerBleeding*_ (default - 0.5);
-* If both arms are injured, multiplier _Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier_ is applied to the damage (default - 0.2), multiplier _Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsPainChanceMultiplier_ is applied to the player's pain chance, introduced by the mechanics of parameters _Zombies.PainToPlayer*_ (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsBleedingChanceMultiplier_ is applied to the player's bleeding chance, introduced by the mechanics of parameters _Zombies.DamageToPlayerBleeding*_ (default - 0);
+* If only one of the arms is injured, multiplier _Zombies.InjuryHandlerInjuredOneArmAttackMultiplier_ is applied to the damage (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmPainMultiplier_ is applied to the pain damage, introduced by the mechanics of parameters _Zombies.PainToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier_ is applied to the player's bleeding chance, introduced by the mechanics of parameters _Zombies.DamageToPlayerBleeding*_ (default - 0.5);
+* If both arms are injured, multiplier _Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier_ is applied to the damage (default - 0.2), multiplier _Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsPainMultiplier_ is applied to the pain damage, introduced by the mechanics of parameters _Zombies.PainToPlayer*_ (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsBleedingChanceMultiplier_ is applied to the player's bleeding chance, introduced by the mechanics of parameters _Zombies.DamageToPlayerBleeding*_ (default - 0);
 * If only one leg is injured, the speed of the infected is limited to _Zombies.InjuryHandlerInjuredOneLegSpeedLimit_ (default - 2.1) and multiplier of _Zombies.InjuryHandlerInjuredOneLegJumpHeightMultiplier_ is applied to the maximum jump height of the infected (default - 0.5);
 * If both legs are injured, the speed of the infected is limited to _Zombies.InjuryHandlerInjuredBothLegsSpeedLimit_ (default - 1) and multiplier of _Zombies.InjuryHandlerInjuredBothLegsJumpHeightMultiplier_ is applied to the maximum jump height of the infected (default - 0);
 
 It is possible to specify which of the infected limbs will be damaged upon its spawn (parameters _Zombies.InjuryHandlerSpawnWithInjured(OneArm|BothArms|OneLeg|BothLegs)ChancePercent_).
 
 There is also an option to set the time in seconds, after which the limb of the infected will completely regenerate after being damaged (parameters _Zombies.InjuryHandlerRestoreInjured(Arm|Leg)AfterSeconds_).
+
+With the _Zombies.InjuryHandlerInjuryOnExplosiveDamageChancePercent_ parameter, you can adjust the chance that a creature takes limb damage when it takes damage from an explosion.
 
 Injury system works for animals too, but in a simplified form, only parameters _Zombies.InjuryHandlerIsActive_ and _Zombies.InjuryHandlerDamageThresholdToInjuryLeg_ are configurable. Accordingly, only one debuff works for animals - the speed limit on leg damage.
 
