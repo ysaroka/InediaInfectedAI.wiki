@@ -4,19 +4,19 @@ The modification changes zombies AI and some characteristics and mechanics (all 
 
 ⚠️⚠️⚠️ Before installation, be sure to read [this FAQ item](FAQ#problems-after-installationserver-fps-drop) ⚠️⚠️⚠️
 
-�� Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
+🎮 Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 
 ❓ Frequently Asked Questions: [FAQ](FAQ)
 
-�� Discord link: [Discord](https://discord.gg/y2kF9PjPts)
+💬 Discord link: [Discord](https://discord.gg/y2kF9PjPts)
 
 Videos showcasing the description and features of the modification:
-* �� [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
-* �� [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
-* �� [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
-* �� [@InediaInfectedAI - Infected and animals Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
-* �� [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
-* �� [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
+* 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
+* 🎬 [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
+* 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
+* 🎬 [@InediaInfectedAI - Infected and animals Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
+* 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
+* 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
 
 New zombies features:
 * They have search mode in which they search for a target for a very long time;
