@@ -300,6 +300,8 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
 Notes:
 * For the bleeding chance to increase by 5 times at level 3, parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero.
 
+If injury to any limb exceeds 90%, the player will take health damage at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. The rate for multiple limbs is cumulative.
+
 Painkillers and adrenaline reduce limb damage (pain) percentage by 30% during their effect. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
 
 Morphine reduces limb damage (pain) percentage by 100% during its effect, meaning it removes all debuffs.
