@@ -241,7 +241,7 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
 
 \* When receiving head damage, surrounding sounds are muted by 95%, and the player hears ringing in their ears, but no more than once every 30 seconds.
 
-\* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to the arms.
+\* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to other parts of the body.
 
 \* If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time.
 
