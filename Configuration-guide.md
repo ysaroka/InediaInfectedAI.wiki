@@ -16,6 +16,43 @@ By default, 99% (unless stated otherwise) of these features are enabled and oper
 
 * The modification includes special administrator commands.
     * [AdminsSteamIds](Description#adminssteamids)
+* Settings for breaking doors, lockpicked doors, prohibiting the breaking of certain doors, and so on, are controlled by the parameters _Zombies.BreakingDoors*_. ⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
+    * [Zombies.BreakingDoors*](Description#zombiesbreakingdoorshandlerisactive)
+* Damage inflicted upon zombies by players, vehicles, explosions, for various body parts, is configured using these parameters.
+    * [Zombies.DamageToZombie*](Description#zombiesdamagetozombiehandlerisactive)
+* Infected and animals in the game have a blood system, meaning they can die from blood loss when wounded. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
+    * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
+* Settings for limb damage to zombies upon receiving damage, debuffs for damaged limbs, as well as the spawning of zombies with damaged limbs. If you're interested in how the system of infected injury and debuffs works, you can read about it [here](FAQ#how-does-the-injury-and-debuff-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this).
+    * [Zombies.InjuryHandler*](Description#zombiesinjuryhandlerisactive)
+* Settings for infected damage upon falling from height.
+    * [Zombies.FallHandler*](Description#zombiesfallhandlerisactive)
+* Settings for various types of damage (health, shock, stamina, bleeding) inflicted by zombies on players.
+    * [Zombies.DamageToPlayer*](Description#zombiesdamagetoplayerhandlerisactive)
+* The ability for infected to attack unconscious players (by default, this option is enabled, meaning they will attack unconscious players).
+    * [Zombies.AttackPlayersUnconscious](Description#zombiesattackplayersunconscious)
+* When hit by zombies, the player may become stunned (animation is interrupted, for about a second they cannot do anything, and they may also be pushed back and potentially fall from their elevated position). These parameters can be used to adjust the chance or disable this mechanic altogether.
+    * [Zombies.StunToPlayer*](Description#zombiesstuntoplayerchancepercent)
+* Characters have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. These debuffs also activated from player and animal damage, it's enabled by default, and if you're not satisfied with that, it can be individually disabled for players, zombies, or both. For more details, read the parameter descriptions below. Also, in case you're wondering, you can read more about the pain mechanic itself [here](FAQ#how-does-the-player-pain-system-work).
+    * [Zombies.PainToPlayer*](Description#zombiespaintoplayerhandlerisactive)
+* Settings for jumping infected up and down (уou can configure the maximum jump height, jump frequency, and jump chance).
+    * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
+    * [Zombies.DownJump*](Description#zombiesdownjumphandlerisactive)
+* With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
+    * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
+* Limiting the speed of zombie movement in different modes.
+    * [Zombies.Speed*](Description#zombiesspeedhandlerisactive)
+* Settings for infected smell perception, as well as other mechanics related to smells.
+    * [Zombies.Smells*](Description#zombiessmellshandlerisactive)
+* The ability for infected to attack animals.
+    * [Zombies.AttackAnimals*](Description#zombiesattackanimalshandlerisactive)
+* Configuring the relationship between zombies and NPCs (including AI-controlled bots).
+    * [Zombies.FriendlyNPC](Description#zombiesfriendlynpc)
+* Settings for zombie attacks on vehicles, vehicle damage, attacks on players inside vehicles, vehicle durability, as well as damage from collisions with vehicles. Also, if you're interested, you can read [here](FAQ#how-does-the-logic-of-vehicle-attack-work) about how the logic of attacking vehicles works.
+    * [Zombies.AttackCar*](Description#zombiesattackcarhandlerisactive)
+* In the _Vehicles.*_ section, there is an option to influence the noise emitted by the vehicle, flexibly adjust the radius of attracting zombies by the noise of various vehicles. Also, in the _Vehicles.*_ section, you can influence the sound emitted by the vehicle when colliding with infected and the vehicle slowdown when colliding with infected.
+    * [Vehicles.Noise](Description#vehiclesnoise)
+    * [Vehicles.CollisionsSoundThreshold](Description#vehiclescollisionssoundthreshold)
+    * [Vehicles.CollisionsSpeedReductionMultiplier](Description#vehiclescollisionsspeedreductionmultiplier)
 * The infected can react to various vanilla light and noise items, their reaction to them, as well as the ability to destroy them, are configured by the _Zombies.React*_ parameters.
     * [Zombies.React*](Description#zombiesreacthandlerisactive)
     * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
@@ -23,72 +60,35 @@ By default, 99% (unless stated otherwise) of these features are enabled and oper
     * [Zombies.CustomIrritants](Description#zombiescustomirritants)
 * You can also influence the time after which an infected will lose interest in the irritant if it cannot reach it. This is a global parameter and cannot be configured for a specific type of zombie.
     * [LossInterestToIrritantAfterSeconds](Description#lossinteresttoirritantafterseconds)
-* Settings for breaking doors, lockpicked doors, prohibiting the breaking of certain doors, and so on, are controlled by the parameters _Zombies.BreakingDoors*_. ⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
-    * [Zombies.BreakingDoors*](Description#zombiesbreakingdoorshandlerisactive)
-* The ability for infected to attack unconscious players.
-    * [Zombies.AttackPlayersUnconscious](Description#zombiesattackplayersunconscious)
-* The ability for infected to attack animals.
-    * [Zombies.AttackAnimals*](Description#zombiesattackanimalshandlerisactive)
-* Configuring the relationship between zombies and NPCs (including AI-controlled bots).
-    * [Zombies.FriendlyNPC](Description#zombiesfriendlynpc)
+* Since infected in the game can hear the sound of doors opening, there is a mechanic for silently opening doors in the game. If you disable the mechanic of silent door opening for players, zombies will also stop hearing the sound of door opening. ⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
+    * [Players.QuietDoorOpeningMechanic*](Description#playersquietdooropeningmechanicisactive)
+* You can enable or disable the ability to butcher zombies like animals, and also configure the list of items that will drop from them.
+    * [Zombies.CanBeButchered](Description#zombiescanbebutchered)
+    * [Zombies.Butchering*](Description#zombiesbutcheringseconds)
+    * [Zombies.ItemsAfterButchering](Description#zombiesitemsafterbutchering)
 * Settings for the search sphere and extended search mode. Typically, this is not required, as the functionality has been thoroughly tested and is currently well-balanced and functioning as intended. You can learn about what search spheres are by watching [this video](https://youtu.be/bjz2MtyO4Co?t=268) (enable subtitles).
-    * [Zombies.Search*](Description#zombiessearchhandlerisactive)
-* Limiting the speed of zombie movement in different modes.
-    * [Zombies.Speed*](Description#zombiesspeedhandlerisactive)
-* Settings for infected smell perception, as well as other mechanics related to smells.
-    * [Zombies.Smells*](Description#zombiessmellshandlerisactive)
-* Settings for up and down jumps.
-    * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
-    * [Zombies.DownJump*](Description#zombiesdownjumphandlerisactive)
-* Settings for infected damage upon falling from height.
-    * [Zombies.FallHandler*](Description#zombiesfallhandlerisactive)
-* Settings for limb damage to zombies upon receiving damage, debuffs for damaged limbs, as well as the spawning of zombies with damaged limbs. If you're interested in how the system of infected injury and debuffs works, you can read about it [here](FAQ#how-does-the-injury-and-debuff-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this).
-    * [Zombies.InjuryHandler*](Description#zombiesinjuryhandlerisactive)
-* Settings for zombie attacks on vehicles, vehicle damage, attacks on players inside vehicles, vehicle durability, as well as damage from collisions with vehicles. Also, if you're interested, you can read [here](FAQ#how-does-the-logic-of-vehicle-attack-work) about how the logic of attacking vehicles works.
-    * [Zombies.AttackCar*](Description#zombiesattackcarhandlerisactive)
-* Settings for various types of damage (health, shock, stamina, bleeding) inflicted by zombies on players.
-    * [Zombies.DamageToPlayer*](Description#zombiesdamagetoplayerhandlerisactive)
-* When hit by zombies, the player may become stunned (animation is interrupted, for about a second they cannot do anything, and they may also be pushed back and potentially fall from their elevated position). These parameters can be used to adjust the chance or disable this mechanic altogether.
-    * [Zombies.StunToPlayer*](Description#zombiesstuntoplayerchancepercent)
+    * [Zombies.SearchSphere*](Description#zombiessearchhandlerisactive)
 * When taking damage from zombies, the player's camera shakes, but this can be disabled.
     * [Zombies.CameraShakeToPlayerIntensity](Description#zombiescamerashaketoplayerintensity)
-* Characters have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. If interested, you can read more about the pain mechanic itself [here](FAQ#how-does-the-player-pain-system-work).
-    * [Zombies.PainToPlayer*](Description#zombiespaintoplayerhandlerisactive)
-* Damage inflicted upon zombies by players, vehicles, explosions, for various body parts, is configured using these parameters.
-    * [Zombies.DamageToZombie*](Description#zombiesdamagetozombiehandlerisactive)
 * There is also the option to configure the knockback of zombies when they receive damage (shock). By default, this mechanic is disabled.
     * [Zombies.DamageToZombieShockToStun*](Description#zombiesdamagetozombieshocktostunhandlerisactive)
 * There is a possibility to flexibly adjust the damage of various weapons against different types of zombies. These settings only affect damage to zombies.
     * [Zombies.DamageToZombieWeaponsMultipliers](Description#zombiesdamagetozombieweaponsmultipliers)
-* Infected and animals in the game have a blood system, meaning they can die from blood loss when wounded. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
-    * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
 * There is an option to configure the resistance of zombies to chemical zones.
     * [Zombies.ResistContaminatedEffect](Description#zombiesresistcontaminatedeffect)
 * You can disable players ability to cripple infected legs, as well as configure the spawn of zombies with crippled legs.
     * [Zombies.AllowCrawling](Description#zombiesallowcrawling)
     * [Zombies.RespawnInCrawlingChancePercent](Description#zombiesrespawnincrawlingchancepercent)
-* With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
-    * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
 * You can disable or enable searching of zombie bodies by players, as well as adjust the search time, or forbid searching if the player is holding something in their hands. You can also enable/disable debuffs if a player searches a body without gloves or a mask.
     * [Zombies.SearchBody*](Description#zombiessearchbodytoviewcargo)
-* You can enable or disable the ability to butcher zombies like animals, and also configure the list of items that will drop from them.
-    * [Zombies.CanBeButchered](Description#zombiescanbebutchered)
-    * [Zombies.Butchering*](Description#zombiesbutcheringseconds)
-    * [Zombies.ItemsAfterButchering](Description#zombiesitemsafterbutchering)
 * If necessary, you can disable the ability for a player to perform a backstab on an infected.
     * [Zombies.CanBeBackstabbed*](Description#zombiescanbebackstabbedhandlerisactive)
 * The following parameters can affect the vanilla visibility multiplier of a player by infected, for any time of day.
     * [Zombies.VisionRangeMultiplier*](Description#zombiesvisionrangemultiplierday)
 * If necessary, you can configure the size of infected, which will be randomly generated within the specified parameters from and to. By default, this option is disabled.
     * [Zombies.Size*](Description#zombiessizehandlerisactive)
-* Since infected in the game can hear the sound of doors opening, there is a mechanic for silently opening doors in the game. If you disable the mechanic of silent door opening for players, zombies will also stop hearing the sound of door opening. ⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
-    * [Players.QuietDoorOpeningMechanic*](Description#playersquietdooropeningmechanicisactive)
 * There is an option to influence the multiplier of the vanilla noise level emitted by the player. In general, if you are interested in making infected less sensitive to player sounds, you need to study [this FAQ item](FAQ#how-to-make-zombies-less-sensitive-to-player-noise), as several mechanics are responsible for this.
     * [Players.NoiseMultiplier*](Description#playersnoisemultiplierday)
 * There is an option to make any clothing camouflage, affecting its visibility multipliers. It is possible to set the multiplier to "0," and infected will not see the player at all.
     * [Players.CamoClothingVisibilityMultipliers](Description#playerscamoclothingvisibilitymultipliers)
-* In the _Vehicles.*_ section, there is an option to influence the noise emitted by the vehicle, flexibly adjust the radius of attracting zombies by the noise of various vehicles. Also, in the _Vehicles.*_ section, you can influence the sound emitted by the vehicle when colliding with infected and the vehicle slowdown when colliding with infected.
-    * [Vehicles.Noise](Description#vehiclesnoise)
-    * [Vehicles.CollisionsSoundThreshold](Description#vehiclescollisionssoundthreshold)
-    * [Vehicles.CollisionsSpeedReductionMultiplier](Description#vehiclescollisionsspeedreductionmultiplier)
 * In this modification, pathfinding for infected is enabled by default both on water and underwater. This is done through the game config (config.cpp) and cannot be disabled through the configuration of this modification. However, you can disable their ability to walk on water, for this, please refer to [this FAQ item](FAQ#infected-walk-in-water-and-underwater-how-can-this-be-fixed).
