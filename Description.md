@@ -102,7 +102,7 @@ For example, this is how you can set resistance to toxic zones only for NBC zomb
         ...
     }
 
-In this case - NBC zombies will be immune to toxic zones, while all other zombies will not.
+In this case - NBC zombies will be immune to toxic zones, while all other zombies will not. "all" - means that this value will be applied to all zombies on the server if a separate value is not configured for them.
 
 You can also set parameter for specific group of zombies.
 
@@ -133,6 +133,8 @@ Some parameters (this is indicated in their description) are also configured for
 * wolves
 
 The contents of the groups can be viewed in the [default configuration file](Default-configuration-file).
+
+Some parameters (this is indicated in their description) are customizable for survivors as well. In this case, a special class "SurvivorBase" is used for all survivors.
 
 The zombie classes in the group are case-sensitive. Base classes are not supported.
 

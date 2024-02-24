@@ -1,4 +1,5 @@
 * [Problems after installation/Server FPS drop](#problems-after-installationserver-fps-drop)
+* [Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?](#is-there-a-guide-for-initial-configuration-where-can-i-find-the-configuration-options-related-to-the-functionality-i-need)
 * [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
@@ -13,22 +14,6 @@
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
 * [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
 * [How does the injury and debuff system work?](#how-does-the-injury-and-debuff-system-work)
-
-***
-
-### I set some parameters in configuration file, but server ignores them
-
-If there is an parse error in configuration file, the server will ignore all parameters from the configuration file and will use the default parameters.
-
-If for some reason server ignores parameters from configuration file - check content of the config file using:
-
-JSON validator: https://jsonlint.com
-
-Just copy contents of the file, paste it into text area and click "Validate JSON" button, the validator will output errors if there are any.
-
-Also be sure to check the server crash report, as the online validator cannot detect parameter type mismatch errors:
-
-`%DayZserverDir%/profiles/crash_*.log`
 
 ***
 
@@ -53,6 +38,30 @@ To wipe, you need to delete the directory:
 `%DayZserverDir%\mpmissions\map.name\storage_1`
 
 Naturally, for testing and issue identification, the wipe must be done on test server, since this will **DESTROY ALL PLAYERS DATA**.
+
+***
+
+### Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?
+
+You can find a detailed guide on the initial configuration [here](Configuration-guide).
+
+If the server is ignoring your configuration parameters, please refer to [this FAQ item](#i-set-some-parameters-in-configuration-file-but-server-ignores-them).
+
+***
+
+### I set some parameters in configuration file, but server ignores them
+
+If there is an parse error in configuration file, the server will ignore all parameters from the configuration file and will use the default parameters.
+
+If for some reason server ignores parameters from configuration file - check content of the config file using:
+
+JSON validator: https://jsonlint.com
+
+Just copy contents of the file, paste it into text area and click "Validate JSON" button, the validator will output errors if there are any.
+
+Also be sure to check the server crash report, as the online validator cannot detect parameter type mismatch errors:
+
+`%DayZserverDir%/profiles/crash_*.log`
 
 ***
 
