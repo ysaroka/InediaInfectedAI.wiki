@@ -66,8 +66,6 @@ By default, 99% (unless stated otherwise) of these features are enabled and oper
     * [Zombies.CanBeButchered](Description#zombiescanbebutchered)
     * [Zombies.Butchering*](Description#zombiesbutcheringseconds)
     * [Zombies.ItemsAfterButchering](Description#zombiesitemsafterbutchering)
-* Settings for the search sphere and extended search mode. Typically, this is not required, as the functionality has been thoroughly tested and is currently well-balanced and functioning as intended. You can learn about what search spheres are by watching [this video](https://youtu.be/bjz2MtyO4Co?t=268) (enable subtitles).
-    * [Zombies.SearchSphere*](Description#zombiessearchhandlerisactive)
 * When taking damage from zombies, the player's camera shakes, but this can be disabled.
     * [Zombies.CameraShakeToPlayerIntensity](Description#zombiescamerashaketoplayerintensity)
 * There is also the option to configure the knockback of zombies when they receive damage (shock). By default, this mechanic is disabled.
@@ -91,4 +89,6 @@ By default, 99% (unless stated otherwise) of these features are enabled and oper
     * [Players.NoiseMultiplier*](Description#playersnoisemultiplierday)
 * There is an option to make any clothing camouflage, affecting its visibility multipliers. It is possible to set the multiplier to "0," and infected will not see the player at all.
     * [Players.CamoClothingVisibilityMultipliers](Description#playerscamoclothingvisibilitymultipliers)
+* Settings for the search sphere and extended search mode. Typically, this is not required, as the functionality has been thoroughly tested and is currently well-balanced and functioning as intended. You can learn about what search spheres are by watching [this video](https://youtu.be/bjz2MtyO4Co?t=268) (enable subtitles).
+    * [Zombies.SearchSphere*](Description#zombiessearchhandlerisactive)
 * In this modification, pathfinding for infected is enabled by default both on water and underwater. This is done through the game config (config.cpp) and cannot be disabled through the configuration of this modification. However, you can disable their ability to walk on water, for this, please refer to [this FAQ item](FAQ#infected-walk-in-water-and-underwater-how-can-this-be-fixed).
