@@ -1,5 +1,5 @@
-* [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
 * [Problems after installation/Server FPS drop](#problems-after-installationserver-fps-drop)
+* [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
