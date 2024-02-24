@@ -81,7 +81,7 @@ By default, 99% (unless stated otherwise) of these features are enabled and oper
     * [Zombies.VisionRangeMultiplier*](Description#zombiesvisionrangemultiplierday)
 * If necessary, you can configure the size of infected, which will be randomly generated within the specified parameters from and to. By default, this option is disabled.
     * [Zombies.Size*](Description#zombiessizehandlerisactive)
-* Since infected in the game can hear the sound of doors opening, there is a mechanic for silently opening doors in the game. ⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
+* Since infected in the game can hear the sound of doors opening, there is a mechanic for silently opening doors in the game. If you disable the mechanic of silent door opening for players, zombies will also stop hearing the sound of door opening. ⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
     * [Players.QuietDoorOpeningMechanic*](Description#playersquietdooropeningmechanicisactive)
 * There is an option to influence the multiplier of the vanilla noise level emitted by the player. In general, if you are interested in making infected less sensitive to player sounds, you need to study [this FAQ item](FAQ#how-to-make-zombies-less-sensitive-to-player-noise), as several mechanics are responsible for this.
     * [Players.NoiseMultiplier*](Description#playersnoisemultiplierday)
