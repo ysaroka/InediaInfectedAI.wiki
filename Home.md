@@ -2,16 +2,16 @@ Welcome to the InediaInfectedAI wiki!
 * 💬 [Discord link](https://discord.gg/y2kF9PjPts)
 * ❓ [Frequently Asked Questions](FAQ)
 * 🎮 [Modification page in steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
+* 🐞 [Reporting bugs](Description#reporting-bugs)
+* 🎁 [Support author](https://github.com/ysaroka/InediaSupport/wiki/Support)
 
 ⚠️ Before installation, be sure to read [this FAQ item](FAQ#problems-after-installationserver-fps-drop).
 
-[Configuration guide-navigator](Configuration-guide) for setting up the modification if you have installed the modification for the first time and don't know where to start.
+🔍 [Configuration guide-navigator](Configuration-guide) for setting up the modification if you have installed the modification for the first time and don't know where to start.
 
-* [Description of modification](Description)
-    * [Configuration file](Description#configuration-file)
-    * [Configuration options](Description#configuration-options)
-* [Reporting bugs](Description#reporting-bugs)
-* [Support author](https://github.com/ysaroka/InediaSupport/wiki/Support)
+* 📚 [Description of modification](Description)
+* 🛠️ [Configuration file](Description#configuration-file)
+* 🛠️ [Configuration options](Description#configuration-options)
 
 Videos showcasing the description and features of the modification:
 * 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
