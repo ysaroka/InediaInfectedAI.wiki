@@ -2,22 +2,6 @@
 
 The modification changes zombies AI and some characteristics and mechanics (all features are optional and flexibly configured).
 
-⚠️⚠️⚠️ Before installation, be sure to read [this FAQ item](FAQ#problems-after-installationserver-fps-drop) ⚠️⚠️⚠️
-
-🎮 Modification page in steam workshop: [InediaInfectedAI](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
-
-❓ Frequently Asked Questions: [FAQ](FAQ)
-
-💬 Discord link: [Discord](https://discord.gg/y2kF9PjPts)
-
-Videos showcasing the description and features of the modification:
-* 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
-* 🎬 [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
-* 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
-* 🎬 [@InediaInfectedAI - Infected and animals Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
-* 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
-* 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
-
 New zombies features:
 * They have search mode in which they search for a target for a very long time;
 * They can kick and break down (door can no longer be closed) doors (⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it));
@@ -43,7 +27,6 @@ New zombies features:
 * They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly (⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it));
 * You can configure damage multipliers against zombies for any type of weapon;
 * You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
-* You can modify the damage for any weapon for any type of zombie;
 * They can die from blood loss (⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this));
 * They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed when legs are damaged (⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this));
 * They can break their legs when falling from a great height and can even die;
