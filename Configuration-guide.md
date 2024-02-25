@@ -87,7 +87,7 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Zombies.Size*](Description#zombiessizehandlerisactive)
 * There is an option to influence the multiplier of the vanilla noise level emitted by the player. In general, if you are interested in making infected less sensitive to player sounds, you need to study [this FAQ item](FAQ#how-to-make-zombies-less-sensitive-to-player-noise), as several mechanics are responsible for this.
     * [Players.NoiseMultiplier*](Description#playersnoisemultiplierday)
-* There is an option to make any clothing camouflage, affecting its visibility multipliers. It is possible to set the multiplier to "0," and infected will not see the player at all.
+* There is an option to make any clothing camouflage, affecting its visibility multipliers. It is possible to set the multiplier to "0", and infected will not see the player at all.
     * [Players.CamoClothingVisibilityMultipliers](Description#playerscamoclothingvisibilitymultipliers)
 * Settings for the search sphere and extended search mode. Typically, this is not required, as the functionality has been thoroughly tested and is currently well-balanced and functioning as intended. You can learn about what search spheres are by watching [this video](https://youtu.be/bjz2MtyO4Co?t=268) (enable subtitles).
     * [Zombies.SearchSphere*](Description#zombiessearchhandlerisactive)
