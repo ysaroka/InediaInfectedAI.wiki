@@ -8,7 +8,7 @@ Welcome to the InediaInfectedAI wiki!
 Contents:
 * 📚 [Description of modification](Description)
     * 🛠️ [Configuration file info](Description#configuration-file)
-        * [List of configuration options with description](Description#configuration-options)
+        * [Configuration options info](Description#configuration-options)
         * [Default configuration file](Default-configuration-file) (this file is updated after each modification update)
         * Videos showcasing the description and features of the modification:
             * 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
