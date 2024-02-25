@@ -1,6 +1,5 @@
 Welcome to the InediaInfectedAI wiki!
 
-
 ⚠️ Before installation, be sure to read [this FAQ item](FAQ#problems-after-installationserver-fps-drop).
 
 📋 [Configuration guide](Configuration-guide) for setting up the modification if you have installed the modification for the first time and don't know where to start.
