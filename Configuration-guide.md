@@ -12,7 +12,7 @@ Instructions on configuring parameters for different types of zombies can be fou
 
 Next, I will simply provide descriptions of the features and mechanics present in the modification and provide links to the parameters used to configure these features.
 
-By default, 99% (unless stated otherwise) of these features are enabled and operational. They have been tested and balanced for hardcore gameplay. There is no need to specifically enable them, and they should only be changed if a particular mechanic does not suit your preferences for some reason.
+By default, the majority of these features are enabled (unless stated otherwise) and balanced for hardcore gameplay. There is no need to manually enable or disable them unless a specific mechanic doesn't suit your preferences.
 
 * The modification includes special administrator commands.
     * [AdminsSteamIds](Description#adminssteamids)
