@@ -16,7 +16,6 @@ New zombies features:
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can apply various debuffs to the player upon dealing damage, such as speed reduction, tremors, disabling high jumps, and stamina regeneration disabling (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can attack vehicle and player in it if they break window glass;
-* Vehicle is damaged when colliding with zombies;
 * They can react to car headlights at night, car engine sound (radius depends on rpm), car horn;
 * At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
 * They can react to noise objects (power generator, alarm clock, fireworks, etc.);
