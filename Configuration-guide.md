@@ -53,7 +53,7 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Vehicles.Noise](Description#vehiclesnoise)
     * [Vehicles.CollisionsSoundThreshold](Description#vehiclescollisionssoundthreshold)
     * [Vehicles.CollisionsSpeedReductionMultiplier](Description#vehiclescollisionsspeedreductionmultiplier)
-* The infected can react to various vanilla light and noise items, their reaction to them, as well as the ability to destroy them, are configured by the _Zombies.React*_ parameters.
+* Infected can react to various irritants, such as light and noise items, player noise, door noise, the noise of another infected's body falling, and the screaming of another infected. Their reaction to such irritants, as well as their ability to destroy light and noise items, is customized by the _Zombies.React*_ parameters.
     * [Zombies.React*](Description#zombiesreacthandlerisactive)
     * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
 * There is also an option to configure custom irritants, such as mod items that can be turned on and off.
