@@ -25,8 +25,9 @@ Welcome to the InediaInfectedAI wiki!
         * 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
         * 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
 * ❓ [Frequently Asked Questions](FAQ)
-* 💬 [Discord link](https://discord.gg/y2kF9PjPts)
-* 🎮 [Modification page in steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 * 🐞 [Reporting bugs](Description#reporting-bugs)
 * 🎁 [Support author](https://github.com/ysaroka/InediaSupport/wiki/Support)
 
+### Links
+* 💬 [Discord link](https://discord.gg/y2kF9PjPts)
+* 🎮 [Modification page in steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
