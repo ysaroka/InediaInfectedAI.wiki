@@ -4,15 +4,15 @@ The modification changes zombies AI and some characteristics and mechanics (all 
 
 New zombies features:
 * They have search mode in which they search for a target for a very long time;
-* They can kick and break down (door can no longer be closed) doors (⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it));
+* They can kick and break down (door can no longer be closed) doors;
 * They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in config);
 * At night they see much worse than during the day, but still hear well;
 * They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
 * They can deal shock damage to player in block and can cause unconsciousness;
 * They can attack unconscious players;
-* They can attack wolves, bears (disabled by default, enabled in config) and other animals;
-* They can jump up and down obstacles (jump height - configurable);
-* While jumping, they can knock the player off an elevation they are sitting on;
+* They can be made hostile to any animal, including custom ones, but by default, this is disabled;
+* They can jump up and down obstacles, as well as knock players off them (jump height - configurable);
+* They can throw various items at the player from long distances, similarly, players can throw items at players/infected/animals;
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can apply various debuffs to the player upon dealing damage, such as speed reduction, tremors, disabling high jumps, and stamina regeneration disabling (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can attack vehicle and player in it if they break window glass;
@@ -20,14 +20,14 @@ New zombies features:
 * At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
 * They can react to noise objects (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
-* They can react to irritants from custom mods, for this, you should configure [your own](#zombiescustomirritants) irritating items to which they will react;
+* They can react to irritants from custom mods (configured [here](#zombiescustomirritants));
 * They can react to player's smells;
 * They can react to noise of other zombies bodies falling;
-* They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly (⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it));
+* They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly;
 * You can configure damage multipliers against zombies for any type of weapon;
 * You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
-* They can die from blood loss (⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this));
-* They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed when legs are damaged (⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this));
+* They can die from blood loss;
+* They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed when legs are damaged;
 * They can break their legs when falling from a great height and can even die;
 * You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 * To get loot from zombie - player needs to search zombie body;
@@ -39,11 +39,12 @@ New zombies features:
 
 Other features:
 * Vehicle sustains damage upon colliding with zombies, players, and animals;
-* Vehicle decelerates according to the law of conservation of momentum upon colliding with zombies, players, and animals;
+* Vehicle decelerates according to the law of conservation of momentum upon colliding with zombies, players, and animals ([video](https://youtu.be/WJggWQo-uaU));
 * Depending on the speed, corresponding collision sounds of the vehicle with zombies, players, or animals are played;
 * Bears can attack both elements of the vehicle and the player inside it, while wolves can only attack the player if they break the glass, or if the vehicle is not equipped with glass in its design;
-* Animals can die from blood loss (⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this));
-* Animals can receive a movement speed debuff when their legs are damaged (⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this));
+* Animals can die from blood loss;
+* Animals can receive a movement speed debuff when their legs are damaged;
+* When creatures damage players, they get debuffs based on hit limb (details [here](FAQ#how-does-the-player-pain-system-work));
 
 # Configuration file
 
@@ -60,7 +61,7 @@ Also be sure to check the server crash report, as the online validator cannot de
 
 You don't need to update the configuration after the modification update. If certain parameters are not present, default values will be used. You should only add new parameters if you want to change the default value if it doesn't suit your needs. You can always check the default parameters [here](Default-configuration-file). This file is updated after each modification update.
 
-Additionally, there is a parameter "SaveConfigAfterInit" that allows automatic addition of new parameters to the file after the update.
+Additionally, there is a parameter _SaveConfigAfterInit_ that allows automatic addition of new parameters to the file after the update.
 
 I believe that auto-editing your configuration file after an update is a bad practice, so you should enable this feature yourself, but please read the description carefully:
 
@@ -68,9 +69,9 @@ I believe that auto-editing your configuration file after an update is a bad pra
 
 # Configuration options
 
-Any configuration parameter can be set for all or for a specific zombie class or group.
+Any configuration parameter can be set for a specific class, for a base class, for a group, or for all zombies on the server.
 
-The class name of the zombie is case-sensitive. Base classes are not supported.
+Class names of zombies are not case-sensitive.
 
 For example, this is how you can set resistance to toxic zones only for NBC zombies:
 
@@ -99,36 +100,31 @@ For example, this is how you can give all military zombies immunity to toxic zon
         ...
     }
 
-Exact zombie class name takes precedence over group, and group takes precedence over "all".
+Or, for example, in chase mode, we'll limit the speed of all zombies to walking, while fast-running zombies (will specify their base classes) will jog:
 
-In the event that a zombie belongs to multiple groups simultaneously, the multiplier of the first encountered group will be selected. Currently, there is no implemented priority between groups, and due to the peculiarities of the JSON parser's operation, the priority is independent of the sequence, thus, a completely random group may be selected.
+    "Zombies": {
+        ...
+        "SpeedLimitInChaseMode": {
+            "all": 1,
+            "ZmbM__Runner_Base": 2.1
+            "ZmbF_Runner_Base": 2.1
+        },
+        ...
+    }
 
-Therefore, if a zombie belongs to multiple groups, the optimal solution would be to specify the multiplier for the precise class of that zombie, as the specific class takes precedence over the group.
+An exact class name takes precedence over a base class, while a base class takes precedence over a group, and a group takes precedence over "all".
 
-The default is three groups of infected:
-* military
-* police
-* medic
-
-Some parameters (this is indicated in their description) are also configured for animals, so two groups of predatory animals have been added:
-* bears
-* wolves
-
-The contents of the groups can be viewed in the [default configuration file](Default-configuration-file).
+You can find more detailed information about the groups in the description of parameter [Zombies.Groups](Description#zombiesgroups).
 
 Some parameters (this is indicated in their description) are customizable for survivors as well. In this case, a special class "SurvivorBase" is used for all survivors.
-
-The zombie classes in the group are case-sensitive. Base classes are not supported.
-
-You can change them or add your own groups in _Zombies.Groups_ parameter.
 
 ***
 
 ### AdminsSteamIds
 
 With this parameter, you can specify the SteamIDs of administrators for whom the following commands will be available:
-* \iiaigm - Activates/deactivates god mode for the current player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function;
-* \iiaigm \<playerName|playerSteamID\> - Activates/deactivates god mode for the specified player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function;
+* \iiaigm - Activates/deactivates god mode for the current player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function. This command only affects friendship with infected but does not affect other creatures, nor does it disable fall damage;
+* \iiaigm \<playerName|playerSteamID\> - Activates/deactivates god mode for the specified player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function. This command only affects friendship with infected but does not affect other creatures, nor does it disable fall damage;
 * \iiaiheal- Heals the current player, including this mod's specialized debuffs;
 * \iiaiheal \<playerName|playerSteamID\> - Heals the player, including this mod's specialized debuffs;
 
@@ -146,13 +142,49 @@ With this parameter, you can specify the SteamIDs of administrators for whom the
 
 ### Zombies.Groups
 
-Creature groups that can be used in configuration options instead of specifying the exact class of the creature.
+The parameter contains creature groups that can be used in configuration options instead of specifying the exact class of the creature.
 
-By default there are three groups of infected: military, police and medics, and two groups of predatory animals: bears and wolves.
+By default, the following groups are created for infected:
+* city
+* villagers
+* industrial
+* military
+* police
+* prisoners
+* firefighters
+* medics
+* hunters
+* fishermen
+* priests
 
-The contents of the groups can be viewed in the [default configuration file](Default-configuration-file).
+Special groups have also been created for infected, allowing for quick configuration of protection and damage by associating the infected or their group with one of these groups:
+* lowstr
+* lowdef
+* mediumstr
+* mediumdef
+* highstr
+* highdef
 
-The zombie classes in the group are case-sensitive. Base classes are not supported.
+Following groups were created for animals:
+* bears
+* wolves
+
+**All groups support nesting**
+
+That is, for example, we can add groups "police" and "military" inside the "highstr" group. After that, all settings configured for the "highstr" group will also apply to the "police" and "military" groups.
+The maximum allowed nesting is 10. If exceeded, the game's crash log will display a corresponding warning about the recursion depth. This is done to prevent situations where groups loop back on themselves, for example, if in the above example, the "highstr" group is added inside the "police" group, these two groups will loop back on themselves, resulting in a crash log message with the name of the group where the looping occurred.
+
+**One infected in multiple groups**
+
+If an infected belongs to multiple groups, and these groups are used in the same configuration parameter, the multiplier of the first encountered group will be selected. Currently, there is no implemented priority between groups, and due to the peculiarities of the JSON parser's operation, the priority is independent of the sequence, thus, a completely random group may be selected.
+
+Therefore, if a zombie belongs to multiple groups, the optimal solution would be to specify the multiplier for the exact or base class of that zombie, as the exact or base class takes precedence over the group.
+
+**The default content of the groups**
+
+The contents of the groups can be viewed in the [default configuration file](Default-configuration-file). You can modify or add your own groups in your configuration file.
+
+Classes within groups are not case-sensitive, and base classes are also supported.
 
 ***
 
@@ -201,22 +233,241 @@ For example, this is how you can add custom irritant items like matches and cand
     }
 
 Where:
-* "_matches, othercustomirritantname_" - the irritant's name, it must be unique among other irritants. It can be used to configure the reaction to the irritant for a specific type of zombie.
-* "_Classes_" - item classes related to this irritant, for which the irritant's radius and priority settings will apply. You can specify not only the exact class name but also the name of the base class from which it inherits. The class name is not case-sensitive.
-* "_RadiusOutdoorDay_", "_RadiusOutdoorNight_", "_RadiusIndoorDay_", "_RadiusIndoorNight_" - the radius of effect for the irritant under different conditions (day, night, indoors, or outdoors).
-* "_Type_" - an integer, type of irritant. "0" - visual irritant, "1" - noise irritant. The type of irritant determines whether certain features will affect the radius of irritation. For example, noise irritants can be heard worse when it is raining. Also, the type of irritant affects the mechanics of the _Zombies.ReactBehind*Multiplier_ multipliers.
-* "_Priority_" - an integer, the irritant's priority. The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
+* "_matches, othercustomirritantname_"
+    * The irritant's name, it must be unique among other irritants. It can be used to configure the reaction to the irritant for a specific type of zombie.
+* "_Classes_"
+    * Item classes related to this irritant, for which the irritant's radius and priority settings will apply. You can specify not only the exact irritant class name but also the name of the base class from which it inherits. The class name is not case-sensitive.
+* "_RadiusOutdoorDay_", "_RadiusOutdoorNight_", "_RadiusIndoorDay_", "_RadiusIndoorNight_"
+    * The radius of effect for the irritant under different conditions (day, night, indoors, or outdoors).
+* "_Type_"
+    * An integer, type of irritant. "0" - visual irritant, "1" - noise irritant.
+    * The type of irritant determines whether certain features will affect the radius of irritation. For example, noise irritants can be heard worse when it is raining. Also, the type of irritant affects the mechanics of the _Zombies.ReactBehind*Multiplier_ multipliers.
+* "_Priority_"
+    * An integer, the irritant's priority.
+    * The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
 
 By default, vanilla irritants in the game have the following priorities:
-* Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps, Zombie Scream - **777**;
-* Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds - **4**;
-* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade - **3**;
+* Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Voice, Player Footsteps, Player Symptoms, Zombie Scream - **777**;
+* Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds, Hard Mining - **4**;
+* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade, Light Mining, Building, Saw Planks - **3**;
 * Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock - **2**;
 * Chemlight, Bodyfall, Bodyfall Backstab - **1**;
 
 The _LightInHouseMultiplier_ and _SoundInHouseMultiplier_ parameters have no effect on custom irritants, this effect is configured in the irritant itself (_RadiusOutdoor*_, _RadiusIndoor*_).
 
 Configuring the reaction of a specific type of zombie to custom irritants can be done in the _Zombies.ReactCustomIrritants_ parameter.
+
+***
+
+### Zombies.ThrowingProjectiles
+
+With this parameter, you can define projectiles and their parameters, which can later be added to any type of infected, and they will throw them at players.
+
+Here is an example of how you can add a projectile, which is ground garbage that infected can pick up to throw at players:
+
+    "Zombies": {
+        ...
+        "ThrowingProjectiles": {
+            ...
+            "Garbage": {
+                "ItemClasses": [
+                    "WoodenStick",
+                    "SmallStone"
+                ],
+                "Parameters": {}
+            },
+            ...
+        },
+        ...
+    }
+
+Where:
+* "_Garbage_"
+    * The name of the projectile to be used when adding this projectile to the infected.
+* "_ItemClasses_"
+    * Item classes related to this projectile and its parameters. When thrown, a random item is selected. Multiple identical items can be specified, thereby increasing the "weight" of the item, i.e., the likelihood that it will be thrown. Any item class must inherit from "ItemBase" class, otherwise it won't be able to fly.
+* "_Parameters_"
+    * The parameters of this projectile. Parameters can influence various characteristics of the projectile such as initial velocity, accuracy, launch conditions, throw chance, damage, grenade activation, and so on. If a parameter is not specified, the default value of the parameter is used. Therefore, in the example above, we obtain a projectile with all default parameters.
+
+Now let's explore the parameters further:
+
+* "_Parameters.HavingProjectileChancePercent_"
+    * With this parameter, you can specify the percentage chance that this projectile will be available to the infected. The chance is calculated upon the spawn of the infected. If the chance does not trigger, the infected will not have this projectile.
+    * Default value: 100
+* "_Parameters.InitialSpeed_"
+    * Initial velocity of the projectile (m/s). It determines how far the projectile will fly. Before the throw, based on the target's position and the projectile's initial velocity, the throwing angle is calculated. If the velocity is insufficient for the projectile to reach the target, there will be no throw, consider this aspect. Typically, a velocity of 20 m/s is enough to throw projectiles a distance of approximately 25 meters.
+    * I do not recommend setting this parameter above 50 m/s, since the projectile hit handler may not have enough frequency to detect a hit.
+    * Default value: 20
+* "_Parameters.AccuracySpread_"
+    * Accuracy spread when throwing the projectile. This value ranges from "0" to "1", but you can set it higher. Projectiles are always thrown to a point located at the player's head position. Increasing spread causes this point to shift in a random direction by a distance equal to `distanceToTarget * AccuracySpread`, where distanceToTarget is the current distance between the infected and the target.
+    * Default value: 0.05
+* "_Parameters.TargetHealthDamage_"
+    * The Health Damage that the projectile will inflict on the target. The value ranges from 0 to 100.
+    * If this value is set to -1, the health damage will be determined by the weight of the weapon. From 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
+    * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+    * Please note that this value is influenced by the character's armor.
+    * Default value: -1
+* "_Parameters.TargetShockDamage_"
+    * The Shock Damage that the projectile will inflict on the target. The value ranges from 0 to 100.
+    * If this value is set to -1, the shock damage will be determined by the weight of the weapon. From 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
+    * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+    * Please note that this value is influenced by the character's armor.
+    * Default value: -1
+* "_Parameters.TargetStaminaDamage_"
+    * The Stamina Damage percentage that the projectile will inflict on the target. The value ranges from 0 to 100.
+    * If this value is set to -1, the stamina damage will be determined by the weight of the weapon. From 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
+    * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+    * Please note that this value is influenced by the character's armor.
+    * Default value: -1
+* "_Parameters.TargetStunChancePercent_"
+    * The percentage chance that upon hitting the player, the projectile will stun him or her. That is, his or her animation will be interrupted, he or she won't be able to do anything for about a second, and he or she will be slightly knocked back, increasing the likelihood of falling from a height.
+    * If this value is set to -1, the chance of stunning will be determined based on the weight of the weapon. From 0% (0 kg) to 100% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will never stun the player as they have a very light weight.
+    * This chance depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+    * Please note that this value is influenced by the character's armor.
+    * Default value: -1
+* "_Parameters.TargetBleedingChancePercent_"
+    * The percentage chance that upon hitting the player, the projectile will cause them to bleed.
+    * If this value is set to -1, the chance of bleeding will be determined based on the weapon type from the vanilla game configuration. Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will never cause bleeding to the player as they have a very light weight.
+    * This chance depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+    * Please note that this value is influenced by the character's armor.
+    * Default value: -1
+* "_Parameters.TargetArmsPainDisarmMultiplier_"
+    * TMultiplier used to calculate the chance that upon hitting a player's damaged arm, the projectile will disarm them. This parameter functions similarly to its counterpart for infected _Zombies.PainToPlayerArmsDisarmMultiplier_. For a better understanding of its operation, refer to the description of this parameter.
+    * Default value: 0.3
+* "_Parameters.ThrowConditionZombieTargetDistanceMax_"
+* "_Parameters.ThrowConditionZombieTargetDistanceMin_"
+* "_Parameters.ThrowConditionZombieTargetVerticalDistanceMax_"
+* "_Parameters.ThrowConditionZombieTargetVerticalDistanceMin_",
+* "_Parameters.ThrowConditionZombieTargetHorizontalDistanceMax_"
+* "_Parameters.ThrowConditionZombieTargetHorizontalDistanceMin_"
+* "_Parameters.ThrowConditionGroundTargetDistanceMax_"
+* "_Parameters.ThrowConditionGroundTargetDistanceMin_"
+    * Conditions based on various distances between the infected and the target, or between the ground and the target, under which the projectile will be thrown, otherwise, it will not be thrown.
+    * Keep in mind that if you want the infected to throw items from top to bottom, the minimum vertical distance to the target (_Parameters.ThrowConditionZombieTargetVerticalDistanceMin_) should be negative.
+    * "GroundTargetDistance" is the distance between the ground and the player. Objects on the ground are not considered the ground, therefore, this condition can be used to check if the player is sitting on an obstacle by setting a minimum value greater than zero. For example, "GroundTargetDistance" will increase if the player is sitting on a car, a building, or any other object that is not the ground.
+    * A picture is worth a thousand words, this picture shows all the distances used in these conditions.
+    ![distances-explanation](distances-explanation.png)
+    * Default values:
+        * _Parameters.ThrowConditionZombieTargetDistanceMax_ = 50
+        * _Parameters.ThrowConditionZombieTargetDistanceMin_ = 0
+        * _Parameters.ThrowConditionZombieTargetVerticalDistanceMax_ = 25
+        * _Parameters.ThrowConditionZombieTargetVerticalDistanceMin_ = -25
+        * _Parameters.ThrowConditionZombieTargetHorizontalDistanceMax_ = 25
+        * _Parameters.ThrowConditionZombieTargetHorizontalDistanceMin_ = 0
+        * _Parameters.ThrowConditionGroundTargetDistanceMax_ = 50
+        * _Parameters.ThrowConditionGroundTargetDistanceMin_ = 0
+* "_Parameters.ThrowConditionAllowThrowingForCrawlers_"
+    * Should crawlers (infected with broken legs) be allowed to throw this projectile? This parameter takes a boolean value, either 0 or 1.
+    * Default value: 1
+* "_Parameters.ThrowConditionAllowThrowingToPlayers_"
+    * Should infected be allowed to throw this projectile at players? This parameter takes a boolean value, 0 or 1.
+    * Default value: 1
+* "_Parameters.ThrowConditionAllowThrowingToVehicles_"
+    * Should infected be allowed to throw this projectile at vehicles? This parameter takes a boolean value, 0 or 1.
+    * Since the projectile does not have settings for attacking vehicle elements, the projectile damage parameters will not work for the vehicle. Instead, the car attack settings of the infected who threw the projectile at the vehicle will be used.
+    * Default value: 1
+* "_Parameters.ThrowConditionAllowThrowingAtDaytime_"
+* "_Parameters.ThrowConditionAllowThrowingAtNight_"
+    * This parameters takes only two values, "0" or "1".
+    * Conditions allowing the projectile to be thrown only at specific times of the day.
+    * Default values
+        * _Parameters.ThrowConditionAllowThrowingAtDaytime_ = 1
+        * _Parameters.ThrowConditionAllowThrowingAtNight_ = 1
+* "_Parameters.ThrowConditionThrowChancePercent_"
+    * The probability of the projectile being thrown if all conditions for throwing are met. Even if the throw attempt fails, a cooldown of _Parameters.ThrowConditionCooldownSeconds_ will be triggered.
+    * Default value: 100
+* "_Parameters.ThrowConditionCooldownSeconds_"
+    * For this duration of seconds after throwing the projectile (both successful and unsuccessful, see parameter _Parameters.ThrowConditionThrowChancePercent_), it cannot be thrown again.
+    * Default value: 0
+* "_Parameters.ThrowConditionAmountOfProjectiles_"
+    * The number of projectiles of this type available to the infected. This means that if the quantity, for example, is "2", the infected, having thrown the projectile "2" times, will no longer be able to use this projectile. If you specify the quantity as "-1", the projectile can be thrown infinitely.
+    * Default value: -1
+* "_Parameters.DestroyProjectileAfterSeconds_"
+    * This parameter allows you to specify the number of seconds after which the projectile item will be destroyed, i.e., its state will change to destroyed, and players will not be able to use it.
+    * If you specify "-1", the projectile item will never be destroyed.
+    * If you specify "0", the projectile item will be destroyed upon hitting a player or any other object (for example, it will fall to the ground).
+    * This parameter allows for certain tricks with specific items that activate specific logic upon destruction. For example, you can detonate a claymore upon hitting a player or any other object, or detonate it after a certain time. The same can be done, for example, with a gas canister.
+    * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
+    * Default value: 0
+* "_Parameters.DeleteProjectileAfterSeconds_"
+    * Using this parameter, you can set the number of seconds after which the projectile item will be removed from the server. This way, a large number of items won't burden the server.
+    * If you specify "-1", the projectile item will never be removed.
+    * If you specify "0", the projectile item will be removed upon hitting a player or any other object (for example, it will fall to the ground).
+    * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
+    * Default value: 60
+* "_Parameters.ActivateGrenadeAfterSeconds_"
+    * This parameter only works for grenades, i.e., for items inherited from "Grenade_Base" class.
+    * Using this parameter, you can specify the number of seconds after which the grenade will explode.
+    * If you specify "-1", the projectile item will never be exploded.
+    * If you specify "0", the projectile item will be exploded upon hitting a player or any other object (for example, it will fall to the ground).
+    * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
+    * Default value: -1
+* "_Parameters.StartWorkingAfterSeconds_"
+    * This parameter works for items that operate through vanilla Energy Manager, i.e., can be turned on and off. For example, items like Roadflare, Smoke grenades, Flashlights, PowerGenerator (who would need to throw a generator :)), and so on.
+    * Using this parameter, you can set the number of seconds after which the projectile item will be activated, for example, Roadflare will start burning.
+    * If you specify "-1", the projectile item will never be activated.
+    * If you specify "0", the projectile item will be activated upon hitting a player or any other object (for example, it will fall to the ground).
+    * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
+    * Also, please note that some item will not be able to activate in the player's inventory.
+    * Default value: -1
+
+If one of the parameters _Parameters.DestroyProjectileAfterSeconds_, _Parameters.DeleteProjectileAfterSeconds_, _Parameters.ActivateGrenadeAfterSeconds_, _Parameters.StartWorkingAfterSeconds_ is greater than zero, then having such a projectile item in the player's inventory during disconnection will result in the item being destroyed. This is done to prevent abuses, as upon disconnection, the timers for completion will not be able to execute certain logic with projectile items, and consequently, they will remain on the server and can be used by the player.
+
+**Examples**
+
+Thus, we can modify the projectile "Garbage" described above. For example, we can make it so that infected only throw the projectile at the player when the player is on an obstacle higher than the infected. Additionally, we can prohibit throwing the projectile more often than once every 5 seconds. Also, we will define the various types of damage inflicted by this projectile.
+
+    "Zombies": {
+        ...
+        "ThrowingProjectiles": {
+            ...
+            "Garbage": {
+                "ItemClasses": [
+                    "WoodenStick",
+                    "SmallStone"
+                ],
+                "Parameters": {
+                    "TargetHealthDamage": 10.0,
+                    "TargetShockDamage": 20.0,
+                    "TargetStunChancePercent": 30.0,
+                    "TargetBleedingChancePercent": 5.0,
+                    "ThrowConditionZombieTargetVerticalDistanceMin": 0.5,
+                    "ThrowConditionGroundTargetDistanceMin": 0.5,
+                    "ThrowConditionCooldownSeconds": 5.0
+                }
+            },
+            ...
+        },
+        ...
+    }
+
+Or, for example, we can create a grenade that will explode after 5 seconds of being thrown:
+
+    "Zombies": {
+        ...
+        "ThrowingProjectiles": {
+            ...
+            "HEGrenade": {
+                "ItemClasses": [
+                    "RGD5Grenade"
+                ],
+                "Parameters": {
+                    "DestroyProjectileAfterSeconds": -1,
+                    "ActivateGrenadeAfterSeconds": 5
+                }
+            }
+            ...
+        },
+        ...
+    }
+
+Using parameters, you can create a projectile for any purpose with practically any characteristics.
+
+Keep in mind that regardless of the conditions, the infected cannot make a throw more often than once every 3 seconds, and also cannot make a throw if the distance to the player exceeds 50 meters. This is done to save server FPS, reduce the distance of raycasts, and their quantity. He can also throw projectiles only in a state of chasing, otherwise he simply does not see the target.
+
+Also, please note that damage from projectiles is not considered damage from infected, so all damage configuration multipliers of this mod will not affect this damage. This is done deliberately to avoid conflicts with mods that apply various statuses on damage from infected, such as virus Z, and these statuses should not be transmitted through projectiles.
+
+You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
 
 ***
 
@@ -450,7 +701,7 @@ If you are using custom animals on your server, you can use this parameter to sp
 
 This parameter takes precedence over any _Zombies.AttackAnimals*_ parameter, so you can use it if you are using custom animals inherited from one of the vanilla classes and you need to customize their relationship with infected separately.
 
-Here is an example of how you can add several custom wolves that are hostile to infected:
+Here is an example of how you can add several custom wolves that are hostile to all infected:
 
     "Zombies": {
         ...
@@ -474,7 +725,7 @@ If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter 
 
 ### Zombies.FriendlyNPC
 
-With this parameter, you can specify the classes of survivor NPCs (including AI bots) that infected will not attack. They will also not react to the irritants of these NPCs, such as shots, smells, noise, and light. An important condition is that the NPC class must be a descendant of "SurvivorBase".
+With this parameter, you can specify the classes or base classes of survivor NPCs (including AI bots) that infected will not attack. They will also not react to the irritants of these NPCs, such as shots, smells, noise, and light. An important condition is that the NPC class must be a descendant of "SurvivorBase".
 
 Thus, it becomes possible to make certain infected friendly towards NPCs, while leaving others hostile.
 
@@ -496,6 +747,8 @@ Here's an example of how to make multiple survivor NPCs from "DayZ-Expansion-AI"
     }
 
 If you want to make an infected friendly towards all NPCs on the server, use the "SurvivorBase" class.
+
+This parameter can be set not only for infected classes, but also for animals.
 
 ***
 
@@ -1299,6 +1552,16 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 ***
 
+### Zombies.ReactRoadflareNoise
+
+Zombie reaction to roadflare at daytime.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
 ### Zombies.ReactChemlightVisual
 
 Zombie reaction to chemlight at night.
@@ -1488,88 +1751,13 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ***
 
 ### Zombies.ReactFootstepsJogDayNoise
-
-Zombie reaction to noise of player jogging at daytime.
-
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
-If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactFootstepsJogNightNoise
-
-Zombie reaction to noise of player jogging at night.
-
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
-If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactFootstepsCrouchSprintDayNoise
-
-Zombie reaction to noise of player crouch sprinting at daytiime.
-
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
-If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactFootstepsCrouchSprintNightNoise
-
-Zombie reaction to noise of player crouch sprinting at night.
-
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
-If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactFootstepsSprintDayNoise
-
-Zombie reaction to noise of player sprinting at daytiime.
-
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
-If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactFootstepsSprintNightNoise
 
-Zombie reaction to noise of player sprinting at night.
+Zombie reaction to noise of player jogging, sprinting or crouch sprinting, separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -1584,20 +1772,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ***
 
 ### Zombies.ReactDoorsDayNoise
-
-Zombie reaction to noise made by doors when player opens or closes them at daytime.
-
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactDoorsNightNoise
 
-Zombie reaction to noise made by doors when player opens or closes them at night.
+Zombie reaction to noise made by doors when player opens or closes them at daytime, separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -1608,28 +1785,13 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ***
 
 ### Zombies.ReactBodyfallDayNoise
-
-When you kill zombie, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
-
-Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
-
-The parameter only works during the day.
-
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactBodyfallNightNoise
 
 When you kill zombie, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
 
 Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
 
-The parameter only works at night.
+Separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -1640,12 +1802,13 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ***
 
 ### Zombies.ReactBodyfallBackstabDayNoise
+### Zombies.ReactBodyfallBackstabNightNoise
 
 When you kill zombie with backstab, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
 
 Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
 
-The parameter only works during the day.
+Separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -1655,13 +1818,68 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 ***
 
-### Zombies.ReactBodyfallBackstabNightNoise
+### Zombies.ReactSymptomsDayNoise
+### Zombies.ReactSymptomsNightNoise
 
-When you kill zombie with backstab, its body makes noise when it falls. This parameter allows you to configure other zombies reaction to this sound.
+When the player coughs, sneezes, laughs, makes a heavy pain sound, or when the player vomits, they irritate the infected. This parameter allows adjusting the infected's reaction to player symptoms. Separate settings for day and night.
 
-Also, it's important to remember that if a zombie has reacted to a body fall once, it will not react to the same irritant for the next 4-8 minutes. This is done to prevent abuses related to constantly irritating zombies from a distance using a suppressed weapon.
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-The parameter only works at night.
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactVoiceWhisperDayNoise
+### Zombies.ReactVoiceWhisperNightNoise
+### Zombies.ReactVoiceTalkDayNoise
+### Zombies.ReactVoiceTalkNightNoise
+### Zombies.ReactVoiceShoutDayNoise
+### Zombies.ReactVoiceShoutNightNoise
+
+The infected's reaction to the player's speech, separate settings for day and night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactMiningLightDayNoise
+### Zombies.ReactMiningLightNightNoise
+### Zombies.ReactMiningHardDayNoise
+### Zombies.ReactMiningHardNightNoise
+
+Zombie reaction to the noise of light (resulting in small stones and firewood) and hard (resulting in large stones and logs) mining, separate settings for day and night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactBuildingDayNoise
+### Zombies.ReactBuildingNightNoise
+
+Zombie reaction to the noise of building produced by the player, separate settings for day and night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactSawPlanksDayNoise
+### Zombies.ReactSawPlanksNightNoise
+
+Zombie reaction to the sounds of the player sawing planks from a stack, separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -1711,9 +1929,15 @@ For example, you can configure a zombie's reaction to matches and candles from t
     }
 
 Where:
-* "_matches_" - the name of the irritant for which we want to configure the reaction. Irritants are defined in the _Zombies.CustomIrritants_ parameter;
-* "_React_" - takes a fractional value from "0" to "1", which will be multiplied by the radius of action of the irritant specified in _Zombies.CustomIrritants_. If set to "0", the zombie will stop reacting to the irritant; if set to "1", it will react with the radius specified in _Zombies.CustomIrritants_ for that irritant;
-* "_Destroy_" - whether the zombie will destroy the irritant item when it gets close. It only has two possible values, "0" and "1";
+* "_matches_"
+    * The name of the irritant for which we want to configure the reaction. Irritants are defined in the _Zombies.CustomIrritants_ parameter.
+* "_React_"
+    * Takes a fractional value from "0" to "1", which will be multiplied by the radius of action of the irritant specified in _Zombies.CustomIrritants_. If set to "0", the zombie will stop reacting to the irritant, if set to "1", it will react with the radius specified in _Zombies.CustomIrritants_ for that irritant.
+* "_Destroy_"
+    * This parameter is a legacy and its name may be misleading, however, it has not been changed for backward compatibility.
+    * This parameter determines the damage that an infected will inflict on an irritating item and takes floating-point values from "0" to "1".
+    * For example, if this parameter is set to "1", the infected will inflict 100% damage, meaning it will destroy the item with one hit. If set to "0.5", it will inflict 50% damage, meaning it will destroy the item with two hits, and so on.
+    * If the parameter _React_ equals "0", then this parameter will not work, that is, infected won't attack the item because they don't react to it.
 
 If some irritant is not listed in this configuration - default parameters "React = 1" and "Destroy = 1" will be used for it. Therefore, when adding new irritants, there is no need to list them all in this parameter. This should only be done if a specific type of zombie requires a different reaction radius than the others.
 
@@ -1737,6 +1961,7 @@ If you set this value to "0", zombie will stop reacting to this irritant and wil
 
 Fixed range (meters) for various irritants:
 * Explosive grenade, day+night = 120
+* Gas canister explosion, day+night = 120
 * Flash grenade, day = 80, night = 120
 * Smoke grenade, day = 60, night = 0
 * Fireworks launcher, day+night = 120
@@ -1749,7 +1974,7 @@ Fixed range (meters) for various irritants:
 * Car light, day = 0, night = 120
 * Weapon shot, day+night = depending on weapon type and silencer, data is taken from game configuration
 * Flashlights (all), day = 0, night = 50
-* Roadflare, day = 0, night = 60
+* Roadflare, day = 40, night = 60
 * Chemlight, day = 0, night = 40
 * Portable gas lamp, day = 0, night = 60
 * Torch, day = 0, night = 60
@@ -1759,6 +1984,14 @@ Fixed range (meters) for various irritants:
 * Footsteps noise when jogging, day+night = 30 (depends on the surface, with grass being 20% less and gravel being 20% more)
 * Footsteps noise when crouch sprinting, day+night = 15 (depends on the surface, with grass being 20% less and gravel being 20% more)
 * Footsteps noise when sprinting, day+night = 40 (depends on the surface, with grass being 20% less and gravel being 20% more)
+* Symptoms noise (cough, sneeze, laugh, heavy pain, vomit), day+night = 40
+* Whisper voice noise, day+night = 10 (when using the megaphone - 50)
+* Talk voice noise, day+night = 40 (when using the megaphone - 80)
+* Shout voice noise, day+night = 80 (when using the megaphone - 120)
+* Hard mining noise, day+night = 80
+* Light mining noise, day+night = 60
+* Building noise, day+night = 60
+* Saw planks noise, day+night = 60
 * Opening door noise, day+night = 20
 * Closing door noise, day+night = 30
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
@@ -1768,192 +2001,34 @@ Fixed range (meters) for various irritants:
 ***
 
 ### Zombies.ReactAndDestroyFlashlightsVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFlashlightsVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactFlashlightsVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyHeadtorchRedVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactHeadtorchRedVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactHeadtorchRedVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyRoadflareVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactRoadflareVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactRoadflareVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
+### Zombies.ReactAndDestroyRoadflareNoise
 ### Zombies.ReactAndDestroyChemlightVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactChemlightVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyChemlightRedVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactChemlightRedVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactChemlightRedVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyPortableGasLampVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactPortableGasLampVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactPortableGasLampVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyFlammablesVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFlammablesVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactFlammablesVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroySpotlightVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSpotlightVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactSpotlightVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyFireplaceVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactFireplaceVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyFireplaceDayVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireplaceDayVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactFireplaceDayVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyCarLightVisual
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactCarLightVisual_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactCarLightVisual_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyFireworksNoise
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactFireworksNoise_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactFireworksNoise_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyPowerGeneratorNoise
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactPowerGeneratorNoise_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactPowerGeneratorNoise_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyAlarmClockNoise
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactAlarmClockNoise_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactAlarmClockNoise_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroyKitchenTimerNoise
-
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactKitchenTimerNoise_.
-
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
-
-If the _Zombies.ReactKitchenTimerNoise_ option is zero - this option will also not work.
-
-If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.ReactAndDestroySmokeGrenadeVisual
 
-Whether zombie can destroy item that irritates him, reaction to which is activated by option _Zombies.ReactSmokeGrenadeVisual_.
+These parameters are a legacy, they used to be bool, but over time, they've been adapted to adjust the damage inflicted by infected on irritating items. Therefore, the names of these parameters might be slightly misleading, but it's not so crucial, their meaning is described in the documentation.
 
-This parameter does not disable the reaction to the irritant, it only prohibits the destroying of the irritant.
+These parameters take a floating-point value from "0" to "1".
 
-If the _Zombies.ReactSmokeGrenadeVisual_ option is zero - this option will also not work.
+These parameters (_Zombies.ReactAndDestroy#IRRITANT#_) adjust the percentage multiplier of damage that the infected will inflict on the irritating item, the reaction to which is determined by the parameter _Zombies.React#IRRITANT#_.
+
+For example, if this parameter is set to "1", the infected will inflict 100% damage, meaning it will destroy the item with one hit. If set to "0.5", it will inflict 50% damage, meaning it will destroy the item with two hits, and so on. Some items cannot be completely destroyed, such as a campfire or a torch. In this case, instead of the final destructive blow, the infected will simply extinguish the item.
+
+If the value of this parameter is set to "0", the infected will not attack the item, but they may still react to it.
+
+If the parameter _Zombies.React#IRRITANT#_ corresponding to this parameter equals "0", then this parameter will not work, that is, infected won't attack the item because they don't react to it.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -2071,7 +2146,7 @@ In this parameter, the percentage chance is set that when taking damage from zom
 
 ### Zombies.CameraShakeToPlayerIntensity
 
-Parameter accepts float values from 0 to infinity.
+Parameter accepts float values from "0" to infinity.
 
 Using this parameter, you can set the level of player's camera (screen) shake when player receiving hit from an infected.
 
@@ -2112,6 +2187,25 @@ Upon receiving shock damage, the player incurs injury (pain) to the limb that wa
 With this parameter, you can specify the multiplier for this injury, or set the parameter value to "0" to completely disable injury to a specific limb.
 
 The _Zombies.PainToPlayer#LIMB#InBlockMultiplier_ multipliers only work for melee damage. If a character takes ranged damage, the _Zombies.PainToPlayer#LIMB#Multiplier_ multipliers are always used, even if the character is in a block.
+
+You can read more about the pain system [here](FAQ#how-does-the-player-pain-system-work).
+
+This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.PainToPlayerArmsDisarmMultiplier
+### Zombies.PainToPlayerArmsInBlockDisarmMultiplier
+
+Using these parameters, you can influence the chance that a creature, when dealing damage to the player's arms, will disarm an item from the player's injured arms. There are two parameters for regular damage and block damage.
+
+The final chance of a creature disarming the item is calculated using the formula:
+
+    Zombies.PainToPlayerArmsDisarmMultiplier * #CURRENT_ARMS_INJURY_PERCENT#
+
+Where #CURRENT_ARMS_INJURY_PERCENT# is the current percentage of arms injury.
 
 You can read more about the pain system [here](FAQ#how-does-the-player-pain-system-work).
 
@@ -2327,6 +2421,31 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ***
 
+### Zombies.MeleeAttacksDodgeHandlerIsActive
+
+If this parameter is enabled - the infected will slow down by a fraction of a second when approaching a player face to face.
+
+This will create significant problems for those accustomed to killing infected with a precise head strike as they approach, already reflexively sensing when to strike.
+Now battles will become less predictable and more intense, as even a single infected under certain circumstances can inflict damage regardless of the player's experience and level of preparation in close combat.
+
+***
+
+### Zombies.MeleeAttacksDodgeChance
+
+This parameter allows you to specify the chance that an infected will slow down when approaching a player face-to-face.
+
+If the _Zombies.MeleeAttacksDodgeHandlerIsActive_ parameter is disabled, this parameter will also not function.
+
+***
+
+### Zombies.MeleeAttacksDodgeCooldownSeconds
+
+This parameter allows you to set a delay during which the infected will not be able to slow down after successfully or unsuccessfully attempting to do so (see parameter _Zombies.MeleeAttacksDodgeChance_).
+
+If the _Zombies.MeleeAttacksDodgeHandlerIsActive_ parameter is disabled, this parameter will also not function.
+
+***
+
 ### Zombies.BloodHandlerIsActive
 
 If the parameter is enabled, the infected or animal will be able to bleed like a player.
@@ -2445,8 +2564,6 @@ Set "0" to disable attraction zombies by other zombies screaming. In this case -
 
 If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters from the zombie go into search mode, center of which is at the player's position.
 
-All zombies who have been attracted by screaming - cannot scream for 3 minutes.
-
 This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
 
 ***
@@ -2457,9 +2574,27 @@ Chance that when a player is detected - the zombie will scream.
 
 If zombie screams when a player is detected - all zombies within a radius of "_Zombies.ScreamAttractsZombiesInRadius_" meters from the zombie go into search mode, center of which is at the player's position.
 
-Once the zombie has made an attempt to scream (even if unsuccessful) - he cannot scream for 3 minutes.
+This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
 
-All zombies who have been attracted by screaming - cannot scream for 3 minutes.
+***
+
+### Zombies.ScreamCooldownSeconds
+
+With this parameter, you can specify the number of seconds an infected won't be able to use the scream ability after attempting to use it (regardless of success).
+
+By default, this parameter is set to 60 seconds.
+
+This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.ScreamNearbyInfectedSilenceSeconds
+
+After an infected has screamed, all infected attracted by their scream lose the ability to scream for a set number of seconds.
+
+This is done to prevent infected around the player from screaming too frequently regardless of their chance, as once one has screamed, there's no significant point in others screaming as everyone has already reacted. Additionally, it slightly conserves the server's FPS.
+
+By default, this parameter is set to 60 seconds.
 
 This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
 
@@ -2476,6 +2611,14 @@ This only applies to loot in the cargo. Inventory slots (hat, backpack, etc.) ar
 ### Zombies.SearchBodyToViewCargoSeconds
 
 Time in seconds that player will spend searching the body of zombie.
+
+***
+
+### Zombies.SearchBodyExtendLootingToPlayersInRadiusMeters
+
+After searching a corpse, all players within a radius of _Zombies.SearchBodyExtendLootingToPlayersInRadiusMeters_ meters from the searched corpse will not need to search it. This is logically explained by the fact that players nearby witness the search of the corpse and receive information about the items found.
+
+The maximum value of this parameter is 200 meters.
 
 ***
 
@@ -2558,11 +2701,16 @@ Items example:
 
 
 Where:
-* _ClassId_ - Item class name (ID), case-sensitive;
-* _DropChancePercent_ - chance that this item will drop after butchering zombie;
-* _QuantityInStackFromPercent_, _QuantityInStackToPercent_ - item quantity percentage relative to stack, random value from and to. For example, for matches 30% would mean 30 pieces, since there are 100 pieces in the stack (matchbox);
-* _ConditionFrom_, _ConditionTo_ - item condition, random value from and to. Conditions: **0** - _PRISTINE_, **1** - _WORN_, **2** - _DAMAGED_, **3** - _BADLY_DAMAGED_, **4** - _RUINED_;
-* _Foodstages_ - if the item is food, there is an option to specify an array of food stage identifiers for it. From this array, a random stage will be selected. Stages: **1** - _RAW_, **2** - _BAKED_, **3** - _BOILED_, **4** - _DRIED_, **5** - _BURNED_, **6** - _ROTTEN_;
+* _ClassId_
+    * Item class name (ID), case-sensitive;
+* _DropChancePercent_
+    * Chance that this item will drop after butchering zombie;
+* _QuantityInStackFromPercent_, _QuantityInStackToPercent_
+    * Item quantity percentage relative to stack, random value from and to. For example, for matches 30% would mean 30 pieces, since there are 100 pieces in the stack (matchbox);
+* _ConditionFrom_, _ConditionTo_
+    * Item condition, random value from and to. Conditions: **0** - _PRISTINE_, **1** - _WORN_, **2** - _DAMAGED_, **3** - _BADLY_DAMAGED_, **4** - _RUINED_;
+* _Foodstages_
+    * If the item is food, there is an option to specify an array of food stage identifiers for it. From this array, a random stage will be selected. Stages: **1** - _RAW_, **2** - _BAKED_, **3** - _BOILED_, **4** - _DRIED_, **5** - _BURNED_, **6** - _ROTTEN_;
 
 ***
 
@@ -2642,6 +2790,119 @@ If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will 
 
 ***
 
+### Zombies.ThrowingProjectilesHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+Using this parameter, you can enable or disable the projectiles throwing system.
+
+This parameter can be configured not only for infected but also for players. For players, use the class "SurvivorBase". Why might it be necessary to disable this parameter for players? With this parameter enabled for players, items thrown by players will cause damage to infected, animals, and other players. Disabling this parameter for players means that items thrown by players will not cause damage and will revert to vanilla mechanics.
+
+Disable it if another mod handles this.
+
+You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+
+***
+
+### Zombies.ThrowingProjectilesHandlerDamageMultiplier
+
+Parameter accepts float values from "0" to infinity.
+
+With this parameter, you can adjust the damage multiplier for all projectiles used by the infected or players.
+
+The essence of it is that the same projectile, such as a stick, can inflict different damage depending on the person who threw it. This parameter allows for this variation to be implemented depending on the type of infected.
+
+This parameter can be configured not only for infected but also for players. For players, use the class "SurvivorBase".
+
+You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+
+If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these settings will not work.
+
+***
+
+### Zombies.ThrowingProjectilesHandlerVehiclesDamageMultiplier
+
+Parameter accepts float values from "0" to infinity.
+
+With this parameter, you can adjust the damage multiplier inflicted by projectiles when hitting vehicles. Set the value of this parameter to "0" to completely disable projectile damage to vehicles.
+
+This parameter can be configured not only for infected but also for players. For players, use the class "SurvivorBase".
+
+You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+
+If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these settings will not work.
+
+***
+
+### Zombies.ThrowingProjectilesHandlerProjectilesList
+
+With this parameter, you can bind projectiles defined in parameter _Zombies.ThrowingProjectiles_ to the infected.
+
+For example, here's how you can make all infected throw ground garbage (sticks, stones, bottles) at players:
+
+    "Zombies": {
+        ...
+        "ThrowingProjectilesHandlerProjectilesList": {
+            "all": [
+                "Garbage"
+            ]
+        },
+        ...
+    }
+
+You can also specify multiple projectiles:
+
+    "Zombies": {
+        ...
+        "ThrowingProjectilesHandlerProjectilesList": {
+            "all": [
+                "Garbage",
+                "FlashGrenade",
+                "HEGrenade"
+            ]
+        },
+        ...
+    }
+
+If multiple projectiles are specified, the infected will iterate through them in random order, checking for the conditions for throwing, and ultimately using the projectile whose throwing conditions are met at that moment, or not using anything if there are no suitable projectiles for throwing based on the conditions. The throwing conditions for the projectile are defined in the projectile description, in the parameter _Zombies.ThrowingProjectiles_. The cycling loop is initiated every 3 seconds.
+
+Keep in mind that regardless of the conditions, the infected cannot make a throw more often than once every 3 seconds, and also cannot make a throw if the distance to the player exceeds 50 meters. This is done to save server FPS, reduce the distance of raycasts, and their quantity. He can also throw projectiles only in a state of chasing, otherwise he simply does not see the target.
+
+Also, please note that damage from projectiles is not considered damage from infected, so all damage configuration multipliers of this mod will not affect this damage. This is done deliberately to avoid conflicts with mods that apply various statuses on damage from infected, such as virus Z, and these statuses should not be transmitted through projectiles.
+
+You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+
+If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these settings will not work.
+
+***
+
+### Zombies.RangeAttacksHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+Using this parameter, you can enable the mechanics of ranged attacks by infected, meaning infected will hit the player from farther distances than in the vanilla version of the game.
+
+Typically, this is necessary to prevent situations where a player kills infected with melee attacks by climbing onto obstacles. That is, the player can reach them, but they cannot reach the player. This mechanic addresses this issue by allowing infected to reach the player in such situations.
+
+In this modification, there are other mechanics as well that allow infected to reach the player. For example, jumping mechanics (_Zombies.UpJumpHandlerIsActive_) or projectile throwing (_Zombies.ThrowingProjectilesHandlerIsActive_) mechanics.
+
+Only use this mechanic if the aforementioned mechanics for some reason do not suit you and are disabled.
+
+***
+
+### Zombies.RangeAttacksHandlerZombiePlayerDistance
+### Zombies.RangeAttacksHandlerPlayerOnObstacleHeight
+
+Using these parameters, you can define various conditions under which the infected ranged attack will trigger. The parameter accepts floating-point values in meters.
+
+For example, you can limit the maximum distance at which the infected will reach the player using the parameter _Zombies.RangeAttacksHandlerZombiePlayerDistance_, defaulting to 2.5 meters.
+
+Alternatively, you can add a condition for the player being on an obstacle by setting the minimum player height above the ground (_Zombies.RangeAttacksHandlerPlayerOnObstacleHeight_), for example, to 0.5 meters. In this case, infected will only attack the player when the distance between player and the ground is greater than or equal to 0.5 meters, meaning, when the player is sitting on a car or some other object not considered as the ground.
+
+If the _Zombies.RangeAttacksHandlerIsActive_ parameter is disabled, these settings will not work.
+
+***
+
 ### Zombies.PreventClustering
 
 The parameter takes a boolean value, "0" or "1".
@@ -2680,9 +2941,9 @@ By default, the parameter value is set to 1000.
 
 Enabling or disabling mechanics of irritating zombies with footsteps noise.
 
-Disable it if it is causing any performance issues or if your zombies reaction to footsteps noise is disabled.
-
 If you disable this parameter, the _Zombies.ReactFootsteps*_ settings will not work.
+
+This disables only the irritation mechanics of this mod, it is unrelated to the vanilla mechanics.
 
 Originally, I didn't plan to introduce this parameter because I was completely satisfied with activating the search mode when zombies react to the vanilla footstep noise.
 Unfortunately, when the zombie was already in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation caused by footstep noise and change the search goal.
@@ -2701,6 +2962,14 @@ If "1" - loot in players corpses becomes visible only after searching their bodi
 ### Players.SearchBodyToViewCargoSeconds
 
 Time in seconds that a player will spend looting another player's corpse.
+
+***
+
+### Players.SearchBodyExtendLootingToPlayersInRadiusMeters
+
+After searching a corpse, all players within a radius of _Players.SearchBodyExtendLootingToPlayersInRadiusMeters_ meters from the searched corpse will not need to search it. This is logically explained by the fact that players nearby witness the search of the corpse and receive information about the items found.
+
+The maximum value of this parameter is 200 meters.
 
 ***
 
@@ -2760,7 +3029,7 @@ You can find the door classes in the documentation of the modification that adds
 
 By default, I have already included support for the following mods in the config file: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov". So if you are using any of these mods and you have an up-to-date config file, you don't need to add anything. If you have an old configuration file, the current list of doors can be found in the default configuration file, which is available at [this link](Default-configuration-file).
 
-You can specify not only the exact class name but also the name of the base class from which it inherits.
+You can specify not only the exact door (building) class name but also the name of the base class from which it inherits.
 
 The class name of the building is not case-sensitive.
 
@@ -2793,6 +3062,19 @@ The parameter takes a float value >=0.
 Using this parameter, you can specify the percentage of health a character will lose per second if their limb is damaged by more than 90% (InediaInfectedAI pain system).
 
 This value is cumulative for each limb. For example, if it is set to 0.1%, then when both arms and legs are damaged by more than 90%, the total health loss rate would be 0.1% + 0.1% = 0.2% per second.
+
+***
+
+### Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits
+
+The parameter takes a float value >=0.
+
+With this parameter, you can set the bleeding chance multiplier when a severely injured (InediaInfectedAI pain system) limb of the player takes damage.
+For example, if the bleeding chance for a limb in its normal state is 15%, and this multiplier is set to "3", then when taking damage to a severely injured limb, the bleeding chance will increase to 15 * 3 = 45%.
+
+This parameter only affects the bleeding chance introduced by this mod and will not affect the vanilla mechanics.
+
+Thus, this parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
 
 ***
 
@@ -2869,6 +3151,38 @@ This debuff will not take effect if the character is lying down.
 The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable auditory hallucinations caused by head injury (InediaInfectedAI pain system).
+
+***
+
+### Players.TinnitusWhenHeadReceivingHits
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable the tinnitus sound that players hear when they receive head damage (InediaInfectedAI pain system).
+
+***
+
+### Players.BlurWhenHeadReceivingHits
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable the screen blur that the player gets when receive head damage (InediaInfectedAI pain system).
+
+***
+
+### Players.SoundAttenuationWhenHeadReceivingHits
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable the reduction in ambient sounds that the player experiences when receive head damage (InediaInfectedAI pain system).
+
+***
+
+### Players.MovementCoordinationImpairmentWhenHeadReceivingHits
+
+The parameter takes a boolean value, "0" or "1".
+
+When a character receives a strong blow to the head (InediaInfectedAI pain system), their movement speed is significantly reduced for 15 seconds. You can disable this mechanic using this parameter.
 
 ***
 
@@ -2959,7 +3273,7 @@ If you are wearing multiple camouflage clothing items, their multipliers will mu
 
 For example, if you are simultaneously wearing clothing with a multiplier of 0.5 and clothing with a multiplier of 0.8, the resulting multiplier will be: 0.5 * 0.8 = 0.4.
 
-You can specify not only the exact class name but also the name of the base class from which it inherits.
+You can specify not only the exact clothing class name but also the name of the base class from which it inherits.
 
 Class name is not case-sensitive.
 
@@ -2985,14 +3299,16 @@ Example:
     }
 
 Where:
-* _RpmIdleMeters_ - radius of attracting zombies by engine noise at idle speed;
-* _RpmMaxMeters_ - radius of attracting zombies by engine noise at maximum speed;
+* _RpmIdleMeters_
+    * Radius of attracting zombies by engine noise at idle speed;
+* _RpmMaxMeters_
+    * Radius of attracting zombies by engine noise at maximum speed;
 
 If _Vehicles_ or _Noise_ option is missing in configuration, the following parameters will be set for all vehicles:
 _RpmIdleMeters_ = 40
 _RpmMaxMeters_ = 120
 
-You can specify not only the exact class name but also the name of the base class from which it inherits.
+You can specify not only the exact vehicle class name but also the name of the base class from which it inherits.
 
 The class name of the vehicle is not case-sensitive.
 
@@ -3006,7 +3322,7 @@ If you set this parameter to "0", the zombie collision sounds with vehicle will 
 
 Default value for this parameter is 30 km/h.
 
-You can specify not only the exact class name but also the name of the base class from which it inherits.
+You can specify not only the exact vehicle class name but also the name of the base class from which it inherits.
 
 The class name of the vehicle is not case-sensitive.
 
@@ -3036,7 +3352,7 @@ If this parameter is greater than "1", influence will increase, i.e. higher valu
 
 Default value for this parameter is "1".
 
-You can specify not only the exact class name but also the name of the base class from which it inherits.
+You can specify not only the exact vehicle class name but also the name of the base class from which it inherits.
 
 The class name of the vehicle is not case-sensitive.
 

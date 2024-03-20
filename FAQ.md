@@ -8,6 +8,7 @@
 * [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
+* [How to configure the projectile throwing system?](#how-to-configure-the-projectiles-throwing-system)
 * [When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?](#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this)
 * [How does the player pain system work?](#how-does-the-player-pain-system-work)
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
@@ -26,6 +27,8 @@ I also noticed that any variables in the code can change their values randomly.
 I don't know why this happens, perhaps there is again some saved access sequence, or maybe for some other reason. And these are only the known issues with variables. This is the architecture of the game, and nothing can be done about it.
 
 Naturally, due to such random changes in variables after changing a mods, something may break, something may start working slowly, and conflicts may arise, and as a result, the impression of the modification will be spoiled.
+
+This happens with any modification in the game, but in this modification, the scanning radii of infected are stored in variables. When these variables take random values and grow to gigantic sizes thousands of times larger than intended, performance drops occur. That's why you notice these problems, while hundreds of other issues that happen with other modifications go unnoticed. For example, the disappearance of certain crafting interfaces, missing GUI elements, changing default action sounds to others, and more – anything can break.
 
 At the moment, one thing is clear - <u>wiping the server</u> after **installing**, **removing**, or **changing the order of connecting** <u>any mod</u> solves all these potential problems.
 
@@ -185,6 +188,34 @@ If no players are detected around the entity, all possible elements of the vehic
 
 ***
 
+### How to configure the projectiles throwing system?
+
+First and foremost, you need to configure the projectiles themselves, their type, conditions of use, this is done using parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
+
+If you have an updated configuration file, then by default the following types of projectiles are already set up: "GarbageIfPlayerOnObstacle", "FlashGrenade", "HEGrenade", "GasGrenade", as well as some thematic projectiles. If you have an old configuration file or you deleted some projectiles, you can always find the default parameter values in the [default configuration file](Default-configuration-file).
+
+After you have configured the projectiles or if you are satisfied with the default projectiles, you need to bind them to the infected. This is done using parameter [Zombies.ThrowingProjectilesHandlerProjectilesList](Description#zombiesthrowingprojectileshandlerprojectileslist).
+
+If you have an updated configuration file, projectiles such as "GarbageIfPlayerOnObstacle" and some thematic projectiles will already be bound to the infected.
+* "GarbageIfPlayerOnObstacle" is ground garbage (sticks, stones). This projectile is infinite, but they can only throw it when the player is on an obstacle. They also throw this projectile very often.
+* Thematic projectiles consist of several projectiles depending on the infected locations (village, city, industrial zone, etc.). These projectiles are available only in limited quantities, with a 10% chance of throwing them and a 10-second cooldown even after an unsuccessful attempt. However, they can throw them even when the player is not on an obstacle. The damage, bleeding, or stun chance of these projectiles is determined by the type of thrown item and its weight. For example, a kitchen knife is more likely to cause bleeding when hitting a player, but it won't stun them, whereas a frying pan is more likely to stun a player without causing bleeding, whereas an axe is more likely to cause both bleeding and stun.
+
+After binding the projectiles, or if you are satisfied with the default binding, the configured infected should start throwing the specified projectiles according to the conditions described in the projectile settings.
+
+Since the same projectile, for example a stick, can cause different damage depending on the person who threw it, a multiplier [Zombies.ThrowingProjectilesHandlerDamageMultiplier](Description#zombiesthrowingprojectileshandlerdamagemultiplier) has been added. This global multiplier allows for adjusting the damage of all projectiles associated with the infected, thereby implementing the logic of damage alteration based on the infected's strength. By default, this parameter is already configured for infected groups "lowstr", "mediumstr", and "highstr".
+
+You can also disable their ability to throw projectiles at vehicles using parameter [Zombies.ThrowingProjectilesHandlerVehiclesDamageMultiplier](Description#zombiesthrowingprojectileshandlervehiclesdamagemultiplier). Simply set the value of this parameter to "0".
+
+Keep in mind that regardless of the conditions, the infected cannot make a throw more often than once every 3 seconds, and also cannot make a throw if the distance to the player exceeds 50 meters. This is done to save server FPS, reduce the distance of raycasts, and their quantity. He can also throw projectiles only in a state of chasing, otherwise he simply does not see the target.
+
+Also, please note that damage from projectiles is not considered damage from infected, so all damage configuration multipliers of this mod will not affect this damage. This is done deliberately to avoid conflicts with mods that apply various statuses on damage from infected, such as virus Z, and these statuses should not be transmitted through projectiles.
+
+If for some reason you are not satisfied with the projectile throwing system, or if another mod handles this mechanic and you want to disable it, you can do so using parameter _Zombies.ThrowingProjectilesHandlerIsActive_, simply set it to "0".
+
+Within this mechanic, a pleasant bonus has been implemented: projectiles thrown by players at infected, animals or other players now deal damage to them. To disable this mechanic, you will need to deactivate the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter for class "SurvivorBase".
+
+***
+
 ### When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?
 
 **Stun mechanic.**
@@ -246,13 +277,12 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
 * Level 3 (red icon):
     * With a 0.5% chance per second, the player hears auditory hallucinations;
     * Slight decrease in movement speed;
-    * 5 times increased chance of bleeding upon head damage;
+    * _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times increased chance of bleeding upon head damage;
+    * If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time.
 
-\* When receiving head damage, surrounding sounds are muted by 95%, and the player hears ringing in their ears, but no more than once every 30 seconds.
+\* When receiving head damage, ambient sounds are muted by 70%, the player hears ringing in the ears, vision is blurred, and movement speed is severely reduced by 15 seconds. The effects are activated no more than once every 60 seconds. Any of these effects can be turned off: _Players.TinnitusWhenHeadReceivingHits_, _Players.BlurWhenHeadReceivingHits_, _Players.SoundAttenuationWhenHeadReceivingHits_, _Players.MovementCoordinationImpairmentWhenHeadReceivingHits_.
 
 \* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to other parts of the body.
-
-\* If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time.
 
 **Arms Damage**
 * Level 1 (yellow icon):
@@ -274,11 +304,12 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
     * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
     * Performing close combat attacks causes the character to receive minor shock damage;
     * The character's arms lower after a certain duration (a small amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
-    * 5 times increased chance of bleeding upon arm damage;
-
-\* If the percentage of damage to the arms exceeds 90% after receiving damage, then if the character takes aim, he will lower his arms.
+    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
+    * If the percentage of arms injury exceeds 90% after receiving damage, then if the character takes aim, he will lower his arms;
 
 \* If the character is lying down, the debuff of lowering the weapon, as well as the debuff of tremors in the arms, do not apply.
+
+\* If the percentage of arms injury exceeds 10%, there is a chance that a creature, when dealing damage to the player's arms, will disarm them (the chance is adjusted by parameters _Zombies.PainToPlayerArms\*DisarmMultiplier_).
 
 **Legs Damage**
 * Level 1 (yellow icon):
@@ -289,9 +320,8 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
 * Level 3 (red icon):
     * Significant decrease in movement speed;
     * Incurs minor shock damage while running;
-    * 5 times increased chance of bleeding upon leg damage;
-
-\* If the percentage of leg injury exceeds 90% after receiving damage, the character incurs a fracture.
+    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
+    * If the percentage of leg injury exceeds 90% after receiving damage, the character incurs a fracture;
 
 **Torso Damage**
 * Level 1 (yellow icon):
@@ -302,12 +332,11 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
 * Level 3 (red icon):
     * Slight decrease in movement speed;
     * 15% chance per second of completely draining stamina;
-    * 5 times increased chance of bleeding upon torso damage;
-
-\* If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch.
+    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
+    * If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch;
 
 Notes:
-* For the bleeding chance to increase by 5 times at level 3, parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero.
+* For the bleeding chance to increase by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times at level 3, parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero.
 
 If injury to any limb exceeds 90%, the player will take health damage at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. The rate for multiple limbs is cumulative.
 
@@ -321,6 +350,7 @@ If you want to keep the pain system and debuffs but only disable debuff badges, 
 
 There are also parameters that allow you to influence the characteristics of debuffs, you can read about them in the wiki documentation:
 * [Players.HealthDrainWithOverPainedLimbPerSecondPercent](Description#playershealthdrainwithoverpainedlimbpersecondpercent)
+* [Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits](Description#playersbleedingchancemultiplierwhenoverpainedlimbreceivinghits)
 * [Players.ShowPainBlur](Description#playersshowpainblur)
 * [Players.UnconsciousWhenOverPainedHeadReceivingHits](Description#playersunconsciouswhenoverpainedheadreceivinghits)
 * [Players.BreakOverPainedLegsWhenReceivingHits](Description#playersbreakoverpainedlegswhenreceivinghits)
@@ -329,6 +359,10 @@ There are also parameters that allow you to influence the characteristics of deb
 * [Players.ArmsLowerWhenAimingWithInjuredArms](Description#playersarmslowerwhenaimingwithinjuredarms)
 * [Players.ArmsLowerWhenOverPainedArmsReceivingHits](Description#playersarmslowerwhenoverpainedarmsreceivinghits)
 * [Players.AuditoryHallucinationsWithPainedHead](Description#playersauditoryhallucinationswithpainedhead)
+* [Players.TinnitusWhenHeadReceivingHits](Description#playerstinnituswhenheadreceivinghits)
+* [Players.BlurWhenHeadReceivingHits](Description#playersblurwhenheadreceivinghits)
+* [Players.SoundAttenuationWhenHeadReceivingHits](Description#playerssoundattenuationwhenheadreceivinghits)
+* [Players.MovementCoordinationImpairmentWhenHeadReceivingHits](Description#playersmovementcoordinationimpairmentwhenheadreceivinghits)
 * [Players.PainArmsWhenHitWithoutGloves](Description#playerspainarmswhenhitwithoutgloves)
 * [Players.ShockIfRunsWithPainedLegs](Description#playersshockifrunswithpainedlegs)
 * [Players.ShockIfAttackingWithPainedArms](Description#playersshockifattackingwithpainedarms)

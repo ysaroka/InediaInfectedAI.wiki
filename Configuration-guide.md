@@ -26,26 +26,36 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Zombies.InjuryHandler*](Description#zombiesinjuryhandlerisactive)
 * Settings for infected damage upon falling from height.
     * [Zombies.FallHandler*](Description#zombiesfallhandlerisactive)
+* Infected in close combat have become slightly smarter.
+Now they recklessly rush only towards the player who has turned their back to them.
+However, if the player is facing them directly, the infected analyze the threat and may slow down at a certain moment, thereby dodging a powerful blow. With these parameters, you can specify the chance of an infected deciding to slow down, as well as the delay during which it cannot slow down after it has successfully or unsuccessfully attempted to do so.
+    * [Zombies.MeleeAttacksDodgeChance](Description#zombiesmeleeattacksdodgechance)
+    * [Zombies.MeleeAttacksDodgeCooldownSeconds](Description#zombiesmeleeattacksdodgecooldownseconds)
 * Settings for various types of damage (health, shock, stamina, bleeding) inflicted by zombies on players.
     * [Zombies.DamageToPlayer*](Description#zombiesdamagetoplayerhandlerisactive)
 * The ability for infected to attack unconscious players (by default, this option is enabled, meaning they will attack unconscious players).
     * [Zombies.AttackPlayersUnconscious](Description#zombiesattackplayersunconscious)
 * When hit by zombies, the player may become stunned (animation is interrupted, for about a second they cannot do anything, and they may also be pushed back and potentially fall from their elevated position). These parameters can be used to adjust the chance or disable this mechanic altogether.
     * [Zombies.StunToPlayer*](Description#zombiesstuntoplayerchancepercent)
-* Characters have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. These debuffs also activated from player and animal damage, it's enabled by default, and if you're not satisfied with that, it can be individually disabled for players, zombies, or both. For more details, read the parameter descriptions below. Also, in case you're wondering, you can read more about the pain mechanic itself [here](FAQ#how-does-the-player-pain-system-work).
+* Characters have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. These are debuffs such as reduced movement speed, decreased attack speed, stamina depletion, and disarming items from the player's arms, depending on the type of damaged limb. These debuffs also activated from player and animal damage, it's enabled by default, and if you're not satisfied with that, it can be individually disabled for players, zombies, or both. For more details, read the parameter descriptions below. Also, in case you're wondering, you can read more about the pain mechanic itself [here](FAQ#how-does-the-player-pain-system-work).
     * [Zombies.PainToPlayer*](Description#zombiespaintoplayerhandlerisactive)
 * Settings for jumping infected up and down (уou can configure the maximum jump height, jump frequency, and jump chance).
     * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
     * [Zombies.DownJump*](Description#zombiesdownjumphandlerisactive)
+* In this modification, infected have the ability to throw projectiles at players. Similarly, players can throw projectiles at infected and animals. Below are the settings related to this mechanic. You can also refer to the [FAQ section](FAQ#how-to-configure-the-projectiles-throwing-system) for configuring this mechanic.
+    * [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles)
+    * [Zombies.ThrowingProjectilesHandler*](Description#zombiesthrowingprojectileshandlerisactive)
+* If, for some reason, you are not satisfied with the projectile throwing mechanics or jumping mechanics, this modification offers another mechanic that prevents players from killing infected while sitting on obstacles without consequences. This is the mechanic of ranged attacks, whereby infected will reach out to attack the player at approximately the same distance at which the player reaches them. By default, it is turned off, but you can enable it, adjust the radius, obstacle height, or leave the parameters at their default values.
+    * [Zombies.RangeAttacksHandler*](Description#zombiesrangeattackshandlerisactive)
 * With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
     * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
 * Limiting the speed of zombie movement in different modes.
     * [Zombies.Speed*](Description#zombiesspeedhandlerisactive)
 * Settings for infected smell perception, as well as other mechanics related to smells.
     * [Zombies.Smells*](Description#zombiessmellshandlerisactive)
-* The ability for infected to attack animals.
+* The ability for infected to attack animals. If your server features custom animals and you want to flexibly configure their friendship with the infected, pay attention to parameter [Zombies.AttackAnimalsCustom](Description#zombiesattackanimalscustom).
     * [Zombies.AttackAnimals*](Description#zombiesattackanimalshandlerisactive)
-* Configuring the relationship between zombies and NPCs (including AI-controlled bots).
+* Configuring the relationship between zombies/animals and NPCs (including AI-controlled bots).
     * [Zombies.FriendlyNPC](Description#zombiesfriendlynpc)
 * Settings for zombie attacks on vehicles, vehicle damage, attacks on players inside vehicles, vehicle durability, as well as damage from collisions with vehicles. Also, if you're interested, you can read [here](FAQ#how-does-the-logic-of-vehicle-attack-work) about how the logic of attacking vehicles works.
     * [Zombies.AttackCar*](Description#zombiesattackcarhandlerisactive)

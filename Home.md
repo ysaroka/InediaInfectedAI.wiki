@@ -19,10 +19,11 @@ Welcome to the InediaInfectedAI wiki!
         * [Default configuration file](Default-configuration-file) (this file is updated after each modification update)
     * Videos showcasing the description and features of the modification:
         * 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
-        * 🎬 [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
+        * 🎬 [@InediaInfectedAI - Projectiles throwing system](https://www.youtube.com/watch?v=hdeVlx3xM8U)
         * 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
         * 🎬 [@InediaInfectedAI - Infected and animals Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
         * 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
+        * 🎬 [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
         * 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
 * ❓ [Frequently Asked Questions](FAQ)
 * 🐞 [Reporting bugs](Description#reporting-bugs)

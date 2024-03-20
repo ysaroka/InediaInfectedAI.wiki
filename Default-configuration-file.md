@@ -4,45 +4,126 @@
         "Zombies": {
             "Groups": {
                 "police": [
-                    "ZmbM_PolicemanFat",
-                    "ZmbF_PoliceWomanNormal",
-                    "ZmbM_PolicemanSpecForce",
-                    "ZmbM_PolicemanSpecForce_Heavy"
+                    "ZmbF_PoliceWomanNormal_Base",
+                    "ZmbM_PolicemanFat_Base",
+                    "ZmbM_PolicemanSpecForce_Base"
+                ],
+                "highstr": [
+                    "military",
+                    "police",
+                    "firefighters",
+                    "hunters"
+                ],
+                "highdef": [
+                    "military",
+                    "police",
+                    "firefighters",
+                    "hunters"
+                ],
+                "priests": [
+                    "ZmbM_priestPopSkinny_Base"
+                ],
+                "lowstr": [
+                    "city",
+                    "villagers",
+                    "fishermen"
+                ],
+                "industrial": [
+                    "ZmbF_BlueCollarFat_Base",
+                    "ZmbF_MechanicNormal_Base",
+                    "ZmbM_ConstrWorkerNormal_Base",
+                    "ZmbM_HandymanNormal_Base",
+                    "ZmbM_HeavyIndustryWorker_Base",
+                    "ZmbM_MechanicSkinny_Base",
+                    "ZmbM_OffshoreWorker_Base"
+                ],
+                "villagers": [
+                    "ZmbF_Runner_Base",
+                    "ZmbF_MilkMaidOld_Base",
+                    "ZmbF_MilkMaidOld_LT_Base",
+                    "ZmbF_VillagerOld_Base",
+                    "ZmbF_VillagerOld_LT_Base",
+                    "ZmbM_FarmerFat_Base",
+                    "ZmbM_FarmerFat_LT_Base",
+                    "ZmbM_Jacket_Base",
+                    "ZmbM_Jacket_LT_Base",
+                    "ZmbM__Runner_Base",
+                    "ZmbM_VillagerOld_Base",
+                    "ZmbM_VillagerOld_LT_Base",
+                    "ZmbF_HikerSkinny_Base",
+                    "ZmbM_HermitSkinny_Base",
+                    "ZmbM_HikerSkinny_Base"
+                ],
+                "mediumdef": [
+                    "medics",
+                    "industrial",
+                    "priests",
+                    "prisoners"
                 ],
                 "bears": [
                     "Animal_UrsusArctos"
                 ],
-                "medic": [
-                    "ZmbM_ParamedicNormal_Blue",
-                    "ZmbM_ParamedicNormal_Green",
-                    "ZmbM_ParamedicNormal_Red",
-                    "ZmbM_ParamedicNormal_Black",
-                    "ZmbF_ParamedicNormal_Blue",
-                    "ZmbF_ParamedicNormal_Green",
-                    "ZmbF_ParamedicNormal_Red",
-                    "ZmbF_DoctorSkinny",
-                    "ZmbM_DoctorFat",
-                    "ZmbF_NurseFat",
-                    "ZmbF_PatientOld",
-                    "ZmbM_PatientSkinny",
-                    "ZmbM_NBC_Yellow"
+                "lowdef": [
+                    "city",
+                    "villagers",
+                    "fishermen"
                 ],
                 "wolves": [
-                    "Animal_CanisLupus_White",
-                    "Animal_CanisLupus_Grey"
+                    "Animal_CanisLupus"
+                ],
+                "city": [
+                    "ZmbF_CitizenANormal_Base",
+                    "ZmbF_CitizenBSkinny_Base",
+                    "ZmbF_Clerk_Normal_Base",
+                    "ZmbF_Clerk_Normal_LT_Base",
+                    "ZmbF_JournalistNormal_Base",
+                    "ZmbF_JournalistNormal_LT_Base",
+                    "ZmbF_ShortSkirt_Base",
+                    "ZmbF_ShortSkirt_LT_Base",
+                    "ZmbF_SkaterYoung_Base",
+                    "ZmbM_SkaterYoung_Base",
+                    "ZmbM_SkaterYoung_LT_Base",
+                    "ZmbF_SurvivorNormal_Base",
+                    "ZmbF_SurvivorNormal_LT_Base",
+                    "ZmbM_CitizenASkinny_Base",
+                    "ZmbM_CitizenASkinny_LT_Base",
+                    "ZmbM_CitizenBFat_Base",
+                    "ZmbM_ClerkFat_Base",
+                    "ZmbM_ClerkFat_LT_Base",
+                    "ZmbM_CommercialPilotOld_Base",
+                    "ZmbM_CommercialPilotOld_LT_Base",
+                    "ZmbM_JournalistSkinny_Base",
+                    "ZmbM_MotobikerFat_Base"
+                ],
+                "firefighters": [
+                    "ZmbM_FirefighterNormal_Base"
+                ],
+                "medics": [
+                    "ZmbF_DoctorSkinny_Base",
+                    "ZmbF_NurseFat_Base",
+                    "ZmbF_ParamedicNormal_Base",
+                    "ZmbM_ParamedicNormal_Base",
+                    "ZmbM_DoctorFat_Base",
+                    "ZmbF_PatientOld_Base",
+                    "ZmbM_PatientSkinny_Base"
+                ],
+                "prisoners": [
+                    "ZmbM_PrisonerSkinny_Base"
+                ],
+                "mediumstr": [
+                    "medics",
+                    "industrial",
+                    "priests",
+                    "prisoners"
+                ],
+                "hunters": [
+                    "ZmbM_HunterOld_Base"
                 ],
                 "military": [
-                    "ZmbM_usSoldier_normal_Woodland",
-                    "ZmbM_usSoldier_normal_Desert",
-                    "ZmbM_usSoldier_Heavy_Woodland",
-                    "ZmbM_SoldierNormal",
-                    "ZmbM_PatrolNormal_PautRev",
-                    "ZmbM_PatrolNormal_Autumn",
-                    "ZmbM_PatrolNormal_Flat",
-                    "ZmbM_PatrolNormal_Summer",
-                    "ZmbM_NBC_Grey",
-                    "ZmbM_usSoldier_Officer_Convoy",
-                    "ZmbM_usSoldier_Officer_Desert"
+                    "ZmbM_SoldierNormal_Base"
+                ],
+                "fishermen": [
+                    "ZmbM_FishermanOld_Base"
                 ]
             },
             "CustomIrritants": {
@@ -57,6 +138,224 @@
                     "RadiusIndoorNight": 8.0,
                     "Type": 0.0,
                     "Priority": 1.0
+                }
+            },
+            "ThrowingProjectiles": {
+                "PoliceProjectile": {
+                    "ItemClasses": [
+                        "Glock19",
+                        "MakarovIJ70",
+                        "Mp133Shotgun",
+                        "CombatKnife",
+                        "CombatKnife"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "HuntersProjectile": {
+                    "ItemClasses": [
+                        "Vodka",
+                        "HuntingKnife",
+                        "HuntingKnife",
+                        "Canteen",
+                        "Binoculars"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "FirefightersProjectile": {
+                    "ItemClasses": [
+                        "FirefightersHelmet_Red",
+                        "FirefightersHelmet_White",
+                        "FirefightersHelmet_Yellow",
+                        "FirefighterAxe",
+                        "FirefighterAxe"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "MilitaryProjectile": {
+                    "ItemClasses": [
+                        "Binoculars",
+                        "Ssh68Helmet",
+                        "GorkaHelmet",
+                        "BallisticHelmet_Green",
+                        "Canteen",
+                        "CombatKnife",
+                        "AK_Bayonet",
+                        "SKS_Bayonet",
+                        "M9A1_Bayonet",
+                        "Mosin_Bayonet"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "CityProjectile": {
+                    "ItemClasses": [
+                        "Vodka",
+                        "WaterBottle",
+                        "BaseballBat",
+                        "Pipe",
+                        "Flashlight",
+                        "CombinationLock",
+                        "KitchenKnife",
+                        "KitchenKnife",
+                        "SteakKnife"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "FlashGrenade": {
+                    "ItemClasses": [
+                        "FlashGrenade"
+                    ],
+                    "Parameters": {
+                        "DestroyProjectileAfterSeconds": -1.0,
+                        "ThrowConditionAmountOfProjectiles": 1.0,
+                        "ActivateGrenadeAfterSeconds": 0.0
+                    }
+                },
+                "GasGrenade": {
+                    "ItemClasses": [
+                        "Grenade_ChemGas"
+                    ],
+                    "Parameters": {
+                        "DestroyProjectileAfterSeconds": -1.0,
+                        "ThrowConditionAmountOfProjectiles": 1.0,
+                        "ActivateGrenadeAfterSeconds": 0.0
+                    }
+                },
+                "VillagersProjectile": {
+                    "ItemClasses": [
+                        "Vodka",
+                        "FryingPan",
+                        "Firewood",
+                        "Pot",
+                        "Hammer",
+                        "MeatTenderizer",
+                        "KitchenKnife",
+                        "Pitchfork",
+                        "Hatchet",
+                        "Sickle",
+                        "WoodAxe",
+                        "Cleaver",
+                        "Shovel",
+                        "FarmingHoe"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "GarbageIfPlayerOnObstacle": {
+                    "ItemClasses": [
+                        "WoodenStick",
+                        "SmallStone"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionZombieTargetVerticalDistanceMin": 0.5,
+                        "TargetStunChancePercent": 40.0,
+                        "ThrowConditionGroundTargetDistanceMin": 0.5,
+                        "TargetShockDamage": 16.0,
+                        "TargetHealthDamage": 8.0,
+                        "TargetBleedingChancePercent": 5.0,
+                        "ThrowConditionCooldownSeconds": 5.0
+                    }
+                },
+                "IndustrialProjectile": {
+                    "ItemClasses": [
+                        "Vodka",
+                        "Pipe",
+                        "PipeWrench",
+                        "Wrench",
+                        "LugWrench",
+                        "Hammer",
+                        "WeldingMask",
+                        "Crowbar",
+                        "HandSaw",
+                        "Hacksaw",
+                        "Screwdriver",
+                        "Pliers"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "GarbageIfPlayerNonObstacle": {
+                    "ItemClasses": [
+                        "WoodenStick",
+                        "SmallStone"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "TargetBleedingChancePercent": 5.0,
+                        "TargetStunChancePercent": 40.0,
+                        "TargetShockDamage": 16.0,
+                        "TargetHealthDamage": 8.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "MedicsProjectile": {
+                    "ItemClasses": [
+                        "Vodka",
+                        "KitchenKnife",
+                        "KitchenKnife",
+                        "SteakKnife",
+                        "GasMask_Filter",
+                        "IodineTincture",
+                        "DisinfectantAlcohol",
+                        "DisinfectantSpray"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "FishermenProjectile": {
+                    "ItemClasses": [
+                        "Vodka",
+                        "HuntingKnife",
+                        "KitchenKnife",
+                        "Canteen",
+                        "FishingRod",
+                        "Shovel"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "HEGrenade": {
+                    "ItemClasses": [
+                        "RGD5Grenade",
+                        "M67Grenade"
+                    ],
+                    "Parameters": {
+                        "DestroyProjectileAfterSeconds": -1.0,
+                        "ThrowConditionAmountOfProjectiles": 1.0,
+                        "ActivateGrenadeAfterSeconds": 5.0
+                    }
                 }
             },
             "BreakingDoorsHandlerIsActive": {
@@ -85,10 +384,16 @@
                 }
             },
             "BreakingDoorsDestroyAfterOpenChancePercent": {
-                "all": 25.0
+                "all": 30.0,
+                "highstr": 50.0,
+                "mediumstr": 40.0,
+                "lowstr": 30.0
             },
             "BreakingDoorsOpenChancePercent": {
-                "all": 25.0
+                "all": 30.0,
+                "highstr": 50.0,
+                "mediumstr": 40.0,
+                "lowstr": 30.0
             },
             "BreakingDoorsOpenLockPickChancePercent": {
                 "all": 5.0
@@ -186,7 +491,7 @@
                 "all": 1
             },
             "UpJumpHeightMax": {
-                "all": 3.0
+                "all": 1.5
             },
             "UpJumpImpulseDamageChancePercent": {
                 "all": 50.0
@@ -385,6 +690,9 @@
             "ReactRoadflareVisual": {
                 "all": 1.0
             },
+            "ReactRoadflareNoise": {
+                "all": 1.0
+            },
             "ReactChemlightVisual": {
                 "all": 1.0
             },
@@ -472,6 +780,54 @@
             "ReactBodyfallBackstabNightNoise": {
                 "all": 0.0
             },
+            "ReactSymptomsDayNoise": {
+                "all": 1.0
+            },
+            "ReactSymptomsNightNoise": {
+                "all": 1.0
+            },
+            "ReactVoiceWhisperDayNoise": {
+                "all": 1.0
+            },
+            "ReactVoiceWhisperNightNoise": {
+                "all": 1.0
+            },
+            "ReactVoiceTalkDayNoise": {
+                "all": 1.0
+            },
+            "ReactVoiceTalkNightNoise": {
+                "all": 1.0
+            },
+            "ReactVoiceShoutDayNoise": {
+                "all": 1.0
+            },
+            "ReactVoiceShoutNightNoise": {
+                "all": 1.0
+            },
+            "ReactMiningLightDayNoise": {
+                "all": 1.0
+            },
+            "ReactMiningLightNightNoise": {
+                "all": 1.0
+            },
+            "ReactMiningHardDayNoise": {
+                "all": 1.0
+            },
+            "ReactMiningHardNightNoise": {
+                "all": 1.0
+            },
+            "ReactBuildingDayNoise": {
+                "all": 1.0
+            },
+            "ReactBuildingNightNoise": {
+                "all": 1.0
+            },
+            "ReactSawPlanksDayNoise": {
+                "all": 1.0
+            },
+            "ReactSawPlanksNightNoise": {
+                "all": 1.0
+            },
             "ReactVanillaMindstateChange": {
                 "all": 1.0
             },
@@ -479,114 +835,126 @@
                 "all": {
                     "matches": {
                         "React": 1.0,
-                        "Destroy": 1
+                        "Destroy": 1.0
                     }
                 }
             },
             "ReactAndDestroyFlashlightsVisual": {
-                "all": 1
+                "all": 1.0
             },
             "ReactAndDestroyHeadtorchRedVisual": {
-                "all": 1
+                "all": 1.0
             },
             "ReactAndDestroyRoadflareVisual": {
-                "all": 1
+                "all": 1.0
+            },
+            "ReactAndDestroyRoadflareNoise": {
+                "all": 1.0
             },
             "ReactAndDestroyChemlightVisual": {
-                "all": 1
+                "all": 1.0
             },
             "ReactAndDestroyChemlightRedVisual": {
-                "all": 1
+                "all": 1.0
             },
             "ReactAndDestroyPortableGasLampVisual": {
-                "all": 1
+                "all": 1.0
             },
             "ReactAndDestroyFlammablesVisual": {
-                "all": 1
+                "all": 0.5
             },
             "ReactAndDestroySpotlightVisual": {
-                "all": 1
+                "all": 0.25
             },
             "ReactAndDestroyFireplaceVisual": {
-                "all": 1
+                "all": 0.25
             },
             "ReactAndDestroyFireplaceDayVisual": {
-                "all": 1
+                "all": 0.25
             },
             "ReactAndDestroyCarLightVisual": {
-                "all": 1
+                "all": 1.0
             },
             "ReactAndDestroyFireworksNoise": {
-                "all": 1
+                "all": 0.25
             },
             "ReactAndDestroyPowerGeneratorNoise": {
-                "all": 1
+                "all": 0.10000000149011612
             },
             "ReactAndDestroyAlarmClockNoise": {
-                "all": 1
+                "all": 1.0
             },
             "ReactAndDestroyKitchenTimerNoise": {
-                "all": 1
+                "all": 1.0
             },
             "ReactAndDestroySmokeGrenadeVisual": {
-                "all": 1
+                "all": 0.5
             },
             "DamageToPlayerHandlerIsActive": {
                 "all": 1
             },
             "DamageToPlayerHealthMultiplier": {
-                "police": 1.7999999523162842,
                 "all": 1.399999976158142,
-                "medic": 1.600000023841858,
-                "military": 2.0
+                "highstr": 1.7999999523162842,
+                "mediumstr": 1.600000023841858,
+                "lowstr": 1.399999976158142
             },
             "DamageToPlayerShockMultiplier": {
-                "police": 1.7999999523162842,
                 "all": 1.399999976158142,
-                "medic": 1.600000023841858,
-                "military": 2.0
+                "highstr": 1.7999999523162842,
+                "mediumstr": 1.600000023841858,
+                "lowstr": 1.399999976158142
             },
             "DamageToPlayerStaminaPercent": {
-                "police": 20.0,
                 "all": 15.0,
-                "medic": 18.0,
-                "military": 25.0
+                "highstr": 25.0,
+                "mediumstr": 20.0,
+                "lowstr": 15.0
             },
             "DamageToPlayerBleedingHandlerIsActive": {
                 "all": 1
             },
             "DamageToPlayerBleedingChancePercent": {
-                "police": 14.0,
                 "all": 10.0,
-                "medic": 12.0,
-                "military": 16.0
+                "highstr": 16.0,
+                "mediumstr": 13.0,
+                "lowstr": 10.0
             },
             "DamageToPlayerInBlockHealthMultiplier": {
-                "police": 0.14000000059604646,
-                "all": 0.10000000149011612,
-                "medic": 0.11999999731779099,
-                "military": 0.1599999964237213
+                "all": 0.699999988079071,
+                "highstr": 0.8999999761581421,
+                "mediumstr": 0.800000011920929,
+                "lowstr": 0.699999988079071
             },
             "DamageToPlayerInBlockShockMultiplier": {
-                "police": 0.6000000238418579,
-                "all": 0.4000000059604645,
-                "medic": 0.5,
-                "military": 0.699999988079071
+                "all": 0.699999988079071,
+                "highstr": 0.8999999761581421,
+                "mediumstr": 0.800000011920929,
+                "lowstr": 0.699999988079071
             },
             "DamageToPlayerInBlockStaminaPercent": {
-                "police": 7.0,
-                "all": 5.0,
-                "medic": 6.0,
-                "military": 8.0
+                "all": 7.5,
+                "highstr": 12.5,
+                "mediumstr": 10.0,
+                "lowstr": 7.5
             },
             "DamageToPlayerInBlockBleedingChancePercent": {
-                "all": 0.0
+                "all": 5.0,
+                "highstr": 8.0,
+                "mediumstr": 6.5,
+                "lowstr": 5.0
             },
             "StunToPlayerChancePercent": {
-                "all": 30.0
+                "all": 25.0,
+                "highstr": 35.0,
+                "mediumstr": 30.0,
+                "lowstr": 25.0
             },
             "StunToPlayerInBlockChancePercent": {
-                "all": 15.0
+                "all": 12.5,
+                "highstr": 17.5,
+                "mediumstr": 15.0,
+                "lowstr": 12.5
             },
             "CameraShakeToPlayerIntensity": {
                 "all": 10.0
@@ -595,60 +963,74 @@
                 "all": 1
             },
             "PainToPlayerHeadMultiplier": {
-                "police": 1.7999999523162842,
                 "all": 1.399999976158142,
-                "medic": 1.600000023841858,
                 "SurvivorBase": 1.0,
-                "military": 2.0
+                "highstr": 1.7999999523162842,
+                "mediumstr": 1.600000023841858,
+                "lowstr": 1.399999976158142
             },
             "PainToPlayerHeadInBlockMultiplier": {
-                "police": 0.6000000238418579,
-                "all": 0.4000000059604645,
-                "medic": 0.5,
+                "all": 0.699999988079071,
                 "SurvivorBase": 0.5,
-                "military": 0.699999988079071
+                "highstr": 0.8999999761581421,
+                "mediumstr": 0.800000011920929,
+                "lowstr": 0.699999988079071
             },
             "PainToPlayerArmsMultiplier": {
-                "police": 1.7999999523162842,
                 "all": 1.399999976158142,
-                "medic": 1.600000023841858,
                 "SurvivorBase": 1.0,
-                "military": 2.0
+                "highstr": 1.7999999523162842,
+                "mediumstr": 1.600000023841858,
+                "lowstr": 1.399999976158142
             },
             "PainToPlayerArmsInBlockMultiplier": {
-                "police": 0.6000000238418579,
-                "all": 0.4000000059604645,
-                "medic": 0.5,
+                "all": 0.699999988079071,
                 "SurvivorBase": 0.5,
-                "military": 0.699999988079071
+                "highstr": 0.8999999761581421,
+                "mediumstr": 0.800000011920929,
+                "lowstr": 0.699999988079071
+            },
+            "PainToPlayerArmsDisarmMultiplier": {
+                "all": 0.30000001192092898,
+                "SurvivorBase": 0.30000001192092898,
+                "highstr": 0.5,
+                "mediumstr": 0.4000000059604645,
+                "lowstr": 0.30000001192092898
+            },
+            "PainToPlayerArmsInBlockDisarmMultiplier": {
+                "all": 0.15000000596046449,
+                "SurvivorBase": 0.15000000596046449,
+                "highstr": 0.25,
+                "mediumstr": 0.20000000298023225,
+                "lowstr": 0.15000000596046449
             },
             "PainToPlayerLegsMultiplier": {
-                "police": 1.7999999523162842,
                 "all": 1.399999976158142,
-                "medic": 1.600000023841858,
                 "SurvivorBase": 1.0,
-                "military": 2.0
+                "highstr": 1.7999999523162842,
+                "mediumstr": 1.600000023841858,
+                "lowstr": 1.399999976158142
             },
             "PainToPlayerLegsInBlockMultiplier": {
-                "police": 0.6000000238418579,
-                "all": 0.4000000059604645,
-                "medic": 0.5,
+                "all": 0.699999988079071,
                 "SurvivorBase": 0.5,
-                "military": 0.699999988079071
+                "highstr": 0.8999999761581421,
+                "mediumstr": 0.800000011920929,
+                "lowstr": 0.699999988079071
             },
             "PainToPlayerTorsoMultiplier": {
-                "police": 1.7999999523162842,
                 "all": 1.399999976158142,
-                "medic": 1.600000023841858,
                 "SurvivorBase": 1.0,
-                "military": 2.0
+                "highstr": 1.7999999523162842,
+                "mediumstr": 1.600000023841858,
+                "lowstr": 1.399999976158142
             },
             "PainToPlayerTorsoInBlockMultiplier": {
-                "police": 0.6000000238418579,
-                "all": 0.4000000059604645,
-                "medic": 0.5,
+                "all": 0.699999988079071,
                 "SurvivorBase": 0.5,
-                "military": 0.699999988079071
+                "highstr": 0.8999999761581421,
+                "mediumstr": 0.800000011920929,
+                "lowstr": 0.699999988079071
             },
             "DamageToZombieHandlerIsActive": {
                 "all": 1
@@ -660,28 +1042,28 @@
                 "all": 1.0
             },
             "DamageToZombieBodyMeleeMultiplier": {
-                "police": 0.30000001192092898,
+                "mediumdef": 0.30000001192092898,
                 "all": 0.5,
-                "medic": 0.30000001192092898,
-                "military": 0.30000001192092898
+                "lowdef": 0.4000000059604645,
+                "highdef": 0.20000000298023225
             },
             "DamageToZombieBodyRangeMultiplier": {
-                "police": 0.30000001192092898,
+                "mediumdef": 0.30000001192092898,
                 "all": 0.5,
-                "medic": 0.30000001192092898,
-                "military": 0.30000001192092898
+                "lowdef": 0.4000000059604645,
+                "highdef": 0.20000000298023225
             },
             "DamageToZombieFromCarsMultiplier": {
-                "police": 0.30000001192092898,
+                "mediumdef": 0.30000001192092898,
                 "all": 0.5,
-                "medic": 0.30000001192092898,
-                "military": 0.30000001192092898
+                "lowdef": 0.4000000059604645,
+                "highdef": 0.20000000298023225
             },
             "DamageToZombieFromExplosionsMultiplier": {
-                "police": 0.30000001192092898,
+                "mediumdef": 0.30000001192092898,
                 "all": 0.5,
-                "medic": 0.30000001192092898,
-                "military": 0.30000001192092898
+                "lowdef": 0.4000000059604645,
+                "highdef": 0.20000000298023225
             },
             "DamageToZombieFromHotItemsHp": {
                 "all": 10.0
@@ -705,6 +1087,15 @@
                 "all": {
                     "all": 1.0
                 }
+            },
+            "MeleeAttacksDodgeHandlerIsActive": {
+                "all": 1
+            },
+            "MeleeAttacksDodgeChance": {
+                "all": 50.0
+            },
+            "MeleeAttacksDodgeCooldownSeconds": {
+                "all": 10.0
             },
             "BloodHandlerIsActive": {
                 "all": 1
@@ -748,11 +1139,20 @@
             "ScreamChancePercent": {
                 "all": 25.0
             },
+            "ScreamCooldownSeconds": {
+                "all": 60.0
+            },
+            "ScreamNearbyInfectedSilenceSeconds": {
+                "all": 60.0
+            },
             "SearchBodyToViewCargo": {
                 "all": 1
             },
             "SearchBodyToViewCargoSeconds": {
                 "all": 3.0
+            },
+            "SearchBodyExtendLootingToPlayersInRadiusMeters": {
+                "all": 30.0
             },
             "SearchBodyOnlyEmptyHands": {
                 "all": 0
@@ -864,6 +1264,77 @@
             "SizeBloodVolumeScalingIsActive": {
                 "all": 1
             },
+            "ThrowingProjectilesHandlerIsActive": {
+                "all": 1
+            },
+            "ThrowingProjectilesHandlerDamageMultiplier": {
+                "all": 0.8999999761581421,
+                "highstr": 1.100000023841858,
+                "mediumstr": 1.0,
+                "lowstr": 0.8999999761581421
+            },
+            "ThrowingProjectilesHandlerVehiclesDamageMultiplier": {
+                "all": 1.7999999523162842,
+                "highstr": 2.200000047683716,
+                "mediumstr": 2.0,
+                "lowstr": 1.7999999523162842
+            },
+            "ThrowingProjectilesHandlerProjectilesList": {
+                "police": [
+                    "GarbageIfPlayerOnObstacle",
+                    "PoliceProjectile"
+                ],
+                "all": [],
+                "priests": [
+                    "GarbageIfPlayerOnObstacle",
+                    "GarbageIfPlayerNonObstacle"
+                ],
+                "industrial": [
+                    "GarbageIfPlayerOnObstacle",
+                    "IndustrialProjectile"
+                ],
+                "villagers": [
+                    "GarbageIfPlayerOnObstacle",
+                    "VillagersProjectile"
+                ],
+                "city": [
+                    "GarbageIfPlayerOnObstacle",
+                    "CityProjectile"
+                ],
+                "firefighters": [
+                    "GarbageIfPlayerOnObstacle",
+                    "FirefightersProjectile"
+                ],
+                "medics": [
+                    "GarbageIfPlayerOnObstacle",
+                    "MedicsProjectile"
+                ],
+                "fishermen": [
+                    "GarbageIfPlayerOnObstacle",
+                    "FishermenProjectile"
+                ],
+                "hunters": [
+                    "GarbageIfPlayerOnObstacle",
+                    "HuntersProjectile"
+                ],
+                "military": [
+                    "GarbageIfPlayerOnObstacle",
+                    "MilitaryProjectile"
+                ],
+                "prisoners": [
+                    "GarbageIfPlayerOnObstacle",
+                    "GarbageIfPlayerNonObstacle"
+                ]
+            },
+            "RangeAttacksHandlerIsActive": {
+                "all": 0
+            },
+            "RangeAttacksHandlerZombiePlayerDistance": {
+                "all": 2.5
+            },
+            "RangeAttacksHandlerPlayerOnObstacleHeight": {
+                "all": 0.5
+            },
             "PreventClustering": {
                 "all": 1
             }
@@ -875,6 +1346,7 @@
             "FootstepsNoiseHandlerIsActive": 1,
             "SearchBodyToViewCargo": 0,
             "SearchBodyToViewCargoSeconds": 3.0,
+            "SearchBodyExtendLootingToPlayersInRadiusMeters": 30.0,
             "SearchBodyOnlyEmptyHands": 0,
             "QuietDoorOpeningMechanicIsActive": 1,
             "QuietDoorOpeningMechanicSeconds": 2.0,
@@ -901,6 +1373,7 @@
             "ShowPainBadges": 1,
             "PainHealingRatePerSecondPercent": 0.10000000149011612,
             "HealthDrainWithOverPainedLimbPerSecondPercent": 0.10000000149011612,
+            "BleedingChanceMultiplierWhenOverPainedLimbReceivingHits": 3.0,
             "DisableVanillaLegsDamageSystem": 1,
             "ShowPainBlur": 1,
             "UnconsciousWhenOverPainedHeadReceivingHits": 1,
@@ -910,6 +1383,10 @@
             "ArmsLowerWhenAimingWithInjuredArms": 1,
             "ArmsLowerWhenOverPainedArmsReceivingHits": 1,
             "AuditoryHallucinationsWithPainedHead": 1,
+            "TinnitusWhenHeadReceivingHits": 1,
+            "BlurWhenHeadReceivingHits": 1,
+            "SoundAttenuationWhenHeadReceivingHits": 1,
+            "MovementCoordinationImpairmentWhenHeadReceivingHits": 1,
             "PainArmsWhenHitWithoutGloves": 1,
             "ShockIfRunsWithPainedLegs": 1,
             "ShockIfAttackingWithPainedArms": 1,
