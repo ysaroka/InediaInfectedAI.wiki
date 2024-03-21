@@ -117,6 +117,8 @@ To prevent the entire infected city from flocking to you after such shots, you c
 
 Yes, you can do it using parameter "[Zombies.FriendlyNPC](Description#zombiesfriendlynpc)", but not all mods introducing NPCs are available.
 
+This parameter can be set not only for infected classes, but also for animals, meaning animals can be befriended with NPC and AI bots.
+
 ***
 
 ### Infected walk in water and underwater. How can this be fixed?
