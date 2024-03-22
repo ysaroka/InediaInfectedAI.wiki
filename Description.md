@@ -116,7 +116,7 @@ An exact class name takes precedence over a base class, while a base class takes
 
 You can find more detailed information about the groups in the description of parameter [Zombies.Groups](Description#zombiesgroups).
 
-Some parameters (this is indicated in their description) are customizable for survivors as well. In this case, a special class "SurvivorBase" is used for all survivors.
+Some parameters (this is indicated in their description) can also be configured for animals or survivors. When setting a parameter for survivors, a special class "SurvivorBase" is used.
 
 ***
 
