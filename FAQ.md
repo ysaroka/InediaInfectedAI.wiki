@@ -317,10 +317,10 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
 * Level 1 (yellow icon):
     * Slight decrease in movement speed;
 * Level 2 (orange icon):
-    * Significant decrease in movement speed;
+    * Significant decrease in movement speed and the character cannot jump over high obstacles;
     * Incurs minor shock damage while running;
 * Level 3 (red icon):
-    * Significant decrease in movement speed;
+    * Significant decrease in movement speed and the character cannot jump over high obstacles;
     * Incurs minor shock damage while running;
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
     * If the percentage of leg injury exceeds 90% after receiving damage, the character incurs a fracture;
