@@ -393,6 +393,7 @@ More information on how the blood and bleeding system works can be found [here](
 It's quite simple.
 
 Unlike players, entities have only one parameter, which is the bleeding rate in seconds.
+They cannot have multiple bleedings, there is always only one bleeding.
 
 The initial blood volume (liters) in an entity is determined based on its weight:
 
