@@ -407,6 +407,7 @@ Now let's explore the parameters further:
     * Using this parameter, you can set the number of seconds after which the projectile item will be activated, for example, Roadflare will start burning.
     * If you specify "-1", the projectile item will never be activated.
     * If you specify "0", the projectile item will be activated upon hitting a player or any other object (for example, it will fall to the ground).
+    * If you need instant activation of the item right after the throw, set this parameter in fractions of a second, for example, "0.001".
     * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
     * Also, please note that some item will not be able to activate in the player's inventory.
     * Default value: -1
