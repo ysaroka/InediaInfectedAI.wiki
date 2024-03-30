@@ -342,7 +342,7 @@ Notes:
 
 If injury to any limb exceeds 90%, the player will take health damage at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. The rate for multiple limbs is cumulative.
 
-Painkillers and adrenaline reduce limb damage (pain) percentage by 30% during their effect. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
+Painkillers and adrenaline reduce limb damage (pain) percentage by 30% during their effect. And they also slightly restore the character's movement speed. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
 
 Morphine reduces limb damage (pain) percentage by 100% during its effect, meaning it removes all debuffs.
 
