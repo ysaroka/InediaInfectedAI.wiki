@@ -41,8 +41,10 @@ However, if the player is facing them directly, the infected analyze the threat 
     * [Zombies.PainToPlayer*](Description#zombiespaintoplayerhandlerisactive)
     * [Players.PainSystemIsActive](Description#playerspainsystemisactive)
 * Settings for jumping infected up and down (уou can configure the maximum jump height, jump frequency, and jump chance).
+Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ that allows infected to jump towards the player while attempting to escape from a stuck position. This parameter is independent of the up and down jump handlers and must be disabled separately.
     * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
     * [Zombies.DownJump*](Description#zombiesdownjumphandlerisactive)
+    * [Zombies.StuckJumpHandlerIsActive](Description#zombiesstuckjumphandlerisactive)
 * In this modification, infected have the ability to throw projectiles at players. Similarly, players can throw projectiles at infected and animals. Below are the settings related to this mechanic. You can also refer to the [FAQ section](FAQ#how-to-configure-the-projectiles-throwing-system) for configuring this mechanic.
     * [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles)
     * [Zombies.ThrowingProjectilesHandler*](Description#zombiesthrowingprojectileshandlerisactive)
