@@ -25,7 +25,7 @@ Welcome to the InediaInfectedAI wiki!
         * 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
 * ❓ [Frequently Asked Questions](FAQ)
 * 🐞 [Reporting bugs](Description#reporting-bugs)
-* 🎁 [Support author](https://github.com/ysaroka/InediaSupport/wiki/Support)
+* 🎁 [Support the author](https://github.com/ysaroka/InediaSupport/wiki/Support)
 
 ### Links
 * 💬 [Discord link](https://discord.gg/y2kF9PjPts)
