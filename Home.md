@@ -2,8 +2,6 @@ Welcome to the InediaInfectedAI wiki!
 
 ### Introduction
 
-⚠️ Before installation, be sure to read [this FAQ item](FAQ#problems-after-installationserver-fps-drop).
-
 📋 [Configuration guide](Configuration-guide) for setting up the modification if you have installed the modification for the first time and don't know where to start.
 
 ⚠ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).

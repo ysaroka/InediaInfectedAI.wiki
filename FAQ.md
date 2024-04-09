@@ -1,4 +1,3 @@
-* [Problems after installation/Server FPS drop](#problems-after-installationserver-fps-drop)
 * [Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?](#is-there-a-guide-for-initial-configuration-where-can-i-find-the-configuration-options-related-to-the-functionality-i-need)
 * [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
@@ -15,32 +14,6 @@
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
 * [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
 * [How does the injury and debuff system work?](#how-does-the-injury-and-debuff-system-work)
-
-***
-
-### Problems after installation/Server FPS drop
-
-Usually, after **installing/removing** <u>any mods</u> or **game updates**, admins <u>wipe the server</u>, because the game gets access to context variables on a sequential basis. When changing mods, the sequence is broken, and mods may either break or behave strangely.
-
-I also noticed that any variables in the code can change their values randomly.
-
-I don't know why this happens, perhaps there is again some saved access sequence, or maybe for some other reason. And these are only the known issues with variables. This is the architecture of the game, and nothing can be done about it.
-
-Naturally, due to such random changes in variables after changing a mods, something may break, something may start working slowly, and conflicts may arise, and as a result, the impression of the modification will be spoiled.
-
-This happens with any modification in the game, but in this modification, the scanning radii of infected are stored in variables. When these variables take random values and grow to gigantic sizes thousands of times larger than intended, performance drops occur. That's why you notice these problems, while hundreds of other issues that happen with other modifications go unnoticed. For example, the disappearance of certain crafting interfaces, missing GUI elements, changing default action sounds to others, and more – anything can break.
-
-At the moment, one thing is clear - <u>wiping the server</u> after **installing**, **removing**, or **changing the order of connecting** <u>any mod</u> solves all these potential problems.
-
-If you don't wipe the server, then it's like a lottery. If you're lucky, nothing will break, but at any moment after a regular update of any mod, something could break.
-
-So, if you have encountered any issues, asserting their existence can only be done if you wiped the server after changing mods and subsequently did not install or remove any mods without wiping.
-
-To wipe, you need to delete the directory:
-
-`%DayZserverDir%\mpmissions\map.name\storage_1`
-
-Naturally, for testing and issue identification, the wipe must be done on test server, since this will **DESTROY ALL PLAYERS DATA**.
 
 ***
 
@@ -232,7 +205,9 @@ The stun chance is adjustable in the parameters _Zombies.StunToPlayerChancePerce
 
 When receiving damage to any part of the body (head, arms, legs, torso), the player incurs injuries (pain) that apply a specific debuff corresponding to that body part.
 
-You can completely disable the pain system by setting the parameter _Zombies.PainToPlayerHandlerIsActive_ to "0".
+You can completely disable the pain system by setting the parameter _Players.PainSystemIsActive_ to "0".
+
+Alternatively, you can customize pain system by increasing limb recovery time or reducing limb damage. You can read more about the player pain system [here](#how-does-the-player-pain-system-work).
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase":
 
@@ -241,9 +216,10 @@ If you want to disable the pain system for the damage that players receive from 
         "SurvivorBase": 0
     },
 
-You can find information on how to configure the parameter for different types of entities [here](Description#configuration-options).
+Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
+The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
 
-Alternatively, you can customize it by increasing limb recovery time or reducing limb damage. You can read more about the player pain system [here](#how-does-the-player-pain-system-work).
+You can find information on how to configure the parameters for different types of entities [here](Description#configuration-options).
 
 ***
 
@@ -259,7 +235,10 @@ Each limb has a percentage of injury (pain) ranging from 0% to 100%. When an inj
 
 The injury received by limbs depends on the character's armor, so it makes sense to wear a helmet and vest even on PvE servers to reduce pain and injuries. There is also the possibility to influence the resulting damage for any type of infected using multipliers, parameters _Zombies.PainToPlayer#LIMB#Multiplier_ and _Zombies.PainToPlayer#LIMB#InBlockMultiplier_. If you want to disable injury to a particular limb, simply set this multiplier to "0".
 
-If you want to completely disable the pain system, set parameter _Zombies.PainToPlayerHandlerIsActive_ to "0". If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase".
+If you want to completely disable the pain system, set parameter _Players.PainSystemIsActive_ to "0".
+
+If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase". Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
+The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
 
 Each limb naturally regenerates by 0.1% per second by default, but this can be adjusted using parameter _Players.PainHealingRatePerSecondPercent_. If you need to accelerate limb recovery (debuffs will be active for less time), simply increase the value of this parameter.
 
@@ -278,7 +257,7 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
     * Slight decrease in movement speed;
 * Level 3 (red icon):
     * With a 0.5% chance per second, the player hears auditory hallucinations;
-    * Slight decrease in movement speed;
+    * Medium decrease in movement speed;
     * _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times increased chance of bleeding upon head damage;
     * If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time.
 
@@ -294,13 +273,13 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
     * The character's arms lower after a certain duration (a large amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
 * Level 2 (orange icon):
     * Slight decrease in movement speed;
-    * Moderate hand tremors when aiming;
+    * Medium hand tremors when aiming;
     * Close combat damage reduced by 30%;
     * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
     * Performing close combat attacks causes the character to receive minor shock damage;
-    * The character's arms lower after a certain duration (a moderate amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
+    * The character's arms lower after a certain duration (a medium amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
 * Level 3 (red icon):
-    * Slight decrease in movement speed;
+    * Medium decrease in movement speed;
     * Strong hand tremors when aiming;
     * Close combat damage reduced by 50%;
     * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
@@ -315,12 +294,12 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
 
 **Legs Damage**
 * Level 1 (yellow icon):
-    * Slight decrease in movement speed;
+    * Medium decrease in movement speed;
 * Level 2 (orange icon):
-    * Significant decrease in movement speed and the character cannot jump over high obstacles;
+    * Significant decrease in movement speed and the character cannot sprint and jump over high obstacles;
     * Incurs minor shock damage while running;
 * Level 3 (red icon):
-    * Significant decrease in movement speed and the character cannot jump over high obstacles;
+    * Significant decrease in movement speed and the character cannot sprint and jump over high obstacles;
     * Incurs minor shock damage while running;
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
     * If the percentage of leg injury exceeds 90% after receiving damage, the character incurs a fracture;
@@ -332,7 +311,7 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
     * Slight decrease in movement speed;
     * 10% chance per second of completely draining stamina;
 * Level 3 (red icon):
-    * Slight decrease in movement speed;
+    * Medium decrease in movement speed;
     * 15% chance per second of completely draining stamina;
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
     * If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch;

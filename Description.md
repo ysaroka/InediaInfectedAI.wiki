@@ -313,6 +313,9 @@ Now let's explore the parameters further:
     * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
     * Please note that this value is influenced by the character's armor.
     * Default value: -1
+* "_Parameters.TargetPainMultiplier_"
+    * When receiving damage from a projectile, the player experiences pain (InediaInfectedAI pain system). Pain is determined based on shock damage. For example, if the player receives 20 units of shock damage, they experience 20 units of pain in the limb hit by the projectile. This parameter can be used to specify a multiplier and affect the pain damage. For instance, setting this parameter to "0.5" would result in the player receiving 20 * 0.5 = 10 points of pain damage to the limb.
+    * Default value: 1
 * "_Parameters.TargetStaminaDamage_"
     * The Stamina Damage percentage that the projectile will inflict on the target. The value ranges from 0 to 100.
     * If this value is set to -1, the stamina damage will be determined by the weight of the weapon. From 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
@@ -362,6 +365,9 @@ Now let's explore the parameters further:
 * "_Parameters.ThrowConditionAllowThrowingToPlayers_"
     * Should infected be allowed to throw this projectile at players? This parameter takes a boolean value, 0 or 1.
     * Default value: 1
+* "_Parameters.ThrowConditionAllowThrowingToAnimals_"
+    * Should infected be allowed to throw this projectile at animals? This parameter takes a boolean value, 0 or 1.
+    * Default value: 1
 * "_Parameters.ThrowConditionAllowThrowingToVehicles_"
     * Should infected be allowed to throw this projectile at vehicles? This parameter takes a boolean value, 0 or 1.
     * Since the projectile does not have settings for attacking vehicle elements, the projectile damage parameters will not work for the vehicle. Instead, the car attack settings of the infected who threw the projectile at the vehicle will be used.
@@ -388,7 +394,7 @@ Now let's explore the parameters further:
     * If you specify "0", the projectile item will be destroyed upon hitting a player or any other object (for example, it will fall to the ground).
     * This parameter allows for certain tricks with specific items that activate specific logic upon destruction. For example, you can detonate a claymore upon hitting a player or any other object, or detonate it after a certain time. The same can be done, for example, with a gas canister.
     * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
-    * Default value: 0
+    * Default value: 0.001
 * "_Parameters.DeleteProjectileAfterSeconds_"
     * Using this parameter, you can set the number of seconds after which the projectile item will be removed from the server. This way, a large number of items won't burden the server.
     * If you specify "-1", the projectile item will never be removed.
@@ -938,6 +944,14 @@ Whether zombies can jump on obstacles down.
 Maximum height a zombie can jump from.
 
 This parameter will not work if _Zombies.DownJumpHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.StuckJumpHandlerIsActive
+
+In this modification, there is a mechanic that allows the infected to escape from situations when they get stuck, for example, due to a faulty navigation mesh or for some other reasons. In this case, the infected performs a jump towards the player, attempting to get out of the stuck state.
+
+With this parameter, you can disable this mechanic if necessary.
 
 ***
 
@@ -2161,7 +2175,7 @@ Set this value to "0" to disable player's camera shake.
 
 The parameter takes a boolean value, "0" or "1".
 
-Completely disables the pain system and debuffs, accordingly, when this parameter is disabled, all _Zombies.PainToPlayer*_ parameters will cease to function.
+Completely disables the pain system and debuffs from creature attacks, accordingly, when this parameter is disabled, all _Zombies.PainToPlayer*_ parameters will cease to function.
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable this parameter for the class "SurvivorBase":
 
@@ -2171,6 +2185,8 @@ If you want to disable the pain system for the damage that players receive from 
     },
 
 This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles. The projectiles themselves are configured in the parameter _Zombies.ThrowingProjectiles_.
 
 ***
 
@@ -2363,6 +2379,10 @@ Here is a list of melee weapons and the vanilla shock damage (Light/Heavy attack
 * Baseball Bat 18 / 40
 * SledgeHammer = 30 / 75
 
+Usually, these parameters are used to completely disable the shock animation at a certain damage threshold.
+
+However, if you don't need to completely disable the shock animation and instead want to have a weak shock animation at low damage and a strong shock animation at high damage, set these parameters to "0" to ensure that the shock animation is always present and adjust parameters _Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMelee_ and _Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdRange_.
+
 This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
 ***
@@ -2412,7 +2432,7 @@ However, if you set the multiplier to, for example, "100", then it will receive 
 
 You can specify any weapon, whether it's melee or ranged.
 
-Additionally, you can set the class "SurvivorBase", which refers to all attacks the player makes with their bare hands.
+Additionally, you can set the class "SurvivorBase" as a weapon, which refers to all attacks the player makes with their bare hands. However, this will only work for empty hands. If the player is holding any item, this "SurvivorBase" multiplier won't work, and a separate multiplier needs to be set up for that item.
 
 You can specify not only the exact class name but also the name of the base class from which it inherits.
 
@@ -3036,15 +3056,27 @@ The class name of the building is not case-sensitive.
 
 ***
 
+### Players.PainSystemIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can completely disable the InediaInfectedAI pain system.
+
+This is necessary, for example, for compatibility with modification "Syberia Project", where its own pain system is present.
+
+Or if you simply want to completely disable limb pain debuffs, just set the value of this parameter to "0".
+
+***
+
 ### Players.ShowPainBadges
 
 The parameter takes a boolean value, "0" or "1".
 
 By using this parameter, you can disable debuff badges introduced by the _Zombies.PainToPlayer*_ mechanics.
 
-Please note that this will not disable the mechanics itself or the debuffs, it only disables the visual representation of debuffs.
+Please note that this will not disable the mechanics itself or the debuffs, it only disables the visual representation of debuffs. To disable the mechanics itself, refer to the _Players.PainSystemIsActive_ parameter.
 
-To disable the mechanics itself, refer to the _Zombies.PainToPlayer*_ parameters.
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3053,6 +3085,8 @@ To disable the mechanics itself, refer to the _Zombies.PainToPlayer*_ parameters
 The parameter takes a float value >0.
 
 With this parameter, you can specify the percentage by which any injured limb (InediaInfectedAI pain system) will heal every second.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3063,6 +3097,8 @@ The parameter takes a float value >=0.
 Using this parameter, you can specify the percentage of health a character will lose per second if their limb is damaged by more than 90% (InediaInfectedAI pain system).
 
 This value is cumulative for each limb. For example, if it is set to 0.1%, then when both arms and legs are damaged by more than 90%, the total health loss rate would be 0.1% + 0.1% = 0.2% per second.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3077,6 +3113,8 @@ This parameter only affects the bleeding chance introduced by this mod and will 
 
 Thus, this parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.DisableVanillaLegsDamageSystem
@@ -3084,6 +3122,8 @@ Thus, this parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsAc
 The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable vanilla leg injury (the white icon of a damaged leg will no longer be displayed), for example, from falling or from trap damage.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3093,6 +3133,8 @@ The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable the blur effect that occurs when a player's limbs are injured.
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.UnconsciousWhenOverPainedHeadReceivingHits
@@ -3100,6 +3142,8 @@ With this parameter, you can disable the blur effect that occurs when a player's
 The parameter takes a boolean value, "0" or "1".
 
 If this parameter is enabled, when head injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will lose consciousness for a long time.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3109,6 +3153,8 @@ The parameter takes a boolean value, "0" or "1".
 
 If this parameter is enabled, when leg injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will suffer a leg fracture.
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.BreakOverPainedLegsWhenOtherFactors
@@ -3117,6 +3163,8 @@ The parameter takes a boolean value, "0" or "1".
 
 If this parameter is enabled, when leg damage exceeds 90% (InediaInfectedAI pain system) from falls and traps, the character will suffer a leg fracture.
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.CrouchWhenOverPainedTorsoReceivingHits
@@ -3124,6 +3172,8 @@ If this parameter is enabled, when leg damage exceeds 90% (InediaInfectedAI pain
 The parameter takes a boolean value, "0" or "1".
 
 If this parameter is enabled, when torso injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will be forced to crouch.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3135,6 +3185,8 @@ If this parameter is active, then if the character looks through the sight of th
 
 This debuff will not take effect if the character is lying down.
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.ArmsLowerWhenOverPainedArmsReceivingHits
@@ -3145,6 +3197,8 @@ If this parameter is enabled, when arms injury (pain) exceeds 90% (InediaInfecte
 
 This debuff will not take effect if the character is lying down.
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.AuditoryHallucinationsWithPainedHead
@@ -3152,6 +3206,8 @@ This debuff will not take effect if the character is lying down.
 The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable auditory hallucinations caused by head injury (InediaInfectedAI pain system).
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3161,6 +3217,8 @@ The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable the tinnitus sound that players hear when they receive head damage (InediaInfectedAI pain system).
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.BlurWhenHeadReceivingHits
@@ -3168,6 +3226,8 @@ With this parameter, you can disable the tinnitus sound that players hear when t
 The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable the screen blur that the player gets when receive head damage (InediaInfectedAI pain system).
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3177,6 +3237,8 @@ The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable the reduction in ambient sounds that the player experiences when receive head damage (InediaInfectedAI pain system).
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.MovementCoordinationImpairmentWhenHeadReceivingHits
@@ -3184,6 +3246,8 @@ With this parameter, you can disable the reduction in ambient sounds that the pl
 The parameter takes a boolean value, "0" or "1".
 
 When a character receives a strong blow to the head (InediaInfectedAI pain system), their movement speed is significantly reduced for 15 seconds. You can disable this mechanic using this parameter.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3193,6 +3257,8 @@ The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable arm injury (pain, not vanilla, but in the InediaInfectedAI pain system) that the character incurs when dealing damage without gloves to entities or walls.
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.ShockIfRunsWithPainedLegs
@@ -3201,6 +3267,8 @@ The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable the shock that the character receives when trying to run with severely damaged legs (InediaInfectedAI pain system).
 
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
 ***
 
 ### Players.ShockIfAttackingWithPainedArms
@@ -3208,6 +3276,8 @@ With this parameter, you can disable the shock that the character receives when 
 The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable the shock that the character receives when attempting a melee attack with damaged arms (InediaInfectedAI pain system).
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3218,6 +3288,8 @@ The parameter takes a boolean value, "0" or "1".
 With this parameter, you can enable limb damage (InediaInfectedAI pain system) to the character from grenade explosions.
 
 The head is always damaged (concussed). The other zones are damaged randomly.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
 ***
 
@@ -3395,19 +3467,8 @@ By default, this parameter is disabled.
 
 To enable, set this parameter to "1" and restart the server. All parameters that are missing in the configuration file will appear in it.
 
-***
-
-### NavMeshChernarusFixes
-
-For emergency cases when you need to make certain fixes in the navmesh.
-These options will not be described yet.
-
-***
-
-### NavMeshEnochFixes
-
-For emergency cases when you need to make certain fixes in the navmesh.
-These options will not be described yet.
+Note that if a certain parameter is missing from the configuration, when _SaveConfigAfterInit_ is enabled, the default value of this parameter will be added, which may not match the values during configuration file initialization.
+For example, the parameter _ThrowingProjectilesHandlerProjectilesList_ is empty array by default, so it will appear as empty array when using _SaveConfigAfterInit_. However, during the initial creation of the configuration file, projectile bindings are added to it.
 
 ***
 
@@ -3415,7 +3476,6 @@ These options will not be described yet.
 
 Before reporting a bug, it is very important to read this:
 * [I set some parameters in configuration file, but server ignores them](FAQ#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
-* [Problems after installation/Server FPS drop](FAQ#problems-after-installationserver-fps-drop)
 
 When writing a report, please mention that you have read these points in the FAQ, otherwise you will be asked to review them.
 

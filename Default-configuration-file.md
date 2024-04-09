@@ -270,10 +270,10 @@
                     ],
                     "Parameters": {
                         "ThrowConditionZombieTargetVerticalDistanceMin": 0.5,
-                        "TargetStunChancePercent": 40.0,
+                        "TargetStunChancePercent": 50.0,
                         "ThrowConditionGroundTargetDistanceMin": 0.5,
-                        "TargetShockDamage": 16.0,
-                        "TargetHealthDamage": 8.0,
+                        "TargetShockDamage": 20.0,
+                        "TargetHealthDamage": 5.0,
                         "TargetBleedingChancePercent": 5.0,
                         "ThrowConditionCooldownSeconds": 5.0
                     }
@@ -307,9 +307,9 @@
                     "Parameters": {
                         "ThrowConditionAmountOfProjectiles": 2.0,
                         "TargetBleedingChancePercent": 5.0,
-                        "TargetStunChancePercent": 40.0,
-                        "TargetShockDamage": 16.0,
-                        "TargetHealthDamage": 8.0,
+                        "TargetStunChancePercent": 50.0,
+                        "TargetShockDamage": 20.0,
+                        "TargetHealthDamage": 5.0,
                         "ThrowConditionThrowChancePercent": 10.0,
                         "ThrowConditionCooldownSeconds": 10.0
                     }
@@ -491,7 +491,7 @@
                 "all": 1
             },
             "UpJumpHeightMax": {
-                "all": 1.5
+                "all": 1.7000000476837159
             },
             "UpJumpImpulseDamageChancePercent": {
                 "all": 50.0
@@ -507,6 +507,9 @@
             },
             "DownJumpHeightMax": {
                 "all": 30.0
+            },
+            "StuckJumpHandlerIsActive": {
+                "all": 1
             },
             "FallHandlerIsActive": {
                 "all": 1
@@ -1036,32 +1039,35 @@
                 "all": 1
             },
             "DamageToZombieHeadMeleeMultiplier": {
-                "all": 1.0
+                "mediumdef": 0.5,
+                "all": 0.6000000238418579,
+                "lowdef": 0.6000000238418579,
+                "highdef": 0.4000000059604645
             },
             "DamageToZombieHeadRangeMultiplier": {
                 "all": 1.0
             },
             "DamageToZombieBodyMeleeMultiplier": {
                 "mediumdef": 0.30000001192092898,
-                "all": 0.5,
+                "all": 0.4000000059604645,
                 "lowdef": 0.4000000059604645,
                 "highdef": 0.20000000298023225
             },
             "DamageToZombieBodyRangeMultiplier": {
                 "mediumdef": 0.30000001192092898,
-                "all": 0.5,
+                "all": 0.4000000059604645,
                 "lowdef": 0.4000000059604645,
                 "highdef": 0.20000000298023225
             },
             "DamageToZombieFromCarsMultiplier": {
                 "mediumdef": 0.30000001192092898,
-                "all": 0.5,
+                "all": 0.4000000059604645,
                 "lowdef": 0.4000000059604645,
                 "highdef": 0.20000000298023225
             },
             "DamageToZombieFromExplosionsMultiplier": {
                 "mediumdef": 0.30000001192092898,
-                "all": 0.5,
+                "all": 0.4000000059604645,
                 "lowdef": 0.4000000059604645,
                 "highdef": 0.20000000298023225
             },
@@ -1370,6 +1376,7 @@
                 "land_bunker_entrance2",
                 "land_bunker_door_area04"
             ],
+            "PainSystemIsActive": 1,
             "ShowPainBadges": 1,
             "PainHealingRatePerSecondPercent": 0.10000000149011612,
             "HealthDrainWithOverPainedLimbPerSecondPercent": 0.10000000149011612,
@@ -1431,7 +1438,5 @@
         "LossInterestToIrritantAfterSeconds": 120.0,
         "LightInHouseMultiplier": 0.20000000298023225,
         "SoundInHouseMultiplier": 0.6000000238418579,
-        "SaveConfigAfterInit": 0,
-        "NavMeshChernarusFixes": [],
-        "NavMeshEnochFixes": []
+        "SaveConfigAfterInit": 0
     }

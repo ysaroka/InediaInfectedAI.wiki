@@ -6,7 +6,7 @@ If you've changed a parameter and want to revert it back without deleting the cu
 
 Now regarding its configuration...
 
-First and foremost, it's important to understand that <u>any</u> _Zombies.*_ parameter can be configured for various types of zombies, while some parameters are also configurable for animals and survivors, as typically indicated in the parameter description.
+First and foremost, it's important to understand that <u>any</u> _Zombies.*_ parameter (excluding the _Zombies.Groups_, _Zombies.CustomIrritants_ and _Zombies.ThrowingProjectiles_ configuration lists) can be configured for various types of zombies, while some parameters are also configurable for animals and survivors, as typically indicated in the parameter description.
 
 Instructions on configuring parameters for different types of zombies can be found [here](Description#configuration-options).
 
@@ -37,8 +37,9 @@ However, if the player is facing them directly, the infected analyze the threat 
     * [Zombies.AttackPlayersUnconscious](Description#zombiesattackplayersunconscious)
 * When hit by zombies, the player may become stunned (animation is interrupted, for about a second they cannot do anything, and they may also be pushed back and potentially fall from their elevated position). These parameters can be used to adjust the chance or disable this mechanic altogether.
     * [Zombies.StunToPlayer*](Description#zombiesstuntoplayerchancepercent)
-* Characters have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. These are debuffs such as reduced movement speed, decreased attack speed, stamina depletion, and disarming items from the player's arms, depending on the type of damaged limb. These debuffs also activated from player and animal damage, it's enabled by default, and if you're not satisfied with that, it can be individually disabled for players, zombies, or both. For more details, read the parameter descriptions below. Also, in case you're wondering, you can read more about the pain mechanic itself [here](FAQ#how-does-the-player-pain-system-work).
+* Characters have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. These are debuffs such as reduced movement speed, decreased attack speed, stamina depletion, and disarming items from the player's arms, depending on the type of damaged limb. These debuffs also activated from player and animal damage, it's enabled by default, and if you're not satisfied with that, it can be individually disabled for players, zombies, or both. If you want to completely disable the pain system, set parameter _Players.PainSystemIsActive_ to "0". Also, in case you're wondering, you can read more about the pain mechanic itself [here](FAQ#how-does-the-player-pain-system-work).
     * [Zombies.PainToPlayer*](Description#zombiespaintoplayerhandlerisactive)
+    * [Players.PainSystemIsActive](Description#playerspainsystemisactive)
 * Settings for jumping infected up and down (уou can configure the maximum jump height, jump frequency, and jump chance).
     * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
     * [Zombies.DownJump*](Description#zombiesdownjumphandlerisactive)
