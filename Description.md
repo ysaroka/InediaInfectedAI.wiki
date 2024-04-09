@@ -2815,11 +2815,16 @@ If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will 
 
 The parameter takes a boolean value, "0" or "1".
 
-Using this parameter, you can enable or disable the projectiles throwing system.
+Using this parameter, you can enable or disable the projectiles throwing system. Disable it if another mod handles this.
 
 This parameter can be configured not only for infected but also for players. For players, use the class "SurvivorBase". Why might it be necessary to disable this parameter for players? With this parameter enabled for players, items thrown by players will cause damage to infected, animals, and other players. Disabling this parameter for players means that items thrown by players will not cause damage and will revert to vanilla mechanics.
 
-Disable it if another mod handles this.
+If you want to prevent infected from throwing projectiles but allow projectiles thrown by players to cause damage to infected, set this parameter as follows:
+
+    "ThrowingProjectilesHandlerIsActive": {
+        "all": 0
+        "SurvivorBase": 1
+    },
 
 You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
 
