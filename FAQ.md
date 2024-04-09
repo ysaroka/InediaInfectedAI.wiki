@@ -185,9 +185,16 @@ Keep in mind that regardless of the conditions, the infected cannot make a throw
 
 Also, please note that damage from projectiles is not considered damage from infected, so all damage configuration multipliers of this mod will not affect this damage. This is done deliberately to avoid conflicts with mods that apply various statuses on damage from infected, such as virus Z, and these statuses should not be transmitted through projectiles.
 
-If for some reason you are not satisfied with the projectile throwing system, or if another mod handles this mechanic and you want to disable it, you can do so using parameter _Zombies.ThrowingProjectilesHandlerIsActive_, simply set it to "0".
+If for some reason you are not satisfied with the projectile throwing system, or if another mod handles this mechanic and you want to disable it, you can do so using parameter [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive), simply set it to "0".
 
-Within this mechanic, a pleasant bonus has been implemented: projectiles thrown by players at infected, animals or other players now deal damage to them. To disable this mechanic, you will need to deactivate the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter for class "SurvivorBase".
+Within this mechanic, a pleasant bonus has been implemented: projectiles thrown by players at infected, animals or other players now deal damage to them. To disable this mechanic, you will need to deactivate the [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive) parameter for class "SurvivorBase".
+
+Alternatively, if you want to prevent infected from throwing projectiles but allow projectiles thrown by players to cause damage to infected, set this parameter as follows:
+
+    "ThrowingProjectilesHandlerIsActive": {
+        "all": 0
+        "SurvivorBase": 1
+    },
 
 ***
 
