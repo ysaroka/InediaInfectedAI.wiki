@@ -404,6 +404,9 @@
             "BreakingDoorsLossInterestAfterHitLockPickChancePercent": {
                 "all": 25.0
             },
+            "BreakingDoorsCrawlersChanceMultiplier": {
+                "all": 0.0
+            },
             "AttackPlayersUnconscious": {
                 "all": 1
             },
@@ -627,10 +630,18 @@
             },
             "AttackCarElementsMultiplierByCarClassId": {
                 "all": {
-                    "Truck_01_Covered": 0.3499999940395355,
                     "all": 1.0,
+                    "ExpansionTractor": 0.3499999940395355,
+                    "Expansion_Landrover": 0.6000000238418579,
+                    "OffroadHatchback": 0.800000011920929,
+                    "ExpansionUh1h": 0.30000001192092898,
+                    "Truck_01_Covered": 0.3499999940395355,
                     "Offroad_02": 0.20000000298023225,
-                    "OffroadHatchback": 0.800000011920929
+                    "ExpansionMh6": 0.4000000059604645,
+                    "ExpansionMerlin": 0.20000000298023225,
+                    "ExpansionVodnik": 0.20000000298023225,
+                    "ExpansionUAZ": 0.6000000238418579,
+                    "ExpansionBus": 0.3499999940395355
                 }
             },
             "AttackCarWindowDamagePercent": {
@@ -914,6 +925,9 @@
                 "mediumstr": 20.0,
                 "lowstr": 15.0
             },
+            "DamageToPlayerBloodPercent": {
+                "all": 0.0
+            },
             "DamageToPlayerBleedingHandlerIsActive": {
                 "all": 1
             },
@@ -941,6 +955,9 @@
                 "mediumstr": 10.0,
                 "lowstr": 7.5
             },
+            "DamageToPlayerInBlockBloodPercent": {
+                "all": 0.0
+            },
             "DamageToPlayerInBlockBleedingChancePercent": {
                 "all": 5.0,
                 "highstr": 8.0,
@@ -958,6 +975,52 @@
                 "highstr": 17.5,
                 "mediumstr": 15.0,
                 "lowstr": 12.5
+            },
+            "DiseasesToPlayerHandlerIsActive": {
+                "all": 1
+            },
+            "DiseasesToPlayerAgents": {
+                "AnimalBase": [
+                    {
+                        "AgentId": 64,
+                        "AddChance": 10.0,
+                        "AddAmount": 10.0,
+                        "AddAmountNoMoreThan": 50.0,
+                        "AddOnlyIfBleeding": 1,
+                        "IgnoreBlock": 1
+                    }
+                ],
+                "all": [],
+                "highstr": [
+                    {
+                        "AgentId": 64,
+                        "AddChance": 20.0,
+                        "AddAmount": 10.0,
+                        "AddAmountNoMoreThan": 50.0,
+                        "AddOnlyIfBleeding": 1,
+                        "IgnoreBlock": 1
+                    }
+                ],
+                "mediumstr": [
+                    {
+                        "AgentId": 64,
+                        "AddChance": 15.0,
+                        "AddAmount": 10.0,
+                        "AddAmountNoMoreThan": 50.0,
+                        "AddOnlyIfBleeding": 1,
+                        "IgnoreBlock": 1
+                    }
+                ],
+                "lowstr": [
+                    {
+                        "AgentId": 64,
+                        "AddChance": 10.0,
+                        "AddAmount": 10.0,
+                        "AddAmountNoMoreThan": 50.0,
+                        "AddOnlyIfBleeding": 1,
+                        "IgnoreBlock": 1
+                    }
+                ]
             },
             "CameraShakeToPlayerIntensity": {
                 "all": 10.0
@@ -1088,6 +1151,9 @@
             },
             "DamageToZombieShockToStunLightHeavyAnimationThresholdRange": {
                 "all": 70.0
+            },
+            "DamageToZombieShockToStunFromButtstockHit": {
+                "all": 2.0
             },
             "DamageToZombieWeaponsMultipliers": {
                 "all": {
@@ -1275,12 +1341,14 @@
             },
             "ThrowingProjectilesHandlerDamageMultiplier": {
                 "all": 0.8999999761581421,
+                "SurvivorBase": 1.100000023841858,
                 "highstr": 1.100000023841858,
                 "mediumstr": 1.0,
                 "lowstr": 0.8999999761581421
             },
             "ThrowingProjectilesHandlerVehiclesDamageMultiplier": {
                 "all": 1.7999999523162842,
+                "SurvivorBase": 2.200000047683716,
                 "highstr": 2.200000047683716,
                 "mediumstr": 2.0,
                 "lowstr": 1.7999999523162842
@@ -1355,7 +1423,8 @@
             "SearchBodyExtendLootingToPlayersInRadiusMeters": 30.0,
             "SearchBodyOnlyEmptyHands": 0,
             "QuietDoorOpeningMechanicIsActive": 1,
-            "QuietDoorOpeningMechanicSeconds": 2.0,
+            "QuietDoorOpeningMechanicDisabledForOpening": 1,
+            "QuietDoorOpeningMechanicSeconds": 3.0,
             "QuietDoorOpeningMechanicRestrictedBuildings": [
                 "DNA_Strongroom_ColourBase",
                 "DNA_Strongroom_Open_Base",
@@ -1437,6 +1506,6 @@
         },
         "LossInterestToIrritantAfterSeconds": 120.0,
         "LightInHouseMultiplier": 0.20000000298023225,
-        "SoundInHouseMultiplier": 0.6000000238418579,
+        "SoundInHouseMultiplier": 0.5,
         "SaveConfigAfterInit": 0
     }

@@ -14,6 +14,7 @@ New zombies features:
 * They can jump up and down obstacles, as well as knock players off them (jump height - configurable);
 * They can throw various items at the player from long distances, similarly, players can throw items at players/infected/animals;
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
+* They can transmit various diseases to the player upon a hit. The probability, conditions, and agents are [adjustable](#zombiesdiseasestoplayeragents);
 * They can apply various debuffs to the player upon dealing damage, such as speed reduction, tremors, disabling high jumps, and stamina regeneration disabling (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can attack vehicle and player in it if they break window glass;
 * They can react to car headlights at night, car engine sound (radius depends on rpm), car horn;
@@ -127,6 +128,12 @@ With this parameter, you can specify the SteamIDs of administrators for whom the
 * \iiaigm \<playerName|playerSteamID\> - Activates/deactivates god mode for the specified player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function. This command only affects friendship with infected but does not affect other creatures, nor does it disable fall damage;
 * \iiaiheal- Heals the current player, including this mod's specialized debuffs;
 * \iiaiheal \<playerName|playerSteamID\> - Heals the player, including this mod's specialized debuffs;
+* \iiaihealeq- Restores all equipment of the current player to pristine condition;
+* \iiaihealeq \<playerName|playerSteamID\> - Restores all equipment of the specified player to pristine condition;
+* \iiaieq- Removes all equipment of the current player and replaces it with test equipment;
+* \iiaieq \<playerName|playerSteamID\> - Removes all equipment of the specified player and replaces it with test equipment;
+* \iiaiday, \iiainight - Activates day or night on the server (for quick testing of light irritants);
+* \iiairain \<0...100\> - The command sets the rain intensity in percentage, or disables it if set to "0". Keep in mind that for testing purposes, this command fixes the weather and prevents it from changing for 10 hours or until the next server restart;
 
 ⚠️ It's important that the SteamID is a string, otherwise, the configuration file will be completely ignored.
 
@@ -317,11 +324,20 @@ Now let's explore the parameters further:
     * When receiving damage from a projectile, the player experiences pain (InediaInfectedAI pain system). Pain is determined based on shock damage. For example, if the player receives 20 units of shock damage, they experience 20 units of pain in the limb hit by the projectile. This parameter can be used to specify a multiplier and affect the pain damage. For instance, setting this parameter to "0.5" would result in the player receiving 20 * 0.5 = 10 points of pain damage to the limb.
     * Default value: 1
 * "_Parameters.TargetStaminaDamage_"
-    * The Stamina Damage percentage that the projectile will inflict on the target. The value ranges from 0 to 100.
-    * If this value is set to -1, the stamina damage will be determined by the weight of the weapon. From 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
+    * The stamina damage percentage that the projectile will inflict on the target.
+    * The value ranges from -1 to 100.
+    * If this value is set to -1, the stamina damage will be determined by the weight of the weapon. From 0% (0 kg) to 30% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
     * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
     * Please note that this value is influenced by the character's armor.
     * Default value: -1
+* "_Parameters.TargetBloodDamage_"
+    * The blood loss damage percentage that the projectile will inflict on the target.
+    * The value ranges from -1 to infinity.
+    * 100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
+    * If this value is set to -1, the blood loss damage will be determined by the weight of the weapon. From 0% (0 kg) to 30% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
+    * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+    * Please note that this value is influenced by the character's armor.
+    * Default value: 0
 * "_Parameters.TargetStunChancePercent_"
     * The percentage chance that upon hitting the player, the projectile will stun him or her. That is, his or her animation will be interrupted, he or she won't be able to do anything for about a second, and he or she will be slightly knocked back, increasing the likelihood of falling from a height.
     * If this value is set to -1, the chance of stunning will be determined based on the weight of the weapon. From 0% (0 kg) to 100% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will never stun the player as they have a very light weight.
@@ -480,6 +496,8 @@ You can read more about how to configure the projectile throwing system [here](F
 
 ### Zombies.BreakingDoorsHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 Enable or disable door breaking handler.
 
 This parameter should only be disabled if you are using door-breaking functionality from another mod. If you disable this functionality without connecting the features of another mod, the infected will get stuck at the doors for a long time, attempting to pass through.
@@ -544,11 +562,15 @@ You can specify not only the exact class name but also the name of the base clas
 
 The class name of the building is not case-sensitive.
 
+If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.BreakingDoorsDestroyAfterOpenChancePercent
 
 Chance that door will be broken when opened and can no longer be closed.
+
+If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -556,11 +578,15 @@ Chance that door will be broken when opened and can no longer be closed.
 
 Chance that when hitting door - it will be opened.
 
+If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.BreakingDoorsOpenLockPickChancePercent
 
 Chance that when hitting a door locked with lockpick - it will be opened.
+
+If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -570,6 +596,8 @@ Chance that after hitting a door  - zombie will lose interest in its current goa
 
 This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
 
+If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.BreakingDoorsLossInterestAfterHitLockPickChancePercent
@@ -577,6 +605,24 @@ This only works in search mode. In chase mode - zombie will never change goal, b
 Chance that after hitting a door closed with lockpick - zombie will lose interest in its current goal and choose a new goal.
 
 This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
+
+If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.BreakingDoorsCrawlersChanceMultiplier
+
+Parameter accepts float values from "0" to infinity.
+
+This parameter allows setting a multiplier for the chance of door-breaking for crawling infected.
+
+This multiplier is applied to parameters _Zombies.BreakingDoorsOpenChancePercent_ and _Zombies.BreakingDoorsOpenLockPickChancePercent_.
+
+For example, if the door-breaking chance (_Zombies.BreakingDoorsOpenChancePercent_) is "30%", and the multiplier value is "0.5", then a crawling infected will break the door on a hit with a chance of 30% * 0.5 = 15%.
+
+Setting this multiplier to "0" will deprive crawling infected of the ability to break the door, i.e., they will lose interest in the door after the first hit.
+
+If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -2007,7 +2053,7 @@ Fixed range (meters) for various irritants:
 * Light mining noise, day+night = 60
 * Building noise, day+night = 60
 * Saw planks noise, day+night = 60
-* Opening door noise, day+night = 20
+* Opening door noise, day+night = 15
 * Closing door noise, day+night = 30
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
 * Zombie body fall noise, day+night = 30
@@ -2089,6 +2135,16 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ***
 
+### Zombies.DamageToPlayerBloodPercent
+
+Using this parameter, you can specify the percentage of blood damage inflicted by an infected when hitting the player.
+
+100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
 ### Zombies.DamageToPlayerBleedingHandlerIsActive
 
 Enables or disables bleed handler when attacked by zombies.
@@ -2139,6 +2195,16 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ***
 
+### Zombies.DamageToPlayerInBlockBloodPercent
+
+Using this parameter, you can specify the percentage of blood damage inflicted by an infected on the player who is blocking the attack.
+
+100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
 ### Zombies.DamageToPlayerInBlockBleedingChancePercent
 
 Percent chance that player in block is bleeding when zombie hits them. Vanilla chance = 0%.
@@ -2156,6 +2222,111 @@ In this parameter, the percentage chance is set that when hit from zombie, the p
 ### Zombies.StunToPlayerInBlockChancePercent
 
 In this parameter, the percentage chance is set that when taking damage from zombie to the block, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
+
+***
+
+### Zombies.DiseasesToPlayerHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+When damaging a player, infected have a chance to transmit any disease to them.
+
+This parameter allows you to completely disable this mechanic.
+
+This parameter can be configured not only for infected but also for animals.
+
+***
+
+### Zombies.DiseasesToPlayerAgents
+
+Using this parameter, you can configure the list of disease agents that infected will transmit to the player when dealing damage.
+
+For example, you can configure 100% transmission of blood infection to the player for all infected if the player starts bleeding upon being hit:
+
+    "Zombies": {
+        ...
+        "DiseasesToPlayerAgents": {
+            "all": [
+                {
+                    "AgentId": 64,
+                    "AddChance": 100.0,
+                    "AddAmount": 1.0,
+                    "AddAmountNoMoreThan": 500.0,
+                    "AddOnlyIfBleeding": 1,
+                    "IgnoreBlock": 1
+                }
+            ]
+        },
+        ...
+    }
+
+Where:
+* _AgentId_
+    * Integer identifier of the agent that will be transmitted to the player;
+    * You can specify both vanilla agent identifiers and identifiers of agents from custom mods;
+    * The following vanilla agent identifiers exist:
+        * Cholera: 1
+        * Influenza: 2
+        * Salmonella: 4
+        * Kuru: 8
+        * Food poison = 16;
+        * Chemical poison = 32;
+        * Blood infection (sepsis) = 64;
+* _AddChance_
+    * The parameter accepts float values from "0" to "100".
+    * The percentage chance that an attempt to transmit the agent will occur upon hit;
+* _AddAmount_
+    * The parameter accepts float values from "0" to infinity.
+    * The amount of agent units that will be transmitted to the player if all conditions are met;
+    * The maximum units of various vanilla agents that a player can have (to understand how many agents are needed to reach a certain stage):
+        * Cholera: 1000
+        * Influenza: 1000
+        * Salmonella: 300
+        * Kuru: 5000
+        * Food poison = 400;
+        * Chemical poison = 500;
+        * Blood infection (sepsis) = 500;
+* _AddAmountNoMoreThan_
+    * The parameter accepts float values from "0" to infinity.
+    * With this parameter, you can specify the maximum number of agents that an infected can transmit to the player. For example, if this parameter is set to 100, the infected will transmit agents until the player accumulates 100 agents. If the player already has 100 agents before being hit, the infected will not transmit any new agents to them upon hits;
+* _AddOnlyIfBleeding_
+    * The parameter takes a boolean value, "0" or "1".
+    * If the parameter value is set to "1", the infected will be able to transmit agents to the player only if the player is actively bleeding;
+    * If bleeding occurs at the moment of hit, the agents are also transmitted;
+* _IgnoreBlock_
+    * The parameter takes a boolean value, "0" or "1".
+    * If the parameter value is set to "1", the infected will transmit agents to the player, bypassing blocking;
+
+You can set up multiple agents for one infected, and each of them will be transmitted to the player upon hitting them. For example, this is how you can inflict cholera and sepsis on the player with a 100% chance upon them receiving damage:
+
+    "Zombies": {
+        ...
+        "DiseasesToPlayerAgents": {
+            "all": [
+                {
+                    "AgentId": 1,
+                    "AddChance": 100.0,
+                    "AddAmount": 1.0,
+                    "AddAmountNoMoreThan": 500.0,
+                    "AddOnlyIfBleeding": 1,
+                    "IgnoreBlock": 1
+                },
+                {
+                    "AgentId": 64,
+                    "AddChance": 100.0,
+                    "AddAmount": 1.0,
+                    "AddAmountNoMoreThan": 500.0,
+                    "AddOnlyIfBleeding": 1,
+                    "IgnoreBlock": 1
+                }
+            ]
+        },
+        ...
+    }
+
+This parameter can be configured not only for infected but also for animals.
+
+This parameter will not work if _Zombies.DiseasesToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -2404,6 +2575,20 @@ Threshold of shock damage in HP for range attacks.
 If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
 
 This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.DamageToZombieShockToStunFromButtstockHit
+
+With this parameter, you can configure the animation of stunning the infected when they receive damage from the buttstock of any weapon.
+
+The parameter only accepts 4 values:
+* "0" - When receiving damage from a buttstock, the infected will have no stun animation whatsoever;
+* "1" - When receiving damage from a buttstock, the infected will trigger a light stun animation;
+* "2" - When receiving damage from a buttstock, the infected will trigger a strong stun animation;
+* "-1" - When receiving damage from a buttstock, the stunning animation will be determined based on the shock damage inflicted by the buttstock and the parameters of this mod, _Zombies.DamageToZombieShockToStunThresholdMelee_ and _Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMelee_;
+
+This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
 ***
 
@@ -3009,7 +3194,17 @@ Set this parameter to "1" if you want to enable body search on players only when
 
 Using this parameter, you can completely disable the door noise mechanics.
 
-If disabled, player will not be able to quietly open or close doors, and zombies will no longer respond to door noises.
+If disabled, player will not be able to quietly open/close doors, and zombies will no longer respond to noise of opening/closing doors.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+***
+
+### Players.QuietDoorOpeningMechanicDisabledForOpening
+
+With this parameter, you can disable the quiet door opening function while still retaining the quiet door closing function.
+
+If enabled, player will not be able to quietly open doors, and zombies will no longer respond to noise of opening doors.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
