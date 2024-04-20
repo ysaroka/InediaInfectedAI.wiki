@@ -3110,7 +3110,7 @@ For example, you can limit the maximum distance at which the infected will reach
 
 Alternatively, you can add a condition for the player being on an obstacle by setting the minimum player height above the ground (_Zombies.RangeAttacksHandlerPlayerOnObstacleHeight_), for example, to 0.5 meters. In this case, infected will only attack the player when the distance between player and the ground is greater than or equal to 0.5 meters, meaning, when the player is sitting on a car or some other object not considered as the ground.
 
-⚠️ Currently, due to vanilla restrictions on attack distance when the attacker is infected, they cannot strike beyond approximately 5 meters. Perhaps this will be fixed in the future, but for now, please keep this in mind. If you need them to attack at distances greater than 5 meters, use [projectile throwing mechanics](FAQ#how-to-configure-the-projectiles-throwing-system).
+⚠️ Currently, due to vanilla restrictions on attack distance when the attacker is infected, they cannot strike beyond approximately 3 meters. Perhaps this will be fixed in the future, but for now, please keep this in mind. If you need them to attack at distances greater than 3 meters, use [projectile throwing mechanics](FAQ#how-to-configure-the-projectiles-throwing-system).
 
 If the _Zombies.RangeAttacksHandlerIsActive_ parameter is disabled, these settings will not work.
 
