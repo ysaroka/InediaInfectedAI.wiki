@@ -3,6 +3,7 @@
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
+* [Infected deal damage through blocking. How can this be disabled?](#infected-deal-damage-through-blocking-how-can-this-be-disabled)
 * [Is there a way to make infected and NPCs (AI Bots) friendly towards each other?](#is-there-a-way-to-make-infected-and-npcs-ai-bots-friendly-towards-each-other)
 * [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
@@ -61,6 +62,38 @@ This multipliers is not dependent on the zombie type and only modifies the vanil
 For the second case, there is a flexible configuration for the response of any zombie type to the sound of footsteps during different player movement types.
 
 You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned _Players.NoiseMultiplier*_ and should be adjusted independently.
+
+***
+
+### Infected deal damage through blocking. How can this be disabled?
+
+First and foremost, it's important to understand that block penetration animation does not signify regular health damage, it can occur due to shock damage, stamina damage, a chance to inflict bleeding on a blocked hit, and so forth.
+
+However, if default modification settings are used, infected indeed penetrate blocks, but any damage/shock damage/pain damage dealt is halved. Additionally, chances of inflicting various statuses (stunning, bleeding) are also halved.
+
+Essentially, block penetration animation is not activated without reason. Without this animation, the entire functionality of this mod regarding block penetration will not work (the handler PlayerBase.EEHitBy() simply won't return damage necessary for applying multipliers and calculating probabilities). Therefore, even if all damage to the block is disabled except, for example, shock damage, this mod activates the block penetration animation for it, as this animation is necessary for the functionality of dealing shock damage to the block, otherwise, it won't work.
+
+If you are using a custom mod that applies statuses due to this animation and this animation interferes with its proper functioning, you can only disable it by disabling any type of damage to the block in InediaInfectedAI.
+
+Below are all the mechanics that depend on block penetration animation and activate it if they are active themselves:
+
+The block piercing animation appears if:
+
+    Player's incoming damage handler activated (Zombies.DamageToPlayerHandlerIsActive = 1)
+    AND
+    (
+        Health damage to block is greater than zero (Zombies.DamageToPlayerInBlockHealthMultiplier > 0)
+        OR
+        Shock damage to block is greater than zero (Zombies.DamageToPlayerInBlockShockMultiplier > 0)
+        OR
+        Stamina damage to block is greater than zero (Zombies.DamageToPlayerInBlockStaminaPercent > 0)
+        OR
+        Blood damage to block is greater than zero (Zombies.DamageToPlayerInBlockBloodPercent > 0)
+        OR
+        The chance of getting a bleed when taking damage to a block is above zero (Zombies.DamageToPlayerBleedingHandlerIsActive = 1 AND Zombies.DamageToPlayerInBlockBleedingChancePercent > 0)
+        OR
+        Pain damage to block is greater than zero (Players.PainSystemIsActive = 1 AND Zombies.PainToPlayerHandlerIsActive = 1 AND one of parameters Zombies.PainToPlayer#LIMB#InBlockMultiplier > 0)
+    )
 
 ***
 
