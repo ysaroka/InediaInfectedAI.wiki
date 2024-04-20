@@ -3,7 +3,7 @@
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
-* [Infected deal damage through blocking. How can this be disabled?](#infected-deal-damage-through-blocking-how-can-this-be-disabled)
+* [Infected deal damage through blocking. How can this be configured?](#infected-deal-damage-through-blocking-how-can-this-be-configured)
 * [Is there a way to make infected and NPCs (AI Bots) friendly towards each other?](#is-there-a-way-to-make-infected-and-npcs-ai-bots-friendly-towards-each-other)
 * [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
@@ -65,7 +65,7 @@ You can try configuring the response of specific zombies to footsteps using the 
 
 ***
 
-### Infected deal damage through blocking. How can this be disabled?
+### Infected deal damage through blocking. How can this be configured?
 
 First and foremost, it's important to understand that block penetration animation does not signify regular health damage, it can occur due to shock damage, stamina damage, a chance to inflict bleeding on a blocked hit, and so forth.
 
