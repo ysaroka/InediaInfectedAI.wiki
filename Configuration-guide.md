@@ -1,6 +1,6 @@
 # Configuration guide
 
-You can find information about the configuration file, its location, and nuances of configuring it [here](Description#configuration-file).
+[Here](Description#configuration-file) you can find information about the configuration file, its location, nuances of configuring it, as well as possible errors and reasons why configuration parameters may be ignored.
 
 If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
 
