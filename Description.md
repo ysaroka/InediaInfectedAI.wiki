@@ -14,6 +14,7 @@ New zombies features:
 * They can jump up and down obstacles, as well as knock players off them (jump height - configurable);
 * They can throw various items at the player from long distances, similarly, players can throw items at players/infected/animals;
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
+* They have an accumulative shock damage system for stunning. That is, a single shot from an MP5 won't stun the infected, but firing in bursts will definitely stun them. The same applies to shotgun shots, the stun animation depends on each pellet hitting the body.
 * They can transmit various diseases to the player upon a hit. The probability, conditions, and agents are [adjustable](#zombiesdiseasestoplayeragents);
 * They can apply various debuffs to the player upon dealing damage, such as speed reduction, tremors, disabling high jumps, and stamina regeneration disabling (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can attack vehicle and player in it if they break window glass;
@@ -26,7 +27,6 @@ New zombies features:
 * They can react to noise of other zombies bodies falling;
 * They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly;
 * You can configure damage multipliers against zombies for any type of weapon;
-* You can have flexible adjustment of stunning zombies when taking damage from ranged or melee weapons;
 * They can die from blood loss;
 * They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed when legs are damaged;
 * They can break their legs when falling from a great height and can even die;
@@ -50,23 +50,72 @@ Other features:
 # Configuration file
 
 The configuration file is available here (created after server starts):
-`%DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json`
 
-If there is an parse error in the configuration file, the server will ignore all parameters from the configuration file and will use the default parameters.
+    %DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json
 
-If for some reason server ignores parameters from configuration file - check content of the config file using : [JSON validator](https://jsonlint.com/).
-Just copy contents of the file, paste it into text area and click "Validate JSON" button, the validator will output errors if there are any.
+If an error is present in the configuration file, upon entering the game, the administrator will be issued a corresponding message, and the default configuration file will be used. However, to receive this message, it is necessary to add your SteamID to the admin config file (how to do this read [here](#admin-privileges-and-commands)). Also, administrators have access to the **\ireload** command, allowing them to reload the mod configuration without restarting the server.
+
+If you have received this error message, it means you need to check your configuration file for errors.
+
+First, check content of the config file using : [JSON validator](https://jsonlint.com/). Just copy contents of the file, paste it into text area and click "Validate JSON" button, the validator will output errors if there are any.
 
 Also be sure to check the server crash report, as the online validator cannot detect parameter type mismatch errors:
-`%DayZserverDir%/profiles/crash_*.log`
 
-You don't need to update the configuration after the modification update. If certain parameters are not present, default values will be used. You should only add new parameters if you want to change the default value if it doesn't suit your needs. You can always check the default parameters [here](Default-configuration-file). This file is updated after each modification update.
+    %DayZserverDir%/profiles/crash_*.log
+
+You don't need to update the configuration after the modification update. If certain parameters are not present, default values will be used. You should only add new parameters if you want to change the default value if it doesn't suit your needs.
+
+You can always check the default configuration file [here](Default-configuration-file). This file is updated after each modification update.
 
 Additionally, there is a parameter _SaveConfigAfterInit_ that allows automatic addition of new parameters to the file after the update.
 
 I believe that auto-editing your configuration file after an update is a bad practice, so you should enable this feature yourself, but please read the description carefully:
 
 [SaveConfigAfterInit](#saveconfigafterinit)
+
+# Admin privileges and commands
+
+To access admin commands and functions, you need to add your SteamID to the administrators configuration file. This file will be created upon the server's first launch:
+
+    %DayZserverDir%/profiles/Inedia/InediaAdminsConfig.json
+
+⚠️ It's important that the SteamID is a string, otherwise, the configuration file will be completely ignored.
+
+✅ Correct:
+
+    {
+        "AdminsSteamIds": ["77777777777777777", "78888888888888888"]
+    }
+
+❌ Incorrect:
+
+    {
+        "AdminsSteamIds": [77777777777777777, 78888888888888888]
+    }
+
+After adding the SteamID, the following testing commands become available for this player:
+* **\ireload** - With this command, you can reload the game configuration file (InediaInfectedAIConfig.json) without restarting the server. That is, after making changes to the configuration file, it is not necessary to restart the server, it is sufficient to execute this command. If there are errors in the configuration file after reloading, the default configuration file will be used, and a corresponding warning will be displayed in the in-game chat;
+* **\ihide [playerName|playerSteamID]** - Activates/deactivates hide mode for the current or specified player. This means that creatures will stop seeing the player, and infected ones will stop reacting to the player's irritants such as smells, footsteps, shots, light, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
+* **\igm [playerName|playerSteamID]** - Activates/deactivates god (invincibility) mode for the current or specified player. This means that creatures will stop dealing any damage to the player, but will still react to them as usual. Additionally, this command disables any other damage, such as from falls, collisions, explosions, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
+* **\iheal [playerName|playerSteamID]** - Heals the current or specified player, including this mod's specialized debuffs. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
+* **\irep [playerName|playerSteamID]** - Repairs all equipment of the current or specified player to pristine condition. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
+* **\ieq [playerName|playerSteamID]** - Removes all equipment of the current or specified player and replaces it with test equipment. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
+* **\iammo [playerName|playerSteamID]** - Activates unlimited ammo mode and also fills the current weapon in the player's hands with ammunition. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
+* **\iday**, **\inight** - Activates day or night on the server (for quick testing of light irritants);
+* **\irain \<0...100\>** - The command sets the rain intensity in percentage, or disables it if set to "0". Keep in mind that for testing purposes, this command fixes the weather and prevents it from changing for 10 hours or until the next server restart;
+* **\icar** - The command spawns a car ("Hatchback_02_Blue") in the direction the player is looking, 3 meters away from them;
+* **\izmb [distance] [amount]** - The command removes all infected within a 1-kilometer radius around the player and spawns [amount] random infected in the direction the player is looking, [distance] meters away from them.
+    * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
+* **\iplayer [distance] [armor] [reversepain]** - The command removes all test players within a 1-kilometer radius around the player and spawns one test player in the direction the player is looking, [distance] meters away from them.
+    * The [armor] parameter takes two values, "0" or "1". If set to "0", a test player will spawn without armor, otherwise, they will spawn with armor.
+    * The [reversepain] parameter also takes two values, "0" or "1". If set to 1, the spawned test player will have activated reverse pain damage against whoever inflicts damage upon them, if set to "0", such reverse damage will be disabled.
+    * The parameters [distance], [armor], [reversepain] optional, if not specified, a [distance] = 10, [armor] = 1 and [reversepain] = 1 will be used;
+* **\iwolf [distance] [amount]** - The command removes all wolves within a 1-kilometer radius around the player and spawns [amount] wolves in the direction the player is looking, [distance] meters away from them.
+    * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
+* **\ibear [distance] [amount]** - The command removes all bears within a 1-kilometer radius around the player and spawns [amount] bears in the direction the player is looking, [distance] meters away from them.
+    * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
+* **\iclear [radius]** - Removes all zombies, animals, items and vehicles within a radius of [radius] meters around the player.
+    * The [radius] parameter is optional, if not specified, a value of 500 meters will be used.
 
 # Configuration options
 
@@ -118,32 +167,6 @@ An exact class name takes precedence over a base class, while a base class takes
 You can find more detailed information about the groups in the description of parameter [Zombies.Groups](Description#zombiesgroups).
 
 Some parameters (this is indicated in their description) can also be configured for animals or survivors. When setting a parameter for survivors, a special class "SurvivorBase" is used.
-
-***
-
-### AdminsSteamIds
-
-With this parameter, you can specify the SteamIDs of administrators for whom the following commands will be available:
-* \iiaigm - Activates/deactivates god mode for the current player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function. This command only affects friendship with infected but does not affect other creatures, nor does it disable fall damage;
-* \iiaigm \<playerName|playerSteamID\> - Activates/deactivates god mode for the specified player. This means that infected will stop attacking them, and mechanics such as irritation, smells, and so on introduced by this mod will cease to function. This command only affects friendship with infected but does not affect other creatures, nor does it disable fall damage;
-* \iiaiheal- Heals the current player, including this mod's specialized debuffs;
-* \iiaiheal \<playerName|playerSteamID\> - Heals the player, including this mod's specialized debuffs;
-* \iiaihealeq- Restores all equipment of the current player to pristine condition;
-* \iiaihealeq \<playerName|playerSteamID\> - Restores all equipment of the specified player to pristine condition;
-* \iiaieq- Removes all equipment of the current player and replaces it with test equipment;
-* \iiaieq \<playerName|playerSteamID\> - Removes all equipment of the specified player and replaces it with test equipment;
-* \iiaiday, \iiainight - Activates day or night on the server (for quick testing of light irritants);
-* \iiairain \<0...100\> - The command sets the rain intensity in percentage, or disables it if set to "0". Keep in mind that for testing purposes, this command fixes the weather and prevents it from changing for 10 hours or until the next server restart;
-
-⚠️ It's important that the SteamID is a string, otherwise, the configuration file will be completely ignored.
-
-✅ Correct:
-
-    "AdminsSteamIds": ["77777777777777777", "78888888888888888"],
-
-❌ Incorrect:
-
-    "AdminsSteamIds": [77777777777777777, 78888888888888888],
 
 ***
 
@@ -644,6 +667,8 @@ To prevent this, the above logic of switching infected to vanilla mode will not 
 
 ### Zombies.AttackAnimalsHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 Disables all _Zombies.AttackAnimal*_ functions.
 
 I recommend disabling this parameter only if the processing of relationships between infected and animals is handled by another mod, otherwise, by disabling this parameter, all infected and animals will default to being enemies.
@@ -807,6 +832,8 @@ This parameter can be set not only for infected classes, but also for animals.
 
 ### Zombies.SearchHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (breaking doors, reaction to light, noise, smells, screams) will not work.
 
 ***
@@ -847,43 +874,58 @@ The maximum radius of search sphere. If this radius is exceeded, the sphere burs
 
 ### Zombies.SpeedHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 Switches zombie speed processing to vanilla mode.
 
 If vanilla mechanics are required or zombie speed is handled by another mod - set this parameter to "0".
 
 ***
 
+### Zombies.SpeedMinimumInCalmMode
+### Zombies.SpeedLimitInCalmMode
+### Zombies.SpeedMinimumInSearchMode
 ### Zombies.SpeedLimitInSearchMode
+### Zombies.SpeedMinimumInChaseMode
+### Zombies.SpeedLimitInChaseMode
 
-Limit maximum speed of zombie in search mode.
+The parameters accepts float values from "0" to infinity.
 
-Value of this parameter probably depends on zombie model you are using, but for standard models the value ranges from 0...3.
+Using these parameters, you can specify the maximum and minimum speed of infected in calm, search and chase modes.
+
+Values of this parameters probably depends on zombie model you are using, but for standard models the values ranges from 0...3.
 
 Based on my tests, these values correspond to the following types of movement:
 * "1" - walking
 * "2.1" - jogging
 * "3" - sprinting
 
-The infected speed does not have intermediate values, i.e., any number will be converted to walking, jogging, or sprinting. Therefore, use precise and validated values above, corresponding to one of the three types of movement of standard infected. Why did I introduce a float parameter instead of an enum of three speed options? Because I'm not confident that these numbers correspond to the three types of movement of any custom modded infected models.
+Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation.
 
-If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
+To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter descriptions.
+
+Remember that:
+* The infected speed in search mode cannot be less than "1", so values of parameter _Zombies.SpeedLimitInSearchMode_ below "1" are meaningless.
+
+If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will not work.
 
 ***
 
-### Zombies.SpeedLimitInChaseMode
+### Zombies.SpeedMultiplierInCalmMode
+### Zombies.SpeedMultiplierInSearchMode
+### Zombies.SpeedMultiplierInChaseMode
 
-Limit maximum speed of zombie in chase mode.
+The parameters accepts float values.
 
-Value of this parameter probably depends on zombie model you are using, but for standard models the value ranges from 0...3.
+Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation. Therefore, these parameters were introduced to enhance or diminish the influence on the infected's speed.
 
-Based on my tests, these values correspond to the following types of movement:
-* "1" - walking
-* "2.1" - jogging
-* "3" - sprinting
+If the value of this parameter is different from "1", then each frame the position of the infected will be shifted in the direction or against the direction of its movement depending on the multiplier. A multiplier of "0.5" means that the infected speed will be half of the vanilla speed, while a multiplier of "2" means that the infected speed will be twice the vanilla speed. If the multiplier is "1", there will be no influence on the speed.
 
-The infected speed does not have intermediate values, i.e., any number will be converted to walking, jogging, or sprinting. Therefore, use precise and validated values above, corresponding to one of the three types of movement of standard infected. Why did I introduce a float parameter instead of an enum of three speed options? Because I'm not confident that these numbers correspond to the three types of movement of any custom modded infected models.
+Thus, this parameter does not alter the animation of the infected but merely nudges them in one direction or another. Therefore, in the case of high speeds, a skating effect will be observed, these are the costs of this functionality.
 
-If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not work.
+No matter what value is set for this parameter, the speed of the infected will never exceed ~50 km/h and will be capped at this value. This is because at high speeds, the distance moved by the infected within one frame becomes very large, allowing them to pass through doors and textures.
+
+If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will not work.
 
 ***
 
@@ -898,6 +940,8 @@ If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameter will not
 ***
 
 ### Zombies.SmellsHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 Whether smells handler is active. If "1" - zombie will react to players smells.
 
@@ -938,6 +982,8 @@ If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will no
 ***
 
 ### Zombies.UpJumpHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 Whether zombies can jump on obstacles up.
 
@@ -981,6 +1027,8 @@ This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 ### Zombies.DownJumpHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 Whether zombies can jump on obstacles down.
 
 ***
@@ -995,6 +1043,8 @@ This parameter will not work if _Zombies.DownJumpHandlerIsActive_ is disabled.
 
 ### Zombies.StuckJumpHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 In this modification, there is a mechanic that allows the infected to escape from situations when they get stuck, for example, due to a faulty navigation mesh or for some other reasons. In this case, the infected performs a jump towards the player, attempting to get out of the stuck state.
 
 With this parameter, you can disable this mechanic if necessary.
@@ -1002,6 +1052,8 @@ With this parameter, you can disable this mechanic if necessary.
 ***
 
 ### Zombies.FallHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 If this option is enabled - the infected may break legs when falling and even die if the height is sufficient.
 
@@ -1114,20 +1166,9 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmAttackMultiplier
-
-Attack multiplier for the infected when only one of their arms is damaged.
-
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
-
-This parameter will not work if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled.
-
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
-
-***
-
 ### Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier
 
-The attack multiplier for the infected when both of its arms are damaged.
+Attack multiplier for the infected when one or both their arms is damaged.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
@@ -1138,18 +1179,9 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier
-
-The multiplier for the chance of infected breaking down doors when only one of their arms is damaged.
-
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
-
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
-
-***
-
 ### Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier
 
-The multiplier for the chance of infected breaking doors when both of their arms are damaged.
+The multiplier for the chance of infected breaking down doors when one or both their arms is damaged.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
@@ -1158,18 +1190,9 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier
-
-Chance multiplier for stunning the player (_Zombies.StunToPlayer*_ mechanic), applied when only one of the infected's arms is damaged.
-
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
-
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
-
-***
-
 ### Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier
 
-Chance multiplier for stunning the player (_Zombies.StunToPlayer*_ mechanic), applied when both arms of the infected are damaged.
+Chance multiplier for stunning the player (_Zombies.StunToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
@@ -1178,18 +1201,9 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmPainMultiplier
-
-A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when only one of the infected's arms is damaged.
-
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
-
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
-
-***
-
 ### Zombies.InjuryHandlerInjuredBothArmsPainMultiplier
 
-A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when both arms of the infected are damaged.
+A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
@@ -1198,20 +1212,9 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ***
 
 ### Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier
-
-A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPlayerBleeding*_ mechanic), applied when only one of the infected's arms is damaged.
-
-This will only work with the bleeding mechanics introduced by this mod (parameters _Zombies.DamageToPlayerBleeding*_) and will not work with the vanilla mechanics.
-
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
-
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
-
-***
-
 ### Zombies.InjuryHandlerInjuredBothArmsBleedingChanceMultiplier
 
-A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPlayerBleeding*_ mechanic), applied when both arms of the infected are damaged.
+A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPlayerBleeding*_ mechanic), applied when one or both infected's arms is damaged.
 
 This will only work with the bleeding mechanics introduced by this mod (parameters _Zombies.DamageToPlayerBleeding*_) and will not work with the vanilla mechanics.
 
@@ -1252,29 +1255,9 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ***
 
 ### Zombies.InjuryHandlerInjuredOneLegSpeedLimit
-
-The speed limit for the infected if only one leg is damaged.
-
-Value of this parameter probably depends on zombie model you are using, but for standard models the value ranges from 0...3.
-
-Based on my tests, these values correspond to the following types of movement:
-* "1" - walking
-* "2.1" - jogging
-* "3" - sprinting
-
-The infected speed does not have intermediate values, i.e., any number will be converted to walking, jogging, or sprinting. Therefore, use precise and validated values above, corresponding to one of the three types of movement of standard infected. Why did I introduce a float parameter instead of an enum of three speed options? Because I'm not confident that these numbers correspond to the three types of movement of any custom modded infected models.
-
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
-
-This parameter will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
-
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
-
-***
-
 ### Zombies.InjuryHandlerInjuredBothLegsSpeedLimit
 
-The speed limit for the infected if both legs are damaged.
+The speed limit for the infected if one or both legs is damaged.
 
 Value of this parameter probably depends on zombie model you are using, but for standard models the value ranges from 0...3.
 
@@ -1283,7 +1266,9 @@ Based on my tests, these values correspond to the following types of movement:
 * "2.1" - jogging
 * "3" - sprinting
 
-The infected speed does not have intermediate values, i.e., any number will be converted to walking, jogging, or sprinting. Therefore, use precise and validated values above, corresponding to one of the three types of movement of standard infected. Why did I introduce a float parameter instead of an enum of three speed options? Because I'm not confident that these numbers correspond to the three types of movement of any custom modded infected models.
+Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation.
+
+To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter descriptions.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
 
@@ -1294,20 +1279,9 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ***
 
 ### Zombies.InjuryHandlerInjuredOneLegJumpHeightMultiplier
-
-Multiplier of the infected's maximum up jump height if only one leg is damaged.
-
-This multiplier does not affect vanilla jumps, only jumps introduced by this mod.
-
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
-
-This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
-
-***
-
 ### Zombies.InjuryHandlerInjuredBothLegsJumpHeightMultiplier
 
-Multiplier of the infected's maximum up jump height if both legs are damaged.
+Multiplier of the infected's maximum up jump height if one or both legs is damaged.
 
 This multiplier does not affect vanilla jumps, only jumps introduced by this mod.
 
@@ -1335,6 +1309,8 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ***
 
 ### Zombies.AttackCarHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 If "0" - disables all _Zombies.AttackCar*_ functions.
 
@@ -1538,6 +1514,8 @@ This parameter can be configured not only for infected but also for animals.
 ***
 
 ### Zombies.ReactHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 If "0" - disables all _Zombies.React*_ functions.
 
@@ -2097,6 +2075,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 ### Zombies.DamageToPlayerHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 Disables all _Zombies.DamageToPlayer*_ functions.
 
 Disable this if it is being handled by another mod.
@@ -2146,6 +2126,8 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 ***
 
 ### Zombies.DamageToPlayerBleedingHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 Enables or disables bleed handler when attacked by zombies.
 
@@ -2250,10 +2232,11 @@ For example, you can configure 100% transmission of blood infection to the playe
                 {
                     "AgentId": 64,
                     "AddChance": 100.0,
+                    "AddChanceInBlock": 100.0,
                     "AddAmount": 1.0,
+                    "AddAmountInBlock": 1.0,
                     "AddAmountNoMoreThan": 500.0,
-                    "AddOnlyIfBleeding": 1,
-                    "IgnoreBlock": 1
+                    "AddOnlyIfBleeding": 1
                 }
             ]
         },
@@ -2273,11 +2256,13 @@ Where:
         * Chemical poison = 32;
         * Blood infection (sepsis) = 64;
 * _AddChance_
+* _AddChanceInBlock_
     * The parameter accepts float values from "0" to "100".
-    * The percentage chance that an attempt to transmit the agent will occur upon hit;
+    * The percentage chance that an attempt to transmit the agent will occur upon hitting the player (separate chance for regular attacks and attacks while blocking);
 * _AddAmount_
+* _AddAmountInBlock_
     * The parameter accepts float values from "0" to infinity.
-    * The amount of agent units that will be transmitted to the player if all conditions are met;
+    * The amount of agent units that will be transmitted to the player if all conditions are met (separate amount for regular attacks and attacks while blocking);
     * The maximum units of various vanilla agents that a player can have (to understand how many agents are needed to reach a certain stage):
         * Cholera: 1000
         * Influenza: 1000
@@ -2293,9 +2278,6 @@ Where:
     * The parameter takes a boolean value, "0" or "1".
     * If the parameter value is set to "1", the infected will be able to transmit agents to the player only if the player is actively bleeding;
     * If bleeding occurs at the moment of hit, the agents are also transmitted;
-* _IgnoreBlock_
-    * The parameter takes a boolean value, "0" or "1".
-    * If the parameter value is set to "1", the infected will transmit agents to the player, bypassing blocking;
 
 You can set up multiple agents for one infected, and each of them will be transmitted to the player upon hitting them. For example, this is how you can inflict cholera and sepsis on the player with a 100% chance upon them receiving damage:
 
@@ -2306,18 +2288,20 @@ You can set up multiple agents for one infected, and each of them will be transm
                 {
                     "AgentId": 1,
                     "AddChance": 100.0,
+                    "AddChanceInBlock": 100.0,
                     "AddAmount": 1.0,
+                    "AddAmountInBlock": 1.0,
                     "AddAmountNoMoreThan": 500.0,
-                    "AddOnlyIfBleeding": 1,
-                    "IgnoreBlock": 1
+                    "AddOnlyIfBleeding": 1
                 },
                 {
                     "AgentId": 64,
                     "AddChance": 100.0,
+                    "AddChanceInBlock": 100.0,
                     "AddAmount": 1.0,
+                    "AddAmountInBlock": 1.0,
                     "AddAmountNoMoreThan": 500.0,
-                    "AddOnlyIfBleeding": 1,
-                    "IgnoreBlock": 1
+                    "AddOnlyIfBleeding": 1
                 }
             ]
         },
@@ -2404,6 +2388,8 @@ This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter 
 ***
 
 ### Zombies.DamageToZombieHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 Disables all _Zombies.DamageToZombie*_ functions.
 
@@ -2501,34 +2487,36 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.DamageToZombieShockToStunHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 When receiving various types of damage, zombies will become stunned (pushed back). If this parameter is turned off, vanilla stun mechanics will be used.
 
-Otherwise, the mechanics of this mod will be used, the description of which can be found in the _Zombies.DamageToZombieShockToStunThresholdMelee_ and _Zombies.DamageToZombieShockToStunThresholdRange_ parameters.
+Otherwise, the mechanics of this mod will be used, the description of which can be found in the _Zombies.DamageToZombieShockToStunLightHeavyAnimationThreshold*_ parameters.
 
 ***
 
-### Zombies.DamageToZombieShockToStunThresholdMelee, Zombies.DamageToZombieShockToStunThresholdRange
+### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMelee
+### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMeleeHeavy
+### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdRange
 
-Using these parameters, you can configure the threshold value of shock damage that zombies receive, upon exceeding which, the zombies become stunned.
+Using these parameters, you can configure the shock damage threshold that an infected must receive to trigger the heavy stun animation. If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
 
-If the inflicted shock damage is below the specified threshold, the zombies do not become stunned, i.e., they do not experience any pushing effect at all.
-
-Important to remember that this parameters does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
+The shock damage threshold can be adjusted separately for melee, heavy melee, and ranged attacks.
 
 How it works.
 
-For example, we have set _Zombies.DamageToZombieShockToStunThresholdRange_ = 100.
+For example, we have set _Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdRange_ = 100.
 
-The CZ75 pistol inflicts 38 units of shock damage upon hitting. Therefore, when shooting a zombie with the CZ75, the zombie will not be stunned because 38 is less than the value we have set, which is 100.
+The CZ75 pistol inflicts 38 units of shock damage upon hitting. Therefore, when shooting a zombie with the CZ75, the zombie will only receive a slight stun animation, because 38 is less than the value we have set, which is 100.
 
-However, for instance, the SKS inflicts 110 shock damage, so zombies will become stunned when hit by SKS shots.
+However, for example, the SKS inflicts 110 stun damage, so zombies will receive a heavy stun animation when hit by SKS shots.
 
-The shock damage thresholds are set separately for melee and range damage.
+The shock damage thresholds are set separately for melee, heavy melee and range damage.
 
 Here is a list of range weapons and the vanilla shock damage they inflict, so you can roughly assess how to configure this parameter.
 Remember that this is the maximum shock damage at close range. As the distance from the target increases, the damage decreases:
 * MKII = 20
-* MP133 Shotgun (buckshot, red) = 35
+* MP133 Shotgun (buckshot, red) = 35 (however, thanks to parameter _Zombies.DamageToZombieShockToStunCumulativeDamage_ - the shock damage from all pellets hitting the body accumulates and adds up)
 * CZ75, Glock = 38
 * MP5K = 40
 * AKS74U = 72
@@ -2550,29 +2538,23 @@ Here is a list of melee weapons and the vanilla shock damage (Light/Heavy attack
 * Baseball Bat 18 / 40
 * SledgeHammer = 30 / 75
 
-Usually, these parameters are used to completely disable the shock animation at a certain damage threshold.
-
-However, if you don't need to completely disable the shock animation and instead want to have a weak shock animation at low damage and a strong shock animation at high damage, set these parameters to "0" to ensure that the shock animation is always present and adjust parameters _Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMelee_ and _Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdRange_.
+As you've already understood, these parameters cannot fully disable the shock animation, they merely allow you to determine which one will be used, light or heavy. However, if for any reason you need to completely disable the shock animation, both light and heavy, use parameters _Zombies.DamageToZombieShockToStunThreshold*_ for that purpose.
 
 This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
 ***
 
-### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMelee
+### Zombies.DamageToZombieShockToStunThresholdMelee
+### Zombies.DamageToZombieShockToStunThresholdMeleeHeavy
+### Zombies.DamageToZombieShockToStunThresholdRange
 
-Threshold of shock damage in HP for melee attacks.
+Usually, these parameters are used to completely disable the stun animation at a certain damage threshold.
 
-If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
+Using these parameters, you can adjust the threshold shock damage that an infected needs to receive in order to be stunned. If the inflicted shock damage is below the specified threshold, the zombies do not become stunned, i.e., they do not experience any pushing effect at all.
 
-This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+The shock damage threshold can be adjusted separately for melee, heavy melee, and ranged attacks.
 
-***
-
-### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdRange
-
-Threshold of shock damage in HP for range attacks.
-
-If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
+Important to remember that this parameters does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
 
 This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
@@ -2586,9 +2568,27 @@ The parameter only accepts 4 values:
 * "0" - When receiving damage from a buttstock, the infected will have no stun animation whatsoever;
 * "1" - When receiving damage from a buttstock, the infected will trigger a light stun animation;
 * "2" - When receiving damage from a buttstock, the infected will trigger a strong stun animation;
-* "-1" - When receiving damage from a buttstock, the stunning animation will be determined based on the shock damage inflicted by the buttstock and the parameters of this mod, _Zombies.DamageToZombieShockToStunThresholdMelee_ and _Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMelee_;
+* "-1" - When receiving damage from a buttstock, the stunning animation will be determined based on the shock damage inflicted by the buttstock and the parameters of this mod, _Zombies.DamageToZombieShockToStunThresholdMeleeHeavy_ and _Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMeleeHeavy_;
 
 This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.DamageToZombieShockToStunCumulativeDamage
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, then shock damage, which triggers the stun animation, will accumulate cumulatively.
+
+By default, this parameter is enabled, which means that to trigger the stun animation, not the first received shock damage will be used, but the shock damage accumulated over the last 200 milliseconds.
+
+This is necessary for weapons that inflict small damage with a single bullet to have a chance to stun the infected if they inflict damage with multiple bullets within a unit of time.
+
+For example, when firing a shotgun with buckshot, shock damage will be determined for all buckshot pellets, and therefore when firing a shotgun from close range, the infected will almost always be stunned.
+
+The same applies to rapid-fire submachine guns, such as the MP5. The infected will not be stunned if you shoot with a single bullet. However, if you hold down the trigger and hit more than 2 bullets within 200 milliseconds, the infected will be stunned.
+
+This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
 ***
 
@@ -2629,6 +2629,8 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.MeleeAttacksDodgeHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 If this parameter is enabled - the infected will slow down by a fraction of a second when approaching a player face to face.
 
 This will create significant problems for those accustomed to killing infected with a precise head strike as they approach, already reflexively sensing when to strike.
@@ -2653,6 +2655,8 @@ If the _Zombies.MeleeAttacksDodgeHandlerIsActive_ parameter is disabled, this pa
 ***
 
 ### Zombies.BloodHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 If the parameter is enabled, the infected or animal will be able to bleed like a player.
 
@@ -2730,6 +2734,8 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 ### Zombies.ResistContaminatedEffectHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 Disables ResistContaminatedEffect handler.
 
 Set "0" if resistance to toxic zones is handled by another mod.
@@ -2761,6 +2767,8 @@ The _Zombies.AllowCrawling_ parameter does not affect the spawning of zombies in
 ***
 
 ### Zombies.ScreamHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 Set "0" to disable attraction zombies by other zombies screaming. In this case - vanilla scream mechanic will be used.
 
@@ -2922,6 +2930,8 @@ Where:
 
 ### Zombies.CanBeBackstabbedHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 Disables CanBeBackstabbed handler.
 
 Set to "0" if backstab is handled by another mod or if you want to use vanilla mechanics.
@@ -2950,13 +2960,16 @@ Zombie vision range multiplier at night time. Vanilla vision range multiplier = 
 
 ### Zombies.SizeHandlerIsActive
 
+The parameter takes a boolean value, "0" or "1".
+
 Enabling or disabling the zombie size handler.
 
 Disable it if another mod handles this functionality.
 
 ***
 
-### Zombies.SizeFromMultiplier, Zombies.SizeToMultiplier
+### Zombies.SizeFromMultiplier
+### Zombies.SizeToMultiplier
 
 Using these parameters, you can specify the range of sizes in which zombies will spawn.
 
@@ -2991,6 +3004,20 @@ The parameter takes a boolean value, "0" or "1".
 If this parameter is enabled, the size of the infected, determined by the _Zombies.Size(From/To)Multiplier_ parameters, will affect the volume of the infected's blood.
 
 The larger the size of the infected, the greater their blood volume.
+
+If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will not work.
+
+***
+
+### Zombies.SizeSpeedMultiplierScalingIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, the size of the infected, determined by the parameters _Zombies.Size(From/To)Multiplier_, will affect the speed multiplier introduced by the _Zombies.SpeedMultiplierIn*_ parameters.
+
+The larger the size of the infected, the greater their speed, the smaller the size, the slower the speed.
+
+If the _Zombies.SpeedHandlerIsActive_ parameter is disabled, these settings will not work.
 
 If the _Zombies.SizeHandlerIsActive_ parameter is disabled, these settings will not work.
 
@@ -3106,11 +3133,9 @@ Only use this mechanic if the aforementioned mechanics for some reason do not su
 
 Using these parameters, you can define various conditions under which the infected ranged attack will trigger. The parameter accepts floating-point values in meters.
 
-For example, you can limit the maximum distance at which the infected will reach the player using the parameter _Zombies.RangeAttacksHandlerZombiePlayerDistance_, defaulting to 2.5 meters.
+For example, you can limit the maximum distance at which the infected will reach the player using the parameter _Zombies.RangeAttacksHandlerZombiePlayerDistance_, defaulting to 2.5 meters. The distance is measured from the infected's head to the player's head.
 
 Alternatively, you can add a condition for the player being on an obstacle by setting the minimum player height above the ground (_Zombies.RangeAttacksHandlerPlayerOnObstacleHeight_), for example, to 0.5 meters. In this case, infected will only attack the player when the distance between player and the ground is greater than or equal to 0.5 meters, meaning, when the player is sitting on a car or some other object not considered as the ground.
-
-⚠️ Currently, due to vanilla restrictions on attack distance when the attacker is infected, they cannot strike beyond approximately 3 meters. This will be fixed in the next update, but for now, please keep this in mind. If you need them to attack at distances greater than 3 meters, use [projectile throwing mechanics](FAQ#how-to-configure-the-projectiles-throwing-system).
 
 If the _Zombies.RangeAttacksHandlerIsActive_ parameter is disabled, these settings will not work.
 
@@ -3129,6 +3154,8 @@ In [this short video](https://www.youtube.com/watch?v=zPKUPPXsqJw), you can see 
 ***
 
 ### Players.SmellsHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 Whether smells handler is active. If "0" - players will not create smells, and smells will not be processed by server.
 
@@ -3151,6 +3178,8 @@ By default, the parameter value is set to 1000.
 ***
 
 ### Players.FootstepsNoiseHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
 
 Enabling or disabling mechanics of irritating zombies with footsteps noise.
 
@@ -3363,7 +3392,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 The parameter takes a boolean value, "0" or "1".
 
-If this parameter is enabled, when leg damage exceeds 90% (InediaInfectedAI pain system) from falls and traps, the character will suffer a leg fracture.
+If this parameter is active, the character, in addition to pain (InediaInfectedAI pain system), may suffer leg fractures from falls or from getting caught in a trap. If disabled, the character will only experience pain from falls and traps.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 

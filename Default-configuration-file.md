@@ -1,6 +1,5 @@
 # InediaInfectedAIConfig.json
     {
-        "AdminsSteamIds": [],
         "Zombies": {
             "Groups": {
                 "police": [
@@ -469,11 +468,32 @@
             "SpeedHandlerIsActive": {
                 "all": 1
             },
+            "SpeedMinimumInCalmMode": {
+                "all": 0.0
+            },
+            "SpeedLimitInCalmMode": {
+                "all": 3.0
+            },
+            "SpeedMultiplierInCalmMode": {
+                "all": 1.0
+            },
+            "SpeedMinimumInSearchMode": {
+                "all": 0.0
+            },
             "SpeedLimitInSearchMode": {
                 "all": 3.0
             },
+            "SpeedMultiplierInSearchMode": {
+                "all": 1.0
+            },
+            "SpeedMinimumInChaseMode": {
+                "all": 0.0
+            },
             "SpeedLimitInChaseMode": {
                 "all": 3.0
+            },
+            "SpeedMultiplierInChaseMode": {
+                "all": 1.0
             },
             "SpeedNoLimitsFromDistanceMeters": {
                 "all": 0.0
@@ -984,10 +1004,11 @@
                     {
                         "AgentId": 64,
                         "AddChance": 10.0,
+                        "AddChanceInBlock": 5.0,
                         "AddAmount": 10.0,
+                        "AddAmountInBlock": 5.0,
                         "AddAmountNoMoreThan": 50.0,
-                        "AddOnlyIfBleeding": 1,
-                        "IgnoreBlock": 1
+                        "AddOnlyIfBleeding": 1
                     }
                 ],
                 "all": [],
@@ -995,30 +1016,33 @@
                     {
                         "AgentId": 64,
                         "AddChance": 20.0,
+                        "AddChanceInBlock": 10.0,
                         "AddAmount": 10.0,
+                        "AddAmountInBlock": 5.0,
                         "AddAmountNoMoreThan": 50.0,
-                        "AddOnlyIfBleeding": 1,
-                        "IgnoreBlock": 1
+                        "AddOnlyIfBleeding": 1
                     }
                 ],
                 "mediumstr": [
                     {
                         "AgentId": 64,
                         "AddChance": 15.0,
+                        "AddChanceInBlock": 7.5,
                         "AddAmount": 10.0,
+                        "AddAmountInBlock": 5.0,
                         "AddAmountNoMoreThan": 50.0,
-                        "AddOnlyIfBleeding": 1,
-                        "IgnoreBlock": 1
+                        "AddOnlyIfBleeding": 1
                     }
                 ],
                 "lowstr": [
                     {
                         "AgentId": 64,
                         "AddChance": 10.0,
+                        "AddChanceInBlock": 5.0,
                         "AddAmount": 10.0,
+                        "AddAmountInBlock": 5.0,
                         "AddAmountNoMoreThan": 50.0,
-                        "AddOnlyIfBleeding": 1,
-                        "IgnoreBlock": 1
+                        "AddOnlyIfBleeding": 1
                     }
                 ]
             },
@@ -1138,22 +1162,31 @@
                 "all": 10.0
             },
             "DamageToZombieShockToStunHandlerIsActive": {
-                "all": 0
+                "all": 1
+            },
+            "DamageToZombieShockToStunLightHeavyAnimationThresholdMelee": {
+                "all": 100.0
+            },
+            "DamageToZombieShockToStunLightHeavyAnimationThresholdMeleeHeavy": {
+                "all": 0.0
+            },
+            "DamageToZombieShockToStunLightHeavyAnimationThresholdRange": {
+                "all": 70.0
             },
             "DamageToZombieShockToStunThresholdMelee": {
+                "all": 0.0
+            },
+            "DamageToZombieShockToStunThresholdMeleeHeavy": {
                 "all": 0.0
             },
             "DamageToZombieShockToStunThresholdRange": {
                 "all": 0.0
             },
-            "DamageToZombieShockToStunLightHeavyAnimationThresholdMelee": {
-                "all": 16.0
-            },
-            "DamageToZombieShockToStunLightHeavyAnimationThresholdRange": {
-                "all": 70.0
-            },
             "DamageToZombieShockToStunFromButtstockHit": {
                 "all": 2.0
+            },
+            "DamageToZombieShockToStunCumulativeDamage": {
+                "all": 1
             },
             "DamageToZombieWeaponsMultipliers": {
                 "all": {
@@ -1179,7 +1212,7 @@
                 "all": 5.0
             },
             "BloodLossRateMaxMl": {
-                "all": 50.0
+                "all": 60.0
             },
             "BloodLossRateRegenMl": {
                 "all": 0.20000000298023225
@@ -1336,6 +1369,9 @@
             "SizeBloodVolumeScalingIsActive": {
                 "all": 1
             },
+            "SizeSpeedMultiplierScalingIsActive": {
+                "all": 1
+            },
             "ThrowingProjectilesHandlerIsActive": {
                 "all": 1
             },
@@ -1404,7 +1440,7 @@
                 "all": 0
             },
             "RangeAttacksHandlerZombiePlayerDistance": {
-                "all": 2.5
+                "all": 2.0
             },
             "RangeAttacksHandlerPlayerOnObstacleHeight": {
                 "all": 0.5

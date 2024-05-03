@@ -27,6 +27,7 @@ Welcome to the InediaInfectedAI wiki!
 * 🐞 [Reporting bugs](Description#reporting-bugs)
 
 ### Links
+* 💬 [Telegram group link](https://t.me/inediadayzmods)
 * 💬 [Discord link](https://discord.gg/y2kF9PjPts)
 * 🎮 [Modification page in steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 

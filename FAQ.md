@@ -38,7 +38,7 @@ Just copy contents of the file, paste it into text area and click "Validate JSON
 
 Also be sure to check the server crash report, as the online validator cannot detect parameter type mismatch errors:
 
-`%DayZserverDir%/profiles/crash_*.log`
+    %DayZserverDir%/profiles/crash_*.log
 
 ***
 
@@ -77,22 +77,54 @@ If you are using a custom mod that applies statuses due to this animation and th
 
 Below are all the mechanics that depend on block penetration animation and activate it if they are active themselves:
 
-The block piercing animation appears if:
+The logic of block piercing animation appearance:
 
-    Player's incoming damage handler activated (Zombies.DamageToPlayerHandlerIsActive = 1)
-    AND
     (
-        Health damage to block is greater than zero (Zombies.DamageToPlayerInBlockHealthMultiplier > 0)
-        OR
-        Shock damage to block is greater than zero (Zombies.DamageToPlayerInBlockShockMultiplier > 0)
-        OR
-        Stamina damage to block is greater than zero (Zombies.DamageToPlayerInBlockStaminaPercent > 0)
-        OR
-        Blood damage to block is greater than zero (Zombies.DamageToPlayerInBlockBloodPercent > 0)
-        OR
-        The chance of getting a bleed when taking damage to a block is above zero (Zombies.DamageToPlayerBleedingHandlerIsActive = 1 AND Zombies.DamageToPlayerInBlockBleedingChancePercent > 0)
-        OR
-        Pain damage to block is greater than zero (Players.PainSystemIsActive = 1 AND Zombies.PainToPlayerHandlerIsActive = 1 AND one of parameters Zombies.PainToPlayer#LIMB#InBlockMultiplier > 0)
+        Zombies.DamageToPlayerHandlerIsActive = 1
+        AND
+        (
+            Zombies.DamageToPlayerInBlockHealthMultiplier > 0
+            OR
+            Zombies.DamageToPlayerInBlockShockMultiplier > 0
+            OR
+            Zombies.DamageToPlayerInBlockStaminaPercent > 0
+            OR
+            Zombies.DamageToPlayerInBlockBloodPercent > 0
+            OR
+            (
+                Zombies.DamageToPlayerBleedingHandlerIsActive = 1
+                AND
+                Zombies.DamageToPlayerInBlockBleedingChancePercent > 0
+            )
+        )
+    )
+    OR
+    (
+        Players.PainSystemIsActive = 1
+        AND
+        Zombies.PainToPlayerHandlerIsActive = 1
+        AND
+        (
+            Zombies.PainToPlayerHeadInBlockMultiplier > 0
+            OR
+            Zombies.PainToPlayerArmsInBlockMultiplier > 0
+            OR
+            Zombies.PainToPlayerArmsInBlockDisarmMultiplier > 0
+            OR
+            Zombies.PainToPlayerLegsInBlockMultiplier > 0
+            OR
+            Zombies.PainToPlayerTorsoInBlockMultiplier > 0
+        )
+    )
+    OR
+    Zombies.StunToPlayerInBlockChancePercent > 0
+    OR
+    (
+        Zombies.DiseasesToPlayerHandlerIsActive = 1
+        AND
+        (
+            One of the agents of parameter "Zombies.DiseasesToPlayerAgents" has a chance of "AddChanceInBlock" greater than zero.
+        )
     )
 
 ***
@@ -351,6 +383,8 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
     * If the percentage of leg injury exceeds 90% after receiving damage, the character incurs a fracture;
 
+\* Pain from the injured legs does not drop below 80% if a fracture is active.
+
 **Torso Damage**
 * Level 1 (yellow icon):
     * 5% chance per second of completely draining stamina;
@@ -426,9 +460,11 @@ The initial blood volume (liters) in an entity is determined based on its weight
 
 For regular infected, it's approximately 5000 ml, for a bear, it's 11000 ml, deer - 14000 ml, cow - 40000 ml.
 
-After taking damage from a weapon that causes bleeding, the bleeding rate per second is determined by the formula:
+After taking damage from a weapon that causes bleeding (the chance is determined from the vanilla ammo configuration "_CfgAmmo #AMMO# DamageApplied bleedThreshold_"), the bleeding rate per second is determined by the formula:
 
-`BleedingRatePerSecond = DamageTakenHP * 0.3`
+`BleedingRatePerSecond = (DamageTakenHealth * DamageTakenBlood) * 0.005`
+
+_DamageTakenBlood_ - blood damage, which is determined from the vanilla configuration of the ammo that inflicts damage. Typically, it is equal to 100 for weapons capable of causing bleeding, but it depends on armor and distance to the target.
 
 The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the incurred damage used in the calculation.
 
@@ -442,19 +478,19 @@ Every second, the bleeding rate decreases by _Zombies.BloodLossRateRegenMl_, mea
 
 **Let's look at an example:**
 
-An infected entity takes 30HP damage from a CZ75 pistol.
+An infected entity takes 30 Health and 100 Blood damage from a CZ75 pistol.
 
-It starts bleeding at a rate of `30HP * 0.3 = 10 ml/sec`.
+It starts bleeding at a rate of `30 * 100 * 0.005 = 15 ml/sec`.
 
-Then, it's immediately hit for another 25 HP, so the bleeding rate becomes:
+Then, it's immediately hit for another 30 Health, so the bleeding rate becomes:
 
-`10 ml/sec + 25HP * 0.3 = 17.5 ml/sec`
+`15 ml/sec + (30 * 100 * 0.005) = 30 ml/sec`
 
-Consequently, the entity loses 17.5 ml of blood every second.
+Consequently, the entity loses 30 ml of blood every second.
 
 And wounds heal every second, subtracting _Zombies.BloodLossRateRegenMl_ from this value. By default, it's set to 0.2 ml, so with default settings, the current wounds will heal in:
 
-`17.5 / 0.2 = 87.5 seconds`
+`30 / 0.2 = 150 seconds`
 
 If an entity or infected loses more than **40%** of its blood within this time, they will die.
 

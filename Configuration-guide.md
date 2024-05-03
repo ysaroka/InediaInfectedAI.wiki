@@ -1,6 +1,8 @@
 # Configuration guide
 
-[Here](Description#configuration-file) you can find information about the configuration file, its location, nuances of configuring it, as well as possible errors and reasons why configuration parameters may be ignored.
+First, you need to add your SteamID to the administrators config to gain access to additional commands and features of this mod. For instance, to be able to reload the mod config without restarting the server. Find out more on how to do this [here](Description#admin-privileges-and-commands).
+
+[Here](Description#configuration-file) you can find information about the mod configuration file, its location, nuances of configuring it, as well as possible errors and reasons why configuration parameters may be ignored.
 
 If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
 
@@ -14,8 +16,6 @@ Next, I will simply provide descriptions of the features and mechanics present i
 
 By default, the majority of these features are enabled (unless stated otherwise) and balanced for hardcore gameplay. There is no need to manually enable or disable them unless a specific mechanic doesn't suit your preferences.
 
-* The modification includes special administrator commands.
-    * [AdminsSteamIds](Description#adminssteamids)
 * Settings for breaking doors, lockpicked doors, prohibiting the breaking of certain doors, and so on, are controlled by the parameters _Zombies.BreakingDoors*_. ⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
     * [Zombies.BreakingDoors*](Description#zombiesbreakingdoorshandlerisactive)
 * Damage inflicted upon zombies by players, vehicles, explosions, for various body parts, is configured using these parameters.
@@ -55,7 +55,7 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
     * [Zombies.RangeAttacksHandler*](Description#zombiesrangeattackshandlerisactive)
 * With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
     * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
-* Limiting the speed of zombie movement in different modes.
+* Adjusting the zombie movement speed in different modes.
     * [Zombies.Speed*](Description#zombiesspeedhandlerisactive)
 * Settings for infected smell perception, as well as other mechanics related to smells.
     * [Zombies.Smells*](Description#zombiessmellshandlerisactive)
@@ -84,7 +84,7 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
     * [Zombies.ItemsAfterButchering](Description#zombiesitemsafterbutchering)
 * When taking damage from zombies, the player's camera shakes, but this can be disabled.
     * [Zombies.CameraShakeToPlayerIntensity](Description#zombiescamerashaketoplayerintensity)
-* There is also the option to configure the knockback of zombies when they receive damage (shock). By default, this mechanic is disabled.
+* There is also the option to configure the knockback of zombies when they receive damage (shock).
     * [Zombies.DamageToZombieShockToStun*](Description#zombiesdamagetozombieshocktostunhandlerisactive)
 * There is a possibility to flexibly adjust the damage of various weapons against different types of zombies. These settings only affect damage to zombies.
     * [Zombies.DamageToZombieWeaponsMultipliers](Description#zombiesdamagetozombieweaponsmultipliers)
