@@ -74,6 +74,7 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
     * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
 * There is also an option to configure custom irritants, such as mod items that can be turned on and off.
     * [Zombies.CustomIrritants](Description#zombiescustomirritants)
+    * [Zombies.ReactCustomIrritants](Description#zombiesreactcustomirritants)
 * You can also influence the time after which an infected will lose interest in the irritant if it cannot reach it. This is a global parameter and cannot be configured for a specific type of zombie.
     * [LossInterestToIrritantAfterSeconds](Description#lossinteresttoirritantafterseconds)
 * Since infected in the game can hear the sound of doors opening/closing, there is a mechanic for silently opening/closing doors in the game. If you disable the mechanic of quiet door opening/closing for players, zombies will also stop hearing the sound of door opening/closing. By default, the quiet door opening function is disabled in the modification, and only the quiet door closing function is active. However, if for any reason you wish to enable the quiet door opening function, please make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).

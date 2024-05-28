@@ -67,63 +67,45 @@ You can try configuring the response of specific zombies to footsteps using the 
 
 ### Infected deal damage through blocking. How can this be configured?
 
-First and foremost, it's important to understand that block penetration animation does not signify regular health damage, it can occur due to shock damage, stamina damage, a chance to inflict bleeding on a blocked hit, and so forth.
+First and foremost, it's important to understand that block penetration animation does not signify regular health damage, it can occur due to shock damage in block, a chance to inflict bleeding on a blocked hit, or from receiving pain damage in block (InediaInfectedAI pain/injury system, parameters _Zombies.PainToPlayer*InBlockMultiplier_).
 
 However, if default modification settings are used, infected indeed penetrate blocks, but any damage/shock damage/pain damage dealt is halved. Additionally, chances of inflicting various statuses (stunning, bleeding) are also halved.
 
-Essentially, block penetration animation is not activated without reason. Without this animation, the entire functionality of this mod regarding block penetration will not work (the handler PlayerBase.EEHitBy() simply won't return damage necessary for applying multipliers and calculating probabilities). Therefore, even if all damage to the block is disabled except, for example, shock damage, this mod activates the block penetration animation for it, as this animation is necessary for the functionality of dealing shock damage to the block, otherwise, it won't work.
+Essentially, block penetration animation is not activated without reason. Without this animation, certain functionality of this mod regarding block penetration will not work (the handler PlayerBase.EEHitBy() simply won't return damage necessary for applying multipliers and calculating probabilities). Therefore, even if all damage to the block is disabled except, for example, shock damage, this mod activates the block penetration animation for it, as this animation is necessary for the functionality of dealing shock damage to the block, otherwise, it won't work.
 
-If you are using a custom mod that applies statuses due to this animation and this animation interferes with its proper functioning, you can only disable it by disabling any type of damage to the block in InediaInfectedAI.
+If you are using a custom mod that applies statuses due to this animation and this animation interferes with its proper functioning, you can only disable it by turning off all types of damage to the block that trigger the block penetration animation. You can also disable it by turning off just one parameter, _Zombies.DamageToPlayerHandlerIsActive_, but in doing so, you'll lose all functionality of damage control to the player associated with this parameter.
 
 Below are all the mechanics that depend on block penetration animation and activate it if they are active themselves:
 
 The logic of block piercing animation appearance:
 
+    Zombies.DamageToPlayerHandlerIsActive = 1
+    AND
     (
-        Zombies.DamageToPlayerHandlerIsActive = 1
-        AND
+        Zombies.DamageToPlayerInBlockHealthMultiplier > 0
+        OR
+        Zombies.DamageToPlayerInBlockShockMultiplier > 0
+        OR
         (
-            Zombies.DamageToPlayerInBlockHealthMultiplier > 0
-            OR
-            Zombies.DamageToPlayerInBlockShockMultiplier > 0
-            OR
-            Zombies.DamageToPlayerInBlockStaminaPercent > 0
-            OR
-            Zombies.DamageToPlayerInBlockBloodPercent > 0
-            OR
+            Zombies.DamageToPlayerBleedingHandlerIsActive = 1
+            AND
+            Zombies.DamageToPlayerInBlockBleedingChancePercent > 0
+        )
+        OR
+        (
+            Players.PainSystemIsActive = 1
+            AND
+            Zombies.PainToPlayerHandlerIsActive = 1
+            AND
             (
-                Zombies.DamageToPlayerBleedingHandlerIsActive = 1
-                AND
-                Zombies.DamageToPlayerInBlockBleedingChancePercent > 0
+                Zombies.PainToPlayerHeadInBlockMultiplier > 0
+                OR
+                Zombies.PainToPlayerArmsInBlockMultiplier > 0
+                OR
+                Zombies.PainToPlayerLegsInBlockMultiplier > 0
+                OR
+                Zombies.PainToPlayerTorsoInBlockMultiplier > 0
             )
-        )
-    )
-    OR
-    (
-        Players.PainSystemIsActive = 1
-        AND
-        Zombies.PainToPlayerHandlerIsActive = 1
-        AND
-        (
-            Zombies.PainToPlayerHeadInBlockMultiplier > 0
-            OR
-            Zombies.PainToPlayerArmsInBlockMultiplier > 0
-            OR
-            Zombies.PainToPlayerArmsInBlockDisarmMultiplier > 0
-            OR
-            Zombies.PainToPlayerLegsInBlockMultiplier > 0
-            OR
-            Zombies.PainToPlayerTorsoInBlockMultiplier > 0
-        )
-    )
-    OR
-    Zombies.StunToPlayerInBlockChancePercent > 0
-    OR
-    (
-        Zombies.DiseasesToPlayerHandlerIsActive = 1
-        AND
-        (
-            One of the agents of parameter "Zombies.DiseasesToPlayerAgents" has a chance of "AddChanceInBlock" greater than zero.
         )
     )
 
@@ -340,7 +322,7 @@ Depending on the level of damage, corresponding debuffs are applied to the limb:
     * _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times increased chance of bleeding upon head damage;
     * If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time.
 
-\* When receiving head damage, ambient sounds are muted by 70%, the player hears ringing in the ears, vision is blurred, and movement speed is severely reduced by 15 seconds. The effects are activated no more than once every 60 seconds. Any of these effects can be turned off: _Players.TinnitusWhenHeadReceivingHits_, _Players.BlurWhenHeadReceivingHits_, _Players.SoundAttenuationWhenHeadReceivingHits_, _Players.MovementCoordinationImpairmentWhenHeadReceivingHits_.
+\* If the head injury level upon receiving head damage is >=1 - ambient sounds are muted by 70%, the player hears ringing in the ears, vision is blurred (for a duration of 2.5 to 10 seconds depending on the head protection and damage received), and movement speed is severely reduced (for a duration of 5 to 20 seconds depending on the head protection and damage received). The effects are activated no more than once every 60 seconds. Any of these effects can be turned off: _Players.TinnitusWhenHeadReceivingHits_, _Players.BlurWhenHeadReceivingHits_, _Players.SoundAttenuationWhenHeadReceivingHits_, _Players.MovementCoordinationImpairmentWhenHeadReceivingHits_.
 
 \* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to other parts of the body.
 
@@ -402,9 +384,9 @@ Notes:
 
 If injury to any limb exceeds 90%, the player will take health damage at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. The rate for multiple limbs is cumulative.
 
-Painkillers and adrenaline reduce limb damage (pain) percentage by 30% during their effect. And they also slightly restore the character's movement speed. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
+**Painkillers** and **Adrenaline** reduce limb damage (pain) percentage by 30% during their effect. And they also slightly restore the character's movement speed. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms. If you have your own medical items and you want their effects to affect limb pain just like vanilla painkillers do, simply override method _InediaInfectedAI_Restrictions.PainSystem_PainkillersEffectIsActive(...)_ in your mod and return true if any of your effects are active.
 
-Morphine reduces limb damage (pain) percentage by 100% during its effect, meaning it removes all debuffs.
+**Morphine** reduces limb damage (pain) percentage by 100% during its effect, meaning it removes all debuffs. If you have your own medical items and you want their effects to affect limb pain just like vanilla morphine do, simply override method _InediaInfectedAI_Restrictions.PainSystem_MorphineEffectIsActive(...)_ in your mod and return true if any of your effects are active.
 
 Remember, these medications do not heal the limb but only temporarily reduce its injury (pain) level. After the medication's effect wears off, the pain will return (unless the limb naturally heals itself by that time).
 
@@ -454,7 +436,7 @@ It's quite simple.
 
 Unlike players, entities have only one parameter, which is the bleeding rate in seconds. Visually, it may seem like they have multiple bleedings, but in reality, "under the hood" they always have only one, and you can adjust the rate of this bleeding.
 
-The initial blood volume (liters) in an entity is determined based on its weight:
+If you haven't changed the value of the _Zombies.BloodVolumeMl_ parameter - the initial blood volume (liters) in an entity is determined based on its weight:
 
 `WeightKG * 0.07`
 

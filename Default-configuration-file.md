@@ -89,6 +89,7 @@
                     "ZmbM_CitizenBFat_Base",
                     "ZmbM_ClerkFat_Base",
                     "ZmbM_ClerkFat_LT_Base",
+                    "ZmbF_ClerkFat_Base",
                     "ZmbM_CommercialPilotOld_Base",
                     "ZmbM_CommercialPilotOld_LT_Base",
                     "ZmbM_JournalistSkinny_Base",
@@ -800,6 +801,12 @@
                 "all": 1.0
             },
             "ReactDoorsNightNoise": {
+                "all": 1.0
+            },
+            "ReactPlayerFallDayNoise": {
+                "all": 1.0
+            },
+            "ReactPlayerFallNightNoise": {
                 "all": 1.0
             },
             "ReactBodyfallDayNoise": {

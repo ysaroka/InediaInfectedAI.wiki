@@ -32,7 +32,7 @@ New zombies features:
 * They can break their legs when falling from a great height and can even die;
 * You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 * To get loot from zombie - player needs to search zombie body;
-* Zombie speed can be limited in both search and chase modes;
+* You can customize the speed of zombies for any mode;
 * Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
 * They can ignore damage from toxic zones (only enabled for NBC Zombies by default);
 * They no longer get stuck at house window if they see a player, but run to him through doors or other available ways;
@@ -172,6 +172,8 @@ Some parameters (this is indicated in their description) can also be configured 
 
 ### Zombies.Groups
 
+This parameter represents a global list of groups and is not configured individually for each creature.
+
 The parameter contains creature groups that can be used in configuration options instead of specifying the exact class of the creature.
 
 By default, the following groups are created for infected:
@@ -219,6 +221,8 @@ Classes within groups are not case-sensitive, and base classes are also supporte
 ***
 
 ### Zombies.CustomIrritants
+
+This parameter represents a global list of custom irritants and is not configured individually for each infected. To customize the infected's reaction to these irritants, there are parameter [Zombies.ReactCustomIrritants](#zombiesreactcustomirritants).
 
 Here you can define a list of custom zombie irritant items.
 
@@ -277,7 +281,7 @@ Where:
     * The higher the number, the higher the priority of this irritant for zombies compared to other irritants. This means that if a zombie is within the range of several irritants, it will prefer the irritant with the highest priority. If priorities are equal, the zombie will follow the irritant it first reacted to.
 
 By default, vanilla irritants in the game have the following priorities:
-* Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Voice, Player Footsteps, Player Symptoms, Zombie Scream - **777**;
+* Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps/Voice/Falls/Symptoms, Zombie Scream - **777**;
 * Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds, Hard Mining - **4**;
 * Roadflare, Torch, Portable Gas Lamp, Smoke Grenade, Light Mining, Building, Saw Planks - **3**;
 * Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock - **2**;
@@ -290,6 +294,8 @@ Configuring the reaction of a specific type of zombie to custom irritants can be
 ***
 
 ### Zombies.ThrowingProjectiles
+
+This parameter represents a global list of projectiles and is not configured individually for each infected. For individual customization of infected, there are parameters [Zombies.ThrowingProjectilesHandler*](#zombiesthrowingprojectileshandlerisactive).
 
 With this parameter, you can define projectiles and their parameters, which can later be added to any type of infected, and they will throw them at players.
 
@@ -846,6 +852,8 @@ By how many meters will radius of search sphere increase every second.
 
 ### Zombies.SearchSphereDistanceToRadiusMultiplier
 
+Parameter accepts float values from "0" to "1".
+
 The multiplier by which distance from zombie to source of irritation will be multiplied and as a result radius of search sphere will be obtained.
 
 ***
@@ -1168,6 +1176,8 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredOneArmAttackMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier
 
+This parameters accepts float values from "0" to infinity.
+
 Attack multiplier for the infected when one or both their arms is damaged.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
@@ -1181,6 +1191,8 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier
 
+This parameters accepts float values from "0" to infinity.
+
 The multiplier for the chance of infected breaking down doors when one or both their arms is damaged.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
@@ -1191,6 +1203,8 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 
 ### Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier
+
+This parameters accepts float values from "0" to infinity.
 
 Chance multiplier for stunning the player (_Zombies.StunToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
@@ -1203,6 +1217,8 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredOneArmPainMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsPainMultiplier
 
+This parameters accepts float values from "0" to infinity.
+
 A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
 You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
@@ -1213,6 +1229,8 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 
 ### Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsBleedingChanceMultiplier
+
+This parameters accepts float values from "0" to infinity.
 
 A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPlayerBleeding*_ mechanic), applied when one or both infected's arms is damaged.
 
@@ -1280,6 +1298,8 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 
 ### Zombies.InjuryHandlerInjuredOneLegJumpHeightMultiplier
 ### Zombies.InjuryHandlerInjuredBothLegsJumpHeightMultiplier
+
+This parameters accepts float values from "0" to infinity.
 
 Multiplier of the infected's maximum up jump height if one or both legs is damaged.
 
@@ -1352,6 +1372,8 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarElementsGlobalDamageMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Global damage multiplier for car elements when receiving damage from zombies or animals (bears, wolves).
 
 The resulting damage that the car element will sustain is calculated using the formula:
@@ -1381,6 +1403,8 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Global damage multiplier for car elements when colliding with zombies or animals (bears, wolves).
 
 The resulting damage that the car element will sustain is calculated using the formula:
@@ -1403,7 +1427,7 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarElementsMultiplierByCarClassId
 
-Damage multiplier of zombies or animals (bears, wolves) against a specific class of vehicle.
+Damage multiplier of zombies or animals (bears, wolves) against a specific class of vehicle. This multiplier applies both to the damage creatures inflict on the vehicle through direct attacks and to the damage the vehicle receives from collisions with creatures.
 
 "1" is the vanilla damage multiplier.
 
@@ -1813,7 +1837,20 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 ### Zombies.ReactDoorsDayNoise
 ### Zombies.ReactDoorsNightNoise
 
-Zombie reaction to noise made by doors when player opens or closes them at daytime, separate settings for day and night.
+Zombie reaction to noise made by doors when player opens or closes them, separate settings for day and night.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactPlayerFallDayNoise
+### Zombies.ReactPlayerFallNightNoise
+
+Zombie reaction to noise of the player falling from obstacles, separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
@@ -2033,6 +2070,7 @@ Fixed range (meters) for various irritants:
 * Saw planks noise, day+night = 60
 * Opening door noise, day+night = 15
 * Closing door noise, day+night = 30
+* Player fall (e.g., jumping from a height) = 30 (this is the maximum radius, but the noise depends on the height of the fall)
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
 * Zombie body fall noise, day+night = 30
 * Vanilla mindstate change, day+night = 200 (it depends on nothing but the _Zombies.ReactVanillaMindstateChange_ parameter)
@@ -2085,6 +2123,8 @@ Disable this if it is being handled by another mod.
 
 ### Zombies.DamageToPlayerHealthMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Multiplier for health damage dealt by zombie to player.
 
 "1" is the vanilla damage multiplier.
@@ -2096,6 +2136,8 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 ***
 
 ### Zombies.DamageToPlayerShockMultiplier
+
+This parameter accepts float values from "0" to infinity.
 
 Multiplier for shock damage dealt by zombie to player.
 
@@ -2147,6 +2189,8 @@ This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ 
 
 ### Zombies.DamageToPlayerInBlockHealthMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Multiplier for health damage dealt by zombie to player when the player is in a block.
 
 "1" is the vanilla damage multiplier.
@@ -2158,6 +2202,8 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 ***
 
 ### Zombies.DamageToPlayerInBlockShockMultiplier
+
+This parameter accepts float values from "0" to infinity.
 
 Multiplier for shock damage dealt by zombie to player when the player is in a block.
 
@@ -2354,6 +2400,8 @@ Please note that in the InediaInfectedAI modification, there is also damage from
 ### Zombies.PainToPlayerTorsoMultiplier
 ### Zombies.PainToPlayerTorsoInBlockMultiplier
 
+This parameters accepts float values from "0" to infinity.
+
 Upon receiving shock damage, the player incurs injury (pain) to the limb that was hit.
 
 With this parameter, you can specify the multiplier for this injury, or set the parameter value to "0" to completely disable injury to a specific limb.
@@ -2361,6 +2409,8 @@ With this parameter, you can specify the multiplier for this injury, or set the 
 The _Zombies.PainToPlayer#LIMB#InBlockMultiplier_ multipliers only work for melee damage. If a character takes ranged damage, the _Zombies.PainToPlayer#LIMB#Multiplier_ multipliers are always used, even if the character is in a block.
 
 You can read more about the pain system [here](FAQ#how-does-the-player-pain-system-work).
+
+Keep in mind that if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled, parameters _Zombies.PainToPlayer*InBlockMultiplier_ will not work either, as the disabling of _Zombies.DamageToPlayerHandlerIsActive_ also disables the block penetration animation necessary for calculating shock damage in these parameters. For more details on how the block penetration animation works and under what conditions it is activated, you can read [here](FAQ#infected-deal-damage-through-blocking-how-can-this-be-configured).
 
 This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
@@ -2370,6 +2420,8 @@ This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter 
 
 ### Zombies.PainToPlayerArmsDisarmMultiplier
 ### Zombies.PainToPlayerArmsInBlockDisarmMultiplier
+
+This parameters accepts float values from "0" to infinity.
 
 Using these parameters, you can influence the chance that a creature, when dealing damage to the player's arms, will disarm an item from the player's injured arms. There are two parameters for regular damage and block damage.
 
@@ -2399,6 +2451,8 @@ Disable if this is being handled by another mod.
 
 ### Zombies.DamageToZombieHeadMeleeMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Zombie head taken damage from melee weapons, multiplier.
 
 "1" is the vanilla damage multiplier.
@@ -2410,6 +2464,8 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 ***
 
 ### Zombies.DamageToZombieHeadRangeMultiplier
+
+This parameter accepts float values from "0" to infinity.
 
 Zombie head taken damage from range weapons, multiplier.
 
@@ -2423,6 +2479,8 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.DamageToZombieBodyMeleeMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Zombie body taken damage from melee weapons, multiplier.
 
 "1" is the vanilla damage multiplier.
@@ -2435,6 +2493,8 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.DamageToZombieBodyRangeMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Zombie body taken damage from range weapons, multiplier.
 
 "1" is the vanilla damage multiplier.
@@ -2446,6 +2506,8 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 ***
 
 ### Zombies.DamageToZombieFromCarsMultiplier
+
+This parameter accepts float values from "0" to infinity.
 
 Damage multiplier when zombie collides with a car.
 
@@ -2461,6 +2523,8 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ### Zombies.DamageToZombieFromExplosionsMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Damage multiplier when zombies take explosion damage.
 
 "1" is the vanilla damage multiplier.
@@ -2474,6 +2538,8 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 ***
 
 ### Zombies.DamageToZombieFromHotItemsHp
+
+This parameter accepts float values from "0" to infinity.
 
 Using this parameter, you can specify the HP damage a zombie will receive when it hits a hazardous object (bonfire, fireworks).
 
@@ -2948,11 +3014,15 @@ This parameter will not work if _Zombies.CanBeBackstabbedHandlerIsActive_ is dis
 
 ### Zombies.VisionRangeMultiplierDay
 
+This parameter accepts float values from "0" to infinity.
+
 Zombie vision range multiplier at day time. Vanilla vision range multiplier = 1.
 
 ***
 
 ### Zombies.VisionRangeMultiplierNight
+
+This parameter accepts float values from "0" to infinity.
 
 Zombie vision range multiplier at night time. Vanilla vision range multiplier = 1.
 
@@ -2970,6 +3040,8 @@ Disable it if another mod handles this functionality.
 
 ### Zombies.SizeFromMultiplier
 ### Zombies.SizeToMultiplier
+
+This parameters accepts float values from ">0" to infinity.
 
 Using these parameters, you can specify the range of sizes in which zombies will spawn.
 
@@ -3526,11 +3598,15 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.NoiseMultiplierDay
 
+Parameter accepts float values from "0" to infinity.
+
 Player noise level multiplier at day time (all states except crouching). Vanilla noise multiplier = 1.
 
 ***
 
 ### Players.NoiseMultiplierNight
+
+Parameter accepts float values from "0" to infinity.
 
 Player noise level multiplier at night time (all states except crouching). Vanilla noise multiplier = 1.
 
@@ -3538,11 +3614,15 @@ Player noise level multiplier at night time (all states except crouching). Vanil
 
 ### Players.NoiseMultiplierCrouchDay
 
+Parameter accepts float values from "0" to infinity.
+
 Multiplier of the vanilla noise emitted by the player while crouched at day time. Vanilla noise multiplier = 1.
 
 ***
 
 ### Players.NoiseMultiplierCrouchNight
+
+Parameter accepts float values from "0" to infinity.
 
 Multiplier of the vanilla noise emitted by the player while crouched at night time. Vanilla noise multiplier = 1.
 
@@ -3636,6 +3716,8 @@ This parameter can be configured not only for infected but also for animals and 
 
 ### Vehicles.CollisionsSpeedReductionMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Using this parameter, you can influence the reduction in speed that the vehicle receives from collisions with zombies.
 
 Speed of the vehicle after collision is calculated according to the law of conservation of momentum, final speed of the vehicle after collision with zombie is calculated by formula:
@@ -3672,11 +3754,15 @@ Number of seconds after which zombie loses interest to lighting or noisy item if
 
 ### LightInHouseMultiplier
 
+This parameter accepts float values from "0" to infinity.
+
 Range multiplier for all luminous items inside building.
 
 ***
 
 ### SoundInHouseMultiplier
+
+This parameter accepts float values from "0" to infinity.
 
 Range multiplier for all noisy items inside building.
 
