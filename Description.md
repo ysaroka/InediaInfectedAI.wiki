@@ -2412,6 +2412,8 @@ You can read more about the pain system [here](FAQ#how-does-the-player-pain-syst
 
 Keep in mind that if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled, parameters _Zombies.PainToPlayer*InBlockMultiplier_ will not work either, as the disabling of _Zombies.DamageToPlayerHandlerIsActive_ also disables the block penetration animation necessary for calculating shock damage in these parameters. For more details on how the block penetration animation works and under what conditions it is activated, you can read [here](FAQ#infected-deal-damage-through-blocking-how-can-this-be-configured).
 
+The parameter _Zombies.PainToPlayerHeadInBlockMultiplier_ currently doesn't make sense and doesn't work because an infected cannot hit a character in the head if the character is blocking the attack. However, a setting might be introduced in the future that allows this to be ignored, so the parameter is retained.
+
 This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
