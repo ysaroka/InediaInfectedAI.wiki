@@ -23,9 +23,11 @@ New zombies features:
 * They can react to noise objects (power generator, alarm clock, fireworks, etc.);
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
 * They can react to irritants from custom mods (configured [here](#zombiescustomirritants));
-* They can react to player's smells;
+* They can react to player's smells (a new mechanic: smells spread with the wind);
+* They can react to the player's symptoms - coughing, sneezing, laughter, severe pain, and vomiting;
+* They can react to a player falling from obstacles or jumping over a fence;
 * They can react to noise of other zombies bodies falling;
-* They can react to the sound of doors opening and closing, to counter this - the player has the ability to open/close the door quietly;
+* They can react to the sound of doors closing, to counter this - the player has the ability to close the door quietly;
 * You can configure damage multipliers against zombies for any type of weapon;
 * They can die from blood loss;
 * They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed when legs are damaged;
@@ -2563,13 +2565,12 @@ Otherwise, the mechanics of this mod will be used, the description of which can 
 
 ***
 
-### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMelee
 ### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMeleeHeavy
 ### Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdRange
 
 Using these parameters, you can configure the shock damage threshold that an infected must receive to trigger the heavy stun animation. If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
 
-The shock damage threshold can be adjusted separately for melee, heavy melee, and ranged attacks.
+The shock damage threshold can be adjusted separately for heavy melee and ranged attacks. For regular melee attacks, vanilla logic is used and it cannot be customized.
 
 How it works.
 
@@ -2596,15 +2597,15 @@ Remember that this is the maximum shock damage at close range. As the distance f
 * SKS, Scout = 110
 * Mosin9130 = 150
 
-Here is a list of melee weapons and the vanilla shock damage (Light/Heavy attack) they inflict, so you can roughly assess how to configure this parameter:
-* Kitchen Knife = 8 / 14
-* Machete = 10 / 16
-* Empty hands = 12 / 17
-* Combat Knife, Hunting Knife = 12 / 18
-* Firefighter Axe = 14 / 20
-* Hammer = 15 / 25
-* Baseball Bat 18 / 40
-* SledgeHammer = 30 / 75
+Here is a list of melee weapons and the vanilla shock damage (Heavy attack) they inflict, so you can roughly assess how to configure this parameter:
+* Kitchen Knife = 14
+* Machete = 16
+* Empty hands = 17
+* Combat Knife, Hunting Knife = 18
+* Firefighter Axe = 20
+* Hammer = 25
+* Baseball Bat = 40
+* SledgeHammer = 75
 
 As you've already understood, these parameters cannot fully disable the shock animation, they merely allow you to determine which one will be used, light or heavy. However, if for any reason you need to completely disable the shock animation, both light and heavy, use parameters _Zombies.DamageToZombieShockToStunThreshold*_ for that purpose.
 
@@ -2612,7 +2613,6 @@ This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActiv
 
 ***
 
-### Zombies.DamageToZombieShockToStunThresholdMelee
 ### Zombies.DamageToZombieShockToStunThresholdMeleeHeavy
 ### Zombies.DamageToZombieShockToStunThresholdRange
 
@@ -2620,7 +2620,7 @@ Usually, these parameters are used to completely disable the stun animation at a
 
 Using these parameters, you can adjust the threshold shock damage that an infected needs to receive in order to be stunned. If the inflicted shock damage is below the specified threshold, the zombies do not become stunned, i.e., they do not experience any pushing effect at all.
 
-The shock damage threshold can be adjusted separately for melee, heavy melee, and ranged attacks.
+The shock damage threshold can be adjusted separately for heavy melee and ranged attacks. For regular melee attacks, vanilla logic is used and it cannot be customized.
 
 Important to remember that this parameters does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
 
@@ -3358,6 +3358,16 @@ By default, I have already included support for the following mods in the config
 You can specify not only the exact door (building) class name but also the name of the base class from which it inherits.
 
 The class name of the building is not case-sensitive.
+
+***
+
+### Players.DisableVanillaDoorNoiseSystem
+
+The parameter takes a boolean value, "0" or "1".
+
+Using this parameter, you can enable the vanilla mechanic of infected being irritated by the noise of doors.
+
+By default, InediaInfectedAI disables this mechanic, as the mod includes its own mechanic for the infected being irritated by door noise, which, unlike the vanilla one, allows for quiet opening and closing of doors.
 
 ***
 

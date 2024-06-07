@@ -1171,17 +1171,11 @@
             "DamageToZombieShockToStunHandlerIsActive": {
                 "all": 1
             },
-            "DamageToZombieShockToStunLightHeavyAnimationThresholdMelee": {
-                "all": 100.0
-            },
             "DamageToZombieShockToStunLightHeavyAnimationThresholdMeleeHeavy": {
                 "all": 0.0
             },
             "DamageToZombieShockToStunLightHeavyAnimationThresholdRange": {
                 "all": 70.0
-            },
-            "DamageToZombieShockToStunThresholdMelee": {
-                "all": 0.0
             },
             "DamageToZombieShockToStunThresholdMeleeHeavy": {
                 "all": 0.0
@@ -1488,6 +1482,7 @@
                 "land_bunker_entrance2",
                 "land_bunker_door_area04"
             ],
+            "DisableVanillaDoorNoiseSystem": 1,
             "PainSystemIsActive": 1,
             "ShowPainBadges": 1,
             "PainHealingRatePerSecondPercent": 0.10000000149011612,
