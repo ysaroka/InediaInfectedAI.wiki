@@ -413,12 +413,6 @@
             "AttackAnimalsHandlerIsActive": {
                 "all": 1
             },
-            "AttackAnimalsWolfs": {
-                "all": 0
-            },
-            "AttackAnimalsBears": {
-                "all": 0
-            },
             "AttackAnimalsWildBoar": {
                 "all": 1
             },
@@ -1240,10 +1234,12 @@
                 "all": 1
             },
             "ScreamAttractsZombiesInRadius": {
-                "all": 50.0
+                "all": 50.0,
+                "ZmbM_usSoldier_Officer_Desert": 100.0
             },
             "ScreamChancePercent": {
-                "all": 25.0
+                "all": 25.0,
+                "ZmbM_usSoldier_Officer_Desert": 50.0
             },
             "ScreamCooldownSeconds": {
                 "all": 60.0

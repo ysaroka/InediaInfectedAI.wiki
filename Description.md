@@ -28,7 +28,7 @@ New zombies features:
 * They can react to a player falling from obstacles or jumping over a fence;
 * They can react to noise of other zombies bodies falling;
 * They can react to the sound of doors closing, to counter this - the player has the ability to close the door quietly;
-* You can configure damage multipliers against zombies for any type of weapon;
+* You can configure damage multipliers against zombies for any type of weapon or ammo;
 * They can die from blood loss;
 * They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed when legs are damaged;
 * They can break their legs when falling from a great height and can even die;
@@ -95,7 +95,9 @@ To access admin commands and functions, you need to add your SteamID to the admi
         "AdminsSteamIds": [77777777777777777, 78888888888888888]
     }
 
-After adding the SteamID, the following testing commands become available for this player:
+After adding your SteamID, you will become an administrator, and if there are any errors in the configuration file, you will receive a notification about them in the game chat when joining the server as an administrator.
+
+Also after adding the SteamID, the following testing commands become available for this player:
 * **\ireload** - With this command, you can reload the game configuration file (InediaInfectedAIConfig.json) without restarting the server. That is, after making changes to the configuration file, it is not necessary to restart the server, it is sufficient to execute this command. If there are errors in the configuration file after reloading, the default configuration file will be used, and a corresponding warning will be displayed in the in-game chat;
 * **\ihide [playerName|playerSteamID]** - Activates/deactivates hide mode for the current or specified player. This means that creatures will stop seeing the player, and infected ones will stop reacting to the player's irritants such as smells, footsteps, shots, light, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
 * **\igm [playerName|playerSteamID]** - Activates/deactivates god (invincibility) mode for the current or specified player. This means that creatures will stop dealing any damage to the player, but will still react to them as usual. Additionally, this command disables any other damage, such as from falls, collisions, explosions, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
@@ -521,6 +523,8 @@ Keep in mind that regardless of the conditions, the infected cannot make a throw
 
 Also, please note that damage from projectiles is not considered damage from infected, so all damage configuration multipliers of this mod will not affect this damage. This is done deliberately to avoid conflicts with mods that apply various statuses on damage from infected, such as virus Z, and these statuses should not be transmitted through projectiles.
 
+Regarding player clothing damage, due to implementation specifics, this cannot be adjusted through this mod's configuration. However, there is a way to influence this for all projectiles, more details are available [here](FAQ#how-to-change-the-damage-of-players-clothing-by-projectiles-thrown-by-infected-and-players).
+
 You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
 
 ***
@@ -689,28 +693,6 @@ Be cautious not to waste a lot of time figuring out potential issues.
 
 ***
 
-### Zombies.AttackAnimalsWolfs
-
-Whether zombies can attack wolves.
-
-This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
-
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-Yes, there is a grammatical error in the parameter name, but fixing it would mean breaking the current functioning configurations :)
-
-***
-
-### Zombies.AttackAnimalsBears
-
-Whether zombies can attack bears.
-
-This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
-
-If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter will not work.
-
-***
-
 ### Zombies.AttackAnimalsCow
 
 Whether zombies can attack cows.
@@ -787,19 +769,21 @@ If you are using custom animals on your server, you can use this parameter to sp
 
 This parameter takes precedence over any _Zombies.AttackAnimals*_ parameter, so you can use it if you are using custom animals inherited from one of the vanilla classes and you need to customize their relationship with infected separately.
 
-Here is an example of how you can add several custom wolves that are hostile to all infected:
+Here is an example of how you can add several custom animals that will be attacked by the infected:
 
     "Zombies": {
         ...
         "AttackAnimalsCustom": {
             "all": {
                 "all": 0,
-                "CustomWolfClass1": 1,
-                "CustomWolfClass2": 1
+                "CustomAnimalClass1": 1,
+                "CustomAnimalClass2": 1
             }
         },
         ...
     }
+
+These settings do not apply to animals from certain mods that manage relationships between these animals and the infected themselves, for example, the "DayZ-Dog" mod.
 
 The class name of a custom animal can take either the exact class name or the name of the base class, and it is not case-sensitive.
 
@@ -2058,7 +2042,7 @@ Fixed range (meters) for various irritants:
 * Torch, day = 0, night = 60
 * Broom, day = 0, night = 50
 * Spotlight, day = 0, night = 100
-* Fireplace, day = 40, night = 80
+* Fireplace, day = 40, night = 80 (at night, being inside a building reduces the irritation radius, but during the day it does not, as during the day there is also the factor of smoke from the campfire)
 * Footsteps noise when jogging, day+night = 30 (depends on the surface, with grass being 20% less and gravel being 20% more)
 * Footsteps noise when crouch sprinting, day+night = 15 (depends on the surface, with grass being 20% less and gravel being 20% more)
 * Footsteps noise when sprinting, day+night = 40 (depends on the surface, with grass being 20% less and gravel being 20% more)
@@ -2662,7 +2646,7 @@ This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActiv
 
 ### Zombies.DamageToZombieWeaponsMultipliers
 
-Here, you can specify damage multipliers for any type of weapon, increasing or decreasing the damage for that weapon type.
+Here, you can specify damage multipliers for any type of weapon/ammo, increasing or decreasing the damage for that weapon/ammo.
 
 How it works.
 
@@ -2685,11 +2669,57 @@ However, if you set the multiplier to, for example, "100", then it will receive 
 
 You can specify any weapon, whether it's melee or ranged.
 
-Additionally, you can set the class "SurvivorBase" as a weapon, which refers to all attacks the player makes with their bare hands. However, this will only work for empty hands. If the player is holding any item, this "SurvivorBase" multiplier won't work, and a separate multiplier needs to be set up for that item.
-
 You can specify not only the exact class name but also the name of the base class from which it inherits.
 
-Class name is not case-sensitive.
+In addition to specifying the weapon class, it is possible to specify the ammo class used to inflict damage. Ammo class is case-sensitive, and you cannot use base classes.
+
+For example, you can double the damage of any weapon that uses "9x19" ammunition this way:
+
+    "Zombies": {
+        ...
+        "DamageToZombieWeaponsMultipliers": {
+            "all": {
+                "all": 1.0,
+                "Bullet_9x19": 2.0
+            }
+        },
+        ...
+    }
+
+Additionally, you can set the ammo "MeleeFist", which refers to all attacks the player makes with their fists.
+
+Note that the weapon class takes precedence over the ammo class. For example, if you specify a damage multiplier of "2" for pistol "CZ75" and "4" for "Bullet_9x19", the damage multiplier of "2" will be used when firing the "CZ75".
+
+The following is a list of vanilla ammo types that you can use to adjust damage:
+* "MeleeFist" - damage dealt by fists;
+* "Bullet_762x54" - 7.62x54;
+* "Bullet_762x54Tracer" - 7.62x54 tracer;
+* "Bullet_308Win" - 308 Win;
+* "Bullet_308WinTracer" - 308 Win tracer;
+* "Bullet_762x39" - 7.62x39;
+* "Bullet_762x39Tracer" - 7.62x39 tracer;
+* "Bullet_556x45" - 5.56x45;
+* "Bullet_556x45Tracer" - 5.56x45 tracer;
+* "Bullet_545x39" - 5.45x39;
+* "Bullet_9x39" - 9x39;
+* "Bullet_9x39AP" - 9x39 armor-piercing;
+* "Bullet_357" - 357;
+* "Bullet_45ACP" - 0.45 ACP;
+* "Bullet_9x19" - 9x19;
+* "Bullet_380" - 380;
+* "Bullet_22" - 0.22 LR;
+* "Bullet_12GaugePellets" - 12 gauge pellets;
+* "Bullet_12GaugeSlug" - 12 gauge slugs;
+* "Bullet_12GaugeRubberSlug" - 12 gauge rubber bullets;
+* "Bullet_ImprovisedBolt_1" - improvised crossbow bolt without feathers;
+* "Bullet_ImprovisedBolt_2" - improvised crossbow bolt with feathers;
+* "Bullet_HuntingBolt" - hunting crossbow bolt;
+* "Bullet_Flare" - standard signal flare;
+* "Bullet_FlareRed" - red signal flare;
+* "Bullet_FlareGreen" - green signal flare;
+* "Bullet_FlareBlue" - blue signal flare;
+
+The weapon class is case-insensitive, and you can also use base classes. Meanwhile, the ammo class is case-sensitive, and you cannot use base classes.
 
 This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
@@ -2812,7 +2842,15 @@ Set "0" if resistance to toxic zones is handled by another mod.
 
 ### Zombies.ResistContaminatedEffect
 
-If "1" - the toxic zone will not damage zombies, otherwise - yes.
+If "1" - the toxic zone will not damage creatures, otherwise - yes.
+
+Please note that the method for determining a creature's protection from a contaminated zone is called when the creature enters the contaminated zone. This can create an issue, as the Inedia-config is loaded within a second after the creature spawns. If the creature spawns in a contaminated zone, it will not have immunity to it.
+
+However, if it spawns outside the zone, exits the contaminated zone and re-enters it, or if the zone appears on it some time after spawning, then everything will be fine.
+
+If you are not satisfied with this functionality, it is better to implement the creature's resistance to the contaminated zone through a scripted modification of the ResistContaminatedEffect() method.
+
+This parameter can be configured not only for infected but also for animals.
 
 This parameter will not work if _Zombies.ResistContaminatedEffectHandlerIsActive_ is disabled.
 
@@ -2839,6 +2877,25 @@ The _Zombies.AllowCrawling_ parameter does not affect the spawning of zombies in
 The parameter takes a boolean value, "0" or "1".
 
 Set "0" to disable attraction zombies by other zombies screaming. In this case - vanilla scream mechanic will be used.
+
+Please note that in this modification, vanilla attraction of infected by officers is disabled via the game config. Therefore, regardless of the value of this parameter, officers will not attract infected in the vanilla way.
+
+To restore the vanilla method of attracting infected, you need to create your own modification of config.cpp with the following content:
+
+    class CfgPatches {
+        class InediaInfectedAI_RestoreVanillaOfficerBehavior {
+            requiredAddons[] = {"InediaInfectedAI"};
+        };
+    };
+
+    class CfgVehicles
+    {
+        class ZmbM_usSoldier_normal_Base;
+        class ZmbM_usSoldier_Officer_Desert: ZmbM_usSoldier_normal_Base
+        {
+            aiAgentTemplate="InfectedSoldier_Officer";
+        };
+    };
 
 ***
 
@@ -3560,7 +3617,9 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 The parameter takes a boolean value, "0" or "1".
 
-When a character receives a strong blow to the head (InediaInfectedAI pain system), their movement speed is significantly reduced for 15 seconds. You can disable this mechanic using this parameter.
+When a character receives a strong blow to the head (InediaInfectedAI pain system), their movement speed is significantly reduced for 20 seconds (time is reduced by head protection, such as a helmet or mask).
+
+You can disable this mechanic using this parameter.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 

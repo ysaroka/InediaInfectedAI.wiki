@@ -1,6 +1,6 @@
 # Configuration guide
 
-First, you need to add your SteamID to the administrators config to gain access to additional commands and features of this mod. For instance, to be able to reload the mod config without restarting the server. Find out more on how to do this [here](Description#admin-privileges-and-commands).
+First, you need to add your SteamID to the administrators config to gain access to additional commands and features of this mod. For instance, to be able to reload the mod config without restarting the server. Also, in case of errors in the configuration file, you as an administrator will receive a message about this in the game chat when logging into the server. Find out more on how to do this [here](Description#admin-privileges-and-commands).
 
 [Here](Description#configuration-file) you can find information about the mod configuration file, its location, nuances of configuring it, as well as possible errors and reasons why configuration parameters may be ignored.
 

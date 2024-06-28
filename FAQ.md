@@ -6,6 +6,7 @@
 * [Infected deal damage through blocking. How can this be configured?](#infected-deal-damage-through-blocking-how-can-this-be-configured)
 * [Is there a way to make infected and NPCs (AI Bots) friendly towards each other?](#is-there-a-way-to-make-infected-and-npcs-ai-bots-friendly-towards-each-other)
 * [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
+* [How to change the damage of players clothing by projectiles thrown by infected and players?](#how-to-change-the-damage-of-players-clothing-by-projectiles-thrown-by-infected-and-players)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
 * [How to configure the projectile throwing system?](#how-to-configure-the-projectiles-throwing-system)
@@ -147,7 +148,13 @@ This is designed this way in this modification, they are allowed to build a path
 
 It's toggled via the game config, so this mod cannot provide a setting for toggling it off.
 
-However, you can modify the game config by adding this to config.cpp:
+However, you can modify the game configuration by connecting your mod with the following contents in config.cpp:
+
+    class CfgPatches {
+        class InediaInfectedAI_PathGraphFiltersNoWater {
+            requiredAddons[] = {"InediaInfectedAI"};
+        };
+    };
 
     class PathGraphFilters {
         class ZombieAlerted {
@@ -159,6 +166,39 @@ However, you can modify the game config by adding this to config.cpp:
 
 
 Alternatively, you can use [this mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3119213010) (repackaging is allowed) that will do this for you.
+
+***
+
+### How to change the damage of players clothing by projectiles thrown by infected and players?
+
+It's impossible to achieve through the configuration of this modification due to the specific implementation details of damage application in this modification. It utilizes the vanilla method of damage application, which calculates player clothing damage based on the ammo type provided. For all projectiles, it uses ammo "InediaInfectedAI_ThrowingProjectile", so by modifying the damage of ammo "InediaInfectedAI_ThrowingProjectile" in config.cpp, we can influence the degree of clothing damage caused to the player when hit by a projectile.
+
+Due to the above-mentioned reasons, it's not possible to influence the damage of individual projectiles, it can only be adjusted universally for all projectiles, as they all use ammo "InediaInfectedAI_ThrowingProjectile".
+
+To modify the damage caused by ammo "InediaInfectedAI_ThrowingProjectile", you need to create your own modification of config.cpp with the following content:
+
+    class CfgPatches {
+        class InediaInfectedAI_ThrowingProjectile {
+            requiredAddons[] = {"InediaInfectedAI"};
+        };
+    };
+
+    class CfgAmmo
+    {
+        class MeleeDamage;
+        class InediaInfectedAI_ThrowingProjectile: MeleeDamage
+        {
+            class DamageApplied
+            {
+                class Health
+                {
+                    damage=10
+                };
+            };
+        };
+    };
+
+Instead of "damage=10", you can specify any damage value greater than 0 and less than 30. The default damage is set to 10. It's advisable not to set it higher than 30, as hitting a player in the head could result in death, since the head has just over 30 hit points.
 
 ***
 
