@@ -2876,7 +2876,7 @@ The _Zombies.AllowCrawling_ parameter does not affect the spawning of zombies in
 
 The parameter takes a boolean value, "0" or "1".
 
-Set "0" to disable attraction zombies by other zombies screaming. In this case - vanilla scream mechanic will be used.
+Set "0" to disable attraction zombies by other zombies screaming.
 
 Please note that in this modification, vanilla attraction of infected by officers is disabled via the game config. Therefore, regardless of the value of this parameter, officers will not attract infected in the vanilla way.
 
