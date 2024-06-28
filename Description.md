@@ -2880,7 +2880,7 @@ Set "0" to disable attraction zombies by other zombies screaming.
 
 Please note that in this modification, vanilla attraction of infected by officers is disabled via the game config. Therefore, regardless of the value of this parameter, officers will not attract infected in the vanilla way.
 
-To restore the vanilla method of attracting infected, you need to create your own modification of config.cpp with the following content:
+To restore the vanilla method of attracting infected by officers, you need to create your own modification of config.cpp with the following content:
 
     class CfgPatches {
         class InediaInfectedAI_RestoreVanillaOfficerBehavior {
