@@ -597,7 +597,8 @@
                 "bears": 50.0
             },
             "InjuryHandlerRestoreInjuredLegAfterSeconds": {
-                "all": 0.0
+                "all": 0.0,
+                "AnimalBase": 900.0
             },
             "InjuryHandlerInjuredOneLegSpeedLimit": {
                 "all": 2.0999999046325685
