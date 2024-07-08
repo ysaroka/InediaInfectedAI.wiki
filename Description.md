@@ -55,7 +55,7 @@ The configuration file is available here (created after server starts):
 
     %DayZserverDir%/profiles/Inedia/InediaInfectedAIConfig.json
 
-If an error is present in the configuration file, upon entering the game, the administrator will be issued a corresponding message, and the default configuration file will be used. However, to receive this message, it is necessary to add your SteamID to the admin config file (how to do this read [here](#admin-privileges-and-commands)). Also, administrators have access to the **\ireload** command, allowing them to reload the mod configuration without restarting the server.
+If an error is present in the configuration file, upon entering the game, the administrator will be issued a corresponding message, and the default configuration file will be used. However, to receive this message, it is necessary to add your SteamID to the admin config file (how to do this read [here](#admin-privileges-and-commands)). Also, administrators have access to the **\ireload** command (entered in the game chat), allowing them to reload the mod configuration without restarting the server.
 
 If you have received this error message, it means you need to check your configuration file for errors.
 
