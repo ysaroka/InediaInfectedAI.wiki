@@ -433,6 +433,7 @@ Now let's explore the parameters further:
     * Default value: 100
 * "_Parameters.ThrowConditionCooldownSeconds_"
     * For this duration of seconds after throwing the projectile (both successful and unsuccessful, see parameter _Parameters.ThrowConditionThrowChancePercent_), it cannot be thrown again.
+    * There is no point in setting the value of this parameter below 3 seconds, as the projectile cannot be thrown more frequently than the animation delay. Therefore, any value below 3 will be adjusted to 3.
     * Default value: 0
 * "_Parameters.ThrowConditionAmountOfProjectiles_"
     * The number of projectiles of this type available to the infected. This means that if the quantity, for example, is "2", the infected, having thrown the projectile "2" times, will no longer be able to use this projectile. If you specify the quantity as "-1", the projectile can be thrown infinitely.
