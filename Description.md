@@ -2672,7 +2672,7 @@ You can specify any weapon, whether it's melee or ranged.
 
 You can specify not only the exact class name but also the name of the base class from which it inherits.
 
-In addition to specifying the weapon class, it is possible to specify the ammo class used to inflict damage. Ammo class is case-sensitive, and you cannot use base classes.
+In addition to specifying the weapon class, it is possible to specify the ammo class used to inflict damage. Remember that the ammo class is not the item class. Ammo classes can be found in the vanilla "CfgAmmo" configuration (weapons/projectiles/config.cpp and weapons/melee/config.cpp). Ammo classes is case-sensitive, and you cannot use base classes.
 
 For example, you can double the damage of any weapon that uses "9x19" ammunition this way:
 
@@ -2687,13 +2687,13 @@ For example, you can double the damage of any weapon that uses "9x19" ammunition
         ...
     }
 
-Additionally, you can set the ammo "MeleeFist" or "MeleeFist_Heavy", which refers to all light or heavy attacks the player makes with their fists.
+Additionally, you can set the ammo "MeleeFist" or "MeleeFist_Heavy", which refers to all light or heavy attacks the player makes with their fists. These ammos also apply to all attacks with items in hand that are not weapons, such as rags or food.
 
 Note that the weapon class takes precedence over the ammo class. For example, if you specify a damage multiplier of "2" for pistol "CZ75" and "4" for "Bullet_9x19", the damage multiplier of "2" will be used when firing the "CZ75".
 
 The following is a list of vanilla ammo types that you can use to adjust damage:
-* "MeleeFist" - damage dealt by fists with a light attack;
-* "MeleeFist_Heavy" - damage dealt by fists with a heavy attack;
+* "MeleeFist" - damage dealt by fists or items held in hand that are not weapons, such as rags, food, and so on, with a light attack;
+* "MeleeFist_Heavy" - damage dealt by fists or items held in hand that are not weapons, such as rags, food, and so on, with a heavy attack;
 * "Bullet_762x54" - 7.62x54;
 * "Bullet_762x54Tracer" - 7.62x54 tracer;
 * "Bullet_308Win" - 308 Win;
