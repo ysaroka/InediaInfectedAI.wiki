@@ -2694,6 +2694,11 @@ Note that the weapon class takes precedence over the ammo class. For example, if
 The following is a list of vanilla ammo types that you can use to adjust damage:
 * "MeleeFist" - damage dealt by fists or items held in hand that are not weapons, such as rags, food, and so on, with a light attack;
 * "MeleeFist_Heavy" - damage dealt by fists or items held in hand that are not weapons, such as rags, food, and so on, with a heavy attack;
+* "FirearmHit_Pistol" - The damage that a player deals with a pistol butt strike;
+* "FirearmHit_Rifle" - The damage dealt by a player with a rifle butt stroke;
+* "FirearmHit_Rifle_Bayonet" - The damage a player inflicts with a bayonet strike from a rifle;
+* "FinisherHit" - The damage a player deals by stealthily killing an infected from behind;
+* "FinisherHitNeck" - The damage a player deals by stealthily killing an infected by stabbing them in the neck from behind;
 * "Bullet_762x54" - 7.62x54;
 * "Bullet_762x54Tracer" - 7.62x54 tracer;
 * "Bullet_308Win" - 308 Win;
