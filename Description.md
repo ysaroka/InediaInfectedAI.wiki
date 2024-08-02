@@ -2885,7 +2885,7 @@ The parameter takes a boolean value, "0" or "1".
 
 Set "0" to disable attraction zombies by other zombies screaming.
 
-Please note that in this modification, vanilla attraction of infected by officers is disabled via the game config. Therefore, regardless of the value of this parameter, officers will not attract infected in the vanilla way.
+Please note that in this modification, the vanilla attraction of infected by officers is disabled via the game config, as the vanilla attraction always triggered with a 100% chance when the officer entered chase mode. Now, the chance of triggering and the attraction radius by officers can be configured through this mod's settings.
 
 To restore the vanilla method of attracting infected by officers, you need to create your own modification of config.cpp with the following content:
 
