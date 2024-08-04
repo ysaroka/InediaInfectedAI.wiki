@@ -456,6 +456,7 @@ Now let's explore the parameters further:
     * Using this parameter, you can specify the number of seconds after which the grenade will explode.
     * If you specify "-1", the projectile item will never be exploded.
     * If you specify "0", the projectile item will be exploded upon hitting a player or any other object (for example, it will fall to the ground).
+    * Keep in mind that the gas grenade always explodes upon collision with anything, this is a vanilla script that is not altered by this parameter.
     * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
     * Default value: -1
 * "_Parameters.StartWorkingAfterSeconds_"
