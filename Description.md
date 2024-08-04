@@ -3540,7 +3540,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 The parameter takes a boolean value, "0" or "1".
 
-If this parameter is active, the character, in addition to pain (InediaInfectedAI pain system), may suffer leg fractures from falls or from getting caught in a trap. If disabled, the character will only experience pain from falls and traps.
+If this parameter is active, the character, in addition to pain (InediaInfectedAI pain system), may suffer leg fractures from falls or from getting caught in a trap. If disabled, the character will only experience pain from falls and traps, without suffering leg fractures.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
