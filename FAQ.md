@@ -12,6 +12,7 @@
 * [How to configure the projectile throwing system?](#how-to-configure-the-projectiles-throwing-system)
 * [When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?](#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this)
 * [How does the player pain system work?](#how-does-the-player-pain-system-work)
+* [How to affect the Inedia pain system with custom medicines and statuses from other mods?](#how-to-affect-the-inedia-pain-system-with-custom-medicines-and-statuses-from-other-mods)
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
 * [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
@@ -424,9 +425,11 @@ Notes:
 
 If injury to any limb exceeds 90%, the player will take health damage at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. The rate for multiple limbs is cumulative.
 
-**Painkillers** and **Adrenaline** reduce limb damage (pain) percentage by 30% during their effect. And they also slightly restore the character's movement speed. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms. If you have your own medical items and you want their effects to affect limb pain just like vanilla painkillers do, simply override method _InediaInfectedAI_Restrictions.PainSystem_PainkillersEffectIsActive(...)_ in your mod and return true if any of your effects are active.
+**Painkillers** and **Adrenaline** reduce limb damage (pain) percentage by 30% during their effect. And they also slightly restore the character's movement speed. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
 
-**Morphine** reduces limb damage (pain) percentage by 100% during its effect, meaning it removes all debuffs. If you have your own medical items and you want their effects to affect limb pain just like vanilla morphine do, simply override method _InediaInfectedAI_Restrictions.PainSystem_MorphineEffectIsActive(...)_ in your mod and return true if any of your effects are active.
+**Morphine** reduces limb damage (pain) percentage by 100% during its effect, meaning it removes all debuffs.
+
+If you have your own medical items and you want their effects to affect the Inedia pain system - read [this](#how-to-affect-the-inedia-pain-system-with-custom-medicines-and-statuses-from-other-mods).
 
 Remember, these medications do not heal the limb but only temporarily reduce its injury (pain) level. After the medication's effect wears off, the pain will return (unless the limb naturally heals itself by that time).
 
@@ -451,6 +454,46 @@ There are also parameters that allow you to influence the characteristics of deb
 * [Players.ShockIfRunsWithPainedLegs](Description#playersshockifrunswithpainedlegs)
 * [Players.ShockIfAttackingWithPainedArms](Description#playersshockifattackingwithpainedarms)
 * [Players.AllowPainFromGrenades](Description#playersallowpainfromgrenades)
+
+***
+
+### How to affect the Inedia pain system with custom medicines and statuses from other mods?
+
+If you have your own medical items and you want their effects to affect limb pain just like vanilla morphine or painkillers do, simply override methods _InediaInfectedAI_Restrictions.PainSystem_MorphineEffectIsActive(...)_ or _InediaInfectedAI_Restrictions.PainSystem_PainkillersEffectIsActive(...)_ in your mod and return true if any of your effects are active:
+
+    modded class InediaInfectedAI_Restrictions
+    {
+        override static bool PainSystem_PainkillersEffectIsActive(PlayerBase player)
+        {
+            if ( #your conditions# ) {
+                // If the method returns true, it will be considered that the player is under the effect of painkillers.
+                return true;
+            }
+
+            return false;
+        }
+
+        override static bool PainSystem_MorphineEffectIsActive(PlayerBase player)
+        {
+            if ( #your conditions# ) {
+                // If the method returns true, it will be considered that the player is under the effect of morphine.
+                return true;
+            }
+
+            return false;
+        }
+    }
+
+By default, morphine and painkiller statuses do not heal limbs but only reduce their pain level by removing debuff symptoms.
+
+However, if you need to heal limbs, use the method:
+
+_PlayerBase.InediaInfectedAI_AddLimbPainPercent(string limb, float value, bool injuryActions)_:
+* _limb_ => "head", "arms", "legs", "torso";
+* _value_ => percentage, negative floating-point value for treatment;
+* _injuryActions_ => false;
+
+Call this method when the character consumes the item you need with the desired parameters.
 
 ***
 
