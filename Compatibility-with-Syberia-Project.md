@@ -30,19 +30,15 @@ Therefore, the _Zombies.CanBeButchered_ parameter is meaningless in combination 
 
 ☑️ 4) You need to disable doors breaking handler in "Syberia Project" (parameter _CfgSyberia.ZombieSystem.zombieOpenDoorEnable_), because there it does not have functionality that is required for "InediaInfectedAI" mod to work correctly, i.e. functionality that switches zombie search mode if he cannot knock down a door. In this case - zombie will simply get stuck in door until the search mode ends, which is a very long time.
 
-☑️ 5) "Syberia Project" has its own infected damage handlers, which may conflict with the handlers of this mod.
+☑️ 5) "Syberia Project" has its own infected damage handlers, necessary for adjusting the character's damage to the infected based on the perks they have leveled up.
 
-Therefore, it is necessary to disable the following parameter in the "InediaInfectedAI" mod:
+The "InediaInfectedAI" damage handler will override the "Syberia Project" handlers, causing "Syberia Project" perks to no longer affect damage to infected.
+
+If this is critical for you, it is necessary to disable the "InediaInfectedAI" damage handler:
 
     Zombies.DamageToZombieHandlerIsActive = 0
 
-If you do not do this and use the _Zombies.DamageToZombie*_ parameters, some functions may break and not work as intended.
-
-For example, it is known that "Syberia Project" will stop registering infected kills with headshots, so the player's mental health indicator will not decrease when killing infected with headshots.
-
-There may be other issues, but this is the only one known at the moment.
-
-If this issue is not significant for you, you can use the _Zombies.DamageToZombie*_ parameters and not disable parameter _Zombies.DamageToZombieHandlerIsActive_.
+If it's not critical, you can use all the features of the _Zombies.DamageToZombie*_ parameters and not disable parameter _Zombies.DamageToZombieHandlerIsActive_. However, keep in mind that "Syberia Project" perks will not affect damage to infected.
 
 ☑️ 6) The "InediaInfectedAI" modification includes a fully-fledged limb pain debuff system.
 
