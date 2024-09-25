@@ -14,7 +14,7 @@ That is, for example, the parameter _Zombies.ParameterName_ means:
         "ParameterName": ...
     }
 
-### ☑️ 1) Disabling "PvZ" door-breaking Mechanics
+### ☑️ 1) Disabling "PvZ" door-breaking mechanics
 
 You need to disable doors breaking handler in "PvZ" (not necessary in "PvZ" version 1.23 stable and higher).
 

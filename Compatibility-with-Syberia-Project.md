@@ -30,7 +30,7 @@ You are free to repackage, re-upload, modify, and do anything you want with this
 
 Therefore, the _Zombies.CanBeButchered_ parameter is meaningless in combination with the "Syberia Project" mod and should be disabled (_Zombies.CanBeButchered_ => 0).
 
-### ☑️ 4) Disabling door-breaking Mechanics
+### ☑️ 4) Disabling "Syberia Project" door-breaking mechanics
 
 You need to disable doors breaking handler in "Syberia Project" (parameter _CfgSyberia.ZombieSystem.zombieOpenDoorEnable_), because there it does not have functionality that is required for "InediaInfectedAI" mod to work correctly, i.e. functionality that switches zombie search mode if he cannot knock down a door. In this case - zombie will simply get stuck in door until the search mode ends, which is a very long time.
 
