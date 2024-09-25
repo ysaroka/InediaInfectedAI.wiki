@@ -30,17 +30,7 @@ Therefore, the _Zombies.CanBeButchered_ parameter is meaningless in combination 
 
 ☑️ 4) You need to disable doors breaking handler in "Syberia Project" (parameter _CfgSyberia.ZombieSystem.zombieOpenDoorEnable_), because there it does not have functionality that is required for "InediaInfectedAI" mod to work correctly, i.e. functionality that switches zombie search mode if he cannot knock down a door. In this case - zombie will simply get stuck in door until the search mode ends, which is a very long time.
 
-☑️ 5) "Syberia Project" has its own infected damage handlers, necessary for adjusting the character's damage to the infected based on the perks they have leveled up.
-
-The "InediaInfectedAI" damage handler will override the "Syberia Project" handlers, causing "Syberia Project" perks to no longer affect damage to infected.
-
-If this is critical for you, it is necessary to disable the "InediaInfectedAI" damage handler:
-
-    Zombies.DamageToZombieHandlerIsActive = 0
-
-If it's not critical, you can use all the features of the _Zombies.DamageToZombie*_ parameters and not disable parameter _Zombies.DamageToZombieHandlerIsActive_. However, keep in mind that "Syberia Project" perks will not affect damage to infected.
-
-☑️ 6) The "InediaInfectedAI" modification includes a fully-fledged limb pain debuff system.
+☑️ 5) The "InediaInfectedAI" modification includes a fully-fledged limb pain debuff system.
 
 The "Syberia Project" also has its own pain system.
 
@@ -64,7 +54,7 @@ Alternatively, you can completely disable the pain system in "InediaInfectedAI":
         ...
     },
 
-☑️ 7) "Syberia Project" has its own increased multipliers of noise produced by the player, which are multiplied by the multipliers of this mod, and infected start hearing the player too well.
+☑️ 6) "Syberia Project" has its own increased multipliers of noise produced by the player, which are multiplied by the multipliers of this mod, and infected start hearing the player too well.
 
 To prevent this, it is necessary to set all the noise multipliers of "InediaInfectedAI" to "1":
 
@@ -77,7 +67,7 @@ To prevent this, it is necessary to set all the noise multipliers of "InediaInfe
         ...
     },
 
-☑️ 8) The "InediaInfectedAI" supports transmitting disease agents to the player when taking damage from infected.
+☑️ 7) The "InediaInfectedAI" supports transmitting disease agents to the player when taking damage from infected.
 
 By default, the mod is configured to transmit vanilla sepsis when the player gets a cut.
 
@@ -89,6 +79,10 @@ However, the default parameters are not suitable for "Syberia Project", and if y
 
     Zombies.DiseasesToPlayerHandlerIsActive = 0
 
-☑️ 9) Both mods have a mechanic that allows infected to attack unconscious players.
+☑️ 8) Both mods have a mechanic that allows infected to attack unconscious players.
 
 Therefore, if you need to disable this mechanic, you must disable it in both mods: the _CfgSyberia.ZombieSystem.zombieAttackPlayersInUnconscious_ parameter for "Syberia Project" and the _Zombies.AttackPlayersUnconscious_ parameter for "InediaInfectedAI".
+
+☑️ 9) "Syberia Project" completely overrides the vanilla method `AITargetCallbacksPlayer.GetMaxVisionRangeModifier(...)`, without calling the parent, and consequently, no other mods can affect the visibility range multiplier for the infected.
+
+Therefore, the parameters "InediaInfectedAI" _Zombies.VisionRangeMultiplier*_ will not work and are meaningless.
