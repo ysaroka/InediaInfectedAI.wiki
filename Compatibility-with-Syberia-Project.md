@@ -36,7 +36,7 @@ You need to disable doors breaking handler in "Syberia Project" (parameter _CfgS
 
 ### ☑️ 5) Inedia Pain System
 
-The "InediaInfectedAI" modification includes a fully-fledged limb pain debuff system.
+The "InediaInfectedAI" modification includes a fully-fledged [limb pain debuff system](FAQ#how-does-the-player-pain-system-work).
 
 The "Syberia Project" also has its own pain system.
 
