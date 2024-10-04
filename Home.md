@@ -11,25 +11,31 @@ Welcome to the InediaInfectedAI wiki!
 * [Item 2](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
 
 ### Contents
-* 📚 [Description of modification](Description)
-    * 🛠️ [Configuration file info](Description#configuration-file)
-        * [Configuration options info](Description#configuration-options)
-        * [Default configuration file](Default-configuration-file) (this file is updated after each modification update)
-    * Videos showcasing the description and features of the modification:
-        * 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
-        * 🎬 [@InediaInfectedAI - Projectiles throwing system](https://www.youtube.com/watch?v=hdeVlx3xM8U)
-        * 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
-        * 🎬 [@InediaInfectedAI - Infected and animals Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
-        * 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
-        * 🎬 [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
-        * 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
-* ❓ [Frequently Asked Questions](FAQ)
-* 🐞 [Reporting bugs](Description#reporting-bugs)
+
+* 📚 [Description](Description)
+  * 🛠️ [Configuration file](Description#configuration-file)
+  * 🔐 [Admin privileges and commands](Description#admin-privileges-and-commands)
+  * 📄 [Configuration options](Description#configuration-options)
+* ❓ [FAQ](FAQ)
+* 🔗 [Compatibility with PvZ](Compatibility-with-PvZ)
+* 🔗 [Compatibility with Syberia Project](Compatibility-with-Syberia-Project)
+* 🐞 [Reporting bugs](Reporting-bugs)
+* 📄 [Default configuration file](Default-configuration-file)
+* 📝 [Patch notes](PatchNotes)
+* 🎁 [Support the author](https://github.com/ysaroka/InediaSupport/wiki/Support)
 
 ### Links
-* 💬 [Telegram group link](https://t.me/inediadayzmods)
-* 💬 [Discord link](https://discord.gg/y2kF9PjPts)
-* 🎮 [Modification page in steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 
-### Support
-* 🎁 [Support the author](https://github.com/ysaroka/InediaSupport/wiki/Support)
+* 🎮 [Modification page in steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3249445824)
+* 💬 [Discord link](https://discord.gg/y2kF9PjPts)
+* 💬 [Telegram group link](https://t.me/inediadayzmods)
+
+### Videos showcasing the description and features of the modification
+
+* 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
+* 🎬 [@InediaInfectedAI - Projectiles throwing system](https://www.youtube.com/watch?v=hdeVlx3xM8U)
+* 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
+* 🎬 [@InediaInfectedAI - Infected and animals Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
+* 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
+* 🎬 [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
+* 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
