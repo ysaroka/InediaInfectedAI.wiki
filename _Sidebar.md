@@ -1,3 +1,5 @@
+* 📋 [Configuration guide](Configuration-guide)
+
 * 📚 [Home](Home)
 * 📚 [Description](Description)
   * 🛠️ [Configuration file](Description#configuration-file)
