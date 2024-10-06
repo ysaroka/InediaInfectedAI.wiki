@@ -1,5 +1,5 @@
-* 📋 [Configuration guide](Configuration-guide)
 * 📚 [Home](Home)
+* 📋 [Configuration guide](Configuration-guide)
 * 📚 [Description](Description)
   * 🛠️ [Configuration file](Description#configuration-file)
   * 🔐 [Admin privileges and commands](Description#admin-privileges-and-commands)
