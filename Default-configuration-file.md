@@ -11,13 +11,15 @@
                     "military",
                     "police",
                     "firefighters",
-                    "hunters"
+                    "hunters",
+                    "ZmbM_Gamedev_Base"
                 ],
                 "highdef": [
                     "military",
                     "police",
                     "firefighters",
-                    "hunters"
+                    "hunters",
+                    "ZmbM_Gamedev_Base"
                 ],
                 "priests": [
                     "ZmbM_priestPopSkinny_Base"
@@ -410,6 +412,9 @@
             "AttackPlayersUnconscious": {
                 "all": 1
             },
+            "AttackPlayersUnconsciousHitsLimit": {
+                "all": 5.0
+            },
             "AttackAnimalsHandlerIsActive": {
                 "all": 1
             },
@@ -509,7 +514,7 @@
                 "all": 1
             },
             "UpJumpHeightMax": {
-                "all": 1.7000000476837159
+                "all": 1.7999999523162842
             },
             "UpJumpImpulseDamageChancePercent": {
                 "all": 50.0
@@ -930,22 +935,22 @@
                 "all": 1
             },
             "DamageToPlayerHealthMultiplier": {
-                "all": 1.399999976158142,
-                "highstr": 1.7999999523162842,
-                "mediumstr": 1.600000023841858,
-                "lowstr": 1.399999976158142
+                "all": 1.2000000476837159,
+                "highstr": 1.399999976158142,
+                "mediumstr": 1.2999999523162842,
+                "lowstr": 1.2000000476837159
             },
             "DamageToPlayerShockMultiplier": {
-                "all": 1.399999976158142,
-                "highstr": 1.7999999523162842,
-                "mediumstr": 1.600000023841858,
-                "lowstr": 1.399999976158142
+                "all": 1.2000000476837159,
+                "highstr": 1.399999976158142,
+                "mediumstr": 1.2999999523162842,
+                "lowstr": 1.2000000476837159
             },
             "DamageToPlayerStaminaPercent": {
-                "all": 15.0,
-                "highstr": 25.0,
-                "mediumstr": 20.0,
-                "lowstr": 15.0
+                "all": 12.0,
+                "highstr": 20.0,
+                "mediumstr": 16.0,
+                "lowstr": 12.0
             },
             "DamageToPlayerBloodPercent": {
                 "all": 0.0
@@ -960,22 +965,22 @@
                 "lowstr": 10.0
             },
             "DamageToPlayerInBlockHealthMultiplier": {
-                "all": 0.699999988079071,
-                "highstr": 0.8999999761581421,
-                "mediumstr": 0.800000011920929,
-                "lowstr": 0.699999988079071
+                "all": 0.6000000238418579,
+                "highstr": 0.699999988079071,
+                "mediumstr": 0.6499999761581421,
+                "lowstr": 0.6000000238418579
             },
             "DamageToPlayerInBlockShockMultiplier": {
-                "all": 0.699999988079071,
-                "highstr": 0.8999999761581421,
-                "mediumstr": 0.800000011920929,
-                "lowstr": 0.699999988079071
+                "all": 0.6000000238418579,
+                "highstr": 0.699999988079071,
+                "mediumstr": 0.6499999761581421,
+                "lowstr": 0.6000000238418579
             },
             "DamageToPlayerInBlockStaminaPercent": {
-                "all": 7.5,
-                "highstr": 12.5,
-                "mediumstr": 10.0,
-                "lowstr": 7.5
+                "all": 6.0,
+                "highstr": 10.0,
+                "mediumstr": 8.0,
+                "lowstr": 6.0
             },
             "DamageToPlayerInBlockBloodPercent": {
                 "all": 0.0
@@ -997,6 +1002,12 @@
                 "highstr": 17.5,
                 "mediumstr": 15.0,
                 "lowstr": 12.5
+            },
+            "DisarmToPlayerChancePercent": {
+                "all": 0.0
+            },
+            "DisarmToPlayerInBlockChancePercent": {
+                "all": 0.0
             },
             "DiseasesToPlayerHandlerIsActive": {
                 "all": 1
@@ -1055,32 +1066,32 @@
                 "all": 1
             },
             "PainToPlayerHeadMultiplier": {
-                "all": 1.399999976158142,
+                "all": 1.2000000476837159,
                 "SurvivorBase": 1.0,
-                "highstr": 1.7999999523162842,
-                "mediumstr": 1.600000023841858,
-                "lowstr": 1.399999976158142
+                "highstr": 1.399999976158142,
+                "mediumstr": 1.2999999523162842,
+                "lowstr": 1.2000000476837159
             },
             "PainToPlayerHeadInBlockMultiplier": {
-                "all": 0.699999988079071,
+                "all": 0.6000000238418579,
                 "SurvivorBase": 0.5,
-                "highstr": 0.8999999761581421,
-                "mediumstr": 0.800000011920929,
-                "lowstr": 0.699999988079071
+                "highstr": 0.699999988079071,
+                "mediumstr": 0.6499999761581421,
+                "lowstr": 0.6000000238418579
             },
             "PainToPlayerArmsMultiplier": {
-                "all": 1.399999976158142,
+                "all": 1.2000000476837159,
                 "SurvivorBase": 1.0,
-                "highstr": 1.7999999523162842,
-                "mediumstr": 1.600000023841858,
-                "lowstr": 1.399999976158142
+                "highstr": 1.399999976158142,
+                "mediumstr": 1.2999999523162842,
+                "lowstr": 1.2000000476837159
             },
             "PainToPlayerArmsInBlockMultiplier": {
-                "all": 0.699999988079071,
+                "all": 0.6000000238418579,
                 "SurvivorBase": 0.5,
-                "highstr": 0.8999999761581421,
-                "mediumstr": 0.800000011920929,
-                "lowstr": 0.699999988079071
+                "highstr": 0.699999988079071,
+                "mediumstr": 0.6499999761581421,
+                "lowstr": 0.6000000238418579
             },
             "PainToPlayerArmsDisarmMultiplier": {
                 "all": 0.30000001192092898,
@@ -1097,41 +1108,47 @@
                 "lowstr": 0.15000000596046449
             },
             "PainToPlayerLegsMultiplier": {
-                "all": 1.399999976158142,
+                "all": 1.2000000476837159,
                 "SurvivorBase": 1.0,
-                "highstr": 1.7999999523162842,
-                "mediumstr": 1.600000023841858,
-                "lowstr": 1.399999976158142
+                "highstr": 1.399999976158142,
+                "mediumstr": 1.2999999523162842,
+                "lowstr": 1.2000000476837159
             },
             "PainToPlayerLegsInBlockMultiplier": {
-                "all": 0.699999988079071,
+                "all": 0.6000000238418579,
                 "SurvivorBase": 0.5,
-                "highstr": 0.8999999761581421,
-                "mediumstr": 0.800000011920929,
-                "lowstr": 0.699999988079071
+                "highstr": 0.699999988079071,
+                "mediumstr": 0.6499999761581421,
+                "lowstr": 0.6000000238418579
             },
             "PainToPlayerTorsoMultiplier": {
-                "all": 1.399999976158142,
+                "all": 1.2000000476837159,
                 "SurvivorBase": 1.0,
-                "highstr": 1.7999999523162842,
-                "mediumstr": 1.600000023841858,
-                "lowstr": 1.399999976158142
+                "highstr": 1.399999976158142,
+                "mediumstr": 1.2999999523162842,
+                "lowstr": 1.2000000476837159
             },
             "PainToPlayerTorsoInBlockMultiplier": {
-                "all": 0.699999988079071,
+                "all": 0.6000000238418579,
                 "SurvivorBase": 0.5,
-                "highstr": 0.8999999761581421,
-                "mediumstr": 0.800000011920929,
-                "lowstr": 0.699999988079071
+                "highstr": 0.699999988079071,
+                "mediumstr": 0.6499999761581421,
+                "lowstr": 0.6000000238418579
             },
             "DamageToZombieHandlerIsActive": {
                 "all": 1
             },
+            "DamageToZombieHealthPoints": {
+                "all": -1.0
+            },
+            "DamageToZombieHealthPointsLeg": {
+                "all": -1.0
+            },
             "DamageToZombieHeadMeleeMultiplier": {
-                "mediumdef": 0.5,
-                "all": 0.6000000238418579,
-                "lowdef": 0.6000000238418579,
-                "highdef": 0.4000000059604645
+                "mediumdef": 0.30000001192092898,
+                "all": 0.4000000059604645,
+                "lowdef": 0.4000000059604645,
+                "highdef": 0.20000000298023225
             },
             "DamageToZombieHeadRangeMultiplier": {
                 "all": 1.0
@@ -1162,6 +1179,9 @@
             },
             "DamageToZombieFromHotItemsHp": {
                 "all": 10.0
+            },
+            "DamageToZombieAlwaysKillOnBackstab": {
+                "all": 1
             },
             "DamageToZombieShockToStunHandlerIsActive": {
                 "all": 1
@@ -1198,6 +1218,15 @@
             "MeleeAttacksDodgeCooldownSeconds": {
                 "all": 10.0
             },
+            "JumpAttackHandlerIsActive": {
+                "all": 1
+            },
+            "JumpAttackChance": {
+                "all": 10.0
+            },
+            "JumpAttackCooldownSeconds": {
+                "all": 60.0
+            },
             "BloodHandlerIsActive": {
                 "all": 1
             },
@@ -1215,6 +1244,15 @@
             },
             "BloodOnExplosiveDamageChancePercent": {
                 "all": 50.0
+            },
+            "BloodSplatParticlesIsActive": {
+                "all": 1
+            },
+            "BloodTrailParticlesIsActive": {
+                "all": 1
+            },
+            "BloodPoolParticlesIsActive": {
+                "all": 1
             },
             "ResistContaminatedEffectHandlerIsActive": {
                 "all": 1
@@ -1236,11 +1274,11 @@
             },
             "ScreamAttractsZombiesInRadius": {
                 "all": 50.0,
-                "ZmbM_usSoldier_Officer_Desert": 100.0
+                "ZmbM_usSoldier_Officer_Desert": 120.0
             },
             "ScreamChancePercent": {
                 "all": 25.0,
-                "ZmbM_usSoldier_Officer_Desert": 50.0
+                "ZmbM_usSoldier_Officer_Desert": 100.0
             },
             "ScreamCooldownSeconds": {
                 "all": 60.0
@@ -1480,20 +1518,38 @@
                 "land_bunker_door_area04"
             ],
             "DisableVanillaDoorNoiseSystem": 1,
+            "OverrideGetHitComponentChances": 1,
             "PainSystemIsActive": 1,
             "ShowPainBadges": 1,
             "PainHealingRatePerSecondPercent": 0.10000000149011612,
             "HealthDrainWithOverPainedLimbPerSecondPercent": 0.10000000149011612,
             "BleedingChanceMultiplierWhenOverPainedLimbReceivingHits": 3.0,
-            "DisableVanillaLegsDamageSystem": 1,
             "ShowPainBlur": 1,
+            "LimbsBreakChancesMultiplier": 1.0,
+            "LimbsBreakPainThresholdPercent": 30.0,
+            "HeadBreakDurationSeconds": 900.0,
+            "ArmsBreakDurationSeconds": 900.0,
+            "LegsBreakDurationSeconds": 900.0,
+            "TorsoBreakDurationSeconds": 900.0,
+            "LimbsBreakFromFalls": 1,
+            "LegsBreakFromTraps": 1,
+            "VehicleCrashPainMultiplier": 1.0,
+            "VehicleCollisionsPainMultiplier": 1.0,
+            "FallPainMultiplier": 1.0,
+            "ExplosionsPainMultiplier": 1.0,
+            "UnconsciousWhenHeadBreak": 1,
             "UnconsciousWhenOverPainedHeadReceivingHits": 1,
-            "BreakOverPainedLegsWhenReceivingHits": 1,
-            "BreakOverPainedLegsWhenOtherFactors": 1,
             "CrouchWhenOverPainedTorsoReceivingHits": 1,
             "ArmsLowerWhenAimingWithInjuredArms": 1,
             "ArmsLowerWhenOverPainedArmsReceivingHits": 1,
+            "ArmsPainShockDamageActions": {
+                "all": 2.0,
+                "ActionPushCar": 4.0,
+                "ActionMineRock": 4.0,
+                "ActionMineTree": 4.0
+            },
             "AuditoryHallucinationsWithPainedHead": 1,
+            "VomitWithPainedHead": 1,
             "TinnitusWhenHeadReceivingHits": 1,
             "BlurWhenHeadReceivingHits": 1,
             "SoundAttenuationWhenHeadReceivingHits": 1,
@@ -1501,11 +1557,12 @@
             "PainArmsWhenHitWithoutGloves": 1,
             "ShockIfRunsWithPainedLegs": 1,
             "ShockIfAttackingWithPainedArms": 1,
-            "AllowPainFromGrenades": 1,
             "NoiseMultiplierDay": 2.0,
             "NoiseMultiplierNight": 2.0,
             "NoiseMultiplierCrouchDay": 1.0,
             "NoiseMultiplierCrouchNight": 1.0,
+            "NoiseMultiplierLadderDay": 0.20000000298023225,
+            "NoiseMultiplierLadderNight": 0.20000000298023225,
             "CamoClothingVisibilityMultipliers": {
                 "GhillieSuit_ColorBase": 0.800000011920929,
                 "all": 1.0,
@@ -1537,10 +1594,16 @@
             },
             "CollisionsSpeedReductionMultiplier": {
                 "all": 1.0
+            },
+            "CollisionsDamageSpeedThresholdKmH": {
+                "all": 10.0,
+                "Bicycle_Base": 0.0
             }
         },
         "LossInterestToIrritantAfterSeconds": 120.0,
         "LightInHouseMultiplier": 0.20000000298023225,
         "SoundInHouseMultiplier": 0.5,
+        "BloodParticlesLimit": 1000.0,
+        "BloodParticleDurationSeconds": 600.0,
         "SaveConfigAfterInit": 0
     }

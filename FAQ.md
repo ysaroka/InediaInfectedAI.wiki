@@ -2,6 +2,7 @@
 * [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
+* [Why do some Zombies.React* parameters not affect the irritation radius of the infected?](#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected)
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
 * [Infected deal damage through blocking. How can this be configured?](#infected-deal-damage-through-blocking-how-can-this-be-configured)
 * [Is there a way to make infected and NPCs (AI Bots) friendly towards each other?](#is-there-a-way-to-make-infected-and-npcs-ai-bots-friendly-towards-each-other)
@@ -17,6 +18,8 @@
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
 * [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
 * [How does the injury and debuff system work?](#how-does-the-injury-and-debuff-system-work)
+* [How can I activate the search mode for infected in my scripts?](#how-can-i-activate-the-search-mode-for-infected-in-my-scripts)
+* [How does vanilla weather affect the mechanics of this mod?](#how-does-vanilla-weather-affect-the-mechanics-of-this-mod)
 
 ***
 
@@ -110,6 +113,28 @@ The logic of block piercing animation appearance:
             )
         )
     )
+
+Remember that if there is block piercing animation, regardless of whether the character takes damage or not, the character's clothing will be damaged. To disable clothing damage, you will need to completely disable the block piercing animation by following the conditions above.
+
+***
+
+### Why do some Zombies.React* parameters not affect the irritation radius of the infected?
+
+This is because, in addition to the irritation mechanics introduced by "InediaInfectedAI", there is also the vanilla irritation mechanic. "InediaInfectedAI" reacts to the vanilla mechanic, which means that the infected have two ways to switch to search mode:
+* Entering the radius of the Inedia irritant;
+* Through vanilla irritation;
+
+In the Inedia configuration, there are certain _Zombies.React*_ parameters that overlap with the vanilla mechanics. For example, the infected's reaction to the noise of a gunshot, _Zombies.ReactWeaponShotNoise_. This can lead to confusion as to why adjusting the radius through these parameters doesn't affect the irritation radius. It's because you're only disabling the effect of the Inedia irritant, while the vanilla irritant remains active.
+
+So, the question arises: why introduce these Inedia irritants and parameters to configure them if the vanilla mechanic overrides them?
+
+Originally, I didn't plan to introduce this parameters because I was completely satisfied with activating the search mode when zombies react to the vanilla noises.
+Unfortunately, when the zombie was already in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation caused by footstep noise and change the search goal (for example, a zombie will run towards a gunshot or any other irritant and won't react to the vanilla footsteps noise for some time).
+That's precisely why this Inedia irritants was introduced, allowing you to change the zombie's goal independently of the vanilla mindstate mode.
+
+As for the parameters _Zombies.React*_ that overlap with the vanilla mechanics and how they can still be used.
+
+"InediaInfectedAI" allows you to limit the search mode activation radius for vanilla irritants. This is done using the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter. If you limit this radius to, for example, 50 meters, the only way to switch the infected to search mode outside of those 50 meters will be through the Inedia irritant, which is configured via the _Zombies.React*_ parameters. Accordingly, these parameters gain some purpose. You can read more about it in the description of the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter."
 
 ***
 
@@ -305,11 +330,13 @@ The stun chance is adjustable in the parameters _Zombies.StunToPlayerChancePerce
 
 **Pain mechanic.**
 
-When receiving damage to any part of the body (head, arms, legs, torso), the player incurs injuries (pain) that apply a specific debuff corresponding to that body part.
+When receiving damage to any part of the body (head, arms, legs, torso), the player incurs injuries (pain) that apply a specific debuff to that body part and may also result in a fracture.
 
-You can completely disable the pain system by setting the parameter _Players.PainSystemIsActive_ to "0".
+You can completely disable the pain system (including fractures) by setting the parameter _Players.PainSystemIsActive_ to "0". Alternatively, you can customize the pain system by increasing limb recovery time or reducing limb damage. For instructions on how to do this, refer to the full description of the Inedia pain system, link below.
 
-Alternatively, you can customize pain system by increasing limb recovery time or reducing limb damage. You can read more about the player pain system [here](#how-does-the-player-pain-system-work).
+At a critical injury level of the limb, it may suffer a fracture. This is an extended fracture system by Inedia, meaning that in addition to leg fractures, you can also break arms, ribs, and the skull. To revert to the vanilla fracture mechanics, you need to set the parameter _Players.LimbsBreakChancesMultiplier_ to "0". In this case, only the vanilla leg fracture will remain, and the vanilla icon will return. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind. Alternatively, you can disable the extended fracture for any of the body parts by setting the parameter _Players.#LIMB#BreakDurationSeconds_ to "0". This same parameter can be used to change the fracture's active duration after it is sustained, with the default being 900 seconds (changing the duration does not work for legs, as the vanilla fracture system is used for them).
+
+You can read more about the player pain system [here](#how-does-the-player-pain-system-work).
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase":
 
@@ -331,7 +358,7 @@ When receiving shock damage to any limb (head, arms, legs, torso), the player in
 
 This can be any damage, damage from infected, from animals, from players, as well as from explosions (explosions always damage the head, and can also damage multiple limbs at the same time). Hitting walls and creatures with your bare hands will also cause damage to your hands, and falling from heights will cause damage to your legs.
 
-When damage is received, the corresponding icon appears at the bottom right of the screen. The color of the icon changes depending on the intensity of the pain, ranging from yellow to red.
+When damage is received, the corresponding icon appears at the bottom right of the screen. The color of the icon changes depending on the intensity of the pain, ranging from yellow to red. The character's screen will blur depending on the number of injured limbs and the intensity of the pain, but this blur can be disabled using the parameter _Players.ShowPainBlur_.
 
 Each limb has a percentage of injury (pain) ranging from 0% to 100%. When an injury is sustained to a limb, the percentage increases.
 
@@ -349,111 +376,113 @@ There are 3 levels of limb injury:
 * Level 2 (orange icon) - limb is injured from 30% to 50%;
 * Level 3 (red icon) - limb is injured from 50% to 100%;
 
-Depending on the level of damage, corresponding debuffs are applied to the limb:
+Depending on the level of injury, corresponding debuffs are applied to the limb:
 
-**Head Damage**
+#### Head injury
 * Level 1 (yellow icon):
-    * With a 0.1% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes);
+    * With a 0.1% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
 * Level 2 (orange icon):
-    * With a 0.3% chance per second, the player hears auditory hallucinations;
     * Slight decrease in movement speed;
+    * With a 0.3% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
+    * With a 0.1% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
 * Level 3 (red icon):
-    * With a 0.5% chance per second, the player hears auditory hallucinations;
     * Medium decrease in movement speed;
+    * With a 0.5% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
+    * With a 0.3% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
     * _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times increased chance of bleeding upon head damage;
-    * If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time.
+    * If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time (this mechanic is disabled by the parameter _Players.UnconsciousWhenOverPainedHeadReceivingHits_).
+    * If the injury to the head exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
 
 \* If the head injury level upon receiving head damage is >=1 - ambient sounds are muted by 70%, the player hears ringing in the ears, vision is blurred (for a duration of 2.5 to 10 seconds depending on the head protection and damage received), and movement speed is severely reduced (for a duration of 5 to 20 seconds depending on the head protection and damage received). The effects are activated no more than once every 60 seconds. Any of these effects can be turned off: _Players.TinnitusWhenHeadReceivingHits_, _Players.BlurWhenHeadReceivingHits_, _Players.SoundAttenuationWhenHeadReceivingHits_, _Players.MovementCoordinationImpairmentWhenHeadReceivingHits_.
 
 \* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to other parts of the body.
 
-**Arms Damage**
+\* If the skull fracture is active - the character has a 0.2% chance per second to lose consciousness, regardless of the existing shock (7 seconds before losing consciousness, the character will experience blurred vision and muffled sounds), but loss of consciousness doesn't work for characters in resting poses. The mechanic of losing consciousness is disabled by the parameter _Players.UnconsciousWhenHeadBreak_;
+
+\* The blur effect from head pain is 3 times stronger than the same effect from pain in other limbs.
+
+#### Arms injury
 * Level 1 (yellow icon):
     * Slight hand tremors when aiming;
-    * Close combat damage reduced by 10%;
+    * Close combat damage reduced by 20% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
     * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
-    * The character's arms lower after a certain duration (a large amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
+    * The character's arms lower after a certain duration (a large amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon (this mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
+    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives minor shock damage (damage is triples if a hand fracture is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
 * Level 2 (orange icon):
     * Slight decrease in movement speed;
     * Medium hand tremors when aiming;
-    * Close combat damage reduced by 30%;
+    * Close combat damage reduced by 40% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
     * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
-    * Performing close combat attacks causes the character to receive minor shock damage;
-    * The character's arms lower after a certain duration (a medium amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
+    * Performing close combat attacks causes the character to receive minor shock damage (3%, but three times more with a broken arm) (this mechanic is disabled by the parameter _Players.ShockIfAttackingWithPainedArms_);
+    * The character's arms lower after a certain duration (a medium amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 1% (but three times more with a broken arm) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
+    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives medium shock damage (damage is triples if a hand fracture is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
 * Level 3 (red icon):
     * Medium decrease in movement speed;
     * Strong hand tremors when aiming;
-    * Close combat damage reduced by 50%;
+    * Close combat damage reduced by 60% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
     * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
-    * Performing close combat attacks causes the character to receive minor shock damage;
-    * The character's arms lower after a certain duration (a small amount of time) of aiming, which depends on the level of injury to the arms and the weight of the weapon;
+    * Performing close combat attacks causes the character to receive average shock damage (6%, but three times more with a broken arm) (this mechanic is disabled by the parameter _Players.ShockIfAttackingWithPainedArms_);
+    * The character's arms lower after a certain duration (a small amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 2% (but three times more with a broken arm) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
-    * If the percentage of arms injury exceeds 90% after receiving damage, then if the character takes aim, he will lower his arms;
+    * If the percentage of arms injury exceeds 90% after receiving damage, then if the character takes aim, he will lower his arms (this mechanic is disabled by the parameter _Players.ArmsLowerWhenOverPainedArmsReceivingHits_);
+    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives high shock damage (damage is triples if a hand fracture is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
+    * If the injury to the arms exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
 
-\* If the character is lying down, the debuff of lowering the weapon, as well as the debuff of tremors in the arms, do not apply.
+\* If the character is lying down, the debuff of lowering the weapon, as well as the debuffs from arm tremors, do not apply.
 
 \* If the percentage of arms injury exceeds 10%, there is a chance that a creature, when dealing damage to the player's arms, will disarm them (the chance is adjusted by parameters _Zombies.PainToPlayerArms\*DisarmMultiplier_).
 
-**Legs Damage**
+\* If the character strikes with bare hands without gloves, they take injury (pain) to their hands (this mechanic is disabled by the parameter _Players.PainArmsWhenHitWithoutGloves_).
+
+\* If arm is fractured - the character's will be unable to perform a backstab, and they won’t be able to climb over obstacles higher than 1.5 meters. A fracture also amplifies various pain debuffs depending on the level of pain.
+
+#### Legs injury
 * Level 1 (yellow icon):
     * Medium decrease in movement speed;
 * Level 2 (orange icon):
     * Significant decrease in movement speed and the character cannot sprint and jump over high obstacles;
-    * Incurs minor shock damage while running;
+    * While moving, shock does not recover but is only consumed (0.3% per second) (this mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedLegs_);
 * Level 3 (red icon):
     * Significant decrease in movement speed and the character cannot sprint and jump over high obstacles;
-    * Incurs minor shock damage while running;
+    * While moving, shock does not recover but is only consumed (0.6% per second) (this mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedLegs_);
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
-    * If the percentage of leg injury exceeds 90% after receiving damage, the character incurs a fracture;
+    * If the injury to the legs exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
 
-\* Pain from the injured legs does not drop below 80% if a fracture is active.
-
-**Torso Damage**
+#### Torso injury
 * Level 1 (yellow icon):
-    * 5% chance per second of completely draining stamina;
+    * 5% chance per second of completely draining stamina (the chance triples if a fracture is active);
 * Level 2 (orange icon):
     * Slight decrease in movement speed;
-    * 10% chance per second of completely draining stamina;
+    * 10% chance per second of completely draining stamina (the chance triples if a fracture is active);
 * Level 3 (red icon):
     * Medium decrease in movement speed;
-    * 15% chance per second of completely draining stamina;
+    * 15% chance per second of completely draining stamina (the chance triples if a fracture is active);
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
-    * If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch;
+    * If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch (this mechanic is disabled by the parameter _Players.CrouchWhenOverPainedTorsoReceivingHits_);
+    * If the injury to the torso exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
 
-Notes:
-* For the bleeding chance to increase by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times at level 3, parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero.
+#### This modification includes an extended limb fracture system. In addition to leg fractures, the character can also suffer rib fractures, arm fractures, and skull cracks.
 
-If injury to any limb exceeds 90%, the player will take health damage at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. The rate for multiple limbs is cumulative.
+* These fractures have their own debuffs, described above in the limb debuffs section, and they prevent the pain level in the corresponding limb from dropping below 80% while the fracture is active.
+* If for any reason you wish to disable the extended fracture system, you can set the parameter _Players.LimbsBreakChancesMultiplier_ to "0". In this case, only the vanilla leg fracture will remain, and the vanilla icon will return. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind.
+* Alternatively, you can disable the extended fracture for any of the body parts by setting the parameter _Players.#LIMB#BreakDurationSeconds_ to "0". This same parameter can be used to change the fracture's active duration after it is sustained, with the default being 900 seconds (changing the duration does not work for legs, as the vanilla fracture system is used for them).
+* Using the parameter _Players.LimbsBreakFromFalls_, you can disable limb fractures from falls, and with the parameter _Players.LegsBreakFromTraps_, you can disable leg fracture from stepping into a bear trap.
+* How is the chance of a fracture calculated?
+    * If, after receiving pain damage to a limb, its injury level exceeds or equals _Players.LimbsBreakPainThresholdPercent_ percent, the character has a chances to suffer a fracture of that limb. The fracture chance in percent is calculated using the formula: `0.03125 * 2 ^ (FLOOR(LimbPainPercent / 10))`, where "^" denotes exponentiation and "FLOOR" means rounding down. A limb fracture cannot occur more than once per minute.
+    * With the multiplier _Players.LimbsBreakChancesMultiplier_ you can globally influence the chances of limb fractures. For example, by setting this multiplier to "0.5", you reduce the chances by half, and by setting it to "2", you double them. You can experiment and choose the values that suit you. In the default configuration, based on my tests, a value of "1" is ideal.
 
-**Painkillers** and **Adrenaline** reduce limb damage (pain) percentage by 30% during their effect. And they also slightly restore the character's movement speed. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
+#### Medications that affect pain mechanics.
 
-**Morphine** reduces limb damage (pain) percentage by 100% during its effect, meaning it removes all debuffs.
+* **Painkillers** and **Adrenaline** reduce limb injury (pain) percentage by 30% during their effect. And they also slightly restore the character's movement speed. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
+* **Morphine** reduces limb injury (pain) percentage by 100% during its effect, meaning it removes all debuffs.
+* If you have your own medical items and you want their effects to affect the Inedia pain system - read [this](#how-to-affect-the-inedia-pain-system-with-custom-medicines-and-statuses-from-other-mods).
+* Remember, these medications do not heal the limb but only temporarily reduce its injury (pain) level. After the medication's effect wears off, the pain will return (unless the limb naturally heals itself by that time).
 
-If you have your own medical items and you want their effects to affect the Inedia pain system - read [this](#how-to-affect-the-inedia-pain-system-with-custom-medicines-and-statuses-from-other-mods).
-
-Remember, these medications do not heal the limb but only temporarily reduce its injury (pain) level. After the medication's effect wears off, the pain will return (unless the limb naturally heals itself by that time).
+Using parameters _Players.VehicleCrashPainMultiplier_, _Players.VehicleCollisionsPainMultiplier_, _Players.FallPainMultiplier_, and _Players.ExplosionsPainMultiplier_, you can specify the pain multipliers that the character receives from vehicle crashes, collisions with vehicles, falls from height, and explosions.
 
 If you want to keep the pain system and debuffs but only disable debuff badges, use parameter _Players.ShowPainBadges_.
 
-There are also parameters that allow you to influence the characteristics of debuffs, you can read about them in the wiki documentation:
-* [Players.HealthDrainWithOverPainedLimbPerSecondPercent](Description#playershealthdrainwithoverpainedlimbpersecondpercent)
-* [Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits](Description#playersbleedingchancemultiplierwhenoverpainedlimbreceivinghits)
-* [Players.ShowPainBlur](Description#playersshowpainblur)
-* [Players.UnconsciousWhenOverPainedHeadReceivingHits](Description#playersunconsciouswhenoverpainedheadreceivinghits)
-* [Players.BreakOverPainedLegsWhenReceivingHits](Description#playersbreakoverpainedlegswhenreceivinghits)
-* [Players.BreakOverPainedLegsWhenOtherFactors](Description#playersbreakoverpainedlegswhenotherfactors)
-* [Players.CrouchWhenOverPainedTorsoReceivingHits](Description#playerscrouchwhenoverpainedtorsoreceivinghits)
-* [Players.ArmsLowerWhenAimingWithInjuredArms](Description#playersarmslowerwhenaimingwithinjuredarms)
-* [Players.ArmsLowerWhenOverPainedArmsReceivingHits](Description#playersarmslowerwhenoverpainedarmsreceivinghits)
-* [Players.AuditoryHallucinationsWithPainedHead](Description#playersauditoryhallucinationswithpainedhead)
-* [Players.TinnitusWhenHeadReceivingHits](Description#playerstinnituswhenheadreceivinghits)
-* [Players.BlurWhenHeadReceivingHits](Description#playersblurwhenheadreceivinghits)
-* [Players.SoundAttenuationWhenHeadReceivingHits](Description#playerssoundattenuationwhenheadreceivinghits)
-* [Players.MovementCoordinationImpairmentWhenHeadReceivingHits](Description#playersmovementcoordinationimpairmentwhenheadreceivinghits)
-* [Players.PainArmsWhenHitWithoutGloves](Description#playerspainarmswhenhitwithoutgloves)
-* [Players.ShockIfRunsWithPainedLegs](Description#playersshockifrunswithpainedlegs)
-* [Players.ShockIfAttackingWithPainedArms](Description#playersshockifattackingwithpainedarms)
-* [Players.AllowPainFromGrenades](Description#playersallowpainfromgrenades)
+For the bleeding chance to increase by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times at pain level 3 of the limb, parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero.
 
 ***
 
@@ -488,12 +517,16 @@ By default, morphine and painkiller statuses do not heal limbs but only reduce t
 
 However, if you need to heal limbs, use the method:
 
-_PlayerBase.InediaInfectedAI_AddLimbPainPercent(string limb, float value, bool injuryActions)_:
+_PlayerBase.InediaInfectedAI_AddPainLimbPercent(string limb, float value)_:
 * _limb_ => "head", "arms", "legs", "torso";
 * _value_ => percentage, negative floating-point value for treatment;
-* _injuryActions_ => false;
 
 Call this method when the character consumes the item you need with the desired parameters.
+
+However, this method cannot heal a broken limb, as the fracture will not allow the pain to be reduced below 80%. But if you need to heal a fracture, you can use the method:
+
+_PlayerBase.InediaInfectedAI_DeactivateBreakLimb(string limb)_:
+* _limb_ => "head", "arms", "legs", "torso";
 
 ***
 
@@ -501,11 +534,25 @@ Call this method when the character consumes the item you need with the desired 
 
 There are several ways to address this issue.
 
-You can disable the bleeding system entirely for the specific boss/mutant by setting the parameter _Zombies.BloodHandlerIsActive_ to "0".
+You can disable the bleeding system entirely for the specific boss/mutant by setting the parameter _Zombies.BloodHandlerIsActive_ to "0" for that boss/mutant:
 
-If you don't want to disable the bleeding system entirely, you can try increasing the blood volume with _Zombies.BloodVolumeMl_. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
+    {
+        "Zombies": {
+            ...
+            "BloodHandlerIsActive": {
+                "all": 1,
+                "YourBossMutantClass": 0
+            },
+            ...
+        },
+        ...
+    }
+
+If you don't want to disable the bleeding system entirely, you can try increasing the blood volume with _Zombies.BloodVolumeMl_ parameter. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
 
 Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
+
+This modification also includes a mechanic for blood splatters when a creature takes damage, blood trails when a creature is wounded, and blood pools that form when a creature dies with an open wound. Using the _Zombies.BloodSplatParticlesIsActive_, _Zombies.BloodTrailParticlesIsActive_ and _Zombies.BloodPoolParticlesIsActive_ parameters, you can enable/disable this blood particles.
 
 You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
 
@@ -525,9 +572,11 @@ If you haven't changed the value of the _Zombies.BloodVolumeMl_ parameter - the 
 
 For regular infected, it's approximately 5000 ml, for a bear, it's 11000 ml, deer - 14000 ml, cow - 40000 ml.
 
-After taking damage from a weapon that causes bleeding (the chance is determined from the vanilla ammo configuration "_CfgAmmo #AMMO# DamageApplied bleedThreshold_"), the bleeding rate per second is determined by the formula:
+After taking damage from a weapon that causes bleeding (the chance is determined from the vanilla ammo configuration "_CfgAmmo #AMMO# DamageApplied bleedThreshold_", head damage boosts the chance `3x`), the bleeding rate per second is determined by the formula:
 
-`BleedingRatePerSecond = (DamageTakenHealth * DamageTakenBlood) * 0.005`
+`BleedingRatePerSecond = (DamageTakenHealth * DamageTakenBlood) * BleedingCoef`
+
+_BleedingCoef_ - `0.0025` for melee attacks, `0.005` for other attacks.
 
 _DamageTakenBlood_ - blood damage, which is determined from the vanilla configuration of the ammo that inflicts damage. Typically, it is equal to 100 for weapons capable of causing bleeding, but it depends on armor and distance to the target.
 
@@ -564,11 +613,17 @@ If an animal loses more than **30%** of its blood, it will switch to a trot, all
 If an infected loses more than **20%** of its blood, it won't be able to run quickly.
 If an infected loses more than **30%** of its blood, it won't be able to run at all, only move at a walking pace. It also won't be able to jump, break doors, and its attacks will be half as strong.
 
-With the _Zombies.BloodOnExplosiveDamageChancePercent_ parameter, you can adjust the chance that a creature will bleed when it takes damage from an explosion.
-
 Damage reduction will not work if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled.
 
 Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
+
+With the _Zombies.BloodOnExplosiveDamageChancePercent_ parameter, you can adjust the chance that a creature will bleed when it takes damage from an explosion.
+
+Using the _Zombies.BloodSplatParticlesIsActive_, _Zombies.BloodTrailParticlesIsActive_ and _Zombies.BloodPoolParticlesIsActive_ parameters, you can enable or disable the display of blood particles left by creatures under various conditions. For more details, refer to the parameter descriptions. By default, the blood particle remains unchanged for 400 seconds and then gradually fades over the course of 200 seconds. To prevent client performance drop from a large number of blood particles, a maximum limit of 1000 particles per client has been introduced. When this limit is exceeded, older particles are removed. That is, this will allow the player to enjoy the blood particles for a very long time without them disappearing while maintaining client performance. Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. However, on the server side, you can adjust these parameters globally for all clients using the _BloodParticlesLimit_ and _BloodParticleDurationSeconds_ global settings. Also, if the parameter _BloodParticleDurationSeconds_ is set to a value greater than zero, the vanilla blood particle system, as well as possibly some modded systems, will be disabled. To restore them, you need to set _BloodParticleDurationSeconds_ to "0", which will disable the blood particle system of "InediaInfectedAI".
+
+<!--
+The _Zombies.BloodParticlesBirthRateLimit_ parameter allows you to reduce the "bloodiness" of the particles by adjusting the amount per particle from 1 to 3. Simply put, reduce this number if the effects seem too gory to you, or you can decrease the bloodiness of effects for specific creatures, such as armored ones. This parameter does not affect client or server performance, as it does not limit the number of particles created. It only influences the visual aspect of the particle itself.
+-->
 
 ***
 
@@ -617,5 +672,73 @@ Damage reduction will not work if parameter _Zombies.DamageToPlayerHandlerIsActi
 The bleeding chance will not decrease if parameter _Zombies.DamageToPlayerBleedingHandlerIsActive_ is disabled.
 
 Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
+
+***
+
+### How can I activate the search mode for infected in my scripts?
+
+For this purpose, the class _InediaInfectedAI_IrritantsManager_ has a special static method _ModMassSearchActivation(...)_:
+
+    class InediaInfectedAI_IrritantsManager
+    {
+        ...
+
+        static void ModMassSearchActivation(
+            vector fromPosition,
+            float irritantRadius,
+            int irritantType = 0,
+            int irritantPriority = 777,
+            vector toPosition = vector.Zero
+        )
+        { ... }
+
+        ...
+    }
+
+Where:
+* **fromPosition** - The epicenter of the irritation sphere is usually the coordinates of the irritant's position;
+* **irritantRadius** - The radius of the irritation sphere, with a maximum value of 1000 meters;
+* **irritantType** - Irritant type: "1" - visual, "2" - noise, "0" - custom. The irritant type affects the suppression and reduction of the radius by various conditions, such as weather or the irritant being inside a building. If type "0" is chosen, no conditions will affect the radius of this irritant.
+* **irritantPriority** - Irritant priority. You can read more about what priority is in the text at the bottom of the [linked page](Description#zombiescustomirritants).
+* **toPosition** - In 99% of cases, this parameter is not used. If not specified, it will be set equal to _fromPosition_. The purpose of this parameter is to allow you to specify the coordinates where the search mode target will be set. For example, we can select infected in one position but send them not to the center of the irritation sphere, but to any other position. This works similarly to a strategy game: you select the infected with a sphere at the center of _fromPosition_ and send them to the coordinates of _toPosition_. If _fromPosition_ and _toPosition_ are the same, or _toPosition_ is not specified, they will go to the center of the selection sphere.
+
+Exapmle:
+
+For example, we have an object that emits a loud noise within a radius of 120 meters at a certain moment. In this case, when the noise trigger activates, we simply call the aforementioned static method for this object:
+
+    InediaInfectedAI_IrritantsManager.ModMassSearchActivation(object.GetPosition(), 120, 2);
+
+***
+
+### How does vanilla weather affect the mechanics of this mod?
+
+- **Rain**
+    - Linearly reduces the effectiveness of noise irritants by up to 60% depending on the intensity of the rain. For example, at 100% rain intensity, the range of noise irritants will be only 40% of their default range.
+    - Linearly reduces the effectiveness of visual irritants by up to 30% depending on the intensity of the rain. For example, at 100% rain intensity, the range of visual irritants will be only 70% of their default range.
+    - Affects the smell detection radius of infected, linearly reducing it by up to 100% depending on the intensity of the rain. For example, at 100% rain intensity, the smell detection radius of the infected will be zero.
+    - Affects the lifespan of player smells, linearly reducing it by up to 100% depending on the intensity of the rain. For example, at 100% rain intensity, the player will not emit any smells.
+
+- **Snowfall (introduced in DayZ 1.26)**
+    - The effect of snowfall on noise irritants depends on the wind speed:
+        - Wind speed up to 10 m/s (light wind):
+            - Linearly reduces the effectiveness of noise irritants by up to 20% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise irritants will be 80% of their default range.
+        - Wind speed from 10 to 15 m/s (light snowstorm):
+            - Linearly reduces the effectiveness of noise irritants by up to 40% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise irritants will be 60% of their default range.
+        - Wind speed above 15 m/s (heavy snowstorm):
+            - Linearly reduces the effectiveness of noise irritants by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise irritants will be 40% of their default range.
+    - Linearly reduces the effectiveness of visual irritants by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of visual irritants will be only 40% of their default range.
+    - Affects the smell detection radius of infected, linearly reducing it by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the smell detection radius of the infected will be 40% of its original size.
+    - Affects the lifespan of player smells, linearly reducing it by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the lifespan of player smells will be only 40% of their original lifespan.
+
+- **Fog**
+    - Does not affect visual and noise irritants.
+    - Affects the smell detection radius of infected, linearly reducing it by up to 30% depending on the intensity of the fog. For example, at 100% fog intensity, the smell detection radius of the infected will be 70% of its original size.
+    - Affects the lifespan of player smells, linearly reducing it by up to 30% depending on the intensity of the fog. For example, at 100% fog intensity, the lifespan of player smells will be only 70% of their original lifespan.
+
+- **Wind**
+    - Affects the effectiveness of noise irritants during snowfall, for more details, see the snowfall description.
+    - Affects the direction and speed of player smell dispersal. Smell objects spread at the speed of the wind in the direction of the wind's movement.
+
+The percentage impact of different factors on the same irritant is not added but multiplied. For example, if rain reduces the effectiveness of noise irritants to 40% of their original effectiveness, and snowfall reduces it to 70%, the final effectiveness will be: 40% * 70% = 28%.
 
 ***

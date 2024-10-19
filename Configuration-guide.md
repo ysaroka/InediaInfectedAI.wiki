@@ -1,6 +1,6 @@
 # Configuration guide
 
-First, you need to add your SteamID to the administrators config to gain access to additional commands (entered in the game chat) and features of this mod. For instance, to be able to reload the mod config without restarting the server. Also, in case of errors in the configuration file, you as an administrator will receive a message about this in the game chat when logging into the server. Find out more on how to do this [here](Description#admin-privileges-and-commands).
+First, you need to add your SteamID to the administrators config to gain access to additional commands (entered in the game chat) and features of this mod. For instance, to be able to reload the mod config without restarting the server, or to receive information in the chat about the damage taken by a zombie/animal/survivor. Also, in case of errors in the configuration file, you as an administrator will receive a message about this in the game chat when logging into the server. Find out more on how to do this [here](Description#admin-privileges-and-commands).
 
 [Here](Description#configuration-file) you can find information about the mod configuration file, its location, nuances of configuring it, as well as possible errors and reasons why configuration parameters may be ignored.
 
@@ -8,7 +8,7 @@ If you've changed a parameter and want to revert it back without deleting the cu
 
 Now regarding its configuration...
 
-First and foremost, it's important to understand that <u>any</u> _Zombies.*_ parameter (excluding the _Zombies.Groups_, _Zombies.CustomIrritants_ and _Zombies.ThrowingProjectiles_ configuration lists) can be configured for various types of zombies, while some parameters are also configurable for animals and survivors, as typically indicated in the parameter description.
+First and foremost, it's important to understand that <span style="border: 2px solid red;">&nbsp;ANY&nbsp;</span> _Zombies.*_ parameter (excluding the _Zombies.Groups_, _Zombies.CustomIrritants_ and _Zombies.ThrowingProjectiles_ configuration lists) can be configured for various types of zombies, while some parameters are also configurable for animals and survivors, as typically indicated in the parameter description.
 
 Instructions on configuring parameters for different types of zombies can be found [here](Description#configuration-options).
 
@@ -18,31 +18,43 @@ By default, the majority of these features are enabled (unless stated otherwise)
 
 * Settings for breaking doors, lockpicked doors, prohibiting the breaking of certain doors, and so on, are controlled by the parameters _Zombies.BreakingDoors*_. ⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
     * [Zombies.BreakingDoors*](Description#zombiesbreakingdoorshandlerisactive)
-* Damage inflicted upon zombies by players, vehicles, explosions, for various body parts, is configured using these parameters.
+* The HP of the zombies, as well as the defence of zombies against players, vehicles, and explosions for various body parts, are configured using these parameters.
     * [Zombies.DamageToZombie*](Description#zombiesdamagetozombiehandlerisactive)
-* Infected and animals in the game have a blood system, meaning they can die from blood loss when wounded. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
+* Infected and animals in this mod have a blood system, meaning they can die from blood loss when wounded. Using these parameters, you can configure various aspects of the blood system, such as blood volume, bleeding severity, regeneration rate. You can also disable blood splatters when creatures take damage or turn off the blood trails that wounded creatures leave on the ground. Additionally, if your clients experience performance issues due to a large number of blood particles, there are server parameters that allow you to globally configure a limit on the number of particles and their duration for all clients (_BloodParticlesLimit_, _BloodParticleDurationSeconds_). Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
     * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
+    * [BloodParticlesLimit](Description#bloodparticleslimit)
+    * [BloodParticleDurationSeconds](Description#bloodparticledurationseconds)
 * Settings for limb damage to zombies upon receiving damage, debuffs for damaged limbs, as well as the spawning of zombies with damaged limbs. If you're interested in how the system of infected injury and debuffs works, you can read about it [here](FAQ#how-does-the-injury-and-debuff-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this).
     * [Zombies.InjuryHandler*](Description#zombiesinjuryhandlerisactive)
 * Settings for infected damage upon falling from height.
     * [Zombies.FallHandler*](Description#zombiesfallhandlerisactive)
 * Infected in close combat have become slightly smarter.
 Now they recklessly rush only towards the player who has turned their back to them.
-However, if the player is facing them directly, the infected analyze the threat and may slow down at a certain moment, thereby dodging a powerful blow. With these parameters, you can specify the chance of an infected deciding to slow down, as well as the delay during which it cannot slow down after it has successfully or unsuccessfully attempted to do so.
-    * [Zombies.MeleeAttacksDodgeChance](Description#zombiesmeleeattacksdodgechance)
-    * [Zombies.MeleeAttacksDodgeCooldownSeconds](Description#zombiesmeleeattacksdodgecooldownseconds)
+However, if the player is facing them directly, the infected analyze the threat and may slow down at a certain moment, thereby dodging a powerful blow.
+This will create significant problems for those accustomed to killing infected with a precise head strike as they approach, already reflexively sensing when to strike.
+Now battles will become less predictable and more intense, as even a single infected under certain circumstances can inflict damage regardless of the player's experience and level of preparation in close combat.
+Using the following parameters, you can adjust the infected slow chance and cooldown, or disable this mechanic altogether.
+    * [Zombies.MeleeAttacksDodge*](Description#zombiesmeleeattacksdodgehandlerisactive)
+* In this modification, there is a mechanic that allows infected to jump toward players when approaching them, attempting to stun. This adds extra challenges in dealing with the infected, as they gain an attack that always stuns the player while bringing the infected right up close.
+Using the following parameters, you can adjust the jump probability and cooldown, or disable this mechanic altogether.
+    * [Zombies.JumpAttack*](Description#zombiesjumpattackhandlerisactive)
 * Settings for various types of damage (health, shock, stamina, bleeding) inflicted by zombies on players.
     * [Zombies.DamageToPlayer*](Description#zombiesdamagetoplayerhandlerisactive)
 * The ability for infected to attack unconscious players (by default, this option is enabled, meaning they will attack unconscious players).
     * [Zombies.AttackPlayersUnconscious](Description#zombiesattackplayersunconscious)
 * When hit by zombies, the player may become stunned (animation is interrupted, for about a second they cannot do anything, and they may also be pushed back and potentially fall from their elevated position). These parameters can be used to adjust the chance or disable this mechanic altogether.
     * [Zombies.StunToPlayer*](Description#zombiesstuntoplayerchancepercent)
+* If you need the weapon to be knocked out of the player's hands with a certain chance when they receive damage from a creature, use these parameters. By default, these chances are set to 0%, meaning creatures do not knock weapons out of the character's hands. Do not confuse these parameters with parameter [Zombies.PainToPlayerArms*DisarmMultiplier](Description#zombiespaintoplayerarmsdisarmmultiplier), which depends on the Inedia pain system and only works when the hands are damaged.
+    * [Zombies.DisarmToPlayer*ChancePercent](Description#zombiesdisarmtoplayerchancepercent)
 * When receiving damage from infected or animals - with a certain probability and under specific conditions, players may acquire agents of various diseases. Using these parameters, you can configure which agents are transmitted, the amount of agents transmitted, the transmission probability, and much more. Or you can completely disable this mechanic by setting parameter _Zombies.DiseasesToPlayerHandlerIsActive_ to "0". For further details, refer to the parameter descriptions.
     * [Zombies.DiseasesToPlayerHandlerIsActive](Description#zombiesdiseasestoplayerhandlerisactive)
     * [Zombies.DiseasesToPlayerAgents](Description#zombiesdiseasestoplayeragents)
-* Characters have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. These are debuffs such as reduced movement speed, decreased attack speed, stamina depletion, and disarming items from the player's arms, depending on the type of damaged limb. These debuffs also activated from player and animal damage, it's enabled by default, and if you're not satisfied with that, it can be individually disabled for players, zombies, or both. If you want to completely disable the pain system, set parameter _Players.PainSystemIsActive_ to "0". Also, in case you're wondering, you can read more about the pain mechanic itself [here](FAQ#how-does-the-player-pain-system-work).
+* Characters have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. These are debuffs such as reduced movement speed, decreased attack speed, stamina depletion, and disarming items from the player's arms, depending on the type of damaged limb. These debuffs also activated from player and animal damage, it's enabled by default, and if you're not satisfied with that, it can be individually disabled for players, zombies, or both. This mod also introduces an extended fracture system for each limb. If you want to completely disable the pain system, set parameter _Players.PainSystemIsActive_ to "0". If for any reason you wish to disable the extended fracture system, you can set the parameter _Players.LimbsBreakChancesMultiplier_ to "0". In this case, creatures will no longer break the player's limbs (including legs) by any method other than the vanilla. Alternatively, you can disable the extended fracture for any of the body parts by setting the parameter _Players.#LIMB#BreakDurationSeconds_ to "0". Also, in case you're wondering, you can read more about the pain mechanic itself [here](FAQ#how-does-the-player-pain-system-work).
     * [Zombies.PainToPlayer*](Description#zombiespaintoplayerhandlerisactive)
     * [Players.PainSystemIsActive](Description#playerspainsystemisactive)
+    * [Players.LimbsBreakChancesMultiplier](Description#playerslimbsbreakchancesmultiplier)
+    * [Players.LimbsBreakPainThresholdPercent](Description#playerslimbsbreakpainthresholdpercent)
+    * [Players.*BreakDurationSeconds](Description#playersheadbreakdurationseconds)
 * Settings for jumping infected up and down (уou can configure the maximum jump height, jump frequency, and jump chance).
 Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ that allows infected to jump towards the player while attempting to escape from a stuck position. This parameter is independent of the up and down jump handlers and must be disabled separately.
     * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
@@ -108,4 +120,6 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
     * [Players.CamoClothingVisibilityMultipliers](Description#playerscamoclothingvisibilitymultipliers)
 * Settings for the search sphere and extended search mode. Typically, this is not required, as the functionality has been thoroughly tested and is currently well-balanced and functioning as intended. You can learn about what search spheres are by watching [this video](https://youtu.be/bjz2MtyO4Co?t=268) (enable subtitles).
     * [Zombies.SearchSphere*](Description#zombiessearchhandlerisactive)
+* This modification uses its own custom damage distribution system for limbs. For example, infected in this modification can attack the player's head, but if the player is blocking, the damage is redirected to the arms. If for any reason you don't like this mechanic, if you don't like that infected deal damage to the head and damage headgear, and you want to revert to the vanilla system, you can do so using this parameter.
+    * [Players.OverrideGetHitComponentChances](Description#playersoverridegethitcomponentchances)
 * In this modification, pathfinding for infected is enabled by default both on water and underwater. This is done through the game config (config.cpp) and cannot be disabled through the configuration of this modification. However, you can disable their ability to walk on water, for this, please refer to [this FAQ item](FAQ#infected-walk-in-water-and-underwater-how-can-this-be-fixed).

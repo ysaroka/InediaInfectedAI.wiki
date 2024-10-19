@@ -5,10 +5,10 @@ The modification changes zombies AI and some characteristics and mechanics (all 
 New zombies features:
 * They have search mode in which they search for a target for a very long time;
 * They can kick and break down (door can no longer be closed) doors;
-* They see and hear better, more aggressive and stronger (power, defense, hearing, vision, smell are configured in config);
+* They see and hear better, more aggressive and stronger (HP, power, defense, hearing, vision, smell are configured in config);
 * At night they see much worse than during the day, but still hear well;
 * They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
-* They can deal shock damage to player in block and can cause unconsciousness;
+* They can break through the player's block, dealing reduced damage of various types;
 * They can attack unconscious players;
 * They can be made hostile to any animal, including custom ones, but by default, this is disabled;
 * They can jump up and down obstacles, as well as knock players off them (jump height - configurable);
@@ -16,7 +16,7 @@ New zombies features:
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They have an accumulative shock damage system for stunning. That is, a single shot from an MP5 won't stun the infected, but firing in bursts will definitely stun them. The same applies to shotgun shots, the stun animation depends on each pellet hitting the body.
 * They can transmit various diseases to the player upon a hit. The probability, conditions, and agents are [adjustable](#zombiesdiseasestoplayeragents);
-* They can apply various debuffs to the player upon dealing damage, such as speed reduction, tremors, disabling high jumps, and stamina regeneration disabling (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
+* They can deal damage to different player limbs, applying various debuffs depending on the limb, and can also break any limb (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can attack vehicle and player in it if they break window glass;
 * They can react to car headlights at night, car engine sound (radius depends on rpm), car horn;
 * At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
@@ -29,7 +29,7 @@ New zombies features:
 * They can react to noise of other zombies bodies falling;
 * They can react to the sound of doors closing, to counter this - the player has the ability to close the door quietly;
 * You can configure damage multipliers against zombies for any type of weapon or ammo;
-* They can die from blood loss;
+* They have a blood system, can die from blood loss ([video](https://youtu.be/7slen4aUZTw)), and blood splatters or drops fall to the ground or walls during damage and bleeding ([video](https://youtu.be/R4k9jgGgRBs));
 * They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed when legs are damaged;
 * They can break their legs when falling from a great height and can even die;
 * You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
@@ -99,16 +99,22 @@ After adding your SteamID, you will become an administrator, and if there are an
 
 Also after adding the SteamID, the following testing commands (entered in the game chat) become available for this player:
 * **\ireload** - With this command, you can reload the game configuration file (InediaInfectedAIConfig.json) without restarting the server. That is, after making changes to the configuration file, it is not necessary to restart the server, it is sufficient to execute this command. If there are errors in the configuration file after reloading, the default configuration file will be used, and a corresponding warning will be displayed in the in-game chat;
+* **\idmgdebug** - The command enables the damage debugging mode for incoming damage to infected/animals/players. When activated, administrators will receive chat messages with information about the damage received by the infected or players (source class, ammo, target class, damage zone, damage, shock damage, remaining HP);
+* **\iirrdebug** - The command enables the output of debug messages about various Inedia-irritants affecting the activation of the infected search mode (irritant name, irritant type, irritant radius, etc.). Note that the command shows a fixed radius of effect for the irritant, without taking into account the sensitivity of the infected, which is configured individually for each infected;
 * **\ihide [playerName|playerSteamID]** - Activates/deactivates hide mode for the current or specified player. This means that creatures will stop seeing the player, and infected ones will stop reacting to the player's irritants such as smells, footsteps, shots, light, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
-* **\igm [playerName|playerSteamID]** - Activates/deactivates god (invincibility) mode for the current or specified player. This means that creatures will stop dealing any damage to the player, but will still react to them as usual. Additionally, this command disables any other damage, such as from falls, collisions, explosions, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
+* **\igm [playerName|playerSteamID]** - Activates/deactivates god (invincibility) mode for the current or specified player. This means that creatures will stop dealing any damage to the player, but will still react to them as usual. Additionally, this command disables any other damage, such as from falls, collisions, explosions, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player. There is also a command \ifgm, which activates invisibility, invincibility, infinite ammo, and automatic equipment repair (the command only enables all these features, they will have to be disabled individually);
 * **\iheal [playerName|playerSteamID]** - Heals the current or specified player, including this mod's specialized debuffs. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
 * **\irep [playerName|playerSteamID]** - Repairs all equipment of the current or specified player to pristine condition. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
-* **\ieq [playerName|playerSteamID]** - Removes all equipment of the current or specified player and replaces it with test equipment. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
+* **\ieq [playerName|playerSteamID]** - Removes all equipment of the current or specified player and replaces it with test equipment. If [playerName|playerSteamID] is not specified, the command will be executed for the current player. There are also other equipment setups **\ieq2 \ieq3 \ieq4 \ieq5** for testing suppressed shots, submachine gun, shotgun, crossbow, and testing heavy defence or heavy load;
 * **\iammo [playerName|playerSteamID]** - Activates unlimited ammo mode and also fills the current weapon in the player's hands with ammunition. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
 * **\iday**, **\inight** - Activates day or night on the server (for quick testing of light irritants);
 * **\irain \<0...100\>** - The command sets the rain intensity in percentage, or disables it if set to "0". Keep in mind that for testing purposes, this command fixes the weather and prevents it from changing for 10 hours or until the next server restart;
+* **\isnow \<0...100\>** - The command sets the snowfall intensity in percentage, or disables it if set to "0". Keep in mind that for testing purposes, this command fixes the weather and prevents it from changing for 10 hours or until the next server restart;
+* **\iwind \<0...20\>** - The command sets the wind speed in m/s, or disables it if set to "0". The wind direction is set according to the player's view. Keep in mind that for testing purposes, this command fixes the weather and prevents it from changing for 10 hours or until the next server restart;
 * **\icar** - The command spawns a car ("Hatchback_02_Blue") in the direction the player is looking, 3 meters away from them;
-* **\izmb [distance] [amount]** - The command removes all infected within a 1-kilometer radius around the player and spawns [amount] random infected in the direction the player is looking, [distance] meters away from them.
+* **\izmb [distance] [amount]** - The command removes all infected within a 1-kilometer radius around the player and spawns [amount] random low STR/DEF infected in the direction the player is looking, [distance] meters away from them.
+* **\izmbm [distance] [amount]** - Similar to the \izmb command, but spawns only medic zombies (medium STR/DEF).
+* **\izmbs [distance] [amount]** - Similar to the \izmb command, but spawns only military zombies (high STR/DEF).
     * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
 * **\iplayer [distance] [armor] [reversepain]** - The command removes all test players within a 1-kilometer radius around the player and spawns one test player in the direction the player is looking, [distance] meters away from them.
     * The [armor] parameter takes two values, "0" or "1". If set to "0", a test player will spawn without armor, otherwise, they will spawn with armor.
@@ -118,12 +124,14 @@ Also after adding the SteamID, the following testing commands (entered in the ga
     * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
 * **\ibear [distance] [amount]** - The command removes all bears within a 1-kilometer radius around the player and spawns [amount] bears in the direction the player is looking, [distance] meters away from them.
     * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
-* **\iclear [radius]** - Removes all zombies, animals, items and vehicles within a radius of [radius] meters around the player.
+* **\ideer [distance] [amount]** - The command removes all deers within a 1-kilometer radius around the player and spawns [amount] deers in the direction the player is looking, [distance] meters away from them.
+    * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 and [amount] = 1 meters will be used;
+* **\iclear [radius]** - Removes all zombies, animals, test players, items and vehicles within a radius of [radius] meters around the player.
     * The [radius] parameter is optional, if not specified, a value of 500 meters will be used.
 
 # Configuration options
 
-Any configuration parameter can be set for a specific class, for a base class, for a group, or for all zombies on the server.
+<span style="border: 2px solid red;">&nbsp;ANY&nbsp;</span> _Zombies.*_ configuration parameter (excluding the _Zombies.Groups_, _Zombies.CustomIrritants_ and _Zombies.ThrowingProjectiles_ configuration lists) can be set for a specific class, for a base class, for a group, or for all zombies on the server.
 
 Class names of zombies are not case-sensitive.
 
@@ -139,9 +147,12 @@ For example, this is how you can set resistance to toxic zones only for NBC zomb
         ...
     }
 
-In this case - NBC zombies will be immune to toxic zones, while all other zombies will not. "all" - means that this value will be applied to all zombies on the server if a separate value is not configured for them.
+In this case - NBC zombies will be immune to toxic zones, while all other zombies will not.
 
-You can also set parameter for specific group of zombies.
+"all" - means that this value will be applied to all zombies on the server if a separate value is not configured for them, "all" is a sort of default value applied to creatures that don't have their own settings,
+"all" is always present, even if you delete "all" in the config, the mod will set it to the default value hardcoded in the code.
+
+You can also set parameter for specific group of zombies (уou can read more about the groups in the description of the [Zombies.Groups](Description#zombiesgroups) parameter).
 
 For example, this is how you can give all military zombies immunity to toxic zones:
 
@@ -170,7 +181,7 @@ An exact class name takes precedence over a base class, while a base class takes
 
 You can find more detailed information about the groups in the description of parameter [Zombies.Groups](Description#zombiesgroups).
 
-Some parameters (this is indicated in their description) can also be configured for animals or survivors. When setting a parameter for survivors, a special class "SurvivorBase" is used.
+Some parameters, <span style="border: 2px solid red;">&nbsp;this is indicated in their description&nbsp;</span>, can also be configured for animals or survivors. When setting a parameter for survivors, a special class "SurvivorBase" is used. If the parameter description doesn't specify which creatures it applies to, it <span style="border: 2px solid red;">&nbsp;works only for infected and does not apply to survivors or animals&nbsp;</span>.
 
 ***
 
@@ -234,9 +245,9 @@ You can't specify vanilla irritants (flashlights, chemlight, etc.) and the mod o
 
 Now, about custom irritants...
 
-A mandatory condition is that the custom irritant item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it).
+A mandatory condition is that the custom irritant item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it). If your item does not meet these conditions, the custom irritants functionality will not work for it. In this case, the only way to make your item or trigger work is to call a special static method of this mod in your scripts, which allows switching infected in a specific area to search mode. For more details, see [here](FAQ#how-can-i-activate-the-search-mode-for-infected-in-my-scripts).
 
-For example, this is how you can add custom irritant items like matches and candles from the "SimpleMatch" modification:
+If your item meets the conditions above, let's look at adding a custom irritant using matches and candles from the "SimpleMatch" modification as an example:
 
     "Zombies": {
         ...
@@ -286,9 +297,9 @@ Where:
 
 By default, vanilla irritants in the game have the following priorities:
 * Weapon Shot, Explosive Items, Fireworks, FuelStation Explosion, Player Footsteps/Voice/Falls/Symptoms, Zombie Scream - **777**;
-* Fireplace Night, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds, Hard Mining - **4**;
-* Roadflare, Torch, Portable Gas Lamp, Smoke Grenade, Light Mining, Building, Saw Planks - **3**;
-* Fireplace Day, Flashlights, Broom, Kitchen Timer, Alarm Clock - **2**;
+* Fireplace, Spotlight, Car Light, Car Horn, Car Engine, Power Generator, Doors Sounds, Hard Mining - **4**;
+* Roadflare, Torch/Broom, Portable Gas Lamp, Smoke Grenade, Light Mining, Building, Saw Planks - **3**;
+* Flashlights, Kitchen Timer, Alarm Clock - **2**;
 * Chemlight, Bodyfall, Bodyfall Backstab - **1**;
 
 The _LightInHouseMultiplier_ and _SoundInHouseMultiplier_ parameters have no effect on custom irritants, this effect is configured in the irritant itself (_RadiusOutdoor*_, _RadiusIndoor*_).
@@ -325,149 +336,150 @@ Where:
 * "_Garbage_"
     * The name of the projectile to be used when adding this projectile to the infected.
 * "_ItemClasses_"
-    * Item classes related to this projectile and its parameters. When thrown, a random item is selected. Multiple identical items can be specified, thereby increasing the "weight" of the item, i.e., the likelihood that it will be thrown. Any item class must inherit from "ItemBase" class, otherwise it won't be able to fly.
+    * Item classes related to this projectile and its parameters. When thrown, a random item is selected. Multiple identical items can be specified, thereby increasing the "weight" of the item, i.e., the likelihood that it will be thrown. Any item class must inherit from "InventoryItem" class, otherwise it won't be able to fly. Keep in mind that some objects in DayZ are replaced by other objects upon destruction, such as car wheels. For these objects, it is recommended to set the parameter _Parameters.DestroyProjectileAfterSeconds_ to "-1" so that they do not get destroyed at all, because otherwise, they will lose their physics after destruction, and they will not be removed from the server after some time following the throw, meaning they will ignore the value of the parameter _Parameters.DeleteProjectileAfterSeconds_. Currently, the only items I know of that behave this way are car wheels, so 99.9% of the other items will work normally. You will understand that it is such an item if, after configuring the projectile, it does not fly but simply appears next to the infected that threw it in a destroyed state.
 * "_Parameters_"
     * The parameters of this projectile. Parameters can influence various characteristics of the projectile such as initial velocity, accuracy, launch conditions, throw chance, damage, grenade activation, and so on. If a parameter is not specified, the default value of the parameter is used. Therefore, in the example above, we obtain a projectile with all default parameters.
 
 Now let's explore the parameters further:
 
-* "_Parameters.HavingProjectileChancePercent_"
-    * With this parameter, you can specify the percentage chance that this projectile will be available to the infected. The chance is calculated upon the spawn of the infected. If the chance does not trigger, the infected will not have this projectile.
-    * Default value: 100
-* "_Parameters.InitialSpeed_"
-    * Initial velocity of the projectile (m/s). It determines how far the projectile will fly. Before the throw, based on the target's position and the projectile's initial velocity, the throwing angle is calculated. If the velocity is insufficient for the projectile to reach the target, there will be no throw, consider this aspect. Typically, a velocity of 20 m/s is enough to throw projectiles a distance of approximately 25 meters.
-    * I do not recommend setting this parameter above 50 m/s, since the projectile hit handler may not have enough frequency to detect a hit.
-    * Default value: 20
-* "_Parameters.AccuracySpread_"
-    * Accuracy spread when throwing the projectile. This value ranges from "0" to "1", but you can set it higher. Projectiles are always thrown to a point located at the player's head position. Increasing spread causes this point to shift in a random direction by a distance equal to `distanceToTarget * AccuracySpread`, where distanceToTarget is the current distance between the infected and the target.
-    * Default value: 0.05
-* "_Parameters.TargetHealthDamage_"
-    * The Health Damage that the projectile will inflict on the target. The value ranges from 0 to 100.
-    * If this value is set to -1, the health damage will be determined by the weight of the weapon. From 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
-    * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-    * Please note that this value is influenced by the character's armor.
-    * Default value: -1
-* "_Parameters.TargetShockDamage_"
-    * The Shock Damage that the projectile will inflict on the target. The value ranges from 0 to 100.
-    * If this value is set to -1, the shock damage will be determined by the weight of the weapon. From 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
-    * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-    * Please note that this value is influenced by the character's armor.
-    * Default value: -1
-* "_Parameters.TargetPainMultiplier_"
-    * When receiving damage from a projectile, the player experiences pain (InediaInfectedAI pain system). Pain is determined based on shock damage. For example, if the player receives 20 units of shock damage, they experience 20 units of pain in the limb hit by the projectile. This parameter can be used to specify a multiplier and affect the pain damage. For instance, setting this parameter to "0.5" would result in the player receiving 20 * 0.5 = 10 points of pain damage to the limb.
-    * Default value: 1
-* "_Parameters.TargetStaminaDamage_"
-    * The stamina damage percentage that the projectile will inflict on the target.
-    * The value ranges from -1 to 100.
-    * If this value is set to -1, the stamina damage will be determined by the weight of the weapon. From 0% (0 kg) to 30% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
-    * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-    * Please note that this value is influenced by the character's armor.
-    * Default value: -1
-* "_Parameters.TargetBloodDamage_"
-    * The blood loss damage percentage that the projectile will inflict on the target.
-    * The value ranges from -1 to infinity.
-    * 100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
-    * If this value is set to -1, the blood loss damage will be determined by the weight of the weapon. From 0% (0 kg) to 30% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
-    * This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-    * Please note that this value is influenced by the character's armor.
-    * Default value: 0
-* "_Parameters.TargetStunChancePercent_"
-    * The percentage chance that upon hitting the player, the projectile will stun him or her. That is, his or her animation will be interrupted, he or she won't be able to do anything for about a second, and he or she will be slightly knocked back, increasing the likelihood of falling from a height.
-    * If this value is set to -1, the chance of stunning will be determined based on the weight of the weapon. From 0% (0 kg) to 100% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will never stun the player as they have a very light weight.
-    * This chance depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-    * Please note that this value is influenced by the character's armor.
-    * Default value: -1
-* "_Parameters.TargetBleedingChancePercent_"
-    * The percentage chance that upon hitting the player, the projectile will cause them to bleed.
-    * If this value is set to -1, the chance of bleeding will be determined based on the weapon type from the vanilla game configuration. Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will never cause bleeding to the player as they have a very light weight.
-    * This chance depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
-    * Please note that this value is influenced by the character's armor.
-    * Default value: -1
-* "_Parameters.TargetArmsPainDisarmMultiplier_"
-    * TMultiplier used to calculate the chance that upon hitting a player's damaged arm, the projectile will disarm them. This parameter functions similarly to its counterpart for infected _Zombies.PainToPlayerArmsDisarmMultiplier_. For a better understanding of its operation, refer to the description of this parameter.
-    * Default value: 0.3
-* "_Parameters.ThrowConditionZombieTargetDistanceMax_"
-* "_Parameters.ThrowConditionZombieTargetDistanceMin_"
-* "_Parameters.ThrowConditionZombieTargetVerticalDistanceMax_"
-* "_Parameters.ThrowConditionZombieTargetVerticalDistanceMin_",
-* "_Parameters.ThrowConditionZombieTargetHorizontalDistanceMax_"
-* "_Parameters.ThrowConditionZombieTargetHorizontalDistanceMin_"
-* "_Parameters.ThrowConditionGroundTargetDistanceMax_"
-* "_Parameters.ThrowConditionGroundTargetDistanceMin_"
-    * Conditions based on various distances between the infected and the target, or between the ground and the target, under which the projectile will be thrown, otherwise, it will not be thrown.
-    * Keep in mind that if you want the infected to throw items from top to bottom, the minimum vertical distance to the target (_Parameters.ThrowConditionZombieTargetVerticalDistanceMin_) should be negative.
-    * "GroundTargetDistance" is the distance between the ground and the player. Objects on the ground are not considered the ground, therefore, this condition can be used to check if the player is sitting on an obstacle by setting a minimum value greater than zero. For example, "GroundTargetDistance" will increase if the player is sitting on a car, a building, or any other object that is not the ground.
-    * A picture is worth a thousand words, this picture shows all the distances used in these conditions.
-    ![distances-explanation](distances-explanation.png)
-    * Default values:
-        * _Parameters.ThrowConditionZombieTargetDistanceMax_ = 50
-        * _Parameters.ThrowConditionZombieTargetDistanceMin_ = 0
-        * _Parameters.ThrowConditionZombieTargetVerticalDistanceMax_ = 25
-        * _Parameters.ThrowConditionZombieTargetVerticalDistanceMin_ = -25
-        * _Parameters.ThrowConditionZombieTargetHorizontalDistanceMax_ = 25
-        * _Parameters.ThrowConditionZombieTargetHorizontalDistanceMin_ = 0
-        * _Parameters.ThrowConditionGroundTargetDistanceMax_ = 50
-        * _Parameters.ThrowConditionGroundTargetDistanceMin_ = 0
-* "_Parameters.ThrowConditionAllowThrowingForCrawlers_"
-    * Should crawlers (infected with broken legs) be allowed to throw this projectile? This parameter takes a boolean value, either 0 or 1.
-    * Default value: 1
-* "_Parameters.ThrowConditionAllowThrowingToPlayers_"
-    * Should infected be allowed to throw this projectile at players? This parameter takes a boolean value, 0 or 1.
-    * Default value: 1
-* "_Parameters.ThrowConditionAllowThrowingToAnimals_"
-    * Should infected be allowed to throw this projectile at animals? This parameter takes a boolean value, 0 or 1.
-    * Default value: 1
-* "_Parameters.ThrowConditionAllowThrowingToVehicles_"
-    * Should infected be allowed to throw this projectile at vehicles? This parameter takes a boolean value, 0 or 1.
-    * Since the projectile does not have settings for attacking vehicle elements, the projectile damage parameters will not work for the vehicle. Instead, the car attack settings of the infected who threw the projectile at the vehicle will be used.
-    * Default value: 1
-* "_Parameters.ThrowConditionAllowThrowingAtDaytime_"
-* "_Parameters.ThrowConditionAllowThrowingAtNight_"
-    * This parameters takes only two values, "0" or "1".
-    * Conditions allowing the projectile to be thrown only at specific times of the day.
-    * Default values
-        * _Parameters.ThrowConditionAllowThrowingAtDaytime_ = 1
-        * _Parameters.ThrowConditionAllowThrowingAtNight_ = 1
-* "_Parameters.ThrowConditionThrowChancePercent_"
-    * The probability of the projectile being thrown if all conditions for throwing are met. Even if the throw attempt fails, a cooldown of _Parameters.ThrowConditionCooldownSeconds_ will be triggered.
-    * Default value: 100
-* "_Parameters.ThrowConditionCooldownSeconds_"
-    * For this duration of seconds after throwing the projectile (both successful and unsuccessful, see parameter _Parameters.ThrowConditionThrowChancePercent_), it cannot be thrown again.
-    * There is no point in setting the value of this parameter below 3 seconds, as the projectile cannot be thrown more frequently than the animation delay. Therefore, any value below 3 will be adjusted to 3.
-    * Default value: 0
-* "_Parameters.ThrowConditionAmountOfProjectiles_"
-    * The number of projectiles of this type available to the infected. This means that if the quantity, for example, is "2", the infected, having thrown the projectile "2" times, will no longer be able to use this projectile. If you specify the quantity as "-1", the projectile can be thrown infinitely.
-    * Default value: -1
-* "_Parameters.DestroyProjectileAfterSeconds_"
-    * This parameter allows you to specify the number of seconds after which the projectile item will be destroyed, i.e., its state will change to destroyed, and players will not be able to use it.
-    * If you specify "-1", the projectile item will never be destroyed.
-    * If you specify "0", the projectile item will be destroyed upon hitting a player or any other object (for example, it will fall to the ground).
-    * This parameter allows for certain tricks with specific items that activate specific logic upon destruction. For example, you can detonate a claymore upon hitting a player or any other object, or detonate it after a certain time. The same can be done, for example, with a gas canister.
-    * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
-    * Default value: 0.001
-* "_Parameters.DeleteProjectileAfterSeconds_"
-    * Using this parameter, you can set the number of seconds after which the projectile item will be removed from the server. This way, a large number of items won't burden the server.
-    * If you specify "-1", the projectile item will never be removed.
-    * If you specify "0", the projectile item will be removed upon hitting a player or any other object (for example, it will fall to the ground).
-    * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
-    * Default value: 60
-* "_Parameters.ActivateGrenadeAfterSeconds_"
-    * This parameter only works for grenades, i.e., for items inherited from "Grenade_Base" class.
-    * Using this parameter, you can specify the number of seconds after which the grenade will explode.
-    * If you specify "-1", the projectile item will never be exploded.
-    * If you specify "0", the projectile item will be exploded upon hitting a player or any other object (for example, it will fall to the ground).
-    * Keep in mind that the gas grenade always explodes upon collision with anything, this is a vanilla script that is not altered by this parameter.
-    * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
-    * Default value: -1
-* "_Parameters.StartWorkingAfterSeconds_"
-    * This parameter works for items that operate through vanilla Energy Manager, i.e., can be turned on and off. For example, items like Roadflare, Smoke grenades, Flashlights, PowerGenerator (who would need to throw a generator :)), and so on.
-    * Using this parameter, you can set the number of seconds after which the projectile item will be activated, for example, Roadflare will start burning.
-    * If you specify "-1", the projectile item will never be activated.
-    * If you specify "0", the projectile item will be activated upon hitting a player or any other object (for example, it will fall to the ground).
-    * If you need instant activation of the item right after the throw, set this parameter in fractions of a second, for example, "0.001".
-    * Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
-    * Also, please note that some item will not be able to activate in the player's inventory.
-    * Default value: -1
+#### _Parameters.HavingProjectileChancePercent_
+* With this parameter, you can specify the percentage chance that this projectile will be available to the infected. The chance is calculated upon the spawn of the infected. If the chance does not trigger, the infected will not have this projectile.
+* Default value: 100
+#### _Parameters.InitialSpeed_
+* Initial velocity of the projectile (m/s). It determines how far the projectile will fly. Before the throw, based on the target's position and the projectile's initial velocity, the throwing angle is calculated. If the velocity is insufficient for the projectile to reach the target, there will be no throw, consider this aspect. Typically, a velocity of 20 m/s is enough to throw projectiles a distance of approximately 25 meters.
+* I do not recommend setting this parameter above 50 m/s, since the projectile hit handler may not have enough frequency to detect a hit.
+* Default value: 20
+#### _Parameters.AccuracySpread_
+* Accuracy spread when throwing the projectile. This value ranges from "0" to "1", but you can set it higher. Projectiles are always thrown to a point located at the player's head position. Increasing spread causes this point to shift in a random direction by a distance equal to `distanceToTarget * AccuracySpread`, where distanceToTarget is the current distance between the infected and the target.
+* Default value: 0.05
+#### _Parameters.TargetHealthDamage_
+* The Health Damage that the projectile will inflict on the target. The value ranges from 0 to 100.
+* If this value is set to -1, the health damage will be determined based on the vanilla health damage of a heavy melee attack with this weapon. If this health damage is zero, then the health damage is determined by the weight of the weapon, ranging from 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
+* This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+* Please note that this value is influenced by the character's armor.
+* Default value: -1
+#### _Parameters.TargetShockDamage_
+* The Shock Damage that the projectile will inflict on the target. The value ranges from 0 to 100.
+* If this value is set to -1, the shock damage will be determined based on the vanilla shock damage of a heavy melee attack with this weapon. If this shock damage is zero, then the shock damage is determined by the weight of the weapon, ranging from 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
+* This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+* Please note that this value is influenced by the character's armor.
+* Default value: -1
+#### _Parameters.TargetPainMultiplier_
+* When receiving damage from a projectile, the player experiences pain (InediaInfectedAI pain system). Pain is determined based on shock damage. For example, if the player receives 20 units of shock damage, they experience 20 units of pain in the limb hit by the projectile. This parameter can be used to specify a multiplier and affect the pain damage. For instance, setting this parameter to "0.5" would result in the player receiving 20 * 0.5 = 10 points of pain damage to the limb.
+* Default value: 1
+#### _Parameters.TargetStaminaDamage_
+* The stamina damage percentage that the projectile will inflict on the target.
+* The value ranges from -1 to 100.
+* If this value is set to -1, the stamina damage will be determined based on the vanilla shock damage of a heavy melee attack with this weapon. If this shock damage is zero, then the stamina damage is determined by the weight of the weapon, ranging from 0% (0 kg) to 30% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
+* This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+* Please note that this value is influenced by the character's armor.
+* Default value: -1
+#### _Parameters.TargetBloodDamage_
+* The blood loss damage percentage that the projectile will inflict on the target.
+* The value ranges from -1 to infinity.
+* 100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
+* If this value is set to -1, the blood damage will be determined based on the vanilla health damage of a heavy melee attack with this weapon. If this health damage is zero, then the blood damage is determined by the weight of the weapon, ranging from 0 (0 kg) to 30 (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will not inflict damage as they have a very light weight.
+* This damage depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+* Please note that this value is influenced by the character's armor.
+* Default value: 0
+#### _Parameters.TargetStunChancePercent_
+* The percentage chance that upon hitting the player, the projectile will stun him or her. That is, his or her animation will be interrupted, he or she won't be able to do anything for about a second, and he or she will be slightly knocked back, increasing the likelihood of falling from a height.
+* If this value is set to -1, the chance of stunning will be determined based on the vanilla shock damage from a heavy melee attack with this weapon. If this shock damage is equal to zero, the chance of stunning will be determined by the weight of the weapon, ranging from 0% (0 kg) to 100% (3 kg). Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will never stun the player as they have a very light weight.
+* This chance depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+* Please note that this value is influenced by the character's armor.
+* Default value: -1
+#### _Parameters.TargetBleedingChancePercent_
+* The percentage chance that upon hitting the player, the projectile will cause them to bleed.
+* If this value is set to -1, the chance of bleeding will be determined based on the weapon type from the vanilla game configuration. Please note that if you set the value of this parameter to "-1", items weighing less than 150 grams will never cause bleeding to the player as they have a very light weight.
+* This chance depends on the multiplier _Zombies.ThrowingProjectilesHandlerDamageMultiplier_, which can be adjusted to alter the damage depending on the type of infected.
+* Please note that this value is influenced by the character's armor.
+* Default value: -1
+#### _Parameters.TargetArmsPainDisarmMultiplier_
+* TMultiplier used to calculate the chance that upon hitting a player's damaged arm, the projectile will disarm them. This parameter functions similarly to its counterpart for infected _Zombies.PainToPlayerArmsDisarmMultiplier_. For a better understanding of its operation, refer to the description of this parameter.
+* Default value: 0.3
+#### _Parameters.ThrowConditionZombieTargetDistanceMax_
+#### _Parameters.ThrowConditionZombieTargetDistanceMin_
+#### _Parameters.ThrowConditionZombieTargetVerticalDistanceMax_
+#### _Parameters.ThrowConditionZombieTargetVerticalDistanceMin_"
+#### _Parameters.ThrowConditionZombieTargetHorizontalDistanceMax_
+#### _Parameters.ThrowConditionZombieTargetHorizontalDistanceMin_
+#### _Parameters.ThrowConditionGroundTargetDistanceMax_
+#### _Parameters.ThrowConditionGroundTargetDistanceMin_
+* Conditions based on various distances between the infected and the target, or between the ground and the target, under which the projectile will be thrown, otherwise, it will not be thrown.
+* Keep in mind that if you want the infected to throw items from top to bottom, the minimum vertical distance to the target (_Parameters.ThrowConditionZombieTargetVerticalDistanceMin_) should be negative.
+* "GroundTargetDistance" is the distance between the ground and the player. Objects on the ground are not considered the ground, therefore, this condition can be used to check if the player is sitting on an obstacle by setting a minimum value greater than zero. For example, "GroundTargetDistance" will increase if the player is sitting on a car, a building, or any other object that is not the ground.
+* A picture is worth a thousand words, this picture shows all the distances used in these conditions.
+![distances-explanation](distances-explanation.png)
+* Default values:
+    * _Parameters.ThrowConditionZombieTargetDistanceMax_ = 50
+    * _Parameters.ThrowConditionZombieTargetDistanceMin_ = 0
+    * _Parameters.ThrowConditionZombieTargetVerticalDistanceMax_ = 25
+    * _Parameters.ThrowConditionZombieTargetVerticalDistanceMin_ = -25
+    * _Parameters.ThrowConditionZombieTargetHorizontalDistanceMax_ = 25
+    * _Parameters.ThrowConditionZombieTargetHorizontalDistanceMin_ = 0
+    * _Parameters.ThrowConditionGroundTargetDistanceMax_ = 50
+    * _Parameters.ThrowConditionGroundTargetDistanceMin_ = 0
+#### _Parameters.ThrowConditionAllowThrowingForCrawlers_
+* Should crawlers (infected with broken legs) be allowed to throw this projectile? This parameter takes a boolean value, either 0 or 1.
+* Default value: 1
+#### _Parameters.ThrowConditionAllowThrowingToPlayers_
+* Should infected be allowed to throw this projectile at players? This parameter takes a boolean value, 0 or 1.
+* Default value: 1
+#### _Parameters.ThrowConditionAllowThrowingToAnimals_
+* Should infected be allowed to throw this projectile at animals? This parameter takes a boolean value, 0 or 1.
+* Default value: 1
+#### _Parameters.ThrowConditionAllowThrowingToVehicles_
+* Should infected be allowed to throw this projectile at vehicles? This parameter takes a boolean value, 0 or 1.
+* Since the projectile does not have settings for attacking vehicle elements, the projectile damage parameters will not work for the vehicle. Instead, the car attack settings of the infected who threw the projectile at the vehicle will be used.
+* Default value: 1
+#### _Parameters.ThrowConditionAllowThrowingAtDaytime_
+#### _Parameters.ThrowConditionAllowThrowingAtNight_
+* This parameters takes only two values, "0" or "1".
+* Conditions allowing the projectile to be thrown only at specific times of the day.
+* Default values
+    * _Parameters.ThrowConditionAllowThrowingAtDaytime_ = 1
+    * _Parameters.ThrowConditionAllowThrowingAtNight_ = 1
+#### _Parameters.ThrowConditionThrowChancePercent_
+* The probability of the projectile being thrown if all conditions for throwing are met. Even if the throw attempt fails, a cooldown of _Parameters.ThrowConditionCooldownSeconds_ will be triggered.
+* Default value: 100
+#### _Parameters.ThrowConditionCooldownSeconds_
+* For this duration of seconds after throwing the projectile (both successful and unsuccessful, see parameter _Parameters.ThrowConditionThrowChancePercent_), it cannot be thrown again.
+* There is no point in setting the value of this parameter below 3 seconds, as the projectile cannot be thrown more frequently than the animation delay. Therefore, any value below 3 will be adjusted to 3.
+* Default value: 0
+#### _Parameters.ThrowConditionAmountOfProjectiles_
+* The number of projectiles of this type available to the infected. This means that if the quantity, for example, is "2", the infected, having thrown the projectile "2" times, will no longer be able to use this projectile. If you specify the quantity as "-1", the projectile can be thrown infinitely.
+* Default value: -1
+#### _Parameters.DestroyProjectileAfterSeconds_
+* This parameter allows you to specify the number of seconds after which the projectile item will be destroyed, i.e., its state will change to destroyed, and players will not be able to use it.
+* If you specify "-1", the projectile item will never be destroyed.
+* If you specify "0", the projectile item will be destroyed upon hitting a player or any other object (for example, it will fall to the ground).
+* This parameter allows for certain tricks with specific items that activate specific logic upon destruction. For example, you can detonate a claymore upon hitting a player or any other object, or detonate it after a certain time. The same can be done, for example, with a gas canister.
+* Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
+* Keep in mind that some objects in DayZ are replaced by other objects upon destruction, such as car wheels. For these objects, it is recommended to set this parameter to "-1" so that they do not get destroyed at all, because otherwise, they will lose their physics after destruction, and they will not be removed from the server after some time following the throw, meaning they will ignore the value of the parameter _Parameters.DeleteProjectileAfterSeconds_. Currently, the only items I know of that behave this way are car wheels, so 99.9% of the other items will work normally. Уou will understand that it is such an item if, after configuring the projectile, it does not fly but simply appears next to the infected that threw it in a destroyed state.
+* Default value: 0.001
+#### _Parameters.DeleteProjectileAfterSeconds_
+* Using this parameter, you can set the number of seconds after which the projectile item will be removed from the server. This way, a large number of items won't burden the server.
+* If you specify "-1", the projectile item will never be removed.
+* If you specify "0", the projectile item will be removed upon hitting a player or any other object (for example, it will fall to the ground).
+* Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
+* Default value: 60
+#### _Parameters.ActivateGrenadeAfterSeconds_
+* This parameter only works for explosive grenades inherited from the "Grenade_Base" class. Keep in mind that it will not work for smoke grenades, as they are activated through the Energy Manager, and smoke grenades should be activated using the _Parameters.StartWorkingAfterSeconds_ parameter.
+* Using this parameter, you can specify the number of seconds after which the grenade will explode.
+* If you specify "-1", the projectile item will never be exploded.
+* If you specify "0", the projectile item will be exploded upon hitting a player or any other object (for example, it will fall to the ground).
+* Keep in mind that the gas grenade always explodes upon collision with anything, this is a vanilla script that is not altered by this parameter.
+* Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
+* Default value: -1
+#### _Parameters.StartWorkingAfterSeconds_
+* This parameter works for items that operate through vanilla Energy Manager, i.e., can be turned on and off. For example, items like Roadflare, Smoke grenades, Flashlights, PowerGenerator (who would need to throw a generator :)), and so on.
+* Using this parameter, you can set the number of seconds after which the projectile item will be activated, for example, Roadflare will start burning.
+* If you specify "-1", the projectile item will never be activated.
+* If you specify "0", the projectile item will be activated upon hitting a player or any other object (for example, it will fall to the ground).
+* If you need instant activation of the item right after the throw, set this parameter in fractions of a second, for example, "0.001".
+* Note that if you set this time to be greater than "0", the item will be destroyed in the player's inventory upon disconnection. This is done to prevent abuses, as the item loses its timers after re-login.
+* Also, please note that some item will not be able to activate in the player's inventory.
+* Default value: -1
 
 If one of the parameters _Parameters.DestroyProjectileAfterSeconds_, _Parameters.DeleteProjectileAfterSeconds_, _Parameters.ActivateGrenadeAfterSeconds_, _Parameters.StartWorkingAfterSeconds_ is greater than zero, then having such a projectile item in the player's inventory during disconnection will result in the item being destroyed. This is done to prevent abuses, as upon disconnection, the timers for completion will not be able to execute certain logic with projectile items, and consequently, they will remain on the server and can be used by the player.
 
@@ -537,7 +549,9 @@ The parameter takes a boolean value, "0" or "1".
 
 Enable or disable door breaking handler.
 
-This parameter should only be disabled if you are using door-breaking functionality from another mod. If you disable this functionality without connecting the features of another mod, the infected will get stuck at the doors for a long time, attempting to pass through.
+This parameter **will not work and makes no sense if** the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+
+If the search mode is enabled, then this parameter should only be disabled if you are using door-breaking functionality from another mod. If you disable this functionality without connecting the features of another mod, the infected will get stuck at the doors for a long time, attempting to pass through.
 
 If you are not using other mods but still want to disable the door-breaking feature, do it through parameters _Zombies.BreakingDoorsOpenChancePercent_ and _Zombies.BreakingDoorsOpenLockPickChancePercent_ by setting the door-breaking chance to 0%. In this case, the infected will lose interest in the door after one hit, change the target and everything will work correctly.
 
@@ -601,6 +615,8 @@ The class name of the building is not case-sensitive.
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
+This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+
 ***
 
 ### Zombies.BreakingDoorsDestroyAfterOpenChancePercent
@@ -608,6 +624,8 @@ If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter 
 Chance that door will be broken when opened and can no longer be closed.
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
 
 ***
 
@@ -617,6 +635,8 @@ Chance that when hitting door - it will be opened.
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
+This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+
 ***
 
 ### Zombies.BreakingDoorsOpenLockPickChancePercent
@@ -624,6 +644,8 @@ If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter 
 Chance that when hitting a door locked with lockpick - it will be opened.
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
 
 ***
 
@@ -635,6 +657,8 @@ This only works in search mode. In chase mode - zombie will never change goal, b
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
+This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+
 ***
 
 ### Zombies.BreakingDoorsLossInterestAfterHitLockPickChancePercent
@@ -644,6 +668,8 @@ Chance that after hitting a door closed with lockpick - zombie will lose interes
 This only works in search mode. In chase mode - zombie will never change goal, but if the zombie does not see target - chase mode does not last long.
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
 
 ***
 
@@ -661,9 +687,13 @@ Setting this multiplier to "0" will deprive crawling infected of the ability to 
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
+This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+
 ***
 
 ### Zombies.AttackPlayersUnconscious
+
+The parameter takes a boolean value, "0" or "1".
 
 Whether to attack unconscious players.
 
@@ -676,6 +706,31 @@ After losing consciousness - the player becomes a beacon, which every 5 seconds 
 Since in vanilla mode the infected don't kick down doors and don't search for players - here it is possible to abuse, when one player is unconscious and the other player kills the infected safely.
 
 To prevent this, the above logic of switching infected to vanilla mode will not work if there is another player within 30 meters of the unconscious player.
+
+***
+
+### Zombies.AttackPlayersUnconsciousHitsLimit
+
+The parameters accepts integer values from "-1" to infinity.
+
+This parameter allows you to specify the number of hits that infected are allowed to make on the player while the player is unconscious.
+
+This parameter prevents the infected from hitting the player more than the specified number of times.
+It works as follows:
+* The player has a counter that tracks the number of hits received while unconscious, which is global for all infected.
+* When the player loses consciousness, this counter is reset.
+* The infected checks the value of this parameter (which can be adjusted for any type of infected) against the counter, and if the parameter is greater, the infected hits the player and increases the counter until it reaches the parameter's value.
+Thus, the player loses the ability to safely lose consciousness, as even when unconscious, they can be noticed by the infected and the counter will be completed.
+
+The purpose of introducing this parameter is to prevent abuse, where, with attacks on unconscious players disabled, players with fractures could deliberately lose consciousness in dangerous moments to avoid threats.
+
+Now, losing consciousness will always cost the player a certain number of hits, making them think twice about whether it's worth the risk. And at least in the behavior of the zombie, some logic appears. It hits the body for a while, after which it thinks the victim is dead and loses interest in them, as they cannot determine whether the victim is alive or not. There will also no longer be illogical behavior where a zombie immediately loses interest in the prey it's chasing if the prey loses consciousness. With this parameter, the infected will always hit a target a certain number of times before losing interest, preventing her from "hiding" in unconsciousness.
+
+According to my tests, the ideal value for this parameter in the default configuration was "5" hits, which generally prevents the player from dying but leaves serious consequences from losing consciousness, often resulting in fractures. As a result, players will think twice before engaging in an unequal fight.
+
+If you want the infected to always kill unconscious players, set the value of this parameter to "-1".
+
+If _Zombies.AttackPlayersUnconscious_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -697,6 +752,8 @@ Be cautious not to waste a lot of time figuring out potential issues.
 
 ### Zombies.AttackAnimalsCow
 
+The parameter takes a boolean value, "0" or "1".
+
 Whether zombies can attack cows.
 
 This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
@@ -706,6 +763,8 @@ If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter 
 ***
 
 ### Zombies.AttackAnimalsPig
+
+The parameter takes a boolean value, "0" or "1".
 
 Whether zombies can attack pigs.
 
@@ -717,6 +776,8 @@ If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter 
 
 ### Zombies.AttackAnimalsSheep
 
+The parameter takes a boolean value, "0" or "1".
+
 Whether zombies can attack sheeps.
 
 This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
@@ -726,6 +787,8 @@ If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter 
 ***
 
 ### Zombies.AttackAnimalsGoat
+
+The parameter takes a boolean value, "0" or "1".
 
 Whether zombies can attack goats.
 
@@ -737,6 +800,8 @@ If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter 
 
 ### Zombies.AttackAnimalsWildBoar
 
+The parameter takes a boolean value, "0" or "1".
+
 Whether zombies can attack wild boars.
 
 This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
@@ -747,6 +812,8 @@ If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter 
 
 ### Zombies.AttackAnimalsDeer
 
+The parameter takes a boolean value, "0" or "1".
+
 Whether zombies can attack deers.
 
 This parameter affects all animals inherited from the base class. If you are using custom animals inherited from the same class and need to configure their relationships with infected separately, use the _Zombies.AttackAnimalsCustom_ parameter, as it takes precedence over this parameter.
@@ -756,6 +823,8 @@ If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter 
 ***
 
 ### Zombies.AttackAnimalsRoeDeer
+
+The parameter takes a boolean value, "0" or "1".
 
 Whether zombies can attack roe deers.
 
@@ -797,15 +866,15 @@ If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter 
 
 ### Zombies.FriendlyNPC
 
-With this parameter, you can specify the classes or base classes of survivor NPCs (including AI bots) that infected will not attack. They will also not react to the irritants of these NPCs, such as shots, smells, noise, and light. An important condition is that the NPC class must be a descendant of "SurvivorBase".
+With this parameter, you can specify the classes or base classes of survivor NPCs (including AI bots) that creatures will not attack. They will also not react to the irritants of these NPCs, such as shots, smells, noise, and light. An important condition is that the NPC class must be a descendant of "SurvivorBase".
 
-Thus, it becomes possible to make certain infected friendly towards NPCs, while leaving others hostile.
+Thus, it becomes possible to make certain creatures friendly towards NPCs, while leaving others hostile.
 
-Currently, NPC support from the "DayZ-Expansion-AI" modification is fully implemented. This means that if an NPC from this modification is specified, not only will the infected  cease attacking it, but the NPC will also stop attacking the infected.
+Currently, NPC support from the "DayZ-Expansion-AI" modification is fully implemented. This means that if an NPC from this modification is specified, not only will the creature cease attacking it, but the NPC will also stop attacking the creature.
 
-As for other modifications, it's hard to say. Most likely, using this parameter will disable attacks by infected on NPCs, but not vice versa. This is because to disable attacks by NPCs on infected, one would need to study and modify the specific mod. This has been done for "DayZ-Expansion-AI" but not for other mods.
+As for other modifications, it's hard to say. Most likely, using this parameter will disable attacks by creature on NPCs, but not vice versa. This is because to disable attacks by NPCs on creature, one would need to study and modify the specific mod. This has been done for "DayZ-Expansion-AI" but not for other mods.
 
-Here's an example of how to make multiple survivor NPCs from "DayZ-Expansion-AI" friendly to infected:
+Here's an example of how to make multiple survivor NPCs from "DayZ-Expansion-AI" friendly to all creatures:
 
     "Zombies": {
         ...
@@ -818,7 +887,7 @@ Here's an example of how to make multiple survivor NPCs from "DayZ-Expansion-AI"
         ...
     }
 
-If you want to make an infected friendly towards all NPCs on the server, use the "SurvivorBase" class.
+If you want to make an creatures friendly towards all NPCs on the server, use the "SurvivorBase" class.
 
 This parameter can be set not only for infected classes, but also for animals.
 
@@ -885,11 +954,9 @@ If vanilla mechanics are required or zombie speed is handled by another mod - se
 ### Zombies.SpeedMinimumInChaseMode
 ### Zombies.SpeedLimitInChaseMode
 
-The parameters accepts float values from "0" to infinity.
+The parameters accepts float values from "0" to "3".
 
 Using these parameters, you can specify the maximum and minimum speed of infected in calm, search and chase modes.
-
-Values of this parameters probably depends on zombie model you are using, but for standard models the values ranges from 0...3.
 
 Based on my tests, these values correspond to the following types of movement:
 * "1" - walking
@@ -1137,7 +1204,7 @@ You can find more detailed information about the injury mechanics [here](FAQ#how
 
 ### Zombies.InjuryHandlerDamageThresholdToInjuryArm
 
-This parameter sets the damage that the arm needs to accumulate to sustain an injury. The accumulated damage is compared to this parameter.
+This parameter sets the damage that the arm needs to accumulate to sustain an injury. The accumulated damage is compared to this parameter. The received damage ignores the protective multipliers of the infected _Zombies.DamageToZombie*Multiplier_.
 
 For example, if the infected arm receives several hits, one for 10 HP and another for 15 HP, and the value of this parameter is 20 HP, then the arm will be injured because (10 + 15) > 20.
 
@@ -1232,7 +1299,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 
 ### Zombies.InjuryHandlerDamageThresholdToInjuryLeg
 
-This parameter sets the damage that the leg needs to accumulate to sustain an injury. The accumulated damage is compared to this parameter.
+This parameter sets the damage that the leg needs to accumulate to sustain an injury. The accumulated damage is compared to this parameter. The received damage ignores the protective multipliers of the infected _Zombies.DamageToZombie*Multiplier_.
 
 For example, if the infected leg receives several hits, one for 10 HP and another for 15 HP, and the value of this parameter is 20 HP, then the leg will be injured because (10 + 15) > 20.
 
@@ -1409,7 +1476,9 @@ In this case, the radiator will take damage after collision:
 
 `10% x 0.05 x 27 x 1 x 0.35 = 4.725%`
 
-This parameter can be configured not only for infected but also for animals.
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+This parameter will not work if _Zombies.AttackCarElementsByCollisionsIsActive_ parameter is disabled.
 
 ***
 
@@ -1531,7 +1600,7 @@ The parameter takes a boolean value, "0" or "1".
 
 If "0" - disables all _Zombies.React*_ functions.
 
-Be careful when disabling this parameter, as it will also disable the _Zombies.ReactWeaponShotNoise_ and _Zombies.ReactFootsteps*_ settings. This means that infected in ALERTED mode won't react to player footsteps and gunshots until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter. Its description states the reason why they won't react to the sounds of gunshots and footsteps if you disable the reaction settings.
+Be careful when disabling this parameter, as it will also disable the _Zombies.ReactWeaponShotNoise_, _Zombies.ReactExplosiveItemNoise_, _Zombies.ReactFootsteps*_ settings. This means that infected in search mode in MINDSTATE_ALERTED mode won't react to player vanilla footsteps, gunshots, explosions until they exit this mode and calm down. For example, a zombie will run towards a gunshot or any other irritant and won't react to the vanilla footsteps noise for some time. These are the trade-offs associated with disabling this parameter. However, if you also have search mode disabled (parameter _Zombies.SearchHandlerIsActive_ => 0), then everything will be fine, and this information is not relevant.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1749,6 +1818,10 @@ Zombie reaction to grenade and other explosive items explosion noise.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
+Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
+
+Be careful when disabling this parameter, as infected in MINDSTATE_ALERTED mode won't be able to react to vanilla explosion noise until they exit this mode and calm down.
+
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -1793,9 +1866,9 @@ Zombie reaction to weapon shot noise.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player shots noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter. The reasons why you should not disable this parameter are similar to the reasons why it is dangerous to disable the reaction to the noise of footsteps.
+Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+Be careful when disabling this parameter, as infected in MINDSTATE_ALERTED mode won't be able to react to vanilla gunshot noise until they exit this mode and calm down.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1812,7 +1885,9 @@ Zombie reaction to noise of player jogging, sprinting or crouch sprinting, separ
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Be careful when disabling this parameter, as infected in ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down. For more details, refer to the description of the _Players.FootstepsNoiseHandlerIsActive_ parameter.
+Keep in mind that this parameters only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
+
+Be careful when disabling this parameters, as infected in MINDSTATE_ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down.
 
 Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
@@ -1963,11 +2038,11 @@ In some cases, this switching to search mode based on vanilla triggers can creat
 
 To address this, the _Zombies.ReactVanillaMindstateChange_ parameter was introduced. It allows limiting the trigger activation radius for the search mode based on vanilla mechanics. The default radius is set to 200 meters. So, by setting this parameter to, for example, `0.3`, we get a search mode activation radius in the event of vanilla mechanics triggering, which is `200 * 0.3 = 60 meters`. All zombies located beyond 60 meters will not activate the search mode upon a gunshot but will behave entirely vanilla. However, please note that even in vanilla mode, they continue running for a while after a gunshot. If they run into the search mode activation zone, they will trigger it.
 
-This parameter does not limit the radius of action of any irritant described in the 'Zombies.React*' parameters. It only restricts the radius of activation for the search mode in response to vanilla irritants.
+This parameter does not limit the radius of action of any irritant described in the _Zombies.React*_ parameters. It only restricts the radius of activation for the search mode in response to vanilla irritants.
 
 I do not recommend disabling this parameter completely because there are other vanilla irritants that require a reaction to trigger the search mode. For example, when a zombie sees you, it's a vanilla irritant, and the mindstate change logic described above is used to activate the search mode. Therefore, I do not recommend reducing this radius to less than 50 meters.
 
-[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take. Unlike other Zombies.React* parameters - this parameter can take values greater than "1".
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take. Unlike other _Zombies.React*_ parameters - this parameter can take values greater than "1".
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -2036,7 +2111,7 @@ Fixed range (meters) for various irritants:
 * Car engine, day+night = depending on engine RPM and settings in _Vehicles.Noise_
 * Car horn, day+night = 100
 * Car light, day = 0, night = 120
-* Weapon shot, day+night = depending on weapon type and silencer, data is taken from game configuration
+* Weapon shot, day+night = depending on the weapon type and silencer, data is taken from the game configuration, but no more than 120 meters
 * Flashlights (all), day = 0, night = 50
 * Roadflare, day = 40, night = 60
 * Chemlight, day = 0, night = 40
@@ -2044,7 +2119,7 @@ Fixed range (meters) for various irritants:
 * Torch, day = 0, night = 60
 * Broom, day = 0, night = 50
 * Spotlight, day = 0, night = 100
-* Fireplace, day = 40, night = 80 (at night, being inside a building reduces the irritation radius, but during the day it does not, as during the day there is also the factor of smoke from the campfire)
+* Fireplace, day = 50, night = 100 (at night, being inside a building reduces the irritation radius, but during the day it does not, as during the day there is also the factor of smoke from the campfire)
 * Footsteps noise when jogging, day+night = 30 (depends on the surface, with grass being 20% less and gravel being 20% more)
 * Footsteps noise when crouch sprinting, day+night = 15 (depends on the surface, with grass being 20% less and gravel being 20% more)
 * Footsteps noise when sprinting, day+night = 40 (depends on the surface, with grass being 20% less and gravel being 20% more)
@@ -2052,13 +2127,12 @@ Fixed range (meters) for various irritants:
 * Whisper voice noise, day+night = 10 (when using the megaphone - 50)
 * Talk voice noise, day+night = 40 (when using the megaphone - 80)
 * Shout voice noise, day+night = 80 (when using the megaphone - 120)
-* Hard mining noise, day+night = 80
-* Light mining noise, day+night = 60
-* Building noise, day+night = 60
-* Saw planks noise, day+night = 60
-* Opening door noise, day+night = 15
-* Closing door noise, day+night = 30
-* Player fall (e.g., jumping from a height) = 30 (this is the maximum radius, but the noise depends on the height of the fall)
+* Hard mining noise, day+night = 100
+* Light mining noise, day+night = 70
+* Building noise, day+night = 70
+* Saw planks noise, day+night = 70
+* Opening/Closing door noise, day+night = 30
+* Player fall (e.g., jumping from a height) = 40 (this is the maximum radius, but the noise depends on the height of the fall)
 * Zombie scream, day+night = 50, but configured by parameter Zombies.ScreamAttractsZombiesInRadius
 * Zombie body fall noise, day+night = 30
 * Vanilla mindstate change, day+night = 200 (it depends on nothing but the _Zombies.ReactVanillaMindstateChange_ parameter)
@@ -2103,9 +2177,9 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 The parameter takes a boolean value, "0" or "1".
 
-Disables all _Zombies.DamageToPlayer*_ functions.
+Disables all _Zombies.DamageToPlayer*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to players is controlled by another mod.
 
-Disable this if it is being handled by another mod.
+Apart from the infected, this parameter also works for players, as they have a simplified damage control system. This system is needed, for example, to reduce the damage that players with injured arms deal to other players or to increase damage to players from weapon multipliers. Therefore, if you have another mod that handles player damage and you want to disable that mod's handler, disable this parameter for the "SurvivorBase" class. Other parameters _Zombies.DamageToPlayer* do not work for players.
 
 ***
 
@@ -2241,6 +2315,26 @@ In this parameter, the percentage chance is set that when taking damage from zom
 
 ***
 
+### Zombies.DisarmToPlayerChancePercent
+
+This parameter allows you to specify the chance that a creature, when performing a melee attack on a character, will cause the character to drop their weapon.
+
+This parameter works independently of parameter _Zombies.PainToPlayerArms*DisarmMultiplier_ and was created to allow control over the weapon knock-out chance independently of the Inedia pain system and arms damage level.
+
+The weapon knock-out chance triggers on any melee hit to any part of the body and is not dependent on anything other than the chance you have specified.
+
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+***
+
+### Zombies.DisarmToPlayerInBlockChancePercent
+
+This parameter is similar to parameter _Zombies.DisarmToPlayerChancePercent_ but works only when the character is in a block.
+
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+***
+
 ### Zombies.DiseasesToPlayerHandlerIsActive
 
 The parameter takes a boolean value, "0" or "1".
@@ -2286,9 +2380,9 @@ Where:
         * Influenza: 2
         * Salmonella: 4
         * Kuru: 8
-        * Food poison = 16;
-        * Chemical poison = 32;
-        * Blood infection (sepsis) = 64;
+        * Food poison: 16
+        * Chemical poison: 32
+        * Blood infection (sepsis): 64
 * _AddChance_
 * _AddChanceInBlock_
     * The parameter accepts float values from "0" to "100".
@@ -2302,9 +2396,9 @@ Where:
         * Influenza: 1000
         * Salmonella: 300
         * Kuru: 5000
-        * Food poison = 400;
-        * Chemical poison = 500;
-        * Blood infection (sepsis) = 500;
+        * Food poison: 400
+        * Chemical poison: 500
+        * Blood infection (sepsis): 500
 * _AddAmountNoMoreThan_
     * The parameter accepts float values from "0" to infinity.
     * With this parameter, you can specify the maximum number of agents that an infected can transmit to the player. For example, if this parameter is set to 100, the infected will transmit agents until the player accumulates 100 agents. If the player already has 100 agents before being hit, the infected will not transmit any new agents to them upon hits;
@@ -2433,9 +2527,35 @@ This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter 
 
 The parameter takes a boolean value, "0" or "1".
 
-Disables all _Zombies.DamageToZombie*_ functions.
+Disables all _Zombies.DamageToZombie*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to creatures is controlled by another mod.
 
-Disable if this is being handled by another mod.
+In addition to the infected, this parameter also configured for animals, as they have a simplified damage control system. This system is necessary, for example, to reduce the damage animals receive from players with injured arms or to increase damage to animals from weapon multipliers. Therefore, if another mod handles damage to animals and you want to disable that mod's handler, disable this parameter for the "AnimalBase" class. Other parameters _Zombies.DamageToZombie*_ except _Zombies.DamageToZombieWeaponsMultipliers_ do not work for animals.
+
+***
+
+### Zombies.DamageToZombieHealthPoints
+
+This parameter accepts float values.
+
+With this parameter, you can specify the amount of health points that the infected will have upon spawning.
+
+If you set the value of this parameter to "-1", the health points from the vanilla infected configuration will be used.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToZombieHealthPointsLeg
+
+This parameter accepts float values.
+
+With this parameter, you can set the amount of health each leg of the infected will have.
+
+If either leg loses all of its health, the infected will transition to a crawling state.
+
+If you set the value of this parameter to "-1", the global health points will be used.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
 ***
 
@@ -2541,6 +2661,24 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ***
 
+### Zombies.DamageToZombieAlwaysKillOnBackstab
+
+The parameter takes a boolean value, "0" or "1".
+
+Since backstab in the vanilla game has ammo and damage, some types of infected with high HP or defense might not die from a single backstab. Despite the backstab damage being quite substantial, it might be insufficient.
+
+This parameter allows activating a mechanic where the infected will always die from a backstab, regardless of the infected's defense and HP, as long as backstab is permitted on the infected.
+
+By default, this parameter is enabled, which means that no matter how you set the infected's defense and HP, performing a backstab on them will always result in their death.
+
+Don’t confuse this parameter with parameter _Zombies.CanBeBackstabbed_. Parameter _Zombies.CanBeBackstabbed_ enables or disables the backstab ability itself, while this parameter only makes sense when the backstab ability is enabled but the damage is insufficient to kill the infected with a backstab.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+This parameter is meaningless if parameter _Zombies.CanBeBackstabbed_ is disabled or if the backstab ability is turned off by vanilla means.
+
+***
+
 ### Zombies.DamageToZombieShockToStunHandlerIsActive
 
 The parameter takes a boolean value, "0" or "1".
@@ -2566,7 +2704,7 @@ The CZ75 pistol inflicts 38 units of shock damage upon hitting. Therefore, when 
 
 However, for example, the SKS inflicts 110 stun damage, so zombies will receive a heavy stun animation when hit by SKS shots.
 
-The shock damage thresholds are set separately for melee, heavy melee and range damage.
+The shock damage thresholds are set separately for heavy melee and range damage.
 
 Here is a list of range weapons and the vanilla shock damage they inflict, so you can roughly assess how to configure this parameter.
 Remember that this is the maximum shock damage at close range. As the distance from the target increases, the damage decreases:
@@ -2727,7 +2865,11 @@ The following is a list of vanilla ammo types that you can use to adjust damage:
 * "Bullet_FlareGreen" - green signal flare;
 * "Bullet_FlareBlue" - blue signal flare;
 
+You can also determine the exact weapon class and ammo by enabling damage debugging for infected with the command **\idmgdebug** and inflicting damage to the infected entity in the desired manner. This command can only be used with [admin privileges activated](#admin-privileges-and-commands).
+
 The weapon class is case-insensitive, and you can also use base classes. Meanwhile, the ammo class is case-sensitive, and you cannot use base classes.
+
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
@@ -2746,6 +2888,8 @@ Now battles will become less predictable and more intense, as even a single infe
 
 ### Zombies.MeleeAttacksDodgeChance
 
+This parameter accepts float values from "0" to "100".
+
 This parameter allows you to specify the chance that an infected will slow down when approaching a player face-to-face.
 
 If the _Zombies.MeleeAttacksDodgeHandlerIsActive_ parameter is disabled, this parameter will also not function.
@@ -2754,9 +2898,41 @@ If the _Zombies.MeleeAttacksDodgeHandlerIsActive_ parameter is disabled, this pa
 
 ### Zombies.MeleeAttacksDodgeCooldownSeconds
 
+This parameter accepts float values from "3" to infinity.
+
 This parameter allows you to set a delay during which the infected will not be able to slow down after successfully or unsuccessfully attempting to do so (see parameter _Zombies.MeleeAttacksDodgeChance_).
 
 If the _Zombies.MeleeAttacksDodgeHandlerIsActive_ parameter is disabled, this parameter will also not function.
+
+***
+
+### Zombies.JumpAttackHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, the infected will jump toward the player when approaching, attempting to stun and knock them down.
+
+This adds extra challenges in dealing with the infected, as they gain an attack that always stuns the player while bringing the infected right up close.
+
+***
+
+### Zombies.JumpAttackChance
+
+This parameter accepts float values from "0" to "100".
+
+This parameter allows you to set the chance that the infected will jump toward the player when getting close in order to stun them.
+
+If the _Zombies.JumpAttackHandlerIsActive_ parameter is disabled, this parameter will also not function.
+
+***
+
+### Zombies.JumpAttackCooldownSeconds
+
+This parameter accepts float values from "3" to infinity.
+
+This parameter allows you to set a delay during which the infected will not be able to jump toward the player to stun them after a successful or unsuccessful attempt (see parameter _Zombies.JumpAttackChance_).
+
+If the _Zombies.JumpAttackHandlerIsActive_ parameter is disabled, this parameter will also not function.
 
 ***
 
@@ -2838,6 +3014,66 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 ***
 
+### Zombies.BloodSplatParticlesIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to enable or disable blood splatter that a creature leaves on the ground and walls when it is damaged by a weapon capable of causing bleeding.
+
+By default, the blood particle remains unchanged for 400 seconds and then gradually fades over the course of 200 seconds. To prevent client performance drop from a large number of blood particles, a maximum limit of 1000 particles per client has been introduced. When this limit is exceeded, older particles are removed. That is, this will allow the player to enjoy the blood particles for a very long time without them disappearing while maintaining client performance. Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. However, on the server side, you can adjust these parameters globally for all clients using the _BloodParticlesLimit_ and _BloodParticleDurationSeconds_ global settings.
+
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
+
+***
+
+### Zombies.BloodTrailParticlesIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+Using this parameter, you can enable or disable blood trails left by creatures when they are wounded and actively bleeding.
+
+By default, the blood particle remains unchanged for 400 seconds and then gradually fades over the course of 200 seconds. To prevent client performance drop from a large number of blood particles, a maximum limit of 1000 particles per client has been introduced. When this limit is exceeded, older particles are removed. That is, this will allow the player to enjoy the blood particles for a very long time without them disappearing while maintaining client performance. Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. However, on the server side, you can adjust these parameters globally for all clients using the _BloodParticlesLimit_ and _BloodParticleDurationSeconds_ global settings.
+
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
+
+***
+
+### Zombies.BloodPoolParticlesIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+Using this parameter, you can enable or disable blood pools left by creatures when they die with an open wound.
+
+By default, the blood particle remains unchanged for 400 seconds and then gradually fades over the course of 200 seconds. To prevent client performance drop from a large number of blood particles, a maximum limit of 1000 particles per client has been introduced. When this limit is exceeded, older particles are removed. That is, this will allow the player to enjoy the blood particles for a very long time without them disappearing while maintaining client performance. Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. However, on the server side, you can adjust these parameters globally for all clients using the _BloodParticlesLimit_ and _BloodParticleDurationSeconds_ global settings.
+
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
+
+<!--
+***
+
+### Zombies.BloodParticlesBirthRateLimit
+
+This parameter accepts integer values from "1" to "3".
+
+This parameter allows you to reduce the "bloodiness" of the particles by adjusting the amount per particle from 1 to 3.
+
+Simply put, reduce this number if the effects seem too gory to you, or you can decrease the bloodiness of effects for specific creatures, such as armored ones.
+
+This parameter does not affect client or server performance, as it does not limit the number of particles created. It only influences the visual aspect of the particle itself.
+
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
+-->
+
+***
+
 ### Zombies.ResistContaminatedEffectHandlerIsActive
 
 The parameter takes a boolean value, "0" or "1".
@@ -2846,19 +3082,17 @@ Disables ResistContaminatedEffect handler.
 
 Set "0" if resistance to toxic zones is handled by another mod.
 
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
 ***
 
 ### Zombies.ResistContaminatedEffect
 
 If "1" - the toxic zone will not damage creatures, otherwise - yes.
 
-Please note that the method for determining a creature's protection from a contaminated zone is called when the creature enters the contaminated zone. This can create an issue, as the Inedia-config is loaded within a second after the creature spawns. If the creature spawns in a contaminated zone, it will not have immunity to it.
+This parameter can be configured not only for infected but also for animals and characters.
 
-However, if it spawns outside the zone, exits the contaminated zone and re-enters it, or if the zone appears on it some time after spawning, then everything will be fine.
-
-If you are not satisfied with this functionality, it is better to implement the creature's resistance to the contaminated zone through a scripted modification of the ResistContaminatedEffect() method.
-
-This parameter can be configured not only for infected but also for animals.
+Keep in mind that if for any reason you have set it to "1" for "all", it will affect players as well. To prevent this, you will need to disable this parameter separately for "SurvivorBase".
 
 This parameter will not work if _Zombies.ResistContaminatedEffectHandlerIsActive_ is disabled.
 
@@ -2941,6 +3175,8 @@ After an infected has screamed, all infected attracted by their scream lose the 
 
 This is done to prevent infected around the player from screaming too frequently regardless of their chance, as once one has screamed, there's no significant point in others screaming as everyone has already reacted. Additionally, it slightly conserves the server's FPS.
 
+However, infected officers are immune to this mechanic and will still be able to scream regardless of this parameter setting.
+
 By default, this parameter is set to 60 seconds.
 
 This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
@@ -2965,7 +3201,7 @@ Time in seconds that player will spend searching the body of zombie.
 
 After searching a corpse, all players within a radius of _Zombies.SearchBodyExtendLootingToPlayersInRadiusMeters_ meters from the searched corpse will not need to search it. This is logically explained by the fact that players nearby witness the search of the corpse and receive information about the items found.
 
-The maximum value of this parameter is 200 meters.
+The maximum value of this parameter is 1000 meters.
 
 ***
 
@@ -3080,18 +3316,17 @@ This parameter will not work if _Zombies.CanBeBackstabbedHandlerIsActive_ is dis
 ***
 
 ### Zombies.VisionRangeMultiplierDay
-
-This parameter accepts float values from "0" to infinity.
-
-Zombie vision range multiplier at day time. Vanilla vision range multiplier = 1.
-
-***
-
 ### Zombies.VisionRangeMultiplierNight
 
 This parameter accepts float values from "0" to infinity.
 
-Zombie vision range multiplier at night time. Vanilla vision range multiplier = 1.
+With these parameters, you can influence the vanilla visibility of the infected towards the character model.
+
+For example, setting the multiplier to "0.5" means they will see the character twice as poorly as in the vanilla game, while setting it to "2" means they will see it twice as well.
+
+There are separate multipliers for day and night.
+
+These parameters are not related to Inedia light and noise irritants, they are simply tweakers of the vanilla visibility mechanics of the infected towards the character model.
 
 ***
 
@@ -3112,7 +3347,7 @@ This parameters accepts float values from ">0" to infinity.
 
 Using these parameters, you can specify the range of sizes in which zombies will spawn.
 
-The vanilla size is '1'.
+The vanilla size is "1".
 
 For example, if you set _Zombies.SizeFromMultiplier_ to "0.9" and _Zombies.SizeToMultiplier_ to "1.1", zombies will spawn with a size range from 90% to 110% of the vanilla size.
 
@@ -3326,11 +3561,7 @@ If you disable this parameter, the _Zombies.ReactFootsteps*_ settings will not w
 
 This disables only the irritation mechanics of this mod, it is unrelated to the vanilla mechanics.
 
-Originally, I didn't plan to introduce this parameter because I was completely satisfied with activating the search mode when zombies react to the vanilla footstep noise.
-Unfortunately, when the zombie was already in MINDSTATE_ALERTED mode, I had no way to somehow process its irritation caused by footstep noise and change the search goal.
-That's precisely why this mechanic was introduced, allowing you to change the zombie's goal independently of the vanilla mindstate mode.
-
-Keep in mind that by disabling this parameter, your zombies will stop reacting to footsteps noise in the MINDSTATE_ALERTED mode for some time (while they remain in the MINDSTATE_ALERTED mode). For example, a zombie will run towards a gunshot or any other irritant and won't react to the vanilla footsteps noise for some time. These are the trade-offs of disabling this parameter.
+Keep in mind that by disabling this parameter, your zombies in search mode will stop reacting to vanilla noise in the MINDSTATE_ALERTED mode for some time (while they remain in this mode). For example, a zombie will run towards a gunshot or any other irritant and won't react to the vanilla footsteps noise for some time. These are the trade-offs associated with disabling this parameter. However, if you also have search mode disabled (parameter _Zombies.SearchHandlerIsActive_ => 0), then everything will be fine, and this information is not relevant.
 
 ***
 
@@ -3436,6 +3667,18 @@ By default, InediaInfectedAI disables this mechanic, as the mod includes its own
 
 ***
 
+### Players.OverrideGetHitComponentChances
+
+The parameter takes a boolean value, "0" or "1".
+
+If enabled, the hit distribution chances for infected attacks across the player's damage zones introduced by InediaInfectedAI will be used.
+
+InediaInfectedAI distributes hits more evenly across zones, includes head damage, and redirects damage to the arms if the character is blocking when hit in the head.
+
+If, for any reason, you are not satisfied with these chances and this logic, you can disable this parameter and use the fully vanilla system.
+
+***
+
 ### Players.PainSystemIsActive
 
 The parameter takes a boolean value, "0" or "1".
@@ -3497,16 +3740,6 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
-### Players.DisableVanillaLegsDamageSystem
-
-The parameter takes a boolean value, "0" or "1".
-
-With this parameter, you can disable vanilla leg injury (the white icon of a damaged leg will no longer be displayed), for example, from falling or from trap damage.
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
 ### Players.ShowPainBlur
 
 The parameter takes a boolean value, "0" or "1".
@@ -3517,31 +3750,138 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
+### Players.LimbsBreakChancesMultiplier
+
+This parameter accepts float values from "0" to infinity.
+
+With this parameter, you can globally influence the chances of limb fractures. For example, by setting this multiplier to "0.5", you reduce the chances by half, and by setting it to "2", you double them. You can experiment and choose the values that suit you. In the default configuration, based on my tests, a value of "1" is ideal.
+
+If this parameter is set to "0", the extended limb fracture system will be completely disabled, reverting everything to the vanilla conditions. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind.
+
+You can read more about the fracture system [here](FAQ#this-modification-includes-an-extended-limb-fracture-system-in-addition-to-leg-fractures-the-character-can-also-suffer-rib-fractures-arm-fractures-and-skull-cracks).
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsBreakPainThresholdPercent
+
+This parameter accepts float values from "0" to "100".
+
+With this parameter, you can set the pain threshold of a limb, starting from which a fracture of the limb becomes possible after receiving damage.
+
+You can read more about the fracture system [here](FAQ#this-modification-includes-an-extended-limb-fracture-system-in-addition-to-leg-fractures-the-character-can-also-suffer-rib-fractures-arm-fractures-and-skull-cracks).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the fracture chance multiplier (parameter _Players.LimbsBreakChancesMultiplier_) is set to zero.
+
+***
+
+### Players.HeadBreakDurationSeconds
+### Players.ArmsBreakDurationSeconds
+### Players.LegsBreakDurationSeconds
+### Players.TorsoBreakDurationSeconds
+
+This parameter accepts float values from "0" to infinity.
+
+These parameters allow you to specify how long fractures of the arm/torso (ribs)/head (skull) will last after they are sustained.
+
+If you set these parameters to "0", the fracture for the given limb will be disabled.
+
+Note that you cannot set the time for leg fractures, as the mod currently uses the vanilla leg fracture system. However, you can disable leg fracture by setting this parameter to "0".
+
+You can read more about the fracture system [here](FAQ#this-modification-includes-an-extended-limb-fracture-system-in-addition-to-leg-fractures-the-character-can-also-suffer-rib-fractures-arm-fractures-and-skull-cracks).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the fracture chance multiplier (parameter _Players.LimbsBreakChancesMultiplier_) is set to zero.
+
+***
+
+### Players.LimbsBreakFromFalls
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to disable limbs fractures for the character from falls from height.
+
+The chances of a fracture from a fall do not depend on the parameters _Players.LimbsBreakChancesMultiplier_ and _Players.LimbsBreakPainThresholdPercent_, a different calculation system is used there, and it is only disabled by this parameter.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.LegsBreakFromTraps
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to disable leg fractures for the character from bear traps.
+
+The chance of a fracture from a bear trap is always 100% and does not depend on the parameters _Players.LimbsBreakChancesMultiplier_ and _Players.LimbsBreakPainThresholdPercent_, and this mechanic is disabled only by this specific parameter.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.VehicleCrashPainMultiplier
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to specify the pain multiplier that the character receives while in a vehicle during an accident.
+
+For example, by setting the multiplier to "0.5", you can reduce the pain by half, and by setting it to "2", you can double the pain.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.VehicleCollisionsPainMultiplier
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to specify the pain multiplier that the character receives during collisions with a vehicle.
+
+For example, by setting the multiplier to "0.5", you can reduce the pain by half, and by setting it to "2", you can double the pain.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.FallPainMultiplier
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to specify the pain multiplier that the character receives when falling from a great height.
+
+For example, by setting the multiplier to "0.5", you can reduce the pain by half, and by setting it to "2", you can double the pain.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.ExplosionsPainMultiplier
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to specify the pain multiplier that the character receives from explosions.
+
+For example, by setting the multiplier to "0.5", you can reduce the pain by half, and by setting it to "2", you can double the pain.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.UnconsciousWhenHeadBreak
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, then upon a head break (extended Inedia break system), the character will have a small chance to lose consciousness at any moment.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) or the fracture chance multiplier (parameter _Players.LimbsBreakChancesMultiplier_) is set to zero.
+
+***
+
 ### Players.UnconsciousWhenOverPainedHeadReceivingHits
 
 The parameter takes a boolean value, "0" or "1".
 
 If this parameter is enabled, when head injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will lose consciousness for a long time.
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.BreakOverPainedLegsWhenReceivingHits
-
-The parameter takes a boolean value, "0" or "1".
-
-If this parameter is enabled, when leg injury (pain) exceeds 90% (InediaInfectedAI pain system) from the hits of any entities, the character will suffer a leg fracture.
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.BreakOverPainedLegsWhenOtherFactors
-
-The parameter takes a boolean value, "0" or "1".
-
-If this parameter is active, the character, in addition to pain (InediaInfectedAI pain system), may suffer leg fractures from falls or from getting caught in a trap. If disabled, the character will only experience pain from falls and traps, without suffering leg fractures.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -3581,11 +3921,51 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
+### Players.ArmsPainShockDamageActions
+
+With this parameter, you can configure the shock damage per second that a player with injured hands will receive when performing various animated actions.
+
+Let’s break down how it works using the default configuration as an example:
+
+    "Players": {
+        ...
+        "ArmsPainShockDamageActions": {
+            "all": 2,
+            "ActionMineRock": 4,
+            "ActionMineTree": 4
+        },
+        ...
+    },
+
+In this configuration, for the actions ActionMineTree (tree cutting) and ActionMineRock (rock mining), the shock damage value is set to "4". This means that a character with a BADLY (red icon) level of pain in their hands will receive 4% shock damage per second while chopping wood.
+
+For pain levels MEDIUM (orange icon) and LOW (yellow icon), multipliers of `0.6` and `0.3` are applied, respectively. So, a character with a MEDIUM pain level will receive not 4%, but `4% * 0.6 = 2.4%` shock damage per second while chopping wood.
+
+If the character also has a broken hand, the shock damage is increased threefold, meaning a character with a BADLY pain level will receive `4% * 3 = 12%` shock damage per second.
+
+If an Action is not listed here, the shock damage value for it will be taken from the "all" parameter. So, in this configuration, when the character performs any other actions besides chopping wood or mining rocks, they will receive shock damage equal to 2% per second.
+
+The parameter only supports the exact specification of action names, base classes are not supported, and names are case-sensitive.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
 ### Players.AuditoryHallucinationsWithPainedHead
 
 The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can disable auditory hallucinations caused by head injury (InediaInfectedAI pain system).
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.VomitWithPainedHead
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable player vomiting caused by head injury (InediaInfectedAI pain system).
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -3663,47 +4043,38 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
-### Players.AllowPainFromGrenades
-
-The parameter takes a boolean value, "0" or "1".
-
-With this parameter, you can enable limb damage (InediaInfectedAI pain system) to the character from grenade explosions.
-
-The head is always damaged (concussed). The other zones are damaged randomly.
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
 ### Players.NoiseMultiplierDay
-
-Parameter accepts float values from "0" to infinity.
-
-Player noise level multiplier at day time (all states except crouching). Vanilla noise multiplier = 1.
-
-***
-
 ### Players.NoiseMultiplierNight
 
 Parameter accepts float values from "0" to infinity.
 
-Player noise level multiplier at night time (all states except crouching). Vanilla noise multiplier = 1.
+Player vanilla noise level multiplier (all states except crouching and climbing a ladder). Separate settings for day and night.
+
+Vanilla noise multiplier = 1.
 
 ***
 
 ### Players.NoiseMultiplierCrouchDay
-
-Parameter accepts float values from "0" to infinity.
-
-Multiplier of the vanilla noise emitted by the player while crouched at day time. Vanilla noise multiplier = 1.
-
-***
-
 ### Players.NoiseMultiplierCrouchNight
 
 Parameter accepts float values from "0" to infinity.
 
-Multiplier of the vanilla noise emitted by the player while crouched at night time. Vanilla noise multiplier = 1.
+Multiplier of the vanilla noise emitted by the player while crouched. Separate settings for day and night.
+
+Vanilla noise multiplier = 1.
+
+***
+
+### Players.NoiseMultiplierLadderDay
+### Players.NoiseMultiplierLadderNight
+
+Parameter accepts float values from "0" to infinity.
+
+Multiplier of the vanilla noise emitted by the player while climbing a ladder. Separate settings for day and night.
+
+In the default configuration of this mod, these parameters are set to "0.2", meaning the player makes almost no noise while on a ladder. This is done because, in the vanilla game, the player emits the same noise level while climbing a ladder as when running, which often causes issues, as the infected can hear players climbing ladders very well.
+
+Vanilla noise multiplier = 1.
 
 ***
 
@@ -3825,6 +4196,16 @@ The class name of the vehicle is not case-sensitive.
 
 ***
 
+### Vehicles.CollisionsDamageSpeedThresholdKmH
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows specifying the minimum speed (in km/h) for any vehicle at which the vehicle starts taking damage from collisions with creatures.
+
+If the vehicle's speed is below the specified threshold, it will not receive any damage from collisions. If the speed exceeds the threshold, the vehicle will incur damage based on the configured collision damage multiplier.
+
+***
+
 ### LossInterestToIrritantAfterSeconds
 
 Number of seconds after which zombie loses interest to lighting or noisy item if it cannot reach it.
@@ -3847,6 +4228,28 @@ Range multiplier for all noisy items inside building.
 
 ***
 
+### BloodParticlesLimit
+
+This parameter accepts integer values from "0" to infinity.
+
+With this parameter, you can set the maximum number of blood particles that will be available on the client. When this limit is exceeded, older particles are removed.
+
+Ideally, this setting should have been moved to the client, but since I’m too lazy to create an interface, I didn’t do it. However, on the server side, you can influence this value globally for all clients using this parameter.
+
+***
+
+### BloodParticleDurationSeconds
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to set the lifetime of a blood particle on the client in seconds. For 2/3 of this time, the particle will remain unchanged, and for the remaining 1/3, it will slowly fade away.
+
+Ideally, this setting should have been moved to the client, but since I’m too lazy to create an interface, I didn’t do it. However, on the server side, you can influence this value globally for all clients using this parameter.
+
+Keep in mind that if this parameter is set to a value greater than zero, the vanilla blood particle system, as well as possibly some modded systems, will be disabled. To restore them, you need to set this parameter to "0", which will disable the blood particle system of "InediaInfectedAI".
+
+***
+
 ### SaveConfigAfterInit
 
 If this parameter is enabled - the configuration file on disk will be synchronized with the configuration file in the server memory after the server starts.
@@ -3863,21 +4266,6 @@ To enable, set this parameter to "1" and restart the server. All parameters that
 
 Note that if a certain parameter is missing from the configuration, when _SaveConfigAfterInit_ is enabled, the default value of this parameter will be added, which may not match the values during configuration file initialization.
 For example, the parameter _ThrowingProjectilesHandlerProjectilesList_ is empty array by default, so it will appear as empty array when using _SaveConfigAfterInit_. However, during the initial creation of the configuration file, projectile bindings are added to it.
-
-***
-
-# Reporting bugs
-
-Before reporting a bug, it is very important to read this:
-* [I set some parameters in configuration file, but server ignores them](FAQ#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
-
-When writing a report, please mention that you have read these points in the FAQ, otherwise you will be asked to review them.
-
-It is also desirable to attach your configuration file.
-
-You can report a bug [here](https://github.com/ysaroka/InediaInfectedAI/issues) by creating a issue.
-
-Or report to e-mail: [inedia49@gmail.com](mailto:inedia49@gmail.com)
 
 ***
 
