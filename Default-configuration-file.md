@@ -366,12 +366,14 @@
             "BreakingDoorsRestrictedDoors": {
                 "all": {
                     "DNA_Lockout_OneWayDoor": [],
+                    "Jmc_Security_Door": [],
                     "DNA_Lockout_Dbl_ColourBase": [],
                     "land_bunker_entrance": [],
                     "land_bunker_entrance1": [],
                     "land_bunker_entrance2": [],
                     "DNA_Lockout_ColourBase": [],
                     "DNA_Strongroom_ColourBase": [],
+                    "Jmc_Security_Door_Carrier": [],
                     "land_bunker_door_base": [],
                     "Land_KlimaX_T3Door": [],
                     "EVG_KeycardDoor": [],
@@ -1517,7 +1519,9 @@
                 "land_bunker_entrance1",
                 "land_bunker_entrance2",
                 "land_bunker_door_area04",
-                "Land_WarheadStorage_Main"
+                "Land_WarheadStorage_Main",
+                "Jmc_Security_Door",
+                "Jmc_Security_Door_Carrier"
             ],
             "DisableVanillaDoorNoiseSystem": 1,
             "OverrideGetHitComponentChances": 1,
