@@ -230,7 +230,7 @@ Instead of "damage=10", you can specify any damage value greater than 0 and less
 
 ### Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?
 
-Currently, InediaInfectedAI supports the following modifications that add doors with keycards: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov". If you are using them and you have an updated configuration file, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
+Currently, InediaInfectedAI supports the following modifications that add doors with keycards: "DNA Keycards", "Custom Keycards", "KeyCard-Rooms", "Banov", "DeerIsle", "Sakhal" (for the Sakhal map, all doors of the "Land_WarheadStorage_Main" building are currently completely excluded, which is not quite right, so if you have information on the indexes of specific doors that should be excluded, as well as any other buildings to exclude, please provide it, and I will update the modification and the guide). If you are using them and you have an updated configuration file, you probably won't encounter any issues, and you can proceed without further reading. If you encounter any issues with these modifications, please submit a report.
 
 As for other modifications - InediaInfectedAI doesn't have information about custom doors to exclude them.
 
