@@ -382,7 +382,8 @@
                     "Land_KlimaX_T1Door": [],
                     "DNA_LockoutSteel_ColourBase": [],
                     "Land_KlimaX_T2Door": [],
-                    "DNA_Door_NoLock_ColourBase": []
+                    "DNA_Door_NoLock_ColourBase": [],
+                    "Land_WarheadStorage_Main": []
                 }
             },
             "BreakingDoorsDestroyAfterOpenChancePercent": {
@@ -1515,7 +1516,8 @@
                 "land_bunker_entrance",
                 "land_bunker_entrance1",
                 "land_bunker_entrance2",
-                "land_bunker_door_area04"
+                "land_bunker_door_area04",
+                "Land_WarheadStorage_Main"
             ],
             "DisableVanillaDoorNoiseSystem": 1,
             "OverrideGetHitComponentChances": 1,
