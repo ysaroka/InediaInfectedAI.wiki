@@ -186,6 +186,7 @@ However, you can modify the game configuration by connecting your mod with the f
         class ZombieAlerted {
             class Flags {
                 include[] = {"walk", "door", "inside", "jump", "climb"};
+                exclude[] = {"disabled", "crawl", "crouch"};
             };
         };
     };
