@@ -131,7 +131,7 @@ Also after adding the SteamID, the following testing commands (entered in the ga
 
 # Configuration options
 
-<span style="border: 2px solid red;">&nbsp;ANY&nbsp;</span> _Zombies.*_ configuration parameter (excluding the _Zombies.Groups_, _Zombies.CustomIrritants_ and _Zombies.ThrowingProjectiles_ configuration lists) can be set for a specific class, for a base class, for a group, or for all zombies on the server.
+⚠ **ANY** ⚠ _Zombies.*_ configuration parameter (excluding the _Zombies.Groups_, _Zombies.CustomIrritants_ and _Zombies.ThrowingProjectiles_ configuration lists) can be set for a specific class, for a base class, for a group, or for all zombies on the server.
 
 Class names of zombies are not case-sensitive.
 
@@ -177,11 +177,23 @@ Or, for example, in chase mode, we'll limit the speed of all zombies to walking,
         ...
     }
 
+There are also base classes that allow you to set values for any type of creature (ZombieBase, AnimalBase, SurvivorBase). For example, this is how you can disable weapon knocking for players for all zombies while keeping this ability for other creatures:
+
+    "Zombies": {
+        ...
+        "DisarmToPlayerChancePercent": {
+            "all": 1,
+            "ZombieBase": 0
+        },
+        ...
+    }
+
+
 An exact class name takes precedence over a base class, while a base class takes precedence over a group, and a group takes precedence over "all".
 
 You can find more detailed information about the groups in the description of parameter [Zombies.Groups](Description#zombiesgroups).
 
-Some parameters, <span style="border: 2px solid red;">&nbsp;this is indicated in their description&nbsp;</span>, can also be configured for animals or survivors. When setting a parameter for survivors, a special class "SurvivorBase" is used. If the parameter description doesn't specify which creatures it applies to, it <span style="border: 2px solid red;">&nbsp;works only for infected and does not apply to survivors or animals&nbsp;</span>.
+Some parameters, ⚠ **this is indicated in their description** ⚠, can also be configured for animals or survivors. When setting a parameter for survivors, a special class "SurvivorBase" is used. If the parameter description doesn't specify which creatures it applies to, it ⚠ **works only for infected and does not apply to survivors or animals** ⚠.
 
 ***
 
@@ -2661,6 +2673,20 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 ***
 
+### Zombies.DamageToZombieBodyPartsPiercingIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+In DayZ, bullet ballistics allow bullets to pass through various materials depending on the bullet's kinetic energy and the materials' resistance.
+
+Because of this mechanic, infected can take damage multiple times from a single shot. For example, if a bullet hits the arm, it can pass through the arm and hit the torso, causing damage to both the arm and the torso. Similarly, if shot from above, a bullet can go through the head and hit the torso, inflicting damage to both the head and the torso.
+
+By setting this parameter to "0", you can deactivate this mechanic, registering only the first hit and ignoring all subsequent hits.
+
+This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
+
+***
+
 ### Zombies.DamageToZombieAlwaysKillOnBackstab
 
 The parameter takes a boolean value, "0" or "1".
@@ -3092,7 +3118,16 @@ If "1" - the toxic zone will not damage creatures, otherwise - yes.
 
 This parameter can be configured not only for infected but also for animals and characters.
 
-Keep in mind that if for any reason you have set it to "1" for "all", it will affect players as well. To prevent this, you will need to disable this parameter separately for "SurvivorBase".
+Keep in mind that if for any reason you have set it to "1" for "all", it will affect players as well. To prevent this, you will need to disable this parameter separately for "SurvivorBase":
+
+    "Zombies": {
+        ...
+        "ResistContaminatedEffect": {
+            "all": 1,
+            "SurvivorBase": 0
+        },
+        ...
+    }
 
 This parameter will not work if _Zombies.ResistContaminatedEffectHandlerIsActive_ is disabled.
 

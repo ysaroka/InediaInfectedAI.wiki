@@ -1183,6 +1183,9 @@
             "DamageToZombieFromHotItemsHp": {
                 "all": 10.0
             },
+            "DamageToZombieBodyPartsPiercingIsActive": {
+                "all": 1
+            },
             "DamageToZombieAlwaysKillOnBackstab": {
                 "all": 1
             },
