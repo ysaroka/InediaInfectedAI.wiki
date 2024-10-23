@@ -2395,6 +2395,7 @@ Where:
         * Food poison: 16
         * Chemical poison: 32
         * Blood infection (sepsis): 64
+        * Heavy metal poisoning: 256
 * _AddChance_
 * _AddChanceInBlock_
     * The parameter accepts float values from "0" to "100".
@@ -2411,6 +2412,7 @@ Where:
         * Food poison: 400
         * Chemical poison: 500
         * Blood infection (sepsis): 500
+        * Heavy metal poisoning: 600
 * _AddAmountNoMoreThan_
     * The parameter accepts float values from "0" to infinity.
     * With this parameter, you can specify the maximum number of agents that an infected can transmit to the player. For example, if this parameter is set to 100, the infected will transmit agents until the player accumulates 100 agents. If the player already has 100 agents before being hit, the infected will not transmit any new agents to them upon hits;
