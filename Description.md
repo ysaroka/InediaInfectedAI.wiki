@@ -2553,7 +2553,7 @@ This parameter accepts float values.
 
 With this parameter, you can specify the amount of health points that the infected will have upon spawning.
 
-If you set the value of this parameter to "-1", the health points from the vanilla infected configuration will be used.
+If you set the value of this parameter to less than or equal to "0", the health points from the vanilla infected configuration will be used.
 
 This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
@@ -2567,7 +2567,7 @@ With this parameter, you can set the amount of health each leg of the infected w
 
 If either leg loses all of its health, the infected will transition to a crawling state.
 
-If you set the value of this parameter to "-1", the global health points will be used.
+If you set the value of this parameter to less than or equal to "0", the health points from the vanilla infected configuration will be used.
 
 This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
