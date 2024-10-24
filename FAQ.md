@@ -474,7 +474,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 
 #### Medications that affect pain mechanics.
 
-* **Painkillers** and **Adrenaline** reduce limb injury (pain) percentage by 30% during their effect. And they also slightly restore the character's movement speed. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
+* **Painkillers** and **Adrenaline** reduce limb injury (pain) percentage by 30% during their effect. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
 * **Morphine** reduces limb injury (pain) percentage by 100% during its effect, meaning it removes all debuffs.
 * If you have your own medical items and you want their effects to affect the Inedia pain system - read [this](#how-to-affect-the-inedia-pain-system-with-custom-medicines-and-statuses-from-other-mods).
 * Remember, these medications do not heal the limb but only temporarily reduce its injury (pain) level. After the medication's effect wears off, the pain will return (unless the limb naturally heals itself by that time).
