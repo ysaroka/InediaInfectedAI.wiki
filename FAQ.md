@@ -380,13 +380,13 @@ There are 3 levels of limb injury:
 Depending on the level of injury, corresponding debuffs are applied to the limb:
 
 #### Head injury
-* Level 1 (yellow icon):
+* ![pain-head-yellow](pain-head-yellow.png) Level 1:
     * With a 0.1% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
-* Level 2 (orange icon):
+* ![pain-head-orange](pain-head-orange.png) Level 2:
     * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
     * With a 0.3% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
     * With a 0.1% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
-* Level 3 (red icon):
+* ![pain-head-red](pain-head-red.png) Level 3:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
     * With a 0.5% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
     * With a 0.3% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
@@ -403,13 +403,13 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 \* The blur effect from head pain is 3 times stronger than the same effect from pain in other limbs.
 
 #### Arms injury
-* Level 1 (yellow icon):
+* ![pain-arms-yellow](pain-arms-yellow.png) Level 1:
     * Slight hand tremors when aiming;
     * Close combat damage reduced by 20% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
     * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
     * The character's arms lower after a certain duration (a large amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon (this mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
     * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives minor shock damage (damage is triples if a hand fracture is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
-* Level 2 (orange icon):
+* ![pain-arms-orange](pain-arms-orange.png) Level 2:
     * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
     * Medium hand tremors when aiming;
     * Close combat damage reduced by 40% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
@@ -417,7 +417,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
     * Performing close combat attacks causes the character to receive minor shock damage (3%, but three times more with a broken arm) (this mechanic is disabled by the parameter _Players.ShockIfAttackingWithPainedArms_);
     * The character's arms lower after a certain duration (a medium amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 1% (but three times more with a broken arm) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
     * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives medium shock damage (damage is triples if a hand fracture is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
-* Level 3 (red icon):
+* ![pain-arms-red](pain-arms-red.png) Level 3:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
     * Strong hand tremors when aiming;
     * Close combat damage reduced by 60% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
@@ -438,24 +438,24 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 \* If arm is fractured - the character's will be unable to perform a backstab, and they won’t be able to climb over obstacles higher than 1.5 meters. A fracture also amplifies various pain debuffs depending on the level of pain.
 
 #### Legs injury
-* Level 1 (yellow icon):
+* ![pain-legs-yellow](pain-legs-yellow.png) Level 1:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
-* Level 2 (orange icon):
+* ![pain-legs-orange](pain-legs-orange.png) Level 2:
     * Significant decrease in movement speed (~8 km/h – jogging, ~11 km/h – sprinting) and the character cannot jump over high obstacles;
     * While moving, shock does not recover but is only consumed (0.3% per second) (this mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedLegs_);
-* Level 3 (red icon):
+* ![pain-legs-red](pain-legs-red.png) Level 3:
     * Very significant decrease in movement speed (~6-7 km/h – jogging) and the character cannot sprint and jump over high obstacles;
     * While moving, shock does not recover but is only consumed (0.6% per second) (this mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedLegs_);
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
     * If the injury to the legs exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
 
 #### Torso injury
-* Level 1 (yellow icon):
+* ![pain-torso-yellow](pain-torso-yellow.png) Level 1:
     * 5% chance per second of completely draining stamina (the chance triples if a fracture is active);
-* Level 2 (orange icon):
+* ![pain-torso-orange](pain-torso-orange.png) Level 2
     * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
     * 10% chance per second of completely draining stamina (the chance triples if a fracture is active);
-* Level 3 (red icon):
+* ![pain-torso-red](pain-torso-red.png) Level 3:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
     * 15% chance per second of completely draining stamina (the chance triples if a fracture is active);
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
