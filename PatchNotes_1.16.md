@@ -3,7 +3,7 @@ The duration of the medication is 5 minutes.
 
 A parameter [Players.LimbsBreakCalciumHealingMultiplier](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playerslimbsbreakcalciumhealingmultiplier) has also been added to adjust the multiplier for the healing speed of the limb.
 
-Since one capsule heals breaks over its duration, the medication's spawn rate has been made quite rare. You can find the _types.xml_ for this medication in the root of the modification add-on.
+Since one capsule heals breaks over its duration, the medication's spawn rate has been made quite rare. You can find the _types.xml_ for this medication in the root of the modification add-on, directory "types".
 
 ### ☑️ 2) A parameter _Zombies.DamageToZombieBodyPartsPiercingIsActive_ has been added, allowing you to disable penetrating bullet damage to multiple body parts of the infected.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdamagetozombiebodypartspiercingisactive
