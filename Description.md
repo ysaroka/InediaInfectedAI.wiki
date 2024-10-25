@@ -3815,7 +3815,7 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ### Players.LimbsBreakCalciumHealingMultiplier
 
-This parameter accepts float values from "0" to infinity.
+This parameter accepts float values from "1" to infinity.
 
 With this parameter, you can set the multiplier for the healing speed of the character's broken limbs when they take a capsule of calcium hydroxyapatite (item _InediaInfectedAI_Calcium_).
 
