@@ -36,7 +36,7 @@ You can also completely disable the extended fracture system by setting the para
 
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playerslimbsbreakchancesmultiplier
 
-Alternatively, you can disable the extended fracture for any body parts by setting the parameter _Players.#LIMB#BreakDurationSeconds_ to "0" (this same parameter can be used to change the fracture's active duration after it is sustained, with the default being 900 seconds):
+Alternatively, you can disable the extended fracture for any body parts by setting the parameter _Players.#LIMB#BreakDurationSeconds_ to "0" (this same parameter can be used to change the fracture's active duration after it is sustained, with the default being 1000 seconds):
 
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playersheadbreakdurationseconds
 
