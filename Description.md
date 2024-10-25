@@ -3817,7 +3817,7 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 This parameter accepts float values from "1" to infinity.
 
-With this parameter, you can set the multiplier for the healing speed of the character's broken limbs when they take a capsule of calcium hydroxyapatite (item _InediaInfectedAI_Calcium_).
+With this parameter, you can set the multiplier for the healing speed of the character's broken limbs when they take a capsule of calcium hydroxyapatite (item _InediaInfectedAI_Calcium_). Please note that the medication also affects the healing speed of vanilla leg breaks.
 
 For example, if you set this parameter to a value of "3", and the default duration of the limb break is "900" seconds, then under the influence of the medication, the limb will heal in "300" seconds.
 
