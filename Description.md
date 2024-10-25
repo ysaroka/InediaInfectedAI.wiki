@@ -3813,6 +3813,20 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ***
 
+### Players.LimbsBreakCalciumHealingMultiplier
+
+This parameter accepts float values from "0" to infinity.
+
+With this parameter, you can set the multiplier for the healing speed of the character's broken limbs when they take a capsule of calcium hydroxyapatite (item _InediaInfectedAI_Calcium_).
+
+For example, if you set this parameter to a value of "3", and the default duration of the limb break is "900" seconds, then under the influence of the medication, the limb will heal in "300" seconds.
+
+You can read more about the fracture system [here](FAQ#this-modification-includes-an-extended-limb-fracture-system-in-addition-to-leg-fractures-the-character-can-also-suffer-rib-fractures-arm-fractures-and-skull-cracks).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the fracture chance multiplier (parameter _Players.LimbsBreakChancesMultiplier_) is set to zero.
+
+***
+
 ### Players.HeadBreakDurationSeconds
 ### Players.ArmsBreakDurationSeconds
 ### Players.LegsBreakDurationSeconds
