@@ -4095,6 +4095,17 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
+### StaminaGeneralOptions.NotificationsType
+
+The parameter takes a integer values from "0" to "2".
+
+With this parameter, you can change the type of notification the player receives when attempting to open a destroyed door or disable it entirely:
+* **0** - informational message will be disabled;
+* **1** - informational message will be displayed in the game chat;
+* **2** - informational message will be displayed as a pop-up notification;
+
+***
+
 ### Players.NoiseMultiplierDay
 ### Players.NoiseMultiplierNight
 
