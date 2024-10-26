@@ -1536,6 +1536,7 @@
             "ShowPainBlur": 1,
             "LimbsBreakChancesMultiplier": 1.0,
             "LimbsBreakPainThresholdPercent": 30.0,
+            "LimbsBreakCalciumDurationSeconds": 300.0,
             "LimbsBreakCalciumHealingMultiplier": 3.299999952316284,
             "HeadBreakDurationSeconds": 1000.0,
             "ArmsBreakDurationSeconds": 1000.0,

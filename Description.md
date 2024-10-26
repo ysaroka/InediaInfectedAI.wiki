@@ -3813,6 +3813,18 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ***
 
+### Players.LimbsBreakCalciumDurationSeconds
+
+This parameter accepts float values from "0" to infinity.
+
+You can use this parameter to set the duration of calcium hydroxyapatite capsules (item _InediaInfectedAI_Calcium_) effects after intake, by default, it is "300" seconds.
+
+You can read more about the fracture system [here](FAQ#this-modification-includes-an-extended-limb-fracture-system-in-addition-to-leg-fractures-the-character-can-also-suffer-rib-fractures-arm-fractures-and-skull-cracks).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the fracture chance multiplier (parameter _Players.LimbsBreakChancesMultiplier_) is set to zero.
+
+***
+
 ### Players.LimbsBreakCalciumHealingMultiplier
 
 This parameter accepts float values from "1" to infinity.
