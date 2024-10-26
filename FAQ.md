@@ -379,29 +379,6 @@ There are 3 levels of limb injury:
 
 Depending on the level of injury, corresponding debuffs are applied to the limb:
 
-#### Head injury
-* ![pain-head-yellow](pain-head-yellow.png) Level 1:
-    * With a 0.1% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
-* ![pain-head-orange](pain-head-orange.png) Level 2:
-    * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
-    * With a 0.3% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
-    * With a 0.1% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
-* ![pain-head-red](pain-head-red.png) Level 3:
-    * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
-    * With a 0.5% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
-    * With a 0.3% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
-    * _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times increased chance of bleeding upon head damage;
-    * If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time (this mechanic is disabled by the parameter _Players.UnconsciousWhenOverPainedHeadReceivingHits_).
-    * If the injury to the head exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
-
-\* If the pain damage to the head is greater than or equal to "5", then ambient sounds are muted by 70%, the player hears ringing in the ears, vision is blurred (for a duration of 2.5 to 10 seconds depending on the head protection and damage received), and movement speed is severely reduced (for a duration of 5 to 20 seconds depending on the head protection and damage received). The effects are activated no more than once every 60 seconds. Any of these effects can be turned off: _Players.TinnitusWhenHeadReceivingHits_, _Players.BlurWhenHeadReceivingHits_, _Players.SoundAttenuationWhenHeadReceivingHits_, _Players.MovementCoordinationImpairmentWhenHeadReceivingHits_.
-
-\* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to other parts of the body.
-
-\* If the skull fracture is active - the character has a 0.2% chance per second to lose consciousness, regardless of the existing shock (7 seconds before losing consciousness, the character will experience blurred vision and muffled sounds), but loss of consciousness doesn't work for characters in resting poses. The mechanic of losing consciousness is disabled by the parameter _Players.UnconsciousWhenHeadBreak_;
-
-\* The blur effect from head pain is 3 times stronger than the same effect from pain in other limbs.
-
 #### Arms injury
 * ![pain-arms-yellow](pain-arms-yellow.png) Level 1:
     * Slight hand tremors when aiming;
@@ -461,6 +438,29 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
     * If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch (this mechanic is disabled by the parameter _Players.CrouchWhenOverPainedTorsoReceivingHits_);
     * If the injury to the torso exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
+
+#### Head injury
+* ![pain-head-yellow](pain-head-yellow.png) Level 1:
+    * With a 0.1% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
+* ![pain-head-orange](pain-head-orange.png) Level 2:
+    * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
+    * With a 0.3% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
+    * With a 0.1% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
+* ![pain-head-red](pain-head-red.png) Level 3:
+    * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
+    * With a 0.5% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
+    * With a 0.3% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
+    * _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times increased chance of bleeding upon head damage;
+    * If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time (this mechanic is disabled by the parameter _Players.UnconsciousWhenOverPainedHeadReceivingHits_).
+    * If the injury to the head exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
+
+\* If the pain damage to the head is greater than or equal to "5", then ambient sounds are muted by 70%, the player hears ringing in the ears, vision is blurred (for a duration of 2.5 to 10 seconds depending on the head protection and damage received), and movement speed is severely reduced (for a duration of 5 to 20 seconds depending on the head protection and damage received). The effects are activated no more than once every 60 seconds. Any of these effects can be turned off: _Players.TinnitusWhenHeadReceivingHits_, _Players.BlurWhenHeadReceivingHits_, _Players.SoundAttenuationWhenHeadReceivingHits_, _Players.MovementCoordinationImpairmentWhenHeadReceivingHits_.
+
+\* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to other parts of the body.
+
+\* If the skull fracture is active - the character has a 0.2% chance per second to lose consciousness, regardless of the existing shock (7 seconds before losing consciousness, the character will experience blurred vision and muffled sounds), but loss of consciousness doesn't work for characters in resting poses. The mechanic of losing consciousness is disabled by the parameter _Players.UnconsciousWhenHeadBreak_;
+
+\* The blur effect from head pain is 3 times stronger than the same effect from pain in other limbs.
 
 ##### Medications that affect pain mechanics.
 
