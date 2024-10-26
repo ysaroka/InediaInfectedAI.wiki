@@ -1,7 +1,7 @@
 ### ☑️ 1) A medication has been added to increase the healing speed of broken limbs: "Calcium hydroxyapatite caps", item class - "InediaInfectedAI_Calcium".
-The duration of the medication is 5 minutes.
+Parameters [Players.LimbsBreakCalciumDurationSeconds](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playerslimbsbreakcalciumdurationseconds) for setting the medication duration and [Players.LimbsBreakCalciumHealingMultiplier](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playerslimbsbreakcalciumhealingmultiplier) for adjusting the limb healing speed multiplier have also been added.
 
-A parameter [Players.LimbsBreakCalciumHealingMultiplier](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playerslimbsbreakcalciumhealingmultiplier) has also been added to adjust the multiplier for the healing speed of the limb. Please note that the medication also affects the healing speed of vanilla leg breaks.
+Please note that the medication also affects the healing speed of vanilla leg breaks.
 
 Since one capsule heals breaks over its duration, the medication's spawn rate has been made quite rare. You can find the _types.xml_ for this medication in the root of the modification add-on, directory "types".
 

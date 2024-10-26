@@ -483,7 +483,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 
 ##### Medications that affect fractures.
 
-* Currently, there is only one such medication added by this modification: "Calcium hydroxyapatite caps", the item class _InediaInfectedAI_Calcium_. The medication lasts for 5 minutes, and under its effect, the healing speed of the character's broken limb increases by a factor of _Players.LimbsBreakCalciumHealingMultiplier_. Please note that the medication also affects the healing speed of vanilla leg breaks. You can find the _types.xml_ for this medication in the root of the modification add-on, directory "types".
+* Currently, there is only one such medication added by this modification: "Calcium hydroxyapatite caps", the item class _InediaInfectedAI_Calcium_. The medication lasts for _Players.LimbsBreakCalciumDurationSeconds_ seconds, and under its effect, the healing speed of the character's broken limb increases by a factor of _Players.LimbsBreakCalciumHealingMultiplier_. Please note that the medication also affects the healing speed of vanilla leg breaks. You can find the _types.xml_ for this medication in the root of the modification add-on, directory "types".
 
 Using parameters _Players.VehicleCrashPainMultiplier_, _Players.VehicleCollisionsPainMultiplier_, _Players.FallPainMultiplier_, and _Players.ExplosionsPainMultiplier_, you can specify the pain multipliers that the character receives from vehicle crashes, collisions with vehicles, falls from height, and explosions.
 
