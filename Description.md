@@ -635,6 +635,8 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 Chance that door will be broken when opened and can no longer be closed.
 
+With the parameter [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype) you can change the type of notification the player receives when attempting to open a destroyed door or disable it entirely.
+
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
