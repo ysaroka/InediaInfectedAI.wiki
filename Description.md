@@ -3118,18 +3118,7 @@ This parameter can be configured not only for infected but also for animals and 
 
 If "1" - the toxic zone will not damage creatures, otherwise - yes.
 
-This parameter can be configured not only for infected but also for animals and characters.
-
-Keep in mind that if for any reason you have set it to "1" for "all", it will affect players as well. To prevent this, you will need to disable this parameter separately for "SurvivorBase":
-
-    "Zombies": {
-        ...
-        "ResistContaminatedEffect": {
-            "all": 1,
-            "SurvivorBase": 0
-        },
-        ...
-    }
+This parameter can be configured not only for infected but also for animals and characters, including players.
 
 This parameter will not work if _Zombies.ResistContaminatedEffectHandlerIsActive_ is disabled.
 

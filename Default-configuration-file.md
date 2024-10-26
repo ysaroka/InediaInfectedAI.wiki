@@ -1266,6 +1266,7 @@
             "ResistContaminatedEffect": {
                 "all": 0,
                 "ZmbM_NBC_Grey": 1,
+                "SurvivorBase": 0,
                 "ZmbM_Mummy": 1,
                 "ZmbM_NBC_Yellow": 1
             },
