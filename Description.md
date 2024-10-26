@@ -4095,7 +4095,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
-### StaminaGeneralOptions.NotificationsType
+### Players.DestroyedDoorNotificationType
 
 The parameter takes a integer values from "0" to "2".
 
