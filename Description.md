@@ -98,7 +98,7 @@ To access admin commands and functions, you need to add your SteamID to the admi
 After adding your SteamID, you will become an administrator, and if there are any errors in the configuration file, you will receive a notification about them in the game chat when joining the server as an administrator.
 
 Also after adding the SteamID, the following testing commands (entered in the game chat) become available for this player:
-* **\ireload** - With this command, you can reload the game configuration file (InediaInfectedAIConfig.json) without restarting the server. That is, after making changes to the configuration file, it is not necessary to restart the server, it is sufficient to execute this command. If there are errors in the configuration file after reloading, the default configuration file will be used, and a corresponding warning will be displayed in the in-game chat;
+* **\ireload** - With this command, you can reload the game configuration file (InediaInfectedAIConfig.json) without restarting the server. That is, after making changes to the configuration file, it is not necessary to restart the server, it is sufficient to execute this command. If there are errors in the configuration file after reloading, the default configuration file will be used, and a corresponding warning will be displayed in the in-game chat. Please note that the configs for creatures are reloaded only for living beings;
 * **\idmgdebug** - The command enables the damage debugging mode for incoming damage to infected/animals/players. When activated, administrators will receive chat messages with information about the damage received by the infected or players (source class, ammo, target class, damage zone, damage, shock damage, remaining HP);
 * **\iirrdebug** - The command enables the output of debug messages about various Inedia-irritants affecting the activation of the infected search mode (irritant name, irritant type, irritant radius, etc.). Note that the command shows a fixed radius of effect for the irritant, without taking into account the sensitivity of the infected, which is configured individually for each infected;
 * **\ihide [playerName|playerSteamID]** - Activates/deactivates hide mode for the current or specified player. This means that creatures will stop seeing the player, and infected ones will stop reacting to the player's irritants such as smells, footsteps, shots, light, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
@@ -3815,7 +3815,7 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ### Players.LimbsBreakCalciumDurationSeconds
 
-This parameter accepts float values from "0" to infinity.
+This parameter accepts float values from "10" to infinity.
 
 You can use this parameter to set the duration of calcium hydroxyapatite capsules (item _InediaInfectedAI_Calcium_) effects after intake, by default, it is "300" seconds.
 
