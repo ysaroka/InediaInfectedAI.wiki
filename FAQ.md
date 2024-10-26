@@ -385,7 +385,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
     * Close combat damage reduced by 20% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
     * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
     * The character's arms lower after a certain duration (a large amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon (this mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
-    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives minor shock damage (damage is triples if a hand fracture is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
+    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives minor shock damage (damage is triples if a hand fracture ![break-arms](break-arms.png) is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
 * ![pain-arms-orange](pain-arms-orange.png) Level 2:
     * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
     * Medium hand tremors when aiming;
@@ -393,7 +393,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
     * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
     * Performing close combat attacks causes the character to receive minor shock damage (3%, but three times more with a broken arm) (this mechanic is disabled by the parameter _Players.ShockIfAttackingWithPainedArms_);
     * The character's arms lower after a certain duration (a medium amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 1% (but three times more with a broken arm) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
-    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives medium shock damage (damage is triples if a hand fracture is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
+    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives medium shock damage (damage is triples if a hand fracture ![break-arms](break-arms.png) is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
 * ![pain-arms-red](pain-arms-red.png) Level 3:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
     * Strong hand tremors when aiming;
@@ -403,7 +403,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
     * The character's arms lower after a certain duration (a small amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 2% (but three times more with a broken arm) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
     * If the percentage of arms injury exceeds 90% after receiving damage, then if the character takes aim, he will lower his arms (this mechanic is disabled by the parameter _Players.ArmsLowerWhenOverPainedArmsReceivingHits_);
-    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives high shock damage (damage is triples if a hand fracture is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
+    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives high shock damage (damage is triples if a hand fracture ![break-arms](break-arms.png) is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
     * If the injury to the arms exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
 
 \* If the character is lying down, the debuff of lowering the weapon, as well as the debuffs from arm tremors, do not apply.
@@ -412,7 +412,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 
 \* If the character strikes with bare hands without gloves, they take injury (pain) to their hands (this mechanic is disabled by the parameter _Players.PainArmsWhenHitWithoutGloves_).
 
-\* If arm is fractured - the character's will be unable to perform a backstab, and they won’t be able to climb over obstacles higher than 1.5 meters. A fracture also amplifies various pain debuffs depending on the level of pain.
+\* If arm is fractured ![break-arms](break-arms.png) - the character's will be unable to perform a backstab, and they won’t be able to climb over obstacles higher than 1.5 meters. A fracture ![break-arms](break-arms.png) also amplifies various pain debuffs depending on the level of pain.
 
 #### Legs injury
 * ![pain-legs-yellow](pain-legs-yellow.png) Level 1:
@@ -428,13 +428,13 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 
 #### Torso injury
 * ![pain-torso-yellow](pain-torso-yellow.png) Level 1:
-    * 5% chance per second of completely draining stamina (the chance triples if a fracture is active);
+    * 5% chance per second of completely draining stamina (the chance triples if a fracture ![break-torso](break-torso.png) is active);
 * ![pain-torso-orange](pain-torso-orange.png) Level 2
     * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
-    * 10% chance per second of completely draining stamina (the chance triples if a fracture is active);
+    * 10% chance per second of completely draining stamina (the chance triples if a fracture ![break-torso](break-torso.png) is active);
 * ![pain-torso-red](pain-torso-red.png) Level 3:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
-    * 15% chance per second of completely draining stamina (the chance triples if a fracture is active);
+    * 15% chance per second of completely draining stamina (the chance triples if a fracture ![break-torso](break-torso.png) is active);
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
     * If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch (this mechanic is disabled by the parameter _Players.CrouchWhenOverPainedTorsoReceivingHits_);
     * If the injury to the torso exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
@@ -458,7 +458,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 
 \* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to other parts of the body.
 
-\* If the skull fracture is active - the character has a 0.2% chance per second to lose consciousness, regardless of the existing shock (7 seconds before losing consciousness, the character will experience blurred vision and muffled sounds), but loss of consciousness doesn't work for characters in resting poses. The mechanic of losing consciousness is disabled by the parameter _Players.UnconsciousWhenHeadBreak_;
+\* If the skull fracture ![break-head](break-head.png) is active - the character has a 0.2% chance per second to lose consciousness, regardless of the existing shock (7 seconds before losing consciousness, the character will experience blurred vision and muffled sounds), but loss of consciousness doesn't work for characters in resting poses. The mechanic of losing consciousness is disabled by the parameter _Players.UnconsciousWhenHeadBreak_;
 
 \* The blur effect from head pain is 3 times stronger than the same effect from pain in other limbs.
 
@@ -470,6 +470,8 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 * Remember, these medications do not heal the limb but only temporarily reduce its injury (pain) level. After the medication's effect wears off, the pain will return (unless the limb naturally heals itself by that time).
 
 #### This modification includes an extended limb fracture system. In addition to leg fractures, the character can also suffer rib fractures, arm fractures, and skull cracks.
+
+![break-arms](break-arms.png) ![break-legs](break-legs.png) ![break-torso](break-torso.png) ![break-head](break-head.png)
 
 * These fractures have their own debuffs, described above in the limb debuffs section, and they prevent the pain level in the corresponding limb from dropping below 80% while the fracture is active.
 * If for any reason you wish to disable the extended fracture system, you can set the parameter _Players.LimbsBreakChancesMultiplier_ to "0". In this case, only the vanilla leg fracture will remain, and the vanilla icon will return. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind.
