@@ -8,7 +8,10 @@ Since one capsule heals breaks over its duration, the medication's spawn rate ha
 ### ☑️ 2) A parameter _Zombies.DamageToZombieBodyPartsPiercingIsActive_ has been added, allowing you to disable penetrating bullet damage to multiple body parts of the infected.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdamagetozombiebodypartspiercingisactive
 
-### ☑️ 3) Rebalance:
+### ☑️ 3) Added the option to configure the type of notification message the player receives when attempting to open destroyed door.
+This can be done using the [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype) parameter.
+
+### ☑️ 4) Rebalance:
 - The default duration of breaks (parameters _Players.#LIMB#BreakDurationSeconds_) has been changed from "900" to "1000" seconds to match the vanilla leg break, which lasts "1000" seconds under the effect of a splint.
 
 ### ☑️ *) Fixes:
