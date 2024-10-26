@@ -1569,6 +1569,7 @@
             "PainArmsWhenHitWithoutGloves": 1,
             "ShockIfRunsWithPainedLegs": 1,
             "ShockIfAttackingWithPainedArms": 1,
+            "DestroyedDoorNotificationType": 2.0,
             "NoiseMultiplierDay": 2.0,
             "NoiseMultiplierNight": 2.0,
             "NoiseMultiplierCrouchDay": 1.0,
