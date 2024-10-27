@@ -3084,6 +3084,8 @@ Using this parameter, you can enable or disable blood pools left by creatures wh
 
 By default, the blood particle remains unchanged for 400 seconds and then gradually fades over the course of 200 seconds. To prevent client performance drop from a large number of blood particles, a maximum limit of 1000 particles per client has been introduced. When this limit is exceeded, older particles are removed. That is, this will allow the player to enjoy the blood particles for a very long time without them disappearing while maintaining client performance. Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. However, on the server side, you can adjust these parameters globally for all clients using the _BloodParticlesLimit_ and _BloodParticleDurationSeconds_ global settings.
 
+Keep in mind that a blood pool will not appear if the slope of the surface on which it should be placed exceeds 15 degrees.
+
 This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will also not function.
