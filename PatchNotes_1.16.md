@@ -11,7 +11,10 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdamagetozomb
 ### ☑️ 3) Added the option to configure the type of notification message the player receives when attempting to open destroyed door.
 This can be done using the [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype) parameter.
 
-### ☑️ 4) Rebalance:
+### ☑️ 4) The logic for dealing melee damage with heavy attacks when the arms are injured has been changed.
+Now, a character with heavily injured arms can perform a heavy attack on the infected, however, this attack will not be able to heavily stun the infected.
+
+### ☑️ 5) Rebalance:
 - The default duration of breaks (parameters _Players.#LIMB#BreakDurationSeconds_) has been changed from "900" to "1000" seconds to match the vanilla leg break, which lasts "1000" seconds under the effect of a splint.
 
 ### ☑️ *) Fixes:

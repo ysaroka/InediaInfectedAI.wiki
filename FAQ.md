@@ -390,7 +390,8 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
     * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
     * Medium hand tremors when aiming;
     * Close combat damage reduced by 40% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
-    * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
+    * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
+    * In close combat, the character won't be able to heavily stun the infected;
     * Performing close combat attacks causes the character to receive minor shock damage (3%, but three times more with a broken arm) (this mechanic is disabled by the parameter _Players.ShockIfAttackingWithPainedArms_);
     * The character's arms lower after a certain duration (a medium amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 1% (but three times more with a broken arm) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
     * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives medium shock damage (damage is triples if a hand fracture ![break-arms](break-arms.png) is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
@@ -398,7 +399,8 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
     * Strong hand tremors when aiming;
     * Close combat damage reduced by 60% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
-    * Cannot use combo attacks and heavy attacks (attacks with SHIFT key held);
+    * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
+    * In close combat, the character won't be able to heavily stun the infected;
     * Performing close combat attacks causes the character to receive average shock damage (6%, but three times more with a broken arm) (this mechanic is disabled by the parameter _Players.ShockIfAttackingWithPainedArms_);
     * The character's arms lower after a certain duration (a small amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 2% (but three times more with a broken arm) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
     * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;

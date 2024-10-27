@@ -2763,6 +2763,8 @@ Here is a list of melee weapons and the vanilla shock damage (Heavy attack) they
 
 As you've already understood, these parameters cannot fully disable the shock animation, they merely allow you to determine which one will be used, light or heavy. However, if for any reason you need to completely disable the shock animation, both light and heavy, use parameters _Zombies.DamageToZombieShockToStunThreshold*_ for that purpose.
 
+Keep in mind that in close combat, if the [Inedia pain system](FAQ#how-does-the-player-pain-system-work) is active and the character's arms are injured beyond the yellow level, the character won’t be able to inflict a heavy stun to the infected.
+
 This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
 ***
@@ -2789,8 +2791,10 @@ With this parameter, you can configure the animation of stunning the infected wh
 The parameter only accepts 4 values:
 * "0" - When receiving damage from a buttstock, the infected will have no stun animation whatsoever;
 * "1" - When receiving damage from a buttstock, the infected will trigger a light stun animation;
-* "2" - When receiving damage from a buttstock, the infected will trigger a strong stun animation;
+* "2" - When receiving damage from a buttstock, the infected will trigger a heavy stun animation;
 * "-1" - When receiving damage from a buttstock, the stunning animation will be determined based on the shock damage inflicted by the buttstock and the parameters of this mod, _Zombies.DamageToZombieShockToStunThresholdMeleeHeavy_ and _Zombies.DamageToZombieShockToStunLightHeavyAnimationThresholdMeleeHeavy_;
+
+Keep in mind that in close combat, if the [Inedia pain system](FAQ#how-does-the-player-pain-system-work) is active and the character's arms are injured beyond the yellow level, the character won’t be able to inflict a heavy stun to the infected.
 
 This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
