@@ -1,5 +1,5 @@
 ### ☑️ 1) A medication has been added to increase the healing speed of broken limbs: "Calcium hydroxyapatite caps", item class - "InediaInfectedAI_Calcium".
-Parameters [Players.LimbsBreakCalciumDurationSeconds](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playerslimbsbreakcalciumdurationseconds) for setting the medication duration and [Players.LimbsBreakCalciumHealingMultiplier](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playerslimbsbreakcalciumhealingmultiplier) for adjusting the limb healing speed multiplier have also been added.
+Parameters [Players.LimbsBreakCalciumDurationSeconds](Description#playerslimbsbreakcalciumdurationseconds) for setting the medication duration and [Players.LimbsBreakCalciumHealingMultiplier](Description#playerslimbsbreakcalciumhealingmultiplier) for adjusting the limb healing speed multiplier have also been added.
 
 Please note that the medication also affects the healing speed of vanilla leg breaks.
 
@@ -8,13 +8,18 @@ Since one capsule heals breaks over its duration, the medication's spawn rate ha
 ### ☑️ 2) A parameter _Zombies.DamageToZombieBodyPartsPiercingIsActive_ has been added, allowing you to disable penetrating bullet damage to multiple body parts of the infected.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdamagetozombiebodypartspiercingisactive
 
-### ☑️ 3) Added the option to configure the type of notification message the player receives when attempting to open destroyed door.
+### ☑️ 3) Now, when attempting to escape from handcuffs or other restraining items, the character will take pain damage to their arms with a chance of sustaining a break.
+Using the parameter [Players.ArmsPainUnrestrainItems](Description#playersarmspainunrestrainitems), you can adjust the amount of pain damage per second for any item from which the character attempts to break free (e.g., handcuffs).
+
+Keep in mind that for this functionality to work correctly, you need to add the action "ActionUnrestrainSelf" with a value of "1" to the _Players.ArmsPainShockDamageActions_ parameter, otherwise, the character will lose consciousness from shock damage when performing the unrestraining action. You can always check the default settings in the default configuration file, which is updated after each modification update: https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
+
+### ☑️ 4) Added the option to configure the type of notification message the player receives when attempting to open destroyed door.
 This can be done using the [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype) parameter.
 
-### ☑️ 4) The logic for dealing melee damage with heavy attacks when the arms are injured has been changed.
+### ☑️ 5) The logic for dealing melee damage with heavy attacks when the arms are injured has been changed.
 Now, a character with heavily injured arms can perform a heavy attack on the infected, however, this attack will not be able to heavily stun the infected.
 
-### ☑️ 5) Rebalance:
+### ☑️ 6) Rebalance:
 - The default duration of breaks (parameters _Players.#LIMB#BreakDurationSeconds_) has been changed from "900" to "1000" seconds to match the vanilla leg break, which lasts "1000" seconds under the effect of a splint.
 
 ### ☑️ *) Fixes:

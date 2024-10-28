@@ -4011,6 +4011,25 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
+### Players.ArmsPainUnrestrainItems
+
+Using this parameter you can adjust the amount of pain damage per second for any item from which the character attempts to break free (e.g., handcuffs).
+
+If an item is not listed here, the pain damage value for it will be taken from the "all" parameter.
+
+You can specify not only the exact item class name but also the name of the base class from which it inherits.
+
+List of vanilla items that can be used to restrain the character:
+* HandcuffsLocked
+* RopeLocked
+* DuctTapeLocked
+* MetalWireLocked
+* BarbedWireLocked
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
 ### Players.AuditoryHallucinationsWithPainedHead
 
 The parameter takes a boolean value, "0" or "1".

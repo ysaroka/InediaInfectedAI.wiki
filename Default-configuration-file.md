@@ -1556,9 +1556,16 @@
             "ArmsLowerWhenOverPainedArmsReceivingHits": 1,
             "ArmsPainShockDamageActions": {
                 "all": 2.0,
+                "ActionUnrestrainSelf": 1.0,
                 "ActionPushCar": 4.0,
                 "ActionMineRock": 4.0,
                 "ActionMineTree": 4.0
+            },
+            "ArmsPainUnrestrainItems": {
+                "MetalWireLocked": 4.0,
+                "all": 2.0,
+                "BarbedWireLocked": 4.0,
+                "HandcuffsLocked": 8.0
             },
             "AuditoryHallucinationsWithPainedHead": 1,
             "VomitWithPainedHead": 1,
