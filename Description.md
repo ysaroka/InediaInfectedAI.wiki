@@ -4017,14 +4017,16 @@ Using this parameter you can adjust the amount of pain damage per second for any
 
 If an item is not listed here, the pain damage value for it will be taken from the "all" parameter.
 
-You can specify not only the exact item class name but also the name of the base class from which it inherits.
-
 List of vanilla items that can be used to restrain the character:
 * HandcuffsLocked
 * RopeLocked
 * DuctTapeLocked
 * MetalWireLocked
 * BarbedWireLocked
+
+Since there is always a chance of sustaining a break when damage is dealt to the arms, the character always has a chance to avoid a break when attempting to escape, but this chance is very low at high pain damage values. However, you can set the parameter value of the item to "100", in which case the character will always sustain a break when trying to escape from the item.
+
+You can specify not only the exact item class name but also the name of the base class from which it inherits.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
