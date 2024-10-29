@@ -1564,7 +1564,7 @@
             "ArmsPainUnrestrainItems": {
                 "MetalWireLocked": 4.0,
                 "all": 2.0,
-                "BarbedWireLocked": 4.0,
+                "BarbedWireLocked": 3.0,
                 "HandcuffsLocked": 8.0
             },
             "AuditoryHallucinationsWithPainedHead": 1,
