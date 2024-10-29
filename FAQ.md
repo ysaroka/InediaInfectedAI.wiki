@@ -403,7 +403,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
     * In close combat, the character won't be able to heavily stun the infected;
     * Performing close combat attacks causes the character to receive average shock damage (6%, but three times more with a broken arm) (this mechanic is disabled by the parameter _Players.ShockIfAttackingWithPainedArms_);
     * The character's arms lower after a certain duration (a small amount of time, but three times less with a broken arm) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 2% (but three times more with a broken arm) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
-    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
+    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage. For this to work, the parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero;
     * If the percentage of arms injury exceeds 90% after receiving damage, then if the character takes aim, he will lower his arms (this mechanic is disabled by the parameter _Players.ArmsLowerWhenOverPainedArmsReceivingHits_);
     * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives high shock damage (damage is triples if a hand fracture ![break-arms](break-arms.png) is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
     * If the injury to the arms exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
@@ -425,7 +425,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 * ![pain-legs-red](pain-legs-red.png) Level 3:
     * Very significant decrease in movement speed (~6-7 km/h – jogging) and the character cannot sprint and jump over high obstacles;
     * While moving, shock does not recover but is only consumed (0.6% per second) (this mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedLegs_);
-    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
+    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage. For this to work, the parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero;
     * If the injury to the legs exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
 
 #### Torso injury
@@ -437,7 +437,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 * ![pain-torso-red](pain-torso-red.png) Level 3:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
     * 15% chance per second of completely draining stamina (the chance triples if a fracture ![break-torso](break-torso.png) is active);
-    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage;
+    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage. For this to work, the parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero;
     * If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch (this mechanic is disabled by the parameter _Players.CrouchWhenOverPainedTorsoReceivingHits_);
     * If the injury to the torso exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
 
@@ -452,7 +452,7 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
     * With a 0.5% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
     * With a 0.3% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
-    * _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times increased chance of bleeding upon head damage;
+    * _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times increased chance of bleeding upon head damage. For this to work, the parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero;
     * If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time (this mechanic is disabled by the parameter _Players.UnconsciousWhenOverPainedHeadReceivingHits_).
     * If the injury to the head exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
 
@@ -487,11 +487,10 @@ Depending on the level of injury, corresponding debuffs are applied to the limb:
 
 * Currently, there is only one such medication added by this modification: "Calcium hydroxyapatite caps", the item class _InediaInfectedAI_Calcium_. The medication lasts for _Players.LimbsBreakCalciumDurationSeconds_ seconds, and under its effect, the healing speed of the character's broken limb increases by a factor of _Players.LimbsBreakCalciumHealingMultiplier_. Please note that the medication also affects the healing speed of vanilla leg breaks. You can find the _types.xml_ for this medication in the root of the modification add-on, directory "types".
 
-Using parameters _Players.VehicleCrashPainMultiplier_, _Players.VehicleCollisionsPainMultiplier_, _Players.FallPainMultiplier_, and _Players.ExplosionsPainMultiplier_, you can specify the pain multipliers that the character receives from vehicle crashes, collisions with vehicles, falls from height, and explosions.
-
-If you want to keep the pain system and debuffs but only disable debuff badges, use parameter _Players.ShowPainBadges_.
-
-For the bleeding chance to increase by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times at pain level 3 of the limb, parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero.
+##### Other settings and parameters.
+* Using parameters _Players.VehicleCrashPainMultiplier_, _Players.VehicleCollisionsPainMultiplier_, _Players.FallPainMultiplier_, and _Players.ExplosionsPainMultiplier_, you can specify the pain multipliers that the character receives from vehicle crashes, collisions with vehicles, falls from height, and explosions.
+* Using the parameter _Players.ArmsPainUnrestrainItems_ you can adjust the amount of pain damage per second for any item from which the character attempts to break free (e.g., handcuffs).
+* If you want to keep the pain system and debuffs but only disable debuff badges, use parameter _Players.ShowPainBadges_.
 
 ***
 
