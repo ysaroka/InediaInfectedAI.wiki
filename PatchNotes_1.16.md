@@ -11,7 +11,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdamagetozomb
 ### ☑️ 3) Now, when attempting to escape from handcuffs or other restraining items, the character will take pain damage to their arms with a chance of sustaining a break.
 Using the parameter [Players.ArmsPainUnrestrainItems](Description#playersarmspainunrestrainitems), you can adjust the amount of pain damage per second for any item from which the character attempts to break free (e.g., handcuffs).
 
-Keep in mind that for this functionality to work correctly, you need to add the action "ActionUnrestrainSelf" with a value of "1" to the _Players.ArmsPainShockDamageActions_ parameter, otherwise, the character will lose consciousness from shock damage when performing the unrestraining action. You can always check the default settings in the default configuration file, which is updated after each modification update: https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
+Keep in mind that for this functionality to work correctly, you need to add the action "ActionUnrestrainSelf" with a value of "1" to the _Players.ArmsPainShockDamageActions_ parameter, otherwise, the character will lose consciousness from shock damage when performing the unrestraining action. You can always check what has changed in the default configuration file, which is updated after each modification update: https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
 
 ### ☑️ 4) Added the option to configure the type of notification message the player receives when attempting to open destroyed door.
 This can be done using the [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype) parameter.
@@ -27,7 +27,9 @@ Naturally, this restriction will only work if the "InediaInfectedAI" processes t
 ### ☑️ 7) In the default configuration, the blood volume for horses from the "DayZ Horse" mod is manually set to 30 liters.
 This is done because, by default, the blood volume in "InediaInfectedAI" is determined based on the animal's weight, and these horses weigh ~3.5 tons, which ultimately results in 240 liters of blood in one animal 😂.
 
-The parameter that was changed for this is _Zombies.BloodVolumeMl_. You can always check the default settings in the default configuration file, which is updated after each modification update: https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
+The blood volume for cows has also been set to 30 liters.
+
+The parameter that was changed for this is _Zombies.BloodVolumeMl_. You can always check what has changed in the default configuration file, which is updated after each modification update: https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
 
 ### ☑️ 8) Rebalance:
 - The default duration of breaks (parameters _Players.#LIMB#BreakDurationSeconds_) has been changed from "900" to "1000" seconds to match the vanilla leg break, which lasts "1000" seconds under the effect of a splint.

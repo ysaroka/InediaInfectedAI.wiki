@@ -1238,7 +1238,9 @@
             },
             "BloodVolumeMl": {
                 "all": 0.0,
-                "Horse_Base": 30000.0
+                "Horse_Base": 30000.0,
+                "Animal_BosTaurus": 30000.0,
+                "Animal_BosTaurusF": 30000.0
             },
             "BloodLossRateMinMl": {
                 "all": 5.0
