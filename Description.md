@@ -2715,7 +2715,9 @@ The parameter takes a boolean value, "0" or "1".
 
 When receiving various types of damage, zombies will become stunned (pushed back). If this parameter is turned off, vanilla stun mechanics will be used.
 
-Otherwise, the mechanics of this mod will be used, the description of which can be found in the _Zombies.DamageToZombieShockToStunLightHeavyAnimationThreshold*_ parameters.
+Otherwise, the mechanics of this mod will be used, the description of which can be found in the parameters below.
+
+Also, please note that in this modification, a maximum stun chance of 50% has been introduced for regular melee attacks to prevent stun-locking infected (keeping them in light stun continuously, for example, with a sledgehammer). The vanilla mechanics allow infected to be kept in an almost constant stun-lock when using a sledgehammer, and if you disable this parameter, the vanilla mechanics will be used.
 
 ***
 
@@ -2724,7 +2726,9 @@ Otherwise, the mechanics of this mod will be used, the description of which can 
 
 Using these parameters, you can configure the shock damage threshold that an infected must receive to trigger the heavy stun animation. If a zombie receives shock damage below this threshold, a light shock animation is triggered, otherwise, a heavy one.
 
-The shock damage threshold can be adjusted separately for heavy melee and ranged attacks. For regular melee attacks, vanilla logic is used and it cannot be customized.
+The shock damage threshold can be adjusted separately for heavy melee and ranged attacks.
+
+For regular melee attacks, vanilla logic is used and it cannot be customized. However, please note that in this modification, a maximum stun chance of 50% has been introduced for regular melee attacks to prevent stun-locking infected (keeping them in light stun continuously, for example, with a sledgehammer), but when using the fully vanilla mechanics, it’s possible to keep the infected in an almost constant stun-lock when using a sledgehammer.
 
 How it works.
 
