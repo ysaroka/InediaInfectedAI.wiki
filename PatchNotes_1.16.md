@@ -20,7 +20,7 @@ This can be done using the [Players.DestroyedDoorNotificationType](Description#p
 Now, a character with heavily injured arms can perform a heavy attack on the infected, however, this attack will not be able to heavily stun the infected.
 
 ### ☑️ 6) The vanilla mechanics allow for a nearly 90% chance of lightly stunning a zombie with a regular melee attack, such as when using a sledgehammer, which enables a constant stun-lock on the zombie.
-Therefore, in this mod, a limit has been introduced on the chance of lightly stunning a zombie with a regular melee attack—no more than 50%, regardless of damage settings or weapon type. This helps prevent zombies from being put into a permanent stun-lock.
+Therefore, in this mod, a limit has been introduced on the chance of lightly stunning a zombie with a regular melee attack - no more than 50%, regardless of damage settings or weapon type. This helps prevent zombies from being put into a permanent stun-lock.
 
 Naturally, this restriction will only work if the "InediaInfectedAI" processes the stun mechanics, meaning that the parameter _Zombies.DamageToZombieShockToStunHandlerIsActive_ is enabled.
 
