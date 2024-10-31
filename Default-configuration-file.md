@@ -1237,7 +1237,8 @@
                 "all": 1
             },
             "BloodVolumeMl": {
-                "all": 0.0
+                "all": 0.0,
+                "Horse_Base": 30000.0
             },
             "BloodLossRateMinMl": {
                 "all": 5.0

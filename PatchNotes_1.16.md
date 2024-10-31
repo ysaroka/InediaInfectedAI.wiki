@@ -24,7 +24,10 @@ Therefore, in this mod, a limit has been introduced on the chance of lightly stu
 
 Naturally, this restriction will only work if the "InediaInfectedAI" processes the stun mechanics, meaning that the parameter _Zombies.DamageToZombieShockToStunHandlerIsActive_ is enabled.
 
-### ☑️ 7) Rebalance:
+### ☑️ 7) In the default configuration, the blood volume for horses from the "DayZ Horse" mod is manually set to 30 liters.
+This is done because, by default, the blood volume in "InediaInfectedAI" is determined based on the animal's weight, and these horses weigh ~3.5 tons, which ultimately results in 240 liters of blood in one animal.
+
+### ☑️ 8) Rebalance:
 - The default duration of breaks (parameters _Players.#LIMB#BreakDurationSeconds_) has been changed from "900" to "1000" seconds to match the vanilla leg break, which lasts "1000" seconds under the effect of a splint.
 
 ### ☑️ *) Fixes:
