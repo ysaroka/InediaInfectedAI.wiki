@@ -27,6 +27,8 @@ Naturally, this restriction will only work if the "InediaInfectedAI" processes t
 ### ☑️ 7) In the default configuration, the blood volume for horses from the "DayZ Horse" mod is manually set to 30 liters.
 This is done because, by default, the blood volume in "InediaInfectedAI" is determined based on the animal's weight, and these horses weigh ~3.5 tons, which ultimately results in 240 liters of blood in one animal.
 
+The parameter that was changed for this is _Zombies.BloodVolumeMl_. You can always check the default settings in the default configuration file, which is updated after each modification update: https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
+
 ### ☑️ 8) Rebalance:
 - The default duration of breaks (parameters _Players.#LIMB#BreakDurationSeconds_) has been changed from "900" to "1000" seconds to match the vanilla leg break, which lasts "1000" seconds under the effect of a splint.
 
