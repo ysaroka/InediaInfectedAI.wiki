@@ -1,5 +1,5 @@
 ### ☑️ 1) A medication has been added to increase the healing speed of broken limbs: "Calcium hydroxyapatite caps", item class - "InediaInfectedAI_Calcium".
-Parameters [Players.LimbsBreakCalciumDurationSeconds](Description#playerslimbsbreakcalciumdurationseconds) for setting the medication duration and [Players.LimbsBreakCalciumHealingMultiplier](Description#playerslimbsbreakcalciumhealingmultiplier) for adjusting the limb healing speed multiplier have also been added.
+Parameters [Players.LimbsBreakCalciumDurationSeconds](Description#playerslimbsbreakcalciumdurationseconds) for setting the medication duration and [Players.LimbsBreakCalciumHealingMultiplier](Description#playerslimbsbreakcalciumhealingmultiplier) for adjusting the fracture healing speed multiplier have also been added.
 
 Please note that the medication also affects the healing speed of vanilla leg breaks.
 
