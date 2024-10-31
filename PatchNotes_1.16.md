@@ -25,7 +25,7 @@ Therefore, in this mod, a limit has been introduced on the chance of lightly stu
 Naturally, this restriction will only work if the "InediaInfectedAI" processes the stun mechanics, meaning that the parameter _Zombies.DamageToZombieShockToStunHandlerIsActive_ is enabled.
 
 ### ☑️ 7) In the default configuration, the blood volume for horses from the "DayZ Horse" mod is manually set to 30 liters.
-This is done because, by default, the blood volume in "InediaInfectedAI" is determined based on the animal's weight, and these horses weigh ~3.5 tons, which ultimately results in 240 liters of blood in one animal.
+This is done because, by default, the blood volume in "InediaInfectedAI" is determined based on the animal's weight, and these horses weigh ~3.5 tons, which ultimately results in 240 liters of blood in one animal 😂.
 
 The parameter that was changed for this is _Zombies.BloodVolumeMl_. You can always check the default settings in the default configuration file, which is updated after each modification update: https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
 
