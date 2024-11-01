@@ -169,6 +169,8 @@ Now, instead of using raycasting, they detect infected on their path by scanning
 
 They also no longer disable search mode if another infected is in the way, but instead try to bypass them. As a result, they have become slightly better at navigating enclosed spaces, but if there are too many of them, they still tend to get stuck.
 
+Since this mechanic works very well, it will always be used by default, and the parameter _Zombies.PreventClustering_ has been removed and is no longer relevant.
+
 ### ☑️ 15) Parameters _Zombies.NoiseMultiplierLadder*_ have been added to adjust the level of vanilla noise emitted by the player while climbing ladders, helping to resolve many issues with unrealistic player detection
 
 This is done because, in the vanilla game, the player emits the same noise level while climbing a ladder as when running, which often causes issues, as the infected can hear players climbing ladders very well.
