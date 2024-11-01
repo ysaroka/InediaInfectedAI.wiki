@@ -1490,9 +1490,6 @@
             },
             "RangeAttacksHandlerPlayerOnObstacleHeight": {
                 "all": 0.5
-            },
-            "PreventClustering": {
-                "all": 1
             }
         },
         "Players": {
