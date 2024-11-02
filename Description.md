@@ -2909,6 +2909,8 @@ The weapon class is case-insensitive, and you can also use base classes. Meanwhi
 
 This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
+Please note that this parameter will not work for "DayZ-Expansion-AI" bots that have modified damage multipliers in quests (Quests/Objectives/(AICamp OR AIPatrol) => DamageReceivedMultiplier != 1 OR DamageMultiplier != 1). In this case, "DayZ-Expansion-AI" fully controls the damage to and from such bots, and "InediaInfectedAI" disables its damage handler to avoid conflicts. For the damage multiplier to work for the bot, the parameter "DamageReceivedMultiplier" must be set to "1", and for the damage multiplier from the bot to work for the player, the parameter "DamageMultiplier" must be set to "1".
+
 This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
 
 ***
