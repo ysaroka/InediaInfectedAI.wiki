@@ -3853,7 +3853,7 @@ These parameters allow you to specify how long fractures of the arm/torso (ribs)
 
 If you set these parameters to "0", the fracture for the given limb will be disabled.
 
-Note that you cannot set the time for leg fractures, as the mod currently uses the vanilla leg fracture system. However, you can disable leg fracture by setting this parameter to "0".
+Note that you cannot set the time for leg fractures, as the mod currently uses the vanilla leg fracture system. However, you can disable leg fracture from pain hits by setting this parameter to "0". In the future, I planned to add the ability to influence the vanilla leg fracture time, so the setting was left with an option to specify seconds.
 
 You can read more about the fracture system [here](FAQ#this-modification-includes-an-extended-limb-fracture-system-in-addition-to-leg-fractures-the-character-can-also-suffer-rib-fractures-arm-fractures-and-skull-cracks).
 
