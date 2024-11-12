@@ -3448,7 +3448,7 @@ This parameter can be configured not only for infected but also for players. For
 If you want to prevent infected from throwing projectiles but allow projectiles thrown by players to cause damage to infected, set this parameter as follows:
 
     "ThrowingProjectilesHandlerIsActive": {
-        "all": 0
+        "all": 0,
         "SurvivorBase": 1
     },
 
