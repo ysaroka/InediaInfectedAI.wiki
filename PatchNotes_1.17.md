@@ -3,7 +3,7 @@ The config that modified head damage for the infected was removed from config.cp
 
 Now, the increase in head damage to the infected is handled through scripts, rather than through the game configuration.
 
-⚠️⚠️⚠️ As a result, the mod "InediaInfectedAI_SyberiaProject_Compatibility" is no longer needed and will be removed from the workshop. Also, those who have this mod installed ⚠️must delete it⚠️, otherwise the head damage to the infected will be increased by 4 times, as it will be amplified both by the scripts and the compatibility mod.
+⚠️⚠️⚠️ As a result, the server mod "InediaInfectedAI_SyberiaProject_Compatibility" is no longer needed and will be removed from the workshop. Also, those who have this mod installed ⚠️must delete it⚠️, otherwise the head damage to the infected will be increased by 4 times, as it will be amplified both by the scripts and the compatibility mod.
 
 Added compatibility with "TerjeSkills" and "TerjeMedicine" (Syberia 2.0):
 * Now the perks Stealth->QuietStep, Stealth->Ninja, Stealth->ShadowTracker affect the noise of footsteps in "InediaInfectedAI".
