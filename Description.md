@@ -705,21 +705,13 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 ***
 
-### Zombies.AttackPlayersUnconscious
+### Zombies.AttackPlayersUnconsciousHandlerIsActive
 
 The parameter takes a boolean value, "0" or "1".
 
-Whether to attack unconscious players.
+Enables or disables the zombie attack handler for unconscious players.
 
-If this option is disabled - the infected will behave like in vanilla game, i.e. run away from the unconscious player.
-
-I'll describe how losing interest in an unconscious player works now, to avoid unnecessary questions and misunderstandings:
-
-After losing consciousness - the player becomes a beacon, which every 5 seconds puts all infected within a radius of 50 meters - in vanilla mode for 5 seconds, thus keeping in vanilla mode all the infected around, including those who have entered the area of the beacon again.
-
-Since in vanilla mode the infected don't kick down doors and don't search for players - here it is possible to abuse, when one player is unconscious and the other player kills the infected safely.
-
-To prevent this, the above logic of switching infected to vanilla mode will not work if there is another player within 30 meters of the unconscious player.
+If this parameter is disabled, the game will use the fully vanilla mechanics or mechanics from other mods.
 
 ***
 
@@ -744,7 +736,13 @@ According to my tests, the ideal value for this parameter in the default configu
 
 If you want the infected to always kill unconscious players, set the value of this parameter to "-1".
 
-If _Zombies.AttackPlayersUnconscious_ parameter is disabled, this parameter will not work.
+If you want the infected to ignore unconscious players, set this parameter value to "0".
+
+#### Description of the logic behind the loss of interest by zombies in search mode towards unconscious players.
+
+I'll describe how losing interest in an unconscious player works now, to avoid unnecessary questions and misunderstandings. After losing consciousness - the player becomes a beacon, which every 5 seconds puts all infected within a radius of 50 meters in vanilla mode for 5 seconds, thus keeping in vanilla mode all the infected around, including those who have entered the area of the beacon again. Since in vanilla mode the infected don't kick down doors and don't search for players - here it is possible to abuse, when one player is unconscious and the other player kills the infected safely. To prevent this, the above logic of switching infected to vanilla mode will not work if there is another player within 30 meters of the unconscious player. In essence, this means that the infected will not scatter away from the unconscious player if another player is within 30 meters.
+
+If _Zombies.AttackPlayersUnconsciousHandlerIsActive_ or _Zombies.AttackPlayersUnconscious_ parameters is disabled, this parameter will not work.
 
 ***
 
@@ -3725,7 +3723,7 @@ The parameter takes a boolean value, "0" or "1".
 
 With this parameter, you can completely disable the InediaInfectedAI pain system.
 
-This is necessary, for example, for compatibility with modification "Syberia Project", where its own pain system is present.
+This is necessary, for example, for compatibility with modification "Syberia Project" or TerjeMods, where its own pain system is present.
 
 Or if you simply want to completely disable limb pain debuffs, just set the value of this parameter to "0".
 

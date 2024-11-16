@@ -412,7 +412,7 @@
             "BreakingDoorsCrawlersChanceMultiplier": {
                 "all": 0.0
             },
-            "AttackPlayersUnconscious": {
+            "AttackPlayersUnconsciousHandlerIsActive": {
                 "all": 1
             },
             "AttackPlayersUnconsciousHitsLimit": {
