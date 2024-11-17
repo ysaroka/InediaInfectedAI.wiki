@@ -21,12 +21,15 @@ Accordingly, the compatibility guides have been updated with this information. T
 Initial guide for compatibility with Syberia 2.0 (will probably be expanded over time):
 https://github.com/ysaroka/InediaInfectedAI/wiki/Compatibility-with-Syberia-Project-2
 
-### ☑️ 2) A new parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_ has been added, allowing the disabling of the infected attack handler for unconscious players.
+### ☑️ 2) A new parameter _Players.LimbsBreakSystemIsActive_ has been added, allowing you to completely disable the limbs break system.
+Previously, this was done using the parameter _Players.LimbsBreakChancesMultiplier_, and I did not like this method. However, using the parameter _Players.LimbsBreakChancesMultiplier_, the limbs break system can still be disabled by setting it to "0".
+
+### ☑️ 3) A new parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_ has been added, allowing the disabling of the infected attack handler for unconscious players.
 This is necessary because some mods manage this mechanic themselves, and a mechanism for fully disabling it was required. For example, in the new Syberia 2.0, there is a separate perk that controls this mechanic.
 
 The _Zombies.AttackPlayersUnconscious_ parameter has been removed due to redundancy.
 
-### ☑️ 3) Excessive blood glow at night has been reduced.
+### ☑️ 4) Excessive blood glow at night has been reduced.
 It hasn't been completely removed to keep the blood visible, but it has been significantly minimized so that the blood doesn't appear too unrealistic.
 
 ### ☑️ *) Fixes:
