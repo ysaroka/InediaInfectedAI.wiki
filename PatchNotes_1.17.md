@@ -8,7 +8,17 @@ Now, the increase in head damage to the infected is handled through scripts, rat
 Added compatibility with "TerjeSkills" and "TerjeMedicine" (Syberia 2.0):
 * Now the perks Stealth->QuietStep, Stealth->Ninja, Stealth->ShadowTracker affect the noise of footsteps in "InediaInfectedAI".
 
-Initial guide for compatibility (will probably be expanded over time):
+It was decided to abandon the compatibility of the Inedia pain system with the Syberia pain system, as their simultaneous operation is quite illogical and also leads to strange issues. Therefore, if you are using Syberia, it is highly recommended to completely disable the Inedia pain system:
+
+    "Players": {
+        ...
+        "PainSystemIsActive": 0,
+        ...
+    },
+
+Accordingly, the compatibility guides have been updated with this information. There, you can also find more detailed information about the issues with the simultaneous operation of the two pain systems.
+
+Initial guide for compatibility with Syberia 2.0 (will probably be expanded over time):
 https://github.com/ysaroka/InediaInfectedAI/wiki/Compatibility-with-Syberia-Project-2
 
 ### ☑️ 2) A new parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_ has been added, allowing the disabling of the infected attack handler for unconscious players.
