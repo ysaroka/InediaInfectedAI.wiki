@@ -26,7 +26,7 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
     * [BloodParticlesLimit](Description#bloodparticleslimit)
     * [BloodParticleDurationSeconds](Description#bloodparticledurationseconds)
-* Settings for limb damage to zombies upon receiving damage, debuffs for damaged limbs, as well as the spawning of zombies with damaged limbs. If you're interested in how the system of infected injury and debuffs works, you can read about it [here](FAQ#how-does-the-injury-and-debuff-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this).
+* When infected take damage to their arms or legs from players, they receive various debuffs depending on the limb. These settings allow you to configure the strength of debuffs for damaged limbs of infected, as well as the spawning of infected with already damaged limbs. If you're interested in how the system of infected injury and debuffs works, you can read about it [here](FAQ#how-does-the-injury-and-debuff-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this).
     * [Zombies.InjuryHandler*](Description#zombiesinjuryhandlerisactive)
 * Settings for infected damage upon falling from height.
     * [Zombies.FallHandler*](Description#zombiesfallhandlerisactive)
