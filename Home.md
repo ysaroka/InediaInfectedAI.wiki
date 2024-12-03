@@ -16,6 +16,7 @@ Welcome to the InediaInfectedAI wiki!
   * 🛠️ [Configuration file](Description#configuration-file)
   * 🔐 [Admin privileges and commands](Description#admin-privileges-and-commands)
   * 📄 [Configuration options](Description#configuration-options)
+  * 📄 [Inedia Pain system guide](Inedia-pain-system-guide)
 * ❓ [FAQ](FAQ)
 * 🔗 [Compatibility with PvZ](Compatibility-with-PvZ)
 * 🔗 [Compatibility with Syberia Project (Syberia 1.0)](Compatibility-with-Syberia-Project)
