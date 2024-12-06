@@ -3,9 +3,7 @@ Links to the graphic guide of the updated Inedia pain system:
 * [EN](Inedia-Pain-System-Visual-Guide-EN)
 * [RU](Inedia-Pain-System-Visual-Guide-RU)
 
-The pain system now includes new types of injuries - deep wounds, bullet wounds, and internal bleeding. Additionally, existing mechanics have been significantly updated.
-
-Information about the new pain system is available [here](Inedia-Pain-system-guide).
+The pain system now includes new types of injuries - deep wounds, bullet wounds, and internal bleeding. Additionally, existing mechanics have been significantly updated. Information about the new pain system is available [here](Inedia-Pain-system-guide).
 
 In addition to the pain system, this modification introduces a [medical system](Inedia-Medicine-guide) that includes a range of medications and medical tools to counteract debuffs and injuries from the pain system, and also allows you to equip any vanilla or custom items and liquids with these properties.
 
