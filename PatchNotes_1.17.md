@@ -1,5 +1,5 @@
 ### ☑️ 1) New types of injuries have been added to the pain system.
-Links to visual guide of the updated Inedia pain system:
+Links to visual guide of the updated Inedia Pain System:
 * [EN](Inedia-Pain-System-Visual-Guide-EN)
 * [RU](Inedia-Pain-System-Visual-Guide-RU)
 
