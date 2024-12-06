@@ -331,13 +331,13 @@ The stun chance is adjustable in the parameters _Zombies.StunToPlayerChancePerce
 
 **Pain mechanic.**
 
-When receiving damage to any part of the body (head, arms, legs, torso), the player incurs injuries (pain) that apply a specific debuff to that body part and may also result in a fracture.
+When receiving damage to any part of the body (head, arms, legs, torso), the player incurs injuries (pain) that apply a specific debuff to that body part and may also result in a fracture/deep wound/bullet wound/internal bleeding.
 
-You can completely disable the pain system (including fractures) by setting the parameter _Players.PainSystemIsActive_ to "0". Alternatively, you can customize the pain system by increasing limb recovery time or reducing limb damage. For instructions on how to do this, refer to the full description of the Inedia pain system, link below.
+You can completely disable the pain system (including fractures/deep wounds/bullet wounds/internal bleedings) by setting the parameter _Players.PainSystemIsActive_ to "0". Alternatively, you can customize the pain system by increasing limb recovery time or reducing limb damage. For instructions on how to do this, refer to the full description of the Inedia pain system, link below.
 
-At a critical injury level of the limb, it may suffer a fracture. This is an extended fracture system by Inedia, meaning that in addition to leg fractures, you can also break arms, ribs, and the skull. To revert to the vanilla fracture mechanics, you need to set the parameter _Players.LimbsBreakChancesMultiplier_ to "0". In this case, only the vanilla leg fracture will remain, and the vanilla icon will return. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind. Alternatively, you can disable the extended fracture for any of the body parts by setting the parameter _Players.#LIMB#BreakDurationSeconds_ to "0". This same parameter can be used to change the fracture's active duration after it is sustained, with the default being "1000" seconds (changing the duration does not work for legs, as the vanilla fracture system is used for them, but in the future, I planned to add the ability to influence the vanilla leg fracture time, so the setting was left with an option to specify seconds). This modification also introduces a medication that accelerates the healing of breaks (_InediaInfectedAI_Calcium_). For more details, refer to the description of the pain system.
+You can also disable any type of injury (fractures/deep wounds/bullet wounds/internal bleedings) individually. More detailed information can be found in the Inedia pain system description.
 
-You can read more about the player pain system [here](#how-does-the-player-pain-system-work).
+You can read more about the Inedia pain system [here](Inedia-Pain-system-guide).
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase":
 
@@ -355,186 +355,13 @@ You can find information on how to configure the parameters for different types 
 
 ### How does the player pain system work?
 
-When receiving shock damage to any limb (head, arms, legs, torso), the player incurs injuries (pain) that apply a specific debuff corresponding to that body part.
-
-This can be any damage, damage from infected, from animals, from players, as well as from explosions (explosions always damage the head, and can also damage multiple limbs at the same time). Hitting walls and creatures with your bare hands will also cause damage to your hands, and falling from heights will cause damage to your legs.
-
-When damage is received, the corresponding icon appears at the bottom right of the screen. The color of the icon changes depending on the intensity of the pain, ranging from yellow to red. The character's screen will blur depending on the number of injured limbs and the intensity of the pain, but this blur can be disabled using the parameter _Players.ShowPainBlur_.
-
-Each limb has a percentage of injury (pain) ranging from 0% to 100%. When an injury is sustained to a limb, the percentage increases.
-
-The injury received by limbs depends on the character's armor, so it makes sense to wear a helmet and vest even on PvE servers to reduce pain and injuries. There is also the possibility to influence the resulting damage for any type of infected using multipliers, parameters _Zombies.PainToPlayer#LIMB#Multiplier_ and _Zombies.PainToPlayer#LIMB#InBlockMultiplier_. If you want to disable injury to a particular limb, simply set this multiplier to "0".
-
-If you want to completely disable the pain system, set parameter _Players.PainSystemIsActive_ to "0".
-
-If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase". Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
-The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
-
-Each limb naturally regenerates by 0.1% per second by default, but this can be adjusted using parameter _Players.PainHealingRatePerSecondPercent_. If you need to accelerate limb recovery (debuffs will be active for less time), simply increase the value of this parameter.
-
-There are 3 levels of limb injury:
-* Level 1 (yellow icon) - limb is injured from 10% to 30%;
-* Level 2 (orange icon) - limb is injured from 30% to 50%;
-* Level 3 (red icon) - limb is injured from 50% to 100%;
-
-Depending on the level of injury, corresponding debuffs are applied to the limb:
-
-#### Arms injury
-* ![pain-arms-yellow](pain-arms-yellow.png) Level 1:
-    * Slight hand tremors when aiming;
-    * Close combat damage reduced by 20% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
-    * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
-    * The character's arms lower after a certain duration (a large amount of time, but three times less with a broken arm ![break-arms](break-arms.png)) of aiming, which depends on the level of injury to the arms and the weight of the weapon (this mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
-    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives minor shock damage (damage is triples if a hand fracture ![break-arms](break-arms.png) is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
-* ![pain-arms-orange](pain-arms-orange.png) Level 2:
-    * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
-    * Medium hand tremors when aiming;
-    * Close combat damage reduced by 40% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
-    * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
-    * In close combat, the character won't be able to heavily stun the infected;
-    * Performing close combat attacks causes the character to receive minor shock damage (3%, but three times more with a broken arm ![break-arms](break-arms.png)) (this mechanic is disabled by the parameter _Players.ShockIfAttackingWithPainedArms_);
-    * The character's arms lower after a certain duration (a medium amount of time, but three times less with a broken arm ![break-arms](break-arms.png)) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 1% (but three times more with a broken arm ![break-arms](break-arms.png)) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
-    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives medium shock damage (damage is triples if a hand fracture ![break-arms](break-arms.png) is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
-* ![pain-arms-red](pain-arms-red.png) Level 3:
-    * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
-    * Strong hand tremors when aiming;
-    * Close combat damage reduced by 60% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
-    * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
-    * In close combat, the character won't be able to heavily stun the infected;
-    * Performing close combat attacks causes the character to receive average shock damage (6%, but three times more with a broken arm ![break-arms](break-arms.png)) (this mechanic is disabled by the parameter _Players.ShockIfAttackingWithPainedArms_);
-    * The character's arms lower after a certain duration (a small amount of time, but three times less with a broken arm ![break-arms](break-arms.png)) of aiming, which depends on the level of injury to the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take shock damage at a rate of 2% (but three times more with a broken arm ![break-arms](break-arms.png)) per second. However, while prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. (the arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithInjuredArms_);
-    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage. For this to work, the parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero;
-    * If the percentage of arms injury exceeds 90% after receiving damage, then if the character takes aim, he will lower his arms (this mechanic is disabled by the parameter _Players.ArmsLowerWhenOverPainedArmsReceivingHits_);
-    * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives high shock damage (damage is triples if a hand fracture ![break-arms](break-arms.png) is active). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
-    * If the injury to the arms exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
-
-\* If the character is lying down, the debuff of lowering the weapon, as well as the debuffs from arm tremors, do not apply.
-
-\* If the percentage of arms injury exceeds 10%, there is a chance that a creature, when dealing damage to the player's arms, will disarm them (the chance is adjusted by parameters _Zombies.PainToPlayerArms\*DisarmMultiplier_).
-
-\* If the character strikes with bare hands without gloves, they take injury (pain) to their hands (this mechanic is disabled by the parameter _Players.PainArmsWhenHitWithoutGloves_).
-
-\* If arm is fractured ![break-arms](break-arms.png) - the character's will be unable to perform a backstab, and they won’t be able to climb over obstacles higher than 1.5 meters.
-
-#### Legs injury
-* ![pain-legs-yellow](pain-legs-yellow.png) Level 1:
-    * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
-* ![pain-legs-orange](pain-legs-orange.png) Level 2:
-    * Significant decrease in movement speed (~8 km/h – jogging, ~11 km/h – sprinting) and the character cannot jump over high obstacles;
-    * While moving, shock does not recover but is only consumed (0.3% per second) (this mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedLegs_);
-* ![pain-legs-red](pain-legs-red.png) Level 3:
-    * Very significant decrease in movement speed (~6-7 km/h – jogging) and the character cannot sprint and jump over high obstacles;
-    * While moving, shock does not recover but is only consumed (0.6% per second) (this mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedLegs_);
-    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage. For this to work, the parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero;
-    * If the injury to the legs exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
-
-#### Torso injury
-* ![pain-torso-yellow](pain-torso-yellow.png) Level 1:
-    * 5% chance per second of completely draining stamina (the chance triples if a fracture ![break-torso](break-torso.png) is active);
-* ![pain-torso-orange](pain-torso-orange.png) Level 2
-    * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
-    * 10% chance per second of completely draining stamina (the chance triples if a fracture ![break-torso](break-torso.png) is active);
-* ![pain-torso-red](pain-torso-red.png) Level 3:
-    * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
-    * 15% chance per second of completely draining stamina (the chance triples if a fracture ![break-torso](break-torso.png) is active);
-    * The likelihood of bleeding increases by _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times if a limb receives damage. For this to work, the parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero;
-    * If the percentage of torso injury exceeds 90% after receiving damage, the character will be forced to crouch (this mechanic is disabled by the parameter _Players.CrouchWhenOverPainedTorsoReceivingHits_);
-    * If the injury to the torso exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
-
-#### Head injury
-* ![pain-head-yellow](pain-head-yellow.png) Level 1:
-    * With a 0.1% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
-* ![pain-head-orange](pain-head-orange.png) Level 2:
-    * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
-    * With a 0.3% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
-    * With a 0.1% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
-* ![pain-head-red](pain-head-red.png) Level 3:
-    * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
-    * With a 0.5% chance per second, the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes) (this mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_);
-    * With a 0.3% chance per second, the player might vomit, but it doesn't work if the character is in a resting pose (vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_);
-    * _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ times increased chance of bleeding upon head damage. For this to work, the parameters _Zombies.DamageToPlayerHandlerIsActive_ and _Zombies.DamageToPlayerBleedingHandlerIsActive_ must be enabled, along with the bleeding chance upon hit parameter _Zombies.DamageToPlayerBleedingChancePercent_ set to a value greater than zero;
-    * If the percentage of head injury exceeds 90% after receiving damage, the character loses consciousness for a long time (this mechanic is disabled by the parameter _Players.UnconsciousWhenOverPainedHeadReceivingHits_).
-    * If the injury to the head exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious;
-
-\* If the pain damage to the head is greater than or equal to "5", then ambient sounds are muted by 70%, the player hears ringing in the ears, vision is blurred (for a duration of 2.5 to 10 seconds depending on the head protection and damage received), and movement speed is severely reduced (for a duration of 5 to 20 seconds depending on the head protection and damage received). The effects are activated no more than once every 60 seconds. Any of these effects can be turned off: _Players.TinnitusWhenHeadReceivingHits_, _Players.BlurWhenHeadReceivingHits_, _Players.SoundAttenuationWhenHeadReceivingHits_, _Players.MovementCoordinationImpairmentWhenHeadReceivingHits_.
-
-\* Head cannot be injured by melee attacks if the player is in a block, in this case, all the damage is redirected to other parts of the body.
-
-\* If the skull fracture ![break-head](break-head.png) is active - the character has a 0.2% chance per second to lose consciousness, regardless of the existing shock (7 seconds before losing consciousness, the character will experience blurred vision and muffled sounds), but loss of consciousness doesn't work for characters in resting poses. The mechanic of losing consciousness is disabled by the parameter _Players.UnconsciousWhenHeadBreak_;
-
-\* The blur effect from head pain is 3 times stronger than the same effect from pain in other limbs.
-
-##### Medications that affect pain mechanics.
-
-* **Painkillers** and **Adrenaline** reduce limb injury (pain) percentage by 30% during their effect. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms.
-* **Morphine** reduces limb injury (pain) percentage by 100% during its effect, meaning it removes all debuffs.
-* If you have your own medical items and you want their effects to affect the Inedia pain system - read [this](#how-to-affect-the-inedia-pain-system-with-custom-medicines-and-statuses-from-other-mods).
-* Remember, these medications do not heal the limb but only temporarily reduce its injury (pain) level. After the medication's effect wears off, the pain will return (unless the limb naturally heals itself by that time).
-
-#### This modification includes an extended limb fracture system. In addition to leg fractures, the character can also suffer rib fractures, arm fractures, and skull cracks.
-
-![break-arms](break-arms.png) ![break-legs](break-legs.png) ![break-torso](break-torso.png) ![break-head](break-head.png)
-
-* These fractures have their own debuffs, described above in the limb debuffs section, and they prevent the pain level in the corresponding limb from dropping below 80% while the fracture is active.
-* If for any reason you wish to disable the extended fracture system, you can set the parameter _Players.LimbsBreakChancesMultiplier_ to "0". In this case, only the vanilla leg fracture will remain, and the vanilla icon will return. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind.
-* Alternatively, you can disable the extended fracture for any of the body parts by setting the parameter _Players.#LIMB#BreakDurationSeconds_ to "0". This same parameter can be used to change the fracture's active duration after it is sustained, with the default being "1000" seconds (changing the duration does not work for legs, as the vanilla fracture system is used for them, but in the future, I planned to add the ability to influence the vanilla leg fracture time, so the setting was left with an option to specify seconds).
-* Using the parameter _Players.LimbsBreakFromFalls_, you can disable limb fractures from falls, and with the parameter _Players.LegsBreakFromTraps_, you can disable leg fracture from stepping into a bear trap.
-* How is the chance of a fracture calculated?
-    * If, after receiving pain damage to a limb, its injury level exceeds or equals _Players.LimbsBreakPainThresholdPercent_ percent, the character has a chances to suffer a fracture of that limb. The fracture chance in percent is calculated using the formula: `0.03125 * 2 ^ (LimbPainPercent / 10)`, where "^" denotes exponentiation. A limb fracture cannot occur more than once per minute.
-    * With the multiplier _Players.LimbsBreakChancesMultiplier_ you can globally influence the chances of limb fractures. For example, by setting this multiplier to "0.5", you reduce the chances by half, and by setting it to "2", you double them. You can experiment and choose the values that suit you. In the default configuration, based on my tests, a value of "1" is ideal.
-
-##### Medications that affect fractures.
-
-* Currently, there is only one such medication added by this modification: "Calcium hydroxyapatite caps", the item class _InediaInfectedAI_Calcium_. The medication lasts for _Players.LimbsBreakCalciumDurationSeconds_ seconds, and under its effect, the healing speed of the character's broken limb increases by a factor of _Players.LimbsBreakCalciumHealingMultiplier_. Please note that the medication also affects the healing speed of vanilla leg breaks. You can find the _types.xml_ for this medication in the root of the modification add-on, directory "types".
-
-##### Other settings and parameters.
-* Using parameters _Players.VehicleCrashPainMultiplier_, _Players.VehicleCollisionsPainMultiplier_, _Players.FallPainMultiplier_, and _Players.ExplosionsPainMultiplier_, you can specify the pain multipliers that the character receives from vehicle crashes, collisions with vehicles, falls from height, and explosions.
-* Using the parameter _Players.ArmsPainUnrestrainItems_ you can adjust the amount of pain damage per second for any item from which the character attempts to break free (e.g., handcuffs).
-* If you want to keep the pain system and debuffs but only disable debuff badges, use parameter _Players.ShowPainBadges_.
+Due to the fact that the section describing the pain system is very large, it has been moved [here](Inedia-Pain-system-guide).
 
 ***
 
 ### How to affect the Inedia pain system with custom medicines and statuses from other mods?
 
-If you have your own medical items and you want their effects to affect limb pain just like vanilla morphine or painkillers do, simply override methods _InediaInfectedAI_Restrictions.PainSystem_MorphineEffectIsActive(...)_ or _InediaInfectedAI_Restrictions.PainSystem_PainkillersEffectIsActive(...)_ in your mod and return true if any of your effects are active:
-
-    modded class InediaInfectedAI_Restrictions
-    {
-        override static bool PainSystem_PainkillersEffectIsActive(PlayerBase player)
-        {
-            if ( #your conditions# ) {
-                // If the method returns true, it will be considered that the player is under the effect of painkillers.
-                return true;
-            }
-
-            return false;
-        }
-
-        override static bool PainSystem_MorphineEffectIsActive(PlayerBase player)
-        {
-            if ( #your conditions# ) {
-                // If the method returns true, it will be considered that the player is under the effect of morphine.
-                return true;
-            }
-
-            return false;
-        }
-    }
-
-By default, morphine and painkiller statuses do not heal limbs but only reduce their pain level by removing debuff symptoms.
-
-However, if you need to heal limbs, use the method:
-
-_PlayerBase.InediaInfectedAI_AddPainLimbPercent(string limb, float value)_:
-* _limb_ => "head", "arms", "legs", "torso";
-* _value_ => percentage, negative floating-point value for treatment;
-
-Call this method when the character consumes the item you need with the desired parameters.
-
-However, this method cannot heal a broken limb, as the fracture will not allow the pain to be reduced below 80%. But if you need to heal a fracture, you can use the method:
-
-_PlayerBase.InediaInfectedAI_DeactivateBreakLimb(string limb)_:
-* _limb_ => "head", "arms", "legs", "torso";
+You can read about the medical items introduced by this mod, as well as how to make your own custom item medical with specific properties, [here](Inedia-Medicine-guide).
 
 ***
 

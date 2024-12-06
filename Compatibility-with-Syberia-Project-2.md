@@ -14,7 +14,7 @@ That is, for example, the parameter _Zombies.ParameterName_ means:
 
 ### ☑️ 1) Inedia Pain System
 
-The "InediaInfectedAI" modification includes a fully-fledged [limb pain debuff system](FAQ#how-does-the-player-pain-system-work).
+The "InediaInfectedAI" modification includes a fully-fledged [limb pain debuff system](Inedia-Pain-system-guide).
 
 The "TerjeMedicine" also has its own pain system.
 
@@ -27,6 +27,19 @@ Therefore, you need to completely disable the Inedia pain system:
     "Players": {
         ...
         "PainSystemIsActive": 0,
+        ...
+    },
+
+However, if you still want to use Inedia pain debuffs in some form, I recommend keeping only the pain system, disabling fractures, deep wounds, bullet wounds, internal bleeding, and increasing the pain reduction speed, thus making Inedia pain debuffs something temporary and short-lived, but still capable of causing problems in a fight with an infected:
+
+    "Players": {
+        ...
+        "PainSystemIsActive": 1,
+        "PainHealingRatePerSecondPercent": 0.5,
+        "LimbsBreakSystemIsActive": 0,
+        "LimbsDeepWoundSystemIsActive": 0,
+        "LimbsBulletSystemIsActive": 0,
+        "InternalBleedingSystemIsActive": 0,
         ...
     },
 
