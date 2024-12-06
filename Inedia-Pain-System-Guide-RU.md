@@ -1,0 +1,1 @@
+![Inedia-Pain-System-Guide-RU](Inedia-Pain-System-Guide-RU.png)
