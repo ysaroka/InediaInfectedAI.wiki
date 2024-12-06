@@ -3,7 +3,11 @@ Links to the graphic guide of the updated Inedia pain system:
 * [EN](Inedia-Pain-System-Visual-Guide-EN)
 * [RU](Inedia-Pain-System-Visual-Guide-RU)
 
-The pain system now includes new types of injuries - deep wounds, bullet wounds, and internal bleeding. Additionally, existing mechanics have been significantly updated. Information about the new pain system is available [here](Inedia-Pain-system-guide).
+The pain system now includes new types of injuries - deep wounds, bullet wounds, and internal bleeding. Additionally, existing mechanics have been significantly updated.
+
+Information about the new pain system is available [here](Inedia-Pain-system-guide).
+
+In addition to the pain system, this modification introduces a [medical system](Inedia-Medicine-guide) that includes a range of medications and medical tools to counteract debuffs and injuries from the pain system, and also allows you to equip any vanilla or custom items and liquids with these properties.
 
 **Information that should also be noted:**
 * Since many countermeasures for fractures and deep wounds have been introduced, the duration of fractures has been set to 1800 seconds. I strongly advise against changing this duration for fractures and deep wounds without also adjusting the medications, as it will break the balance. For those using old configurations and planning to add new medications, I recommend setting the duration of fractures to 1800 seconds (parameters _Players.#LIMB#BreakDurationSeconds_).
