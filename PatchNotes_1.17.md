@@ -1,7 +1,7 @@
 ### ☑️ 1) New types of injuries have been added to the pain system.
 Links to the graphic guide of the updated Inedia pain system:
-* [EN](Inedia-Pain-System-Guide-RU)
-* [RU](Inedia-Pain-System-Guide-EN)
+* [EN](Inedia-Pain-System-Visual-Guide-EN)
+* [RU](Inedia-Pain-System-Visual-Guide-RU)
 
 The pain system now includes new types of injuries - deep wounds, bullet wounds, and internal bleeding. Additionally, existing mechanics have been significantly updated. Information about the new pain system is available [here](Inedia-Pain-system-guide).
 
