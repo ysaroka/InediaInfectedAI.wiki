@@ -57,7 +57,7 @@ To make dealing with debuffs and injuries from the pain system easier, this modi
 ##### **Hemostatic Dressing**
 ![Hemostatic-dressing-128](Hemostatic-dressing-128.png)
 * Item class: _InediaInfectedAI_HemostaticDressing_
-* Stops bleeding for 3600 seconds (effectively until any wound heals).
+* Stops bleeding for 3600 seconds (basically, effectively until any wound heals).
 * Increases limb regeneration by 3 times.
 
 #### Additionally, the following vanilla medical items have some influence on the pain system and injuries:
