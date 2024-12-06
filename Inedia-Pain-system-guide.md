@@ -7,8 +7,8 @@ In addition to the pain system, this modification introduces a [medical system](
 The system is called the pain system because pain is the cornerstone of the entire system and affects the debuffs. The more intense the pain in a limb, the worse and stronger the debuffs. Various types of injuries (deep wounds, fractures, bullet wounds) in themselves cause almost no debuffs, but they affect the pain level and can exacerbate pain-related debuffs. However, if there is no pain (for example, under the effect of painkillers), there will be no debuffs from this injuries.
 
 Visual guide for the Inedia Pain System:
-* [EN](Inedia-Pain-System-Visual-Guide-RU)
-* [RU](Inedia-Pain-System-Visual-Guide-EN)
+* [EN](Inedia-Pain-System-Visual-Guide-EN)
+* [RU](Inedia-Pain-System-Visual-Guide-RU)
 
 ***
 
