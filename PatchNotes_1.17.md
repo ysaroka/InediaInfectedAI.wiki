@@ -57,6 +57,19 @@ It was decided to abandon the compatibility of the Inedia pain system with the S
         ...
     },
 
+However, if you still want to use Inedia pain debuffs in some form, I recommend keeping only the pain system, disabling fractures, deep wounds, bullet wounds, internal bleeding, and increasing the pain reduction speed, thus making Inedia pain debuffs something temporary and short-lived, but still capable of causing problems in a fight with an infected:
+
+    "Players": {
+        ...
+        "PainSystemIsActive": 1,
+        "PainHealingRatePerSecondPercent": 0.5,
+        "LimbsBreakSystemIsActive": 0,
+        "LimbsDeepWoundSystemIsActive": 0,
+        "LimbsBulletSystemIsActive": 0,
+        "InternalBleedingSystemIsActive": 0,
+        ...
+    },
+
 Accordingly, the compatibility guides have been updated with this information. There, you can also find more detailed information about the issues with the simultaneous operation of the two pain systems.
 
 Initial guide for compatibility with Syberia 2.0 (will probably be expanded over time):
