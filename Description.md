@@ -3796,6 +3796,16 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
+### Players.ShowPainBlur
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable the blur effect that occurs when a player's limbs are injured.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
 ### Players.ShowMedicationInfo
 
 The parameter takes a boolean value, "0" or "1".
@@ -3820,7 +3830,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 The parameter takes a float value >0.
 
-With this parameter, you can specify the percentage by which any injured limb (InediaInfectedAI pain system) will heal every second.
+With this parameter, you can specify the percentage by which the pain in the injured limb will decrease every second.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -3835,227 +3845,6 @@ Using this parameter, you can specify the percentage of health a character will 
 This value is cumulative for each limb. For example, if it is set to 0.1%, then when both arms and legs are damaged by more than 90%, the total health loss rate would be 0.1% + 0.1% = 0.2% per second.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.ShowPainBlur
-
-The parameter takes a boolean value, "0" or "1".
-
-With this parameter, you can disable the blur effect that occurs when a player's limbs are injured.
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.LimbsBreakSystemIsActive
-
-The parameter takes a boolean value, "0" or "1".
-
-If this parameter is set to "0", the extended limb fracture system will be completely disabled, reverting everything to the vanilla conditions. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind.
-
-You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.LimbsBreakPainThresholdPercent
-
-This parameter accepts float values from "0" to "100".
-
-With this parameter, you can set the pain threshold of a limb, starting from which a fracture of the limb becomes possible after receiving damage.
-
-You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
-
-These parameter are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the extended fracture system (parameter _Players.LimbsBreakSystemIsActive_) is disabled.
-
-***
-
-### Players.HeadBreakDurationSeconds
-### Players.ArmsBreakDurationSeconds
-### Players.LegsBreakDurationSeconds
-### Players.TorsoBreakDurationSeconds
-
-This parameter accepts float values from "0" to infinity.
-
-These parameters allow you to specify how long fractures of the arm/torso (ribs)/head (skull) will last after they are sustained.
-
-If you set these parameters to "0", the fracture for the given limb will be disabled.
-
-You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the extended fracture system (parameter _Players.LimbsBreakSystemIsActive_) is disabled.
-
-***
-
-### Players.LimbsBreakFromFalls
-
-The parameter takes a boolean value, "0" or "1".
-
-This parameter allows you to disable limbs fractures for the character from falls from height.
-
-The chances of a fracture from a fall do not depend on the parameter_Players.LimbsBreakPainThresholdPercent_, a different calculation system is used there, and it is only disabled by this parameter.
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.LegsBreakFromTraps
-
-The parameter takes a boolean value, "0" or "1".
-
-This parameter allows you to disable leg fractures for the character from bear traps.
-
-The chance of a fracture from a bear trap is always 100% and does not depend on the parameter _Players.LimbsBreakPainThresholdPercent_, and this mechanic is disabled only by this specific parameter.
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.LimbsDeepWoundSystemIsActive
-
-The parameter takes a boolean value, "0" or "1".
-
-If this parameter is set to "0", the limb deep wound system will be completely disabled, reverting everything to the vanilla conditions.
-
-You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.HeadDeepWoundDurationSeconds
-### Players.ArmsDeepWoundDurationSeconds
-### Players.LegsDeepWoundDurationSeconds
-### Players.TorsoDeepWoundDurationSeconds
-
-This parameter accepts float values from "0" to infinity.
-
-These parameters allow you to specify how long deep wounds of the head/arms/legs/torso will last after they are sustained.
-
-If you set these parameters to "0", the deep wound for the given limb will be disabled.
-
-You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
-
-***
-
-### Players.LimbsDeepWoundVanillaCutBleedRateMultiplier
-
-This parameter accepts float values from "0" to "1".
-
-The bleeding rate of vanilla cuts remained too high in the context of deep wounds, so this multiplier was introduced to reduce the bleeding of vanilla cuts, effectively turning them into regular scratches.
-
-You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
-
-***
-
-### Players.LimbsDeepWoundFromFalls
-
-The parameter takes a boolean value, "0" or "1".
-
-This parameter allows you to disable limbs deep wounds for the character from falls from height.
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
-
-***
-
-### Players.LegsDeepWoundFromTraps
-
-The parameter takes a boolean value, "0" or "1".
-
-This parameter allows you to disable leg deep wounds for the character from bear traps.
-
-The chance of a deep wound from a bear trap is always 100% and doesn't depend on anything.
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
-
-***
-
-### Players.LimbsBulletSystemIsActive
-
-The parameter takes a boolean value, "0" or "1".
-
-This parameter allows you to enable or disable the character's bullet wound system.
-
-You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.LimbsBulletRetentionChancePercent
-
-This parameter accepts float values from "0" to "100".
-
-This parameter defines the percentage chance that a bullet will remain lodged in a limb upon impact. Otherwise, it will pass through, leaving only a wound.
-
-You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsBulletSystemIsActive_) is disabled.
-
-***
-
-### Players.LimbsBulletTimeToSecondStageSeconds
-
-This parameter accepts float values from "0" to infinity.
-
-This parameter allows you to set the time until the second stage begins if the player does not remove the bullet from the body.
-
-You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsBulletSystemIsActive_) is disabled.
-
-***
-
-### Players.InternalBleedingSystemIsActive
-
-The parameter takes a boolean value, "0" or "1".
-
-This parameter allows you to enable or disable the character's internal bleeding system.
-
-You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
-
-This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
-
-***
-
-### Players.InternalBleedingBloodLossRateMl
-
-This parameter accepts float values from "0" to infinity.
-
-This parameter allows you to set the character's internal bleeding rate (ml/sec) when it is active.
-
-You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
-
-These parameter are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the internal bleeding system (parameter _Players.InternalBleedingSystemIsActive_) is disabled.
-
-***
-
-### Players.InternalBleedingMeleeChancePercent
-### Players.InternalBleedingRangeChancePercent
-
-This parameter accepts float values from "0" to infinity.
-
-This parameter allows you to set the chance that a character will suffer internal bleeding when receiving a vanilla bleed wound to the torso.
-
-Separate parameters are available for melee and ranged attacks.
-
-The chance is applied after a vanilla bleed wound occurs, but it also takes into account the vanilla configuration parameter `CfgAmmo Ammo DamageApplied bleedThreshold`.
-
-The final chance is calculated by multiplying `bleedThreshold` by the value of this parameter.
-
-For gunshot wounds, `bleedThreshold` is always "1", so it does not affect the chance.
-
-For melee attacks, however, this depends on the type of weapon and decreases as the weapon's probability of causing a bleeding wound decreases. Therefore, getting internal bleeding from melee damage is quite difficult, even with the default 20% chance.
-
-You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the internal bleeding system (parameter _Players.InternalBleedingSystemIsActive_) is disabled.
 
 ***
 
@@ -4301,6 +4090,217 @@ The parameter takes a boolean value, "0" or "1".
 With this parameter, you can disable the shock that the character receives when attempting a melee attack with damaged arms (InediaInfectedAI pain system).
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsBreakSystemIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is set to "0", the extended limb fracture system will be completely disabled, reverting everything to the vanilla conditions. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind.
+
+You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsBreakPainThresholdPercent
+
+This parameter accepts float values from "0" to "100".
+
+With this parameter, you can set the pain threshold of a limb, starting from which a fracture of the limb becomes possible after receiving damage.
+
+You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
+
+These parameter are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the extended fracture system (parameter _Players.LimbsBreakSystemIsActive_) is disabled.
+
+***
+
+### Players.HeadBreakDurationSeconds
+### Players.ArmsBreakDurationSeconds
+### Players.LegsBreakDurationSeconds
+### Players.TorsoBreakDurationSeconds
+
+This parameter accepts float values from "0" to infinity.
+
+These parameters allow you to specify how long fractures of the arm/torso (ribs)/head (skull) will last after they are sustained.
+
+If you set these parameters to "0", the fracture for the given limb will be disabled.
+
+You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the extended fracture system (parameter _Players.LimbsBreakSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsBreakFromFalls
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to disable limbs fractures for the character from falls from height.
+
+The chances of a fracture from a fall do not depend on the parameter_Players.LimbsBreakPainThresholdPercent_, a different calculation system is used there, and it is only disabled by this parameter.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.LegsBreakFromTraps
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to disable leg fractures for the character from bear traps.
+
+The chance of a fracture from a bear trap is always 100% and does not depend on the parameter _Players.LimbsBreakPainThresholdPercent_, and this mechanic is disabled only by this specific parameter.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsDeepWoundSystemIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is set to "0", the limb deep wound system will be completely disabled, reverting everything to the vanilla conditions.
+
+You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.HeadDeepWoundDurationSeconds
+### Players.ArmsDeepWoundDurationSeconds
+### Players.LegsDeepWoundDurationSeconds
+### Players.TorsoDeepWoundDurationSeconds
+
+This parameter accepts float values from "0" to infinity.
+
+These parameters allow you to specify how long deep wounds of the head/arms/legs/torso will last after they are sustained.
+
+If you set these parameters to "0", the deep wound for the given limb will be disabled.
+
+You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsDeepWoundVanillaCutBleedRateMultiplier
+
+This parameter accepts float values from "0" to "1".
+
+The bleeding rate of vanilla cuts remained too high in the context of deep wounds, so this multiplier was introduced to reduce the bleeding of vanilla cuts, effectively turning them into regular scratches.
+
+You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsDeepWoundFromFalls
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to disable limbs deep wounds for the character from falls from height.
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
+
+***
+
+### Players.LegsDeepWoundFromTraps
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to disable leg deep wounds for the character from bear traps.
+
+The chance of a deep wound from a bear trap is always 100% and doesn't depend on anything.
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsBulletSystemIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to enable or disable the character's bullet wound system.
+
+You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsBulletRetentionChancePercent
+
+This parameter accepts float values from "0" to "100".
+
+This parameter defines the percentage chance that a bullet will remain lodged in a limb upon impact. Otherwise, it will pass through, leaving only a wound.
+
+You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsBulletSystemIsActive_) is disabled.
+
+***
+
+### Players.LimbsBulletTimeToSecondStageSeconds
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to set the time until the second stage begins if the player does not remove the bullet from the body.
+
+You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsBulletSystemIsActive_) is disabled.
+
+***
+
+### Players.InternalBleedingSystemIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to enable or disable the character's internal bleeding system.
+
+You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.InternalBleedingBloodLossRateMl
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to set the character's internal bleeding rate (ml/sec) when it is active.
+
+You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
+
+These parameter are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the internal bleeding system (parameter _Players.InternalBleedingSystemIsActive_) is disabled.
+
+***
+
+### Players.InternalBleedingMeleeChancePercent
+### Players.InternalBleedingRangeChancePercent
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to set the chance that a character will suffer internal bleeding when receiving a vanilla bleed wound to the torso.
+
+Separate parameters are available for melee and ranged attacks.
+
+The chance is applied after a vanilla bleed wound occurs, but it also takes into account the vanilla configuration parameter `CfgAmmo Ammo DamageApplied bleedThreshold`.
+
+The final chance is calculated by multiplying `bleedThreshold` by the value of this parameter.
+
+For gunshot wounds, `bleedThreshold` is always "1", so it does not affect the chance.
+
+For melee attacks, however, this depends on the type of weapon and decreases as the weapon's probability of causing a bleeding wound decreases. Therefore, getting internal bleeding from melee damage is quite difficult, even with the default 20% chance.
+
+You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
+
+These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the internal bleeding system (parameter _Players.InternalBleedingSystemIsActive_) is disabled.
 
 ***
 
