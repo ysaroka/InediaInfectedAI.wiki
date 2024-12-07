@@ -4137,7 +4137,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
-### Players.ArmsLowerWhenAimingWithInjuredArms
+### Players.ArmsLowerWhenAimingWithPainedArms
 
 The parameter takes a boolean value, "0" or "1".
 

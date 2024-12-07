@@ -98,3 +98,4 @@ It hasn't been completely removed to keep the blood visible, but it has been sig
 - Fixed an issue where the Chinese Simplified language was not activated.
 - The _Playrs.SearchBodyToViewCargo_ parameter is now enabled by default in the vanilla configuration.
 - The parameter _Players.BleedingChanceMultiplierWhenOverPainedLimbReceivingHits_ has been removed. Firstly, it was illogical that pain increased the chance of bleeding, and secondly, a new mechanic for deep wounds has been introduced, where the chance of receiving a deep wound depends on the chance of bleeding. Therefore, this parameter caused an imbalance in the deep wound mechanics.
+- The parameter _Players.ArmsLowerWhenAimingWithInjuredArms_ has been renamed to _Players.ArmsLowerWhenAimingWithPainedArms_.
