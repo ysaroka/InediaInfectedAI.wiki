@@ -4193,6 +4193,8 @@ This parameter accepts float values from "0" to "1".
 
 The bleeding rate of vanilla cuts remained too high in the context of deep wounds, so this multiplier was introduced to reduce the bleeding of vanilla cuts, effectively turning them into regular scratches.
 
+This setting does not apply to bots and NPCs, as they have deep wounds disabled because they cannot treat them. Therefore, they should bleed from vanilla cuts just like in the vanilla game.
+
 You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
 
 These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsDeepWoundSystemIsActive_) is disabled.
