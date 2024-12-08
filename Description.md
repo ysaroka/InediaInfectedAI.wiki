@@ -4235,18 +4235,6 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
-### Players.LimbsBulletRetentionChancePercent
-
-This parameter accepts float values from "0" to "100".
-
-This parameter defines the percentage chance that a bullet will remain lodged in a limb upon impact. Otherwise, it will pass through, leaving only a wound.
-
-You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the deep wound system (parameter _Players.LimbsBulletSystemIsActive_) is disabled.
-
-***
-
 ### Players.LimbsBulletTimeToSecondStageSeconds
 
 This parameter accepts float values from "0" to infinity.
@@ -4280,29 +4268,6 @@ This parameter allows you to set the character's internal bleeding rate (ml/sec)
 You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
 
 These parameter are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the internal bleeding system (parameter _Players.InternalBleedingSystemIsActive_) is disabled.
-
-***
-
-### Players.InternalBleedingMeleeChancePercent
-### Players.InternalBleedingRangeChancePercent
-
-This parameter accepts float values from "0" to infinity.
-
-This parameter allows you to set the chance that a character will suffer internal bleeding when receiving a vanilla bleed wound to the torso.
-
-Separate parameters are available for melee and ranged attacks.
-
-The chance is applied after a vanilla bleed wound occurs, but it also takes into account the vanilla configuration parameter `CfgAmmo Ammo DamageApplied bleedThreshold`.
-
-The final chance is calculated by multiplying `bleedThreshold` by the value of this parameter.
-
-For gunshot wounds, `bleedThreshold` is always "1", so it does not affect the chance.
-
-For melee attacks, however, this depends on the type of weapon and decreases as the weapon's probability of causing a bleeding wound decreases. Therefore, getting internal bleeding from melee damage is quite difficult, even with the default 20% chance.
-
-You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
-
-These parameters are meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled or the internal bleeding system (parameter _Players.InternalBleedingSystemIsActive_) is disabled.
 
 ***
 
