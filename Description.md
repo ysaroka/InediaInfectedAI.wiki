@@ -3816,7 +3816,7 @@ This parameter disables all hints for all medical items. If you want to disable 
 
     class YourItemClass
     {
-        class InediaInfectedAI
+        class InediaPain
         {
             ShowTips=0;
         }

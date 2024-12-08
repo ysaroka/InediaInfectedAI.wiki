@@ -9,7 +9,7 @@ The `types.xml` file and other server settings for all medical items are availab
 To make dealing with debuffs and injuries from the pain system easier, this modification introduces the following medical items:
 ##### **Tramadol pills**
 ![Tramadol-128](Tramadol-128.png)
-* Item class: _InediaInfectedAI_Tramadol_
+* Item class: _InediaPain_Tramadol_
 * Reduces pain level by 50% while active, but does not heal the pain.
 * Allows performing deep wound stitching and bullet extraction procedures.
 * While active, increases health regeneration by 4 times.
@@ -17,31 +17,31 @@ To make dealing with debuffs and injuries from the pain system easier, this modi
 
 ##### **Vikasol pills**
 ![Vikasol-128](Vikasol-128.png)
-* Item class: _InediaInfectedAI_Vikasol_
+* Item class: _InediaPain_Vikasol_
 * Affects blood clotting, slowing any bleeding by 2 times and reducing blood loss during various procedures.
 * Duration: 300 seconds.
 
 ##### **Sorbifer Durules pills**
 ![Sorbifer-durules-128](Sorbifer-durules-128.png)
-* Item class: _InediaInfectedAI_Sorbifer_
+* Item class: _InediaPain_Sorbifer_
 * Increases blood regeneration by 5 times while active.
 * Duration: 300 seconds.
 
 ##### **Metoclopramide**
 ![Metoclopramide-128](Metoclopramide-128.png)
-* Item class: _InediaInfectedAI_Metoclopramide_
+* Item class: _InediaPain_Metoclopramide_
 * Prevents the vomiting symptom while active.
 * Duration: 300 seconds.
 
 ##### **Calcium Hydroxyapatite caps**
 ![Calcium-hydroxyapatite-128](Calcium-hydroxyapatite-128.png)
-* Item class: _InediaInfectedAI_Calcium_
+* Item class: _InediaPain_Calcium_
 * Increases bone regeneration speed by 2 times while active.
 * Duration: 300 seconds.
 
 ##### **Surgical Kit**
 ![Surgical-kit-128](Surgical-kit-128.png)
-* Item class: _InediaInfectedAI_SurgicalKit_
+* Item class: _InediaPain_SurgicalKit_
 * Allows performing procedures for stitching deep wounds, extracting bullets, and stopping internal bleeding.
     * Chance to stitch a deep wound: 100%, blood loss: 50 ml.
     * Chance to extract a bullet: 80%, blood loss: 100 ml.
@@ -49,14 +49,14 @@ To make dealing with debuffs and injuries from the pain system easier, this modi
 
 ##### **Splint Kit**
 ![Splint-kit-128](Splint-kit-128.png)
-* Item class: _InediaInfectedAI_SplintKit_
+* Item class: _InediaPain_SplintKit_
 * Allows stabilizing any of the 4 limbs.
 * Increases bone regeneration by 3 times.
 * Reduces additional shock from fractures by 3 times.
 
 ##### **Hemostatic Dressing**
 ![Hemostatic-dressing-128](Hemostatic-dressing-128.png)
-* Item class: _InediaInfectedAI_HemostaticDressing_
+* Item class: _InediaPain_HemostaticDressing_
 * Stops bleeding for 3600 seconds (basically, effectively until any wound heals).
 * Increases limb regeneration by 3 times.
 
@@ -132,7 +132,7 @@ For example, this is how you can make any edible item a painkiller of any level:
     {
         class PainkillerLightItemClass
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -143,7 +143,7 @@ For example, this is how you can make any edible item a painkiller of any level:
 
         class PainkillerMediumItemClass
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -154,7 +154,7 @@ For example, this is how you can make any edible item a painkiller of any level:
 
         class PainkillerStrongItemClass
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -172,7 +172,7 @@ This is how you can make any item a blood regenerating item:
     {
         class BloodRegenItemClass
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -189,7 +189,7 @@ Properties can be combined, for example, to create an item that regenerates bloo
     {
         class PainkillerStrongBloodRegenItemClass
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -209,7 +209,7 @@ These parameters can also be applied to any liquid, granting it specific propert
     {
         class Vodka
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -233,7 +233,7 @@ Here is the full list of properties that you can assign to items or liquids:
     {
         class YourItemClass
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -290,7 +290,7 @@ Similar to medications, you can add properties to any of your items that allow t
     {
         class YourItemClass
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -357,7 +357,7 @@ If you need to make an item that does not have a consumption action consumable, 
         class Inventory_Base;
         class Firewood: Inventory_Base
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -379,7 +379,7 @@ This issue can only be resolved by radically removing all actions on the item ex
     {
         class YourItemClass
         {
-            class InediaInfectedAI
+            class InediaPain
             {
                 ShowTips=1;
 
@@ -398,7 +398,7 @@ Keep in mind that after this, the item will lose all modded and vanilla actions,
 
 In order to enable the activation of different levels of painkillers based on specific logic, this modification introduces the following auxiliary methods that should be overridden and return true if the activation conditions for the desired painkiller action are met:
 
-    modded class InediaInfectedAI_Restrictions
+    modded class InediaPain_Restrictions
     {
         override static bool PainSystem_PainkillerLightEffectIsActive(PlayerBase player)
         {
