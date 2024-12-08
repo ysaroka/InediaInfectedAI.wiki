@@ -206,6 +206,7 @@ When receiving damage from firearms to unprotected parts of the body, the charac
 * When extracting the bullet, it will always create a deep wound, and if the wound already exists, it will update it and slightly increase the bleeding.
 * Bullet wounds cannot be inflicted on NPCs and bots, as they cannot treat them.
 * How is the chance of receiving a bullet wound calculated?
+    * An important condition for sustaining a bullet wound is receiving a deep wound.
     * The chance of sustaining a bullet wound is calculated based on the damage caused by the bullet but cannot be less than 30%. Additionally, there is a minimum damage threshold below which a bullet cannot cause a bullet wound and will instead leave only a deep wound. The more powerful the bullet, the lower the chance it will remain in the body. For example, a .22 LR bullet has a very high chance of staying in the body (almost 100%) but causes only minor bleeding. In contrast, a rifle bullet has a much lower chance of remaining in the body (as it is more likely to pass through) but will leave a deep wound with severe bleeding.
 
 ### Medicine that affects bullet wounds.
