@@ -3954,7 +3954,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 With this parameter, you can configure the shock damage per second that a player with injured hands will receive when performing various animated actions.
 
-Let’s break down how it works using the default configuration as an example:
+Let’s break down how it works using next configuration as an example:
 
     "Players": {
         ...
@@ -3974,7 +3974,7 @@ If the character also has a broken hand, the shock damage is increased threefold
 
 If an Action is not listed here, the shock damage value for it will be taken from the "all" parameter. So, in this configuration, when the character performs any other actions besides chopping wood or mining rocks, they will receive shock damage equal to 2% per second.
 
-The parameter only supports the exact specification of action names, base classes are not supported, and names are case-sensitive.
+You can specify not only the exact action class name but also the name of the base class from which it inherits. Class names are case-sensitive.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
