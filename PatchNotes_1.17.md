@@ -40,6 +40,7 @@ A description of the new medical system is available [here](Inedia-Medicine-guid
     * Tramadol (4 times, 180 seconds)
     * Codeine (2 times, 300 seconds)
 * Since a new medical system has been introduced, the parameters _Players.LimbsBreakCalciumDurationSeconds_ and _Players.LimbsBreakCalciumHealingMultiplier_ have been removed and are no longer used. The effect of calcium is now configured through `config.cpp`, just like the effect of any other medications and medical tools.
+* Since the pain system was moved to a separate modification called "InediaPain", the prefixes of medications have been changed. For example, Calcium is now named _InediaPain_Calcium_ instead of _InediaInfectedAI_Calcium_. However, the item _InediaInfectedAI_Calcium_ has been retained for backward compatibility.
 * If you were using the old `types.xml`, I recommend updating it, as many new medications have been added, the balance has been reviewed, and the chances and quantity of items in the spawn have been changed. The `types.xml` file and other server settings for all medical items are available in the `types` directory at the root of the addon.
 * When the fracture system is active, all vanilla actions related to applying the splint are removed from the vanilla _Splint_ item. However, the Inedia limb stabilization actions are added, which include the ability to adjust the regeneration multiplier and shock reduction for any item. This information is provided in case the vanilla splint actions have been modified on your server in some way.
 
