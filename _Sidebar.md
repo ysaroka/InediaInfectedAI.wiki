@@ -5,6 +5,8 @@
   * 🔐 [Admin privileges and commands](Description#admin-privileges-and-commands)
   * 📄 [Configuration options](Description#configuration-options)
   * 📄 [Inedia Pain system guide](Inedia-Pain-system-guide)
+    * 📄 [Visual guide EN](Inedia-Pain-System-Visual-Guide-EN)
+    * 📄 [Visual guide RU](Inedia-Pain-System-Visual-Guide-RU)
   * 📄 [Inedia Medicine guide](Inedia-Medicine-guide)
 * ❓ [FAQ](FAQ)
 * 🔗 [Compatibility with PvZ](Compatibility-with-PvZ)
