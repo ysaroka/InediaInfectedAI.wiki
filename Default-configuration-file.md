@@ -159,7 +159,7 @@
                 },
                 "HuntersProjectile": {
                     "ItemClasses": [
-                        "Vodka",
+                        "GlassBottle",
                         "HuntingKnife",
                         "HuntingKnife",
                         "Canteen",
@@ -206,7 +206,7 @@
                 },
                 "CityProjectile": {
                     "ItemClasses": [
-                        "Vodka",
+                        "GlassBottle",
                         "WaterBottle",
                         "BaseballBat",
                         "Pipe",
@@ -244,7 +244,7 @@
                 },
                 "VillagersProjectile": {
                     "ItemClasses": [
-                        "Vodka",
+                        "GlassBottle",
                         "FryingPan",
                         "Firewood",
                         "Pot",
@@ -282,7 +282,7 @@
                 },
                 "IndustrialProjectile": {
                     "ItemClasses": [
-                        "Vodka",
+                        "GlassBottle",
                         "Pipe",
                         "PipeWrench",
                         "Wrench",
@@ -318,7 +318,7 @@
                 },
                 "MedicsProjectile": {
                     "ItemClasses": [
-                        "Vodka",
+                        "GlassBottle",
                         "KitchenKnife",
                         "KitchenKnife",
                         "SteakKnife",
@@ -335,7 +335,7 @@
                 },
                 "FishermenProjectile": {
                     "ItemClasses": [
-                        "Vodka",
+                        "GlassBottle",
                         "HuntingKnife",
                         "KitchenKnife",
                         "Canteen",
