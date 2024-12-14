@@ -144,7 +144,7 @@ When receiving damage from various creatures, the player can suffer fractures to
 * Using the parameter _Players.LimbsBreakFromFalls_, you can disable limb fractures from falls, and with the parameter _Players.LegsBreakFromTraps_, you can disable leg fracture from stepping into a bear trap.
 * How is the chance of getting a fracture calculated?
     * If, after receiving pain damage to a limb, its pain level exceeds or equals _Players.LimbsBreakPainThresholdPercent_ percent, the character has a chances to suffer a fracture of that limb. The fracture chance in percent is calculated using the formula: `0.03125 * 2 ^ (LimbPainPercent / 10)`, where "^" denotes exponentiation. A limb fracture cannot occur more than once per minute.
-    * With the _Zombies.PainToPlayerLimbsBreakChancesMultiplier_ parameter, you can influence the chance of getting a deep wound when taking damage from any type of creature.
+    * With the _Zombies.PainToPlayerLimbsBreakChancesMultiplier_ parameter, you can influence the chance of getting a fracture when taking damage from any type of creature.
 
 ### Medications that affect fractures.
 * The vanilla splint can accelerate the recovery of leg fractures by 1.5 times, but it only works on legs and arms fractures and does not work on other types of fractures. The vanilla splint also reduces shock debuffs from fractures by 1.5 times.
