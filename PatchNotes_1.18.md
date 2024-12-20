@@ -3,8 +3,8 @@ Now, the chance of a successful operation is 10% higher when one player performs
 Accordingly, medical item configs now include parameters to configure the success chance for assist surgeries.
 
 The information in the visual guides has been updated:
-EN: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-EN
-RU: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-RU
+* EN: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-EN
+* RU: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-RU
 
 ### ☑️ *) Fixes:
 - Some improvements were made to the search script to reduce the frequency of infected clipping through walls in large groups. However, they still continue to clip through because, when colliding with other infected or even walls, the game engine can launch them like a ping-pong ball in random directions, as if the walls were made of rubber. Since this engine has almost no collision handling between infected and objects above knee height, they end up "flying" through walls. This behavior is observed even in vanilla mechanics and is most common when a player is inside a hunting cabin with more than 30 infected outside. However, in this modification, it occurs much more frequently because the infected are forced to move towards doors, increasing the likelihood of collisions.
