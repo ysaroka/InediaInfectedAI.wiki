@@ -20,3 +20,4 @@ Honestly, I’m tired of trying to improve this aspect of the modification, so i
 - A vanilla issue has been fixed where, for some reason, the EEKilled() method would return the entity of the killed creature itself as the killer. Because of this, mods that track the deaths of infected and players (DayZ-Expansion-Hardline, DayZ-Expansion-Quests) sometimes failed to register deaths.
 - Now, the EEHitBy() function of this mod does not trigger if the "damageResult" or "source" is empty. They are usually not empty, but some mods might call EEHitBy() with empty "damageResult", like PVZ, which could lead to errors in crash logs. There will be no more such errors.
 - Fixed an issue with the pain system layout that caused many custom chats to function incorrectly.
+- Minor compatibility fixes with Terje mods.
