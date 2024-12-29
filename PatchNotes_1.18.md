@@ -26,3 +26,4 @@ Honestly, I’m tired of trying to improve this aspect of the modification, so i
 - Fixed an issue with the pain system layout that caused many custom chats to function incorrectly.
 - Minor compatibility fixes with Terje mods.
 - Fixed an issue where thrown projectiles could cause deep wounds while ignoring the player's equipment protection.
+- The minimum weight of a throwable item required to deal damage has been changed from 150 grams to 200 grams.
