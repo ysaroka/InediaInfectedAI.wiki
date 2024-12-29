@@ -1,5 +1,5 @@
 ### ☑️ 1) Pain system changes.
-* Now, the player can perform surgery on another player without anesthesia, but in doing so, they will lose three times more blood.
+* Now, the player can perform surgeries on another player without anesthesia, but in doing so, the operated player will lose three times more blood.
 * Now, if a player attempts to perform surgery on an unconscious player, the player will regain consciousness. This is to prevent exploitative gameplay, where players intentionally lose consciousness (e.g., by punching walls) so that another player can perform surgery without anesthesia.
 * The chances of performing surgeries have been adjusted. Now, the chance of a successful operation is 10% higher when one player performs surgery on another. Accordingly, medical item configs now include parameters to configure the success chance for assist surgeries.
 * Multiple surgical kits or splint kits can now be combined.
