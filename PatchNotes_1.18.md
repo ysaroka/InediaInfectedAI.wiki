@@ -15,7 +15,7 @@ After bandaging, the Inedia bleeding will stop accordingly.
 ### ☑️ 3) Added basic compatibility with _VPPAdminTools_ and _Community-Online-Tools_.
 Now the healing function in these mods also removes all debuffs from the Inedia pain system.
 
-Due to a lack of time, there are currently no plans to add interfaces for managing the Inedia pain system in these mods.
+Due to a lack of time, there are currently no plans to add interfaces for managing the Inedia pain system for these mods.
 
 ### ☑️ *) Fixes:
 - Some improvements were made to the search script to reduce the frequency of infected clipping through walls in large groups. However, they still continue to clip through because, when colliding with other infected or even walls, the game engine can launch them like a ping-pong ball in random directions, as if the walls were made of rubber. Since this engine has almost no collision handling between infected and objects above knee height, they end up "flying" through walls. This behavior is observed even in vanilla mechanics and is most common when a player is inside a hunting cabin with more than 30 infected outside. However, in this modification, it occurs much more frequently because the infected are forced to move towards doors, increasing the likelihood of collisions.
