@@ -4401,8 +4401,6 @@ You can specify not only the exact vehicle class name but also the name of the b
 
 The class name of the vehicle is not case-sensitive.
 
-This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
-
 ***
 
 ### Vehicles.CollisionsSpeedReductionMultiplier
