@@ -90,7 +90,7 @@ However, the default parameters are not suitable for "Syberia Project", and if y
 
 Both mods have a mechanic that allows infected to attack unconscious players.
 
-Therefore, if you need to disable this mechanic, you must disable it in both mods: the _CfgSyberia.ZombieSystem.zombieAttackPlayersInUnconscious_ parameter for "Syberia Project" and the _Zombies.AttackPlayersUnconscious_ parameter for "InediaInfectedAI".
+Therefore, if you need to disable this mechanic, you must disable it in both mods: the _CfgSyberia.ZombieSystem.zombieAttackPlayersInUnconscious_ parameter for "Syberia Project" and the _Zombies.AttackPlayersUnconsciousHandlerIsActive_ parameter for "InediaInfectedAI".
 
 In case you need to enable finishing off unconscious players, keep in mind that in "InediaInfectedAI" there is a parameter _Zombies.AttackPlayersUnconsciousHitsLimit_ that allows infected to deliver a limited number of blows while the character is unconscious. If you want the finishing off of infected in "Syberia Project" to work correctly, you need to set this parameter's value to "-1".
 
