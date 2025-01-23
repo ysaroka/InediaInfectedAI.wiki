@@ -1,4 +1,8 @@
-### ☑️ 1) *
+### ☑️ 1) A new parameter has been introduced for throwable projectiles: "Parameters.ThrowConditionTargetInWater".
+This parameter allows you to control whether the projectile can be thrown depending on whether the target is in water.
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#parametersthrowconditiontargetinwater
+
+Additionally, a new projectile "GarbageIfPlayerInWater" has been added to the configuration file. This projectile can be used if you have disabled the infected's ability to walk on water. When this projectile is assigned to an infected, the infected will throw projectiles at the player when the player is in water and the infected cannot reach them. By default, this projectile is not assigned to any infected.
 
 ### ☑️ *) Fixes:
 - The chance of inflicting deep wounds with empty hands by one player on another is significantly reduced. Also now, when receiving damage to the head, the chance of sustaining a deep wound increases by 3 times.
