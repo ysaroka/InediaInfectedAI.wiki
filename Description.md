@@ -439,6 +439,12 @@ Now let's explore the parameters further:
     * _Parameters.ThrowConditionZombieTargetHorizontalDistanceMin_ = 0
     * _Parameters.ThrowConditionGroundTargetDistanceMax_ = 50
     * _Parameters.ThrowConditionGroundTargetDistanceMin_ = 0
+#### _Parameters.ThrowConditionTargetInWater_
+* Determines whether the projectile can be thrown based on whether the target is in water or not. This parameter accepts the following values:
+    * 1: The projectile can only be thrown when the target is in water.
+    * 0: The projectile can only be thrown when the target is not in water.
+    * -1: The projectile can be thrown regardless of whether the target is in water or not.
+* Default value: -1
 #### _Parameters.ThrowConditionAllowThrowingForCrawlers_
 * Should crawlers (infected with broken legs) be allowed to throw this projectile? This parameter takes a boolean value, either 0 or 1.
 * Default value: 1

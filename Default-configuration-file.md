@@ -157,13 +157,16 @@
                         "ThrowConditionCooldownSeconds": 10.0
                     }
                 },
-                "HuntersProjectile": {
+                "MedicsProjectile": {
                     "ItemClasses": [
                         "GlassBottle",
-                        "HuntingKnife",
-                        "HuntingKnife",
-                        "Canteen",
-                        "Binoculars"
+                        "KitchenKnife",
+                        "KitchenKnife",
+                        "SteakKnife",
+                        "GasMask_Filter",
+                        "IodineTincture",
+                        "DisinfectantAlcohol",
+                        "DisinfectantSpray"
                     ],
                     "Parameters": {
                         "ThrowConditionAmountOfProjectiles": 2.0,
@@ -171,18 +174,18 @@
                         "ThrowConditionCooldownSeconds": 10.0
                     }
                 },
-                "FirefightersProjectile": {
+                "GarbageIfPlayerInWater": {
                     "ItemClasses": [
-                        "FirefightersHelmet_Red",
-                        "FirefightersHelmet_White",
-                        "FirefightersHelmet_Yellow",
-                        "FirefighterAxe",
-                        "FirefighterAxe"
+                        "WoodenStick",
+                        "SmallStone"
                     ],
                     "Parameters": {
-                        "ThrowConditionAmountOfProjectiles": 2.0,
-                        "ThrowConditionThrowChancePercent": 10.0,
-                        "ThrowConditionCooldownSeconds": 10.0
+                        "TargetStunChancePercent": 50.0,
+                        "TargetShockDamage": 20.0,
+                        "TargetHealthDamage": 5.0,
+                        "TargetBleedingChancePercent": 5.0,
+                        "ThrowConditionTargetInWater": 1.0,
+                        "ThrowConditionCooldownSeconds": 5.0
                     }
                 },
                 "MilitaryProjectile": {
@@ -316,16 +319,13 @@
                         "ThrowConditionCooldownSeconds": 10.0
                     }
                 },
-                "MedicsProjectile": {
+                "FirefightersProjectile": {
                     "ItemClasses": [
-                        "GlassBottle",
-                        "KitchenKnife",
-                        "KitchenKnife",
-                        "SteakKnife",
-                        "GasMask_Filter",
-                        "IodineTincture",
-                        "DisinfectantAlcohol",
-                        "DisinfectantSpray"
+                        "FirefightersHelmet_Red",
+                        "FirefightersHelmet_White",
+                        "FirefightersHelmet_Yellow",
+                        "FirefighterAxe",
+                        "FirefighterAxe"
                     ],
                     "Parameters": {
                         "ThrowConditionAmountOfProjectiles": 2.0,
@@ -341,6 +341,20 @@
                         "Canteen",
                         "FishingRod",
                         "Shovel"
+                    ],
+                    "Parameters": {
+                        "ThrowConditionAmountOfProjectiles": 2.0,
+                        "ThrowConditionThrowChancePercent": 10.0,
+                        "ThrowConditionCooldownSeconds": 10.0
+                    }
+                },
+                "HuntersProjectile": {
+                    "ItemClasses": [
+                        "GlassBottle",
+                        "HuntingKnife",
+                        "HuntingKnife",
+                        "Canteen",
+                        "Binoculars"
                     ],
                     "Parameters": {
                         "ThrowConditionAmountOfProjectiles": 2.0,
