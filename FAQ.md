@@ -191,8 +191,9 @@ However, you can modify the game configuration by connecting your mod with the f
         };
     };
 
-
 Alternatively, you can use [this mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3119213010) (repackaging is allowed) that will do this for you.
+
+This modification includes a special projectile called "GarbageIfPlayerInWater", which is not assigned to any infected by default. However, if you disable the ability for infected to walk on water, you can assign this projectile to specific infected as needed. Once assigned, the infected will throw projectiles at the player when the player is in water and out of their reach. This helps to prevent potential exploits that allow players to safely shoot infected from the water. You can read more about how to assign projectiles to infected and configure the projectile throwing system in general [here](#how-to-configure-the-projectiles-throwing-system).
 
 ***
 
