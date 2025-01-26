@@ -11,3 +11,4 @@ Additionally, a new projectile "GarbageIfPlayerInWater" has been added to the co
 - Sometimes, possibly due to mods interfering with the character respawn process or server issues during restarts, Inedia debuffs would persist for players after death and respawn because the server did not recreate the PlayerBase object. Now, upon a player's death, Inedia debuffs are cleared, which theoretically should prevent such situations.
 - Now, the infected cannot throw projectiles when they are underwater.
 - The character can no longer receive deep wounds from a collision with a vehicle or a grenade if the damage dealt per hit is less than 3%.
+- Fixed an issue where attempting to extract a bullet with the deep wounds feature disabled did not cause the character to receive vanilla bleeding.
