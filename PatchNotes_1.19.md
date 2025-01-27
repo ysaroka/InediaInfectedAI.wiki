@@ -1,5 +1,6 @@
 ### ☑️ 1) The boxing technique of the infected has been slightly improved.
 Added parameter _Zombies.FastAttackToPlayerChancePercent_, which allows, with a certain chance, to remove the vanilla delay after the infected’s attack animation.
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesfastattacktoplayerchancepercent
 
 By default, the parameter is set to 100%, meaning infected will now attack much faster, preventing players from abusing some of their slow animations that previously allowed safe tactics like approaching and retreating during their attack.
 
