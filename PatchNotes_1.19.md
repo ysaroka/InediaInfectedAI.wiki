@@ -1,4 +1,6 @@
-### ☑️ 1) Added parameter _Zombies.FastAttackToPlayerChancePercent_, which allows, with a certain chance, to remove the vanilla delay after the infected’s attack animation.
+### ☑️ 1) The boxing technique of the infected has been slightly improved.
+Added parameter _Zombies.FastAttackToPlayerChancePercent_, which allows, with a certain chance, to remove the vanilla delay after the infected’s attack animation.
+
 By default, the parameter is set to 100%, meaning infected will now attack much faster, preventing players from abusing some of their slow animations that previously allowed safe tactics like approaching and retreating during their attack.
 
 The parameter has not been thoroughly tested, especially with custom infected, so if any issues or errors arise, it is recommended to set the parameter to "0" for problematic infected, fully reverting to the vanilla mechanics.
