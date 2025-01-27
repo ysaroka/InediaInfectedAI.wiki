@@ -1026,6 +1026,9 @@
             "DisarmToPlayerInBlockChancePercent": {
                 "all": 0.0
             },
+            "FastAttackToPlayerChancePercent": {
+                "all": 100.0
+            },
             "DiseasesToPlayerHandlerIsActive": {
                 "all": 1
             },
