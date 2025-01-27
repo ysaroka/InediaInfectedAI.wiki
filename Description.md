@@ -647,6 +647,8 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 ### Zombies.BreakingDoorsDestroyAfterOpenChancePercent
 
+The parameter takes a float values >=0.
+
 Chance that door will be broken when opened and can no longer be closed.
 
 With the parameter [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype) you can change the type of notification the player receives when attempting to open a destroyed door or disable it entirely.
@@ -659,6 +661,8 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 ### Zombies.BreakingDoorsOpenChancePercent
 
+The parameter takes a float values >=0.
+
 Chance that when hitting door - it will be opened.
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -669,6 +673,8 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 ### Zombies.BreakingDoorsOpenLockPickChancePercent
 
+The parameter takes a float values >=0.
+
 Chance that when hitting a door locked with lockpick - it will be opened.
 
 If _Zombies.BreakingDoorsHandlerIsActive_ parameter is disabled, this parameter will not work.
@@ -678,6 +684,8 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 ***
 
 ### Zombies.BreakingDoorsLossInterestAfterHitChancePercent
+
+The parameter takes a float values >=0.
 
 Chance that after hitting a door  - zombie will lose interest in its current goal and choose a new goal.
 
@@ -690,6 +698,8 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 ***
 
 ### Zombies.BreakingDoorsLossInterestAfterHitLockPickChancePercent
+
+The parameter takes a float values >=0.
 
 Chance that after hitting a door closed with lockpick - zombie will lose interest in its current goal and choose a new goal.
 
@@ -1088,6 +1098,8 @@ This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 ### Zombies.UpJumpImpulseDamageChancePercent
 
+The parameter takes a float values >=0.
+
 With this parameter, you can set the percentage chance that a zombie, during the moment of collision with a player while jumping, will inflict damage on them.
 
 This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
@@ -1095,6 +1107,8 @@ This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 ***
 
 ### Zombies.UpJumpChancePercent
+
+The parameter takes a float values >=0.
 
 With this parameter, you can specify the chance in percent that the infected will jump when given the opportunity.
 
@@ -1219,6 +1233,8 @@ You can find more detailed information about the injury mechanics [here](FAQ#how
 ***
 
 ### Zombies.InjuryHandlerInjuryOnExplosiveDamageChancePercent
+
+The parameter takes a float values >=0.
 
 With this parameter, you can adjust the chance that a creature takes limb injury when it takes explosion damage.
 
@@ -1534,6 +1550,8 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarDoorDamagePercent
 
+The parameter takes a float values >=0.
+
 Percentage of damage to car door when it is hit by zombie or animals (bears, wolves).
 
 This parameter can be configured not only for infected but also for animals.
@@ -1541,6 +1559,8 @@ This parameter can be configured not only for infected but also for animals.
 ***
 
 ### Zombies.AttackCarDoorChancePercent
+
+The parameter takes a float values >=0.
 
 The chance that when attacking the player, a zombie will damage a door, thus the door will act as a shield for the player, absorbing damage on their behalf.
 
@@ -2269,6 +2289,8 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ### Zombies.DamageToPlayerBleedingChancePercent
 
+The parameter takes a float values >=0.
+
 Percent chance that player is bleeding when zombie hits them.
 
 This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
@@ -2323,6 +2345,8 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ### Zombies.DamageToPlayerInBlockBleedingChancePercent
 
+The parameter takes a float values >=0.
+
 Percent chance that player in block is bleeding when zombie hits them. Vanilla chance = 0%.
 
 This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
@@ -2331,17 +2355,23 @@ This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ 
 
 ### Zombies.StunToPlayerChancePercent
 
+The parameter takes a float values >=0.
+
 In this parameter, the percentage chance is set that when hit from zombie, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
 
 ***
 
 ### Zombies.StunToPlayerInBlockChancePercent
 
+The parameter takes a float values >=0.
+
 In this parameter, the percentage chance is set that when taking damage from zombie to the block, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
 
 ***
 
 ### Zombies.DisarmToPlayerChancePercent
+
+The parameter takes a float values >=0.
 
 This parameter allows you to specify the chance that a creature, when performing a melee attack on a character, will cause the character to drop their weapon.
 
@@ -2355,9 +2385,19 @@ This parameter can be configured not only for infected but also for animals and 
 
 ### Zombies.DisarmToPlayerInBlockChancePercent
 
+The parameter takes a float values >=0.
+
 This parameter is similar to parameter _Zombies.DisarmToPlayerChancePercent_ but works only when the character is in a block.
 
 This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+
+***
+
+### Zombies.FastAttackToPlayerChancePercent
+
+The parameter takes a float values >=0.
+
+This parameter defines the probability (in percentage) that a zombie will skip the delay after an attack, making the next attack occur more quickly. Higher values increase the frequency of consecutive fast attacks on the player.
 
 ***
 
