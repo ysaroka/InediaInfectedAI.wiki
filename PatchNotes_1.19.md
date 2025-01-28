@@ -25,3 +25,4 @@ Additionally, a new projectile "GarbageIfPlayerInWater" has been added to the co
 - Now, the infected cannot throw projectiles when they are underwater.
 - The character can no longer receive deep wounds from a collision with a vehicle or a grenade if the damage dealt per hit is less than 3%.
 - Fixed an issue where attempting to extract a bullet with the deep wounds feature disabled did not cause the character to receive vanilla bleeding.
+- Fixed an issue where explosions did not cause deep head wounds to the character.
