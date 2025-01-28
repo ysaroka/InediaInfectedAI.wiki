@@ -2166,9 +2166,10 @@ Fixed range (meters) for various irritants:
 * Broom, day = 0, night = 50
 * Spotlight, day = 0, night = 100
 * Fireplace, day = 50, night = 100 (at night, being inside a building reduces the irritation radius, but during the day it does not, as during the day there is also the factor of smoke from the campfire)
-* Footsteps noise when jogging, day+night = 30 (depends on the surface, with grass being 20% less and gravel being 20% more, and on the type of footwear: heavy boots have 100% audibility, boots with the "Sneakers" sound type have 80% audibility, and no boots result in 60% audibility)
-* Footsteps noise when crouch sprinting, day+night = 15 (depends on the surface, with grass being 20% less and gravel being 20% more, and on the type of footwear: heavy boots have 100% audibility, boots with the "Sneakers" sound type have 80% audibility, and no boots result in 60% audibility)
-* Footsteps noise when sprinting, day+night = 40 (depends on the surface, with grass being 20% less and gravel being 20% more, and on the type of footwear: heavy boots have 100% audibility, boots with the "Sneakers" sound type have 80% audibility, and no boots result in 60% audibility)
+* Footsteps noise when jogging, day+night = 30
+* Footsteps noise when crouch sprinting, day+night = 15
+* Footsteps noise when sprinting, day+night = 40
+    * Footstep noise depends on the surface (grass reduces noise by 20%, while gravel increases it by 20%) and on the type of footwear: heavy boots have 100% audibility, boots with the 'Sneakers' sound type have 80% audibility, and being barefoot results in 60% audibility
 * Symptoms noise (cough, sneeze, laugh, heavy pain, vomit), day+night = 40
 * Whisper voice noise, day+night = 10 (when using the megaphone - 50)
 * Talk voice noise, day+night = 40 (when using the megaphone - 80)
