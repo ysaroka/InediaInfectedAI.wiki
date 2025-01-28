@@ -2169,7 +2169,7 @@ Fixed range (meters) for various irritants:
 * Footsteps noise when jogging, day+night = 30
 * Footsteps noise when crouch sprinting, day+night = 15
 * Footsteps noise when sprinting, day+night = 40
-    * Footstep noise depends on the surface (grass reduces noise by 20%, while gravel increases it by 20%) and on the type of footwear: heavy boots have 100% audibility, boots with the 'Sneakers' sound type have 80% audibility, and being barefoot results in 60% audibility
+    * Footstep noise depends on the surface (grass reduces noise by 20%, while gravel increases it by 20%) and on the type of footwear: heavy boots have 100% audibility, boots with the "Sneakers" sound type have 80% audibility, and being barefoot results in 60% audibility
 * Symptoms noise (cough, sneeze, laugh, heavy pain, vomit), day+night = 40
 * Whisper voice noise, day+night = 10 (when using the megaphone - 50)
 * Talk voice noise, day+night = 40 (when using the megaphone - 80)
