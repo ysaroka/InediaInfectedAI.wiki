@@ -10,7 +10,6 @@ The parameter has not been thoroughly tested, especially with custom infected, s
 Now a character without footwear will produce only 60% of the noise, a character wearing shoes with the "Sneakers" sound type will produce 80% of the noise, and a character in heavy footwear will, as before, produce 100% of the noise.
 
 Keep in mind that this only affects Inedia-irritants and does not impact the vanilla mechanics.
-In the vanilla mechanics, in case someone didn’t know, footwear has no effect on how audible the character is to the infected.
 
 ### ☑️ 3) A new parameter has been introduced for throwable projectiles: "Parameters.ThrowConditionTargetInWater".
 This parameter allows you to control whether the projectile can be thrown depending on whether the target is in water.
