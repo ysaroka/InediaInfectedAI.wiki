@@ -1603,7 +1603,7 @@
             "LimbsDeepWoundFromFalls": 1,
             "LegsDeepWoundFromTraps": 1,
             "LimbsBulletSystemIsActive": 1,
-            "LimbsBulletTimeToSecondStageSeconds": 3600.0,
+            "LimbsBulletTimeToSecondStageSeconds": 7200.0,
             "InternalBleedingSystemIsActive": 1,
             "InternalBleedingBloodLossRateMl": 2.0,
             "DestroyedDoorNotificationType": 2.0,
