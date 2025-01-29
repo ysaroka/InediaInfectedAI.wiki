@@ -7,7 +7,7 @@ By default, the parameter is set to 100%, meaning infected will now attack much 
 The parameter has not been thoroughly tested, especially with custom infected, so if any issues or errors occur, you can set the parameter to "0" for problematic infected, fully reverting to the vanilla mechanics.
 
 ### ☑️ 2) The influence of footwear on step noise for Inedia-irritants has been added.
-Now a character without footwear will produce only 60% of the noise, a character wearing shoes with the "Sneakers" sound type will produce 80% of the noise, and a character in heavy footwear will, as before, produce 100% of the noise.
+Now a character without footwear will produce only 60% of the noise, a character in light footwear (soundAttType="Sneakers") will produce 80% of the noise, and a character in heavy footwear (soundAttType="Boots") will, as before, produce 100% of the noise.
 
 Keep in mind that this only affects Inedia-irritants and does not impact the vanilla mechanics.
 
