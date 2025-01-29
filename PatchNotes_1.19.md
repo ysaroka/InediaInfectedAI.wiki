@@ -4,7 +4,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesfastattackto
 
 By default, the parameter is set to 100%, meaning infected will now attack much faster, preventing players from abusing some of their slow animations that previously allowed safe tactics like approaching and retreating during their attack.
 
-The parameter has not been thoroughly tested, especially with custom infected, so if any issues or errors arise, it is recommended to set the parameter to "0" for problematic infected, fully reverting to the vanilla mechanics.
+The parameter has not been thoroughly tested, especially with custom infected, so if any issues or errors occur, you can set the parameter to "0" for problematic infected, fully reverting to the vanilla mechanics.
 
 ### ☑️ 2) The influence of footwear on step noise for Inedia-irritants has been added.
 Now a character without footwear will produce only 60% of the noise, a character wearing shoes with the "Sneakers" sound type will produce 80% of the noise, and a character in heavy footwear will, as before, produce 100% of the noise.
