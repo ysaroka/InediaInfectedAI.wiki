@@ -18,6 +18,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#parametersthrowcond
 Additionally, a new projectile "GarbageIfPlayerInWater" has been added to the configuration file. This projectile can be used if you have disabled the infected's ability to walk on water. When this projectile is assigned to an infected, the infected will throw projectiles at the player when the player is in water and the infected cannot reach them. By default, this projectile is not assigned to any infected.
 
 ### ☑️ *) Fixes + Rebalance:
+- Fixed compatibility issues with DayZ 1.27 update.
 - The time for a bullet in a limb to reach Stage 2 has been increased from 1 to 2 hours (parameter _Players.LimbsBulletTimeToSecondStageSeconds_). At the same time, the minimum pain level caused by a bullet in a limb has been increased to the orange level at Stage 1 and to the red level at Stage 2.
 - The default values of the _Players.ArmsPainShockDamageActions_ parameter have been moved from the config to the code, so there's no need to update the config every time these values change. However, the config can still be used to override the default values or add custom ones.
 - The chance of inflicting deep wounds with empty hands by one player on another is significantly reduced. Also now, when receiving damage to the head, the chance of sustaining a deep wound increases by 3 times.
