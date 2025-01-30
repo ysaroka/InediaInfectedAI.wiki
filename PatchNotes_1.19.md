@@ -6,12 +6,19 @@ By default, the parameter is set to 100%, meaning infected will now attack much 
 
 The parameter has not been thoroughly tested, especially with custom infected, so if any issues or errors occur, you can set the parameter to "0" for problematic infected, fully reverting to the vanilla mechanics.
 
-### ☑️ 2) The influence of footwear on step noise for Inedia-irritants has been added.
+### ☑️ 2) Now, when infected are alarmed and in search mode, they can move much faster.
+Before this change, infected in an alarmed state while in search mode could only move at a light jog. Now, they can accelerate at their discretion, and with a small chance, they may even break into a sprint.
+
+This change will not affect infected in CALM mode, meaning when they have settled down after being alarmed. In CALM mode, infected always walk while in search mode. The change only applies to the ALERTED mode, which lasts for a short time in regular infected but considerably longer in military ones.
+
+If for any reason you are not satisfied with this change, you can limit their speed in search mode using the _Zombies.SpeedLimitInSearchMode_ parameter by setting its value to "2.1", thereby restoring the old mechanics where infected cannot exceed a speed of "2.1" in search mode.
+
+### ☑️ 3) The influence of footwear on step noise for Inedia-irritants has been added.
 Now a character without footwear will produce only 60% of the noise, a character in light footwear (soundAttType="Sneakers") will produce 80% of the noise, and a character in heavy footwear (soundAttType="Boots") will, as before, produce 100% of the noise.
 
 Keep in mind that this only affects Inedia-irritants and does not impact the vanilla mechanics.
 
-### ☑️ 3) A new parameter has been introduced for throwable projectiles: "Parameters.ThrowConditionTargetInWater".
+### ☑️ 4) A new parameter has been introduced for throwable projectiles: "Parameters.ThrowConditionTargetInWater".
 This parameter allows you to control whether the projectile can be thrown depending on whether the target is in water.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#parametersthrowconditiontargetinwater
 
