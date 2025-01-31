@@ -3642,18 +3642,6 @@ If the _Zombies.RangeAttacksHandlerIsActive_ parameter is disabled, these settin
 
 ***
 
-### Zombies.PreventClustering
-
-The parameter takes a boolean value, "0" or "1".
-
-If this parameter is enabled, the mechanic preventing clustering of infected at one point will be activated, thereby reducing the likelihood of collisions in the game engine, which could cause the infected to scatter at high speed in different directions.
-
-By default, the parameter is enabled, and it may have made no sense to add it at all, leaving the mechanic enabled by default. However, I cannot test all the nuances of this mechanic, and it may potentially cause specific issues for someone, so the option to disable it has been retained.
-
-In [this short video](https://www.youtube.com/watch?v=zPKUPPXsqJw), you can see what impact this parameter has.
-
-***
-
 ### Players.SmellsHandlerIsActive
 
 The parameter takes a boolean value, "0" or "1".
