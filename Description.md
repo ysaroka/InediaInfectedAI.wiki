@@ -2226,7 +2226,14 @@ The parameter takes a boolean value, "0" or "1".
 
 Disables all _Zombies.DamageToPlayer*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to players is controlled by another mod.
 
-Apart from the infected, this parameter also works for players, as they have a simplified damage control system. This system is needed, for example, to reduce the damage that players with injured arms deal to other players or to increase damage to players from weapon multipliers. Therefore, if you have another mod that handles player damage and you want to disable that mod's handler, disable this parameter for the "SurvivorBase" class. Other parameters _Zombies.DamageToPlayer* do not work for players.
+Apart from the infected, this parameter also works for players, as they have a simplified damage control system. This system is needed, for example, to reduce the damage that players with injured arms deal to other players or to increase damage to players from weapon multipliers. Therefore, if you have another mod that handles player damage and you want to disable that mod's handler, disable this parameter for the "SurvivorBase" class:
+
+    "DamageToPlayerHandlerIsActive": {
+        "all": 1,
+        "SurvivorBase": 0
+    },
+
+Other parameters _Zombies.DamageToPlayer* do not work for players.
 
 ***
 
