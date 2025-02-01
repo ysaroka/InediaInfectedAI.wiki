@@ -8,6 +8,7 @@
 * [Is there a way to make infected and NPCs (AI Bots) friendly towards each other?](#is-there-a-way-to-make-infected-and-npcs-ai-bots-friendly-towards-each-other)
 * [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
 * [How to change the damage of players clothing by projectiles thrown by infected and players?](#how-to-change-the-damage-of-players-clothing-by-projectiles-thrown-by-infected-and-players)
+* [Conflict with mods that modify damage to players or survivors, such as PVEZ.](#conflict-with-mods-that-modify-damage-to-players-or-survivors-such-as-pvez)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
 * [How to configure the projectile throwing system?](#how-to-configure-the-projectiles-throwing-system)
@@ -227,6 +228,18 @@ To modify the damage caused by ammo "InediaInfectedAI_ThrowingProjectile", you n
     };
 
 Instead of "damage=10", you can specify any damage value greater than 0 and less than 30. The default damage is set to 10. It's advisable not to set it higher than 30, as hitting a player in the head could result in death, since the head has just over 30 hit points.
+
+***
+
+### Conflict with mods that modify damage to players or survivors, such as PVEZ.
+
+InediaInfectedAI affects player-to-player damage. For example, a player with injured hands will deal less damage when punching another player.
+
+Some mods may also modify player damage, leading to conflicts where players become unkillable or other strange issues occur.
+
+To resolve this issue, you need to disable the [Zombies.DamageToPlayerHandlerIsActive](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdamagetoplayerhandlerisactive) parameter for the "SurvivorBase" class.
+
+Refer to the parameter description for instructions on how to do this.
 
 ***
 
