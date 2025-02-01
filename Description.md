@@ -2538,7 +2538,7 @@ If you want to disable the pain system for the damage that players receive from 
 
 This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
-Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles. The projectiles themselves are configured in the parameter _Zombies.ThrowingProjectiles_.
+Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameters _Parameters.TargetPainMultiplier_ to "0" and _Parameters.TargetDeepWoundChanceMultiplier_ tp "0" for all projectiles. The projectiles themselves are configured in the parameter _Zombies.ThrowingProjectiles_.
 
 ***
 
