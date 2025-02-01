@@ -2233,7 +2233,7 @@ Apart from the infected, this parameter also works for players, as they have a s
         "SurvivorBase": 0
     },
 
-Other parameters _Zombies.DamageToPlayer* do not work for players.
+Other parameters _Zombies.DamageToPlayer*_ do not work for players.
 
 ***
 
