@@ -5,3 +5,4 @@
 - The actions of lighting a campfire and cooking food on a stick have been added to the list of actions that do not cause shock damage when the hands are injured.
 - The phrase "You need to remove the bandage first." has been replaced with "You need to remove the bandage first (look down with empty hands)." in all languages to make it clearer for new players how to remove the bandage.
 - A minor optimization of the functionality that prevents a bug where an infected starts running in circles, ignoring the player and the navigation mesh. The bug is extremely difficult to reproduce, so I couldn't determine its exact cause. However, it seems to be related to the vanilla obstacle-jumping mechanics, which conflict with something. During testing, I was unable to reproduce this bug, so I hope it's finally resolved.
+- Fixed a bug where the player received pain system debuffs in car crashes and some other situations.
