@@ -5,3 +5,4 @@
 - A minor optimization of the functionality that prevents a bug where an infected starts running in circles, ignoring the player and the navigation mesh. The bug is extremely difficult to reproduce, so I couldn't determine its exact cause. However, it seems to be related to the vanilla obstacle-jumping mechanics, which conflict with something. During testing, I was unable to reproduce this bug, so I hope it's finally resolved.
 - Fixed a bug where a player in god mode received pain system debuffs during a car crash and in some other situations.
 - Fixed a bug where the player's arms would not break when punching with bare hands or trying to remove handcuffs and other restraining items.
+- The pain threshold after which the possibility of receiving a deep wound from explosions is increased from 3% to 10%, which will prevent deep wounds from weak explosions, such as flash grenade explosions.
