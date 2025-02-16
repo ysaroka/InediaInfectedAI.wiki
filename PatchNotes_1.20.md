@@ -3,9 +3,9 @@ Before this change, infected could barely hear shots from the "MKII" and "AS VAL
 
 To address this, a new mechanic was added: if a suppressed shot is fired more frequently than once every 5 seconds (adjustable via the _SuppressorShotCooldownSeconds_ parameter), infected will hear it regardless of the weapon type. However, the hearing radius still depends on the weapon type but cannot exceed 120 meters.
 
-This mechanic can be completely disabled by setting _SuppressorShotCooldownSeconds_ to "0", reverting to the old behavior. However, I do not recommend this, as it creates situations where infected in an agitated state do not react to the player at all when firing suppressed weapons, which can be abused.
-
 The vanilla mechanic of attracting infected by suppressed gunfire still works, so they will react to such shots from powerful weapons even on the first shot. This new mechanic was introduced to eliminate the imbalance of extremely quiet weapons, such as the "MKII" and "AS VAL", while preserving all the advantages of using a suppressor when firing infrequently.
+
+This mechanic can be completely disabled by setting _SuppressorShotCooldownSeconds_ to "0", reverting to the old behavior. However, I do not recommend this, as it creates situations where infected in an agitated state do not react to the player at all when firing suppressed weapons, which can be abused.
 
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#suppressorshotcooldownseconds
 
