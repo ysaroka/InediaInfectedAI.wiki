@@ -1,3 +1,14 @@
+### ☑️ 1) Now infected can hear frequent suppressed gunshots much better. To avoid being heard, shoot with a suppressor no more than once every 5 seconds.
+Before this change, infected could barely hear shots from the "MKII" and "AS VAL" and would stop reacting to any suppressed gunfire when in an agitated state because the vanilla suppression irritation mechanic would no longer affect them.
+
+To address this, a new mechanic was added: if a suppressed shot is fired more frequently than once every 5 seconds (adjustable via the _SuppressorShotCooldownSeconds_ parameter), infected will hear it regardless of the weapon type. However, the hearing radius still depends on the weapon type but cannot exceed 120 meters.
+
+This mechanic can be completely disabled by setting _SuppressorShotCooldownSeconds_ to "0", reverting to the old behavior. However, I do not recommend this, as it creates situations where infected in an agitated state do not react to the player at all when firing suppressed weapons, which can be abused.
+
+The vanilla mechanic of attracting infected by suppressed gunfire still works, so they will react to such shots from powerful weapons even on the first shot. This new mechanic was introduced to eliminate the imbalance of extremely quiet weapons, such as the "MKII" and "AS VAL", while preserving all the advantages of using a suppressor when firing infrequently.
+
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#suppressorshotcooldownseconds
+
 ### ☑️ *) Fixes + Rebalance:
 - Now, the character stun animation will not be triggered when the character is swimming or inside a vehicle, and it will also not be triggered when the character is on a horse (DayZ-Horse mod).
 - The actions of lighting a campfire and cooking food on a stick have been added to the list of actions that do not cause shock damage when the hands are injured.
