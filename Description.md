@@ -4509,6 +4509,22 @@ Range multiplier for all noisy items inside building.
 
 ***
 
+### SuppressorShotCooldownSeconds
+
+This parameter accepts float values from "0" to infinity.
+
+This modification introduces a mechanic that allows the infected to hear suppressed gunshots if shots are fired more frequently than once per a specified time interval.
+
+This parameter allows you to set that time interval.
+
+By default, it is set to "5" seconds, meaning the infected will not hear a suppressed shot if it occurs less often than once every "5" seconds, but they will hear it clearly if shots are fired more frequently than that.
+
+The hearing radius of a suppressed shot depends on the weapon type but cannot exceed 120 meters.
+
+If you want to disable this mechanic, set this parameter to "0".
+
+***
+
 ### BloodParticlesLimit
 
 This parameter accepts integer values from "0" to infinity.
