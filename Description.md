@@ -1228,7 +1228,7 @@ If this parameter is enabled, the infected will be susceptible to various debuff
 
 This parameter can be set not only for infected classes, but also for animals.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 ***
 
@@ -1240,7 +1240,7 @@ With this parameter, you can adjust the chance that a creature takes limb injury
 
 This parameter can be set not only for infected classes, but also for animals.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 ***
 
@@ -1250,7 +1250,7 @@ This parameter sets the damage that the arm needs to accumulate to sustain an in
 
 For example, if the infected arm receives several hits, one for 10 HP and another for 15 HP, and the value of this parameter is 20 HP, then the arm will be injured because (10 + 15) > 20.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1264,7 +1264,7 @@ If you specify 0 seconds, it will mean never.
 
 This parameter does not affect infected that have spawned with damaged arms.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1277,7 +1277,7 @@ This parameters accepts float values from "0" to infinity.
 
 Attack multiplier for the infected when one or both their arms is damaged.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabled.
 
@@ -1292,7 +1292,7 @@ This parameters accepts float values from "0" to infinity.
 
 The multiplier for the chance of infected breaking down doors when one or both their arms is damaged.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1305,7 +1305,7 @@ This parameters accepts float values from "0" to infinity.
 
 Chance multiplier for stunning the player (_Zombies.StunToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1318,7 +1318,7 @@ This parameters accepts float values from "0" to infinity.
 
 A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1333,7 +1333,7 @@ A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPl
 
 This will only work with the bleeding mechanics introduced by this mod (parameters _Zombies.DamageToPlayerBleeding*_) and will not work with the vanilla mechanics.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1347,7 +1347,7 @@ For example, if the infected leg receives several hits, one for 10 HP and anothe
 
 This parameter can be set not only for infected classes, but also for animals.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1363,7 +1363,7 @@ This parameter does not affect infected that have spawned with damaged legs.
 
 This parameter can be set not only for infected classes, but also for animals.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1385,7 +1385,7 @@ Vanilla infected do not support speeds higher than "3", and there is also no pos
 
 To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter descriptions.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.SpeedHandlerIsActive_ is disabled.
 
@@ -1402,7 +1402,7 @@ Multiplier of the infected's maximum up jump height if one or both legs is damag
 
 This multiplier does not affect vanilla jumps, only jumps introduced by this mod.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 
@@ -1419,7 +1419,7 @@ Using these parameters, it is possible to specify the chances that, upon the spa
 
 First and foremost, the chance of damaging both limbs is calculated, and in case of failure, the chance of damaging a single limb is then computed.
 
-You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-work).
+You can find more detailed information about the injury mechanics [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is disabled.
 

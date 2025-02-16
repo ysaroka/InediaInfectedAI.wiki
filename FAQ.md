@@ -18,7 +18,7 @@
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
 * [Strong bosses and mutants on my server get attack and speed debuffs from damage, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
-* [How does the injury and debuff system work?](#how-does-the-injury-and-debuff-system-work)
+* [How does the injury and debuff system for the infected work?](#how-does-the-injury-and-debuff-system-for-the-infected-work)
 * [How can I activate the search mode for infected in my scripts?](#how-can-i-activate-the-search-mode-for-infected-in-my-scripts)
 * [How does vanilla weather affect the mechanics of this mod?](#how-does-vanilla-weather-affect-the-mechanics-of-this-mod)
 
@@ -486,11 +486,11 @@ If you don't want to disable the injury system entirely, you can try increasing 
 
 You can find information on how to configure the parameter for different types of zombies [here](Description#configuration-options).
 
-Alternatively, you can influence the effects of the debuffs themselves. You can read more about the effects and the injury system itself [here](#how-does-the-injury-and-debuff-system-work).
+Alternatively, you can influence the effects of the debuffs themselves. You can read more about the effects and the injury system itself [here](#how-does-the-injury-and-debuff-system-for-the-infected-work).
 
 ***
 
-### How does the injury and debuff system work?
+### How does the injury and debuff system for the infected work?
 
 When taking sufficient damage to a limb, the infected incurs limb injury.
 
