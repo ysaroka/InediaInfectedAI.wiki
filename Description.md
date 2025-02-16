@@ -3643,7 +3643,7 @@ Using these parameters, you can define various conditions under which the infect
 
 For example, you can limit the maximum distance at which the infected will reach the player using the parameter _Zombies.RangeAttacksHandlerZombiePlayerDistance_, defaulting to 2.5 meters. The distance is measured from the infected's head to the player's head.
 
-Alternatively, you can add a condition for the player being on an obstacle by setting the minimum player height above the ground (_Zombies.RangeAttacksHandlerPlayerOnObstacleHeight_), for example, to 0.5 meters. In this case, infected will only attack the player when the distance between player and the ground is greater than or equal to 0.5 meters, meaning, when the player is sitting on a car or some other object not considered as the ground.
+Alternatively, you can add a condition for the player being on an obstacle by setting the minimum player height above the ground (_Zombies.RangeAttacksHandlerPlayerOnObstacleHeight_), for example, to 0.5 meters. In this case, infected will only attack the player when the distance between player and the ground is greater than or equal to 0.5 meters, meaning, when the player is sitting on a car or some other object not considered as the ground. By default, this value is set to 0.5, meaning infected will only attack players on obstacles. However, if you want the ranged attack feature to work regardless of whether the player is on an obstacle or not, set this parameter to "0".
 
 If the _Zombies.RangeAttacksHandlerIsActive_ parameter is disabled, these settings will not work.
 
