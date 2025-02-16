@@ -152,7 +152,7 @@ My trigger reacts to vanilla irritation mechanic and triggers when the infected'
 
 If in a vanilla game you shoot 3-4 times very quickly with a silencer, this is exactly what will happen.
 
-The "MKII" and "AS VAL" are the quietest weapons in the game, so they raise the infected's irritation scale very slowly, however if you fire the MKII long like a machine gun they will react the same way, well, maybe the irritation radius will be a little smaller. Also, don't forget about the aforementioned [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) mechanic.
+The "MKII" and "AS VAL" are the quietest weapons in the game, so they raise the infected's irritation scale very slowly, however if you fire the "MKII" long like a machine gun they will react the same way, well, maybe the irritation radius will be a little smaller. Also, don't forget about the aforementioned [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) mechanic.
 
 After the irritation happens - in my modification they run to the source of irritation, in vanilla they can run in different directions, so they don't run to you and you don't have the whole city of infected. That's the difference.
 
