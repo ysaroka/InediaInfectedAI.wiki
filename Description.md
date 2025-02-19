@@ -86,16 +86,17 @@ To access admin commands and functions, you need to add your SteamID to the admi
 ⚠️ It's important that the SteamID is a string, otherwise, the configuration file will be completely ignored.
 
 ✅ Correct:
-
-    {
-        "AdminsSteamIds": ["77777777777777777", "78888888888888888"]
-    }
-
+```json
+{
+    "AdminsSteamIds": ["77777777777777777", "78888888888888888"]
+}
+```
 ❌ Incorrect:
-
-    {
-        "AdminsSteamIds": [77777777777777777, 78888888888888888]
-    }
+```json
+{
+    "AdminsSteamIds": [77777777777777777, 78888888888888888]
+}
+```
 
 After adding your SteamID, you will become an administrator, and if there are any errors in the configuration file, you will receive a notification about them in the game chat when joining the server as an administrator.
 
@@ -138,16 +139,17 @@ Also after adding the SteamID, the following testing commands (entered in the ga
 Class names of zombies are not case-sensitive.
 
 For example, this is how you can set resistance to toxic zones only for NBC zombies:
-
-    "Zombies": {
-        ...
-        "ResistContaminatedEffect": {
-            "all": 0,
-            "ZmbM_NBC_Grey": 1,
-            "ZmbM_NBC_Yellow": 1
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "ResistContaminatedEffect": {
+        "all": 0,
+        "ZmbM_NBC_Grey": 1,
+        "ZmbM_NBC_Yellow": 1
+    },
+    ...
+}
+```
 
 In this case - NBC zombies will be immune to toxic zones, while all other zombies will not.
 
@@ -157,39 +159,41 @@ In this case - NBC zombies will be immune to toxic zones, while all other zombie
 You can also set parameter for specific group of zombies (уou can read more about the groups in the description of the [Zombies.Groups](Description#zombiesgroups) parameter).
 
 For example, this is how you can give all military zombies immunity to toxic zones:
-
-    "Zombies": {
-        ...
-        "ResistContaminatedEffect": {
-            "all": 0,
-            "military": 1
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "ResistContaminatedEffect": {
+        "all": 0,
+        "military": 1
+    },
+    ...
+}
+```
 
 Or, for example, in chase mode, we'll limit the speed of all zombies to walking, while fast-running zombies (will specify their base classes) will jog:
-
-    "Zombies": {
-        ...
-        "SpeedLimitInChaseMode": {
-            "all": 1,
-            "ZmbM__Runner_Base": 2.1
-            "ZmbF_Runner_Base": 2.1
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "SpeedLimitInChaseMode": {
+        "all": 1,
+        "ZmbM__Runner_Base": 2.1
+        "ZmbF_Runner_Base": 2.1
+    },
+    ...
+}
+```
 
 There are also base classes that allow you to set values for any type of creature (ZombieBase, AnimalBase, SurvivorBase). For example, this is how you can disable weapon knocking for players for all zombies while keeping this ability for other creatures:
-
-    "Zombies": {
-        ...
-        "DisarmToPlayerChancePercent": {
-            "all": 1,
-            "ZombieBase": 0
-        },
-        ...
-    }
-
+```json
+"Zombies": {
+    ...
+    "DisarmToPlayerChancePercent": {
+        "all": 1,
+        "ZombieBase": 0
+    },
+    ...
+}
+```
 
 An exact class name takes precedence over a base class, while a base class takes precedence over a group, and a group takes precedence over "all".
 
@@ -262,38 +266,39 @@ Now, about custom irritants...
 A mandatory condition is that the custom irritant item must be a descendant of "ItemBase" class, and it must operate through the "ComponentEnergyManager" (all vanilla items that can be turned on and off operate through it). If your item does not meet these conditions, the custom irritants functionality will not work for it. In this case, the only way to make your item or trigger work is to call a special static method of this mod in your scripts, which allows switching infected in a specific area to search mode. For more details, see [here](FAQ#how-can-i-activate-the-search-mode-for-infected-in-my-scripts).
 
 If your item meets the conditions above, let's look at adding a custom irritant using matches and candles from the "SimpleMatch" modification as an example:
-
-    "Zombies": {
-        ...
-        "CustomIrritants": {
-            "matches": {
-                "Classes": [
-                    "Single_Match",
-                    "New_Candle"
-                ],
-                "RadiusOutdoorDay": 0.0,
-                "RadiusOutdoorNight": 25.0,
-                "RadiusIndoorDay": 0.0,
-                "RadiusIndoorNight": 5.0,
-                "Type": 0,
-                "Priority": 1
-            },
-            "othercustomirritantname": {
-                "Classes": [
-                    "Class1",
-                    "Class2",
-                    "Class3"
-                ],
-                "RadiusOutdoorDay": 50,
-                "RadiusOutdoorNight": 50,
-                "RadiusIndoorDay": 10,
-                "RadiusIndoorNight": 10,
-                "Type": 1,
-                "Priority": 1
-            }
+```json
+"Zombies": {
+    ...
+    "CustomIrritants": {
+        "matches": {
+            "Classes": [
+                "Single_Match",
+                "New_Candle"
+            ],
+            "RadiusOutdoorDay": 0.0,
+            "RadiusOutdoorNight": 25.0,
+            "RadiusIndoorDay": 0.0,
+            "RadiusIndoorNight": 5.0,
+            "Type": 0,
+            "Priority": 1
         },
-        ...
-    }
+        "othercustomirritantname": {
+            "Classes": [
+                "Class1",
+                "Class2",
+                "Class3"
+            ],
+            "RadiusOutdoorDay": 50,
+            "RadiusOutdoorNight": 50,
+            "RadiusIndoorDay": 10,
+            "RadiusIndoorNight": 10,
+            "Type": 1,
+            "Priority": 1
+        }
+    },
+    ...
+}
+```
 
 Where:
 * "_matches, othercustomirritantname_"
@@ -329,22 +334,23 @@ This parameter represents a global list of projectiles and is not configured ind
 With this parameter, you can define projectiles and their parameters, which can later be added to any type of infected, and they will throw them at players.
 
 Here is an example of how you can add a projectile, which is ground garbage that infected can pick up to throw at players:
-
-    "Zombies": {
+```json
+"Zombies": {
+    ...
+    "ThrowingProjectiles": {
         ...
-        "ThrowingProjectiles": {
-            ...
-            "Garbage": {
-                "ItemClasses": [
-                    "WoodenStick",
-                    "SmallStone"
-                ],
-                "Parameters": {}
-            },
-            ...
+        "Garbage": {
+            "ItemClasses": [
+                "WoodenStick",
+                "SmallStone"
+            ],
+            "Parameters": {}
         },
         ...
-    }
+    },
+    ...
+}
+```
 
 Where:
 * "_Garbage_"
@@ -512,50 +518,52 @@ If one of the parameters _Parameters.DestroyProjectileAfterSeconds_, _Parameters
 **Examples**
 
 Thus, we can modify the projectile "Garbage" described above. For example, we can make it so that infected only throw the projectile at the player when the player is on an obstacle higher than the infected. Additionally, we can prohibit throwing the projectile more often than once every 5 seconds. Also, we will define the various types of damage inflicted by this projectile.
-
-    "Zombies": {
+```json
+"Zombies": {
+    ...
+    "ThrowingProjectiles": {
         ...
-        "ThrowingProjectiles": {
-            ...
-            "Garbage": {
-                "ItemClasses": [
-                    "WoodenStick",
-                    "SmallStone"
-                ],
-                "Parameters": {
-                    "TargetHealthDamage": 10.0,
-                    "TargetShockDamage": 20.0,
-                    "TargetStunChancePercent": 30.0,
-                    "TargetBleedingChancePercent": 5.0,
-                    "ThrowConditionZombieTargetVerticalDistanceMin": 0.5,
-                    "ThrowConditionGroundTargetDistanceMin": 0.5,
-                    "ThrowConditionCooldownSeconds": 5.0
-                }
-            },
-            ...
+        "Garbage": {
+            "ItemClasses": [
+                "WoodenStick",
+                "SmallStone"
+            ],
+            "Parameters": {
+                "TargetHealthDamage": 10.0,
+                "TargetShockDamage": 20.0,
+                "TargetStunChancePercent": 30.0,
+                "TargetBleedingChancePercent": 5.0,
+                "ThrowConditionZombieTargetVerticalDistanceMin": 0.5,
+                "ThrowConditionGroundTargetDistanceMin": 0.5,
+                "ThrowConditionCooldownSeconds": 5.0
+            }
         },
         ...
-    }
+    },
+    ...
+}
+```
 
 Or, for example, we can create a grenade that will explode after 5 seconds of being thrown:
-
-    "Zombies": {
+```json
+"Zombies": {
+    ...
+    "ThrowingProjectiles": {
         ...
-        "ThrowingProjectiles": {
-            ...
-            "HEGrenade": {
-                "ItemClasses": [
-                    "RGD5Grenade"
-                ],
-                "Parameters": {
-                    "DestroyProjectileAfterSeconds": -1,
-                    "ActivateGrenadeAfterSeconds": 5
-                }
+        "HEGrenade": {
+            "ItemClasses": [
+                "RGD5Grenade"
+            ],
+            "Parameters": {
+                "DestroyProjectileAfterSeconds": -1,
+                "ActivateGrenadeAfterSeconds": 5
             }
-            ...
-        },
+        }
         ...
-    }
+    },
+    ...
+}
+```
 
 Using parameters, you can create a projectile for any purpose with practically any characteristics.
 
@@ -590,21 +598,22 @@ Here you can specify doors that zombies cannot break down.
 In this case, zombies will still try to break down such doors, but will not be able to knock them down and will lose interest in it, just as they lose interest when trying to break down a door locked with lockpick.
 
 Example:
-
-    "Zombies": {
-        ...
-        "BreakingDoorsRestrictedDoors": {
-            "all": {
-                "land_house_1w07": []
-            },
-            "police": {
-                "land_house_1w07": [2, 0, 1],
-                "land_factory_lathes": [1]
-            },
-            "military": {}
+```json
+"Zombies": {
+    ...
+    "BreakingDoorsRestrictedDoors": {
+        "all": {
+            "land_house_1w07": []
         },
-        ...
-    }
+        "police": {
+            "land_house_1w07": [2, 0, 1],
+            "land_factory_lathes": [1]
+        },
+        "military": {}
+    },
+    ...
+}
+```
 
 Explanation of logic in the example above:
 * Military zombies - can knock down any door of any building;
@@ -612,24 +621,25 @@ Explanation of logic in the example above:
 * Rest of zombies are prohibited from knocking down all doors of building "land_house_1w07" (if the array of door indexes is left empty, this will mean "all doors"). They are allowed to knock down all doors of other buildings;
 
 In case you are using modifications that add custom doors - just add door class as a building (since all custom doors are buildings), and leave door indexes array empty, example for "DNA Keycards" modification:
-
-    "Zombies": {
-        ...
-        "BreakingDoorsRestrictedDoors": {
-            "all": {
-                "DNA_Strongroom_ColourBase": [],
-                "DNA_Strongroom_Open_Base": [],
-                "DNA_Lockout_ColourBase": [],
-                "DNA_Lockout_OneWayDoor": [],
-                "DNA_Lockout_Dbl_ColourBase": [],
-                "DNA_Door_NoLock_ColourBase": [],
-                "DNA_WarpDoor_NoLock": [],
-                "DNA_Door_NoLock_Dbl_ColourBase": [],
-                "DNA_LockoutSteel_ColourBase": []
-            }
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "BreakingDoorsRestrictedDoors": {
+        "all": {
+            "DNA_Strongroom_ColourBase": [],
+            "DNA_Strongroom_Open_Base": [],
+            "DNA_Lockout_ColourBase": [],
+            "DNA_Lockout_OneWayDoor": [],
+            "DNA_Lockout_Dbl_ColourBase": [],
+            "DNA_Door_NoLock_ColourBase": [],
+            "DNA_WarpDoor_NoLock": [],
+            "DNA_Door_NoLock_Dbl_ColourBase": [],
+            "DNA_LockoutSteel_ColourBase": []
+        }
+    },
+    ...
+}
+```
 
 You can find the door classes in the documentation of the modification that adds them or by contacting the author of that modification.
 
@@ -877,18 +887,19 @@ If you are using custom animals on your server, you can use this parameter to sp
 This parameter takes precedence over any _Zombies.AttackAnimals*_ parameter, so you can use it if you are using custom animals inherited from one of the vanilla classes and you need to customize their relationship with infected separately.
 
 Here is an example of how you can add several custom animals that will be attacked by the infected:
-
-    "Zombies": {
-        ...
-        "AttackAnimalsCustom": {
-            "all": {
-                "all": 0,
-                "CustomAnimalClass1": 1,
-                "CustomAnimalClass2": 1
-            }
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "AttackAnimalsCustom": {
+        "all": {
+            "all": 0,
+            "CustomAnimalClass1": 1,
+            "CustomAnimalClass2": 1
+        }
+    },
+    ...
+}
+```
 
 These settings do not apply to animals from certain mods that manage relationships between these animals and the infected themselves, for example, the "DayZ-Dog" mod.
 
@@ -911,17 +922,18 @@ Currently, NPC support from the "DayZ-Expansion-AI" modification is fully implem
 As for other modifications, it's hard to say. Most likely, using this parameter will disable attacks by creature on NPCs, but not vice versa. This is because to disable attacks by NPCs on creature, one would need to study and modify the specific mod. This has been done for "DayZ-Expansion-AI" but not for other mods.
 
 Here's an example of how to make multiple survivor NPCs from "DayZ-Expansion-AI" friendly to all creatures:
-
-    "Zombies": {
-        ...
-        "FriendlyNPC": {
-            "all": [
-                "eAI_SurvivorM_Boris",
-                "eAI_SurvivorM_Mirek"
-            ]
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "FriendlyNPC": {
+        "all": [
+            "eAI_SurvivorM_Boris",
+            "eAI_SurvivorM_Mirek"
+        ]
+    },
+    ...
+}
+```
 
 If you want to make an creatures friendly towards all NPCs on the server, use the "SurvivorBase" class.
 
@@ -2099,19 +2111,20 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 With this parameter, you can configure the reaction to custom irritants for a specific type of zombie.
 
 For example, you can configure a zombie's reaction to matches and candles from the "SimpleMatch" modification as follows:
-
-    "Zombies": {
-        ...
-        "ReactCustomIrritants": {
-            "all": {
-                "matches": {
-                    "React": 1,
-                    "Destroy": 1
-                }
+```json
+"Zombies": {
+    ...
+    "ReactCustomIrritants": {
+        "all": {
+            "matches": {
+                "React": 1,
+                "Destroy": 1
             }
-        },
-        ...
-    }
+        }
+    },
+    ...
+}
+```
 
 Where:
 * "_matches_"
@@ -2227,11 +2240,12 @@ The parameter takes a boolean value, "0" or "1".
 Disables all _Zombies.DamageToPlayer*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to players is controlled by another mod.
 
 Apart from the infected, this parameter also works for players, as they have a simplified damage control system. This system is needed, for example, to reduce the damage that players with injured arms deal to other players or to increase damage to players from weapon multipliers. Therefore, if you have another mod that handles player damage and you want to disable that mod's handler, disable this parameter for the "SurvivorBase" class:
-
-    "DamageToPlayerHandlerIsActive": {
-        "all": 1,
-        "SurvivorBase": 0
-    },
+```json
+"DamageToPlayerHandlerIsActive": {
+    "all": 1,
+    "SurvivorBase": 0
+},
+```
 
 Other parameters _Zombies.DamageToPlayer*_ do not work for players.
 
@@ -2426,24 +2440,25 @@ This parameter can be configured not only for infected but also for animals.
 Using this parameter, you can configure the list of disease agents that infected will transmit to the player when dealing damage.
 
 For example, you can configure 100% transmission of blood infection to the player for all infected if the player starts bleeding upon being hit:
-
-    "Zombies": {
-        ...
-        "DiseasesToPlayerAgents": {
-            "all": [
-                {
-                    "AgentId": 64,
-                    "AddChance": 100.0,
-                    "AddChanceInBlock": 100.0,
-                    "AddAmount": 1.0,
-                    "AddAmountInBlock": 1.0,
-                    "AddAmountNoMoreThan": 500.0,
-                    "AddOnlyIfBleeding": 1
-                }
-            ]
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "DiseasesToPlayerAgents": {
+        "all": [
+            {
+                "AgentId": 64,
+                "AddChance": 100.0,
+                "AddChanceInBlock": 100.0,
+                "AddAmount": 1.0,
+                "AddAmountInBlock": 1.0,
+                "AddAmountNoMoreThan": 500.0,
+                "AddOnlyIfBleeding": 1
+            }
+        ]
+    },
+    ...
+}
+```
 
 Where:
 * _AgentId_
@@ -2484,33 +2499,34 @@ Where:
     * If bleeding occurs at the moment of hit, the agents are also transmitted;
 
 You can set up multiple agents for one infected, and each of them will be transmitted to the player upon hitting them. For example, this is how you can inflict cholera and sepsis on the player with a 100% chance upon them receiving damage:
-
-    "Zombies": {
-        ...
-        "DiseasesToPlayerAgents": {
-            "all": [
-                {
-                    "AgentId": 1,
-                    "AddChance": 100.0,
-                    "AddChanceInBlock": 100.0,
-                    "AddAmount": 1.0,
-                    "AddAmountInBlock": 1.0,
-                    "AddAmountNoMoreThan": 500.0,
-                    "AddOnlyIfBleeding": 1
-                },
-                {
-                    "AgentId": 64,
-                    "AddChance": 100.0,
-                    "AddChanceInBlock": 100.0,
-                    "AddAmount": 1.0,
-                    "AddAmountInBlock": 1.0,
-                    "AddAmountNoMoreThan": 500.0,
-                    "AddOnlyIfBleeding": 1
-                }
-            ]
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "DiseasesToPlayerAgents": {
+        "all": [
+            {
+                "AgentId": 1,
+                "AddChance": 100.0,
+                "AddChanceInBlock": 100.0,
+                "AddAmount": 1.0,
+                "AddAmountInBlock": 1.0,
+                "AddAmountNoMoreThan": 500.0,
+                "AddOnlyIfBleeding": 1
+            },
+            {
+                "AgentId": 64,
+                "AddChance": 100.0,
+                "AddChanceInBlock": 100.0,
+                "AddAmount": 1.0,
+                "AddAmountInBlock": 1.0,
+                "AddAmountNoMoreThan": 500.0,
+                "AddOnlyIfBleeding": 1
+            }
+        ]
+    },
+    ...
+}
+```
 
 This parameter can be configured not only for infected but also for animals.
 
@@ -2537,11 +2553,12 @@ The parameter takes a boolean value, "0" or "1".
 Completely disables the pain system and debuffs from creature attacks, accordingly, when this parameter is disabled, all _Zombies.PainToPlayer*_ parameters will cease to function.
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable this parameter for the class "SurvivorBase":
-
-    "PainToPlayerHandlerIsActive": {
-        "all": 1,
-        "SurvivorBase": 0
-    },
+```json
+"PainToPlayerHandlerIsActive": {
+    "all": 1,
+    "SurvivorBase": 0
+},
+```
 
 This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
@@ -2923,17 +2940,18 @@ Here, you can specify damage multipliers for any type of weapon/ammo, increasing
 How it works.
 
 Let's assume we add "AS VAL" and set a damage multiplier of "0.5":
-
-    "Zombies": {
-        ...
-        "DamageToZombieWeaponsMultipliers": {
-            "all": {
-                "all": 1.0,
-                "ASVAL": 0.5
-            }
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "DamageToZombieWeaponsMultipliers": {
+        "all": {
+            "all": 1.0,
+            "ASVAL": 0.5
+        }
+    },
+    ...
+}
+```
 
 In this case, if a zombie takes 80 HP of damage from the "AS VAL" weapon, the resulting damage it will receive will not be 80 HP, but 80 * 0.5 = 40 HP.
 
@@ -2946,17 +2964,18 @@ You can specify not only the exact class name but also the name of the base clas
 In addition to specifying the weapon class, it is possible to specify the ammo class used to inflict damage. Remember that the ammo class is not the item class. Ammo classes can be found in the vanilla "CfgAmmo" configuration (weapons/projectiles/config.cpp and weapons/melee/config.cpp). Ammo classes is case-sensitive, and you cannot use base classes.
 
 For example, you can double the damage of any weapon that uses "9x19" ammunition this way:
-
-    "Zombies": {
-        ...
-        "DamageToZombieWeaponsMultipliers": {
-            "all": {
-                "all": 1.0,
-                "Bullet_9x19": 2.0
-            }
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "DamageToZombieWeaponsMultipliers": {
+        "all": {
+            "all": 1.0,
+            "Bullet_9x19": 2.0
+        }
+    },
+    ...
+}
+```
 
 Additionally, you can set the ammo "MeleeFist" or "MeleeFist_Heavy", which refers to all light or heavy attacks the player makes with their fists. These ammos also apply to all attacks with items in hand that are not weapons, such as rags or food.
 
@@ -3257,21 +3276,22 @@ Set "0" to disable attraction zombies by other zombies screaming.
 Please note that in this modification, the vanilla attraction of infected by officers is disabled via the game config, as the vanilla attraction always triggered with a 100% chance when the officer entered chase mode. Now, the chance of triggering and the attraction radius by officers can be configured through this mod's settings.
 
 To restore the vanilla method of attracting infected by officers, you need to create your own modification of config.cpp with the following content:
-
-    class CfgPatches {
-        class InediaInfectedAI_RestoreVanillaOfficerBehavior {
-            requiredAddons[] = {"InediaInfectedAI"};
-        };
+```cpp
+class CfgPatches {
+    class InediaInfectedAI_RestoreVanillaOfficerBehavior {
+        requiredAddons[] = {"InediaInfectedAI"};
     };
+};
 
-    class CfgVehicles
+class CfgVehicles
+{
+    class ZmbM_usSoldier_normal_Base;
+    class ZmbM_usSoldier_Officer_Desert: ZmbM_usSoldier_normal_Base
     {
-        class ZmbM_usSoldier_normal_Base;
-        class ZmbM_usSoldier_Officer_Desert: ZmbM_usSoldier_normal_Base
-        {
-            aiAgentTemplate="InfectedSoldier_Officer";
-        };
+        aiAgentTemplate="InfectedSoldier_Officer";
     };
+};
+```
 
 ***
 
@@ -3386,36 +3406,36 @@ Chance that when butchering zombie body without mask, player will vomit.
 List of items that player will receive after butchering body of zombie.
 
 Items example:
-
-    "Zombies": {
-        ...
-        "ItemsAfterButchering": {
-            "all": [
-                ...
-                {
-                    "ClassId": "Guts",
-                    "DropChancePercent": 100.0,
-                    "QuantityInStackFromPercent": 30.0,
-                    "QuantityInStackToPercent": 100.0,
-                    "ConditionFrom": 2,
-                    "ConditionTo": 3,
-                    "Foodstages": []
-                },
-                {
-                    "ClassId": "HumanSteakMeat",
-                    "DropChancePercent": 100.0,
-                    "QuantityInStackFromPercent": 30.0,
-                    "QuantityInStackToPercent": 100.0,
-                    "ConditionFrom": 2,
-                    "ConditionTo": 3,
-                    "Foodstages": [1, 6]
-                },
-                ...
-            ]
-        },
-        ...
-    }
-
+```json
+"Zombies": {
+    ...
+    "ItemsAfterButchering": {
+        "all": [
+            ...
+            {
+                "ClassId": "Guts",
+                "DropChancePercent": 100.0,
+                "QuantityInStackFromPercent": 30.0,
+                "QuantityInStackToPercent": 100.0,
+                "ConditionFrom": 2,
+                "ConditionTo": 3,
+                "Foodstages": []
+            },
+            {
+                "ClassId": "HumanSteakMeat",
+                "DropChancePercent": 100.0,
+                "QuantityInStackFromPercent": 30.0,
+                "QuantityInStackToPercent": 100.0,
+                "ConditionFrom": 2,
+                "ConditionTo": 3,
+                "Foodstages": [1, 6]
+            },
+            ...
+        ]
+    },
+    ...
+}
+```
 
 Where:
 * _ClassId_
@@ -3540,11 +3560,12 @@ Using this parameter, you can enable or disable the projectiles throwing system.
 This parameter can be configured not only for infected but also for players. For players, use the class "SurvivorBase". Why might it be necessary to disable this parameter for players? With this parameter enabled for players, items thrown by players will cause damage to infected, animals, and other players. Disabling this parameter for players means that items thrown by players will not cause damage and will revert to vanilla mechanics.
 
 If you want to prevent infected from throwing projectiles but allow projectiles thrown by players to cause damage to infected, set this parameter as follows:
-
-    "ThrowingProjectilesHandlerIsActive": {
-        "all": 0,
-        "SurvivorBase": 1
-    },
+```json
+"ThrowingProjectilesHandlerIsActive": {
+    "all": 0,
+    "SurvivorBase": 1
+},
+```
 
 You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
 
@@ -3585,30 +3606,32 @@ If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these
 With this parameter, you can bind projectiles defined in parameter _Zombies.ThrowingProjectiles_ to the infected.
 
 For example, here's how you can make all infected throw ground garbage (sticks, stones, bottles) at players:
-
-    "Zombies": {
-        ...
-        "ThrowingProjectilesHandlerProjectilesList": {
-            "all": [
-                "Garbage"
-            ]
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "ThrowingProjectilesHandlerProjectilesList": {
+        "all": [
+            "Garbage"
+        ]
+    },
+    ...
+}
+```
 
 You can also specify multiple projectiles:
-
-    "Zombies": {
-        ...
-        "ThrowingProjectilesHandlerProjectilesList": {
-            "all": [
-                "Garbage",
-                "FlashGrenade",
-                "HEGrenade"
-            ]
-        },
-        ...
-    }
+```json
+"Zombies": {
+    ...
+    "ThrowingProjectilesHandlerProjectilesList": {
+        "all": [
+            "Garbage",
+            "FlashGrenade",
+            "HEGrenade"
+        ]
+    },
+    ...
+}
+```
 
 If multiple projectiles are specified, the infected will iterate through them in random order, checking for the conditions for throwing, and ultimately using the projectile whose throwing conditions are met at that moment, or not using anything if there are no suitable projectiles for throwing based on the conditions. The throwing conditions for the projectile are defined in the projectile description, in the parameter _Zombies.ThrowingProjectiles_. The cycling loop is initiated every 3 seconds.
 
@@ -3750,22 +3773,23 @@ The thing is, there are modifications that add custom doors to the game, which c
 
 Since any custom door is a building, simply add the classes of the custom doors introduced by your modification to this list, and the quiet door opening function will not work for them.
 Here's an example for "DNA Keycards" modification:
-
-    "Players": {
-        ...
-        "QuietDoorOpeningMechanicRestrictedBuildings": [
-            "DNA_Strongroom_ColourBase",
-            "DNA_Strongroom_Open_Base",
-            "DNA_Lockout_ColourBase",
-            "DNA_Lockout_OneWayDoor",
-            "DNA_Door_NoLock_ColourBase",
-            "DNA_WarpDoor_NoLock",
-            "DNA_Lockout_Dbl_ColourBase",
-            "DNA_Door_NoLock_Dbl_ColourBase",
-            "DNA_LockoutSteel_ColourBase"
-        ],
-        ...
-    }
+```json
+"Players": {
+    ...
+    "QuietDoorOpeningMechanicRestrictedBuildings": [
+        "DNA_Strongroom_ColourBase",
+        "DNA_Strongroom_Open_Base",
+        "DNA_Lockout_ColourBase",
+        "DNA_Lockout_OneWayDoor",
+        "DNA_Door_NoLock_ColourBase",
+        "DNA_WarpDoor_NoLock",
+        "DNA_Lockout_Dbl_ColourBase",
+        "DNA_Door_NoLock_Dbl_ColourBase",
+        "DNA_LockoutSteel_ColourBase"
+    ],
+    ...
+}
+```
 
 After this, the quiet door opening function will not work for doors "DNA Keycards" doors.
 
@@ -3857,14 +3881,15 @@ The parameter takes a boolean value, "0" or "1".
 Using this parameter, you can disable hints that players receive when performing actions involving medical items introduced by this mod. For example, medication effects and duration will not be displayed, and the success chance for surgical procedures will not be shown.
 
 This parameter disables all hints for all medical items. If you want to disable hints for a specific item only, use the game configuration file config.cpp:
-
-    class YourItemClass
+```cpp
+class YourItemClass
+{
+    class InediaPain
     {
-        class InediaPain
-        {
-            ShowTips=0;
-        }
+        ShowTips=0;
     }
+}
+```
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -3999,16 +4024,17 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 With this parameter, you can configure the shock damage per second that a player with injured hands will receive when performing various animated actions.
 
 Let’s break down how it works using next configuration as an example:
-
-    "Players": {
-        ...
-        "ArmsPainShockDamageActions": {
-            "all": 2,
-            "ActionMineRock": 4,
-            "ActionMineTree": 4
-        },
-        ...
+```json
+"Players": {
+    ...
+    "ArmsPainShockDamageActions": {
+        "all": 2,
+        "ActionMineRock": 4,
+        "ActionMineTree": 4
     },
+    ...
+},
+```
 
 In this configuration, for the actions ActionMineTree (tree cutting) and ActionMineRock (rock mining), the shock damage value is set to "4". This means that a character with a BADLY (red icon) level of pain in their hands will receive 4% shock damage per second while chopping wood.
 
@@ -4368,15 +4394,16 @@ Using this parameter, you can define a list of camouflage clothing. If a player 
 How it works.
 
 For example, you add "Ghillie Hood" to this list:
-
-    "Players": {
-        ...
-        "CamoClothingVisibilityMultipliers": {
-            "all": 1.0,
-            "GhillieHood_ColorBase": 0.5
-        },
-        ...
-    }
+```json
+"Players": {
+    ...
+    "CamoClothingVisibilityMultipliers": {
+        "all": 1.0,
+        "GhillieHood_ColorBase": 0.5
+    },
+    ...
+}
+```
 
 Let's imagine that the radius at which zombies can hear or see a player is 40 meters. When a player wears "Ghillie Hood", the detection and audibility radius for zombies is reduced to 40 * 0.5 = 20 meters.
 
@@ -4401,19 +4428,20 @@ Class name is not case-sensitive.
 This parameter allows you to configure radius of attracting zombies with engine noise for each vehicle separately.
 
 Example:
-
-    "Vehicles": {
-        "Noise": {
-            "all": {
-                "RpmMaxMeters": 120.0,
-                "RpmIdleMeters": 40.0
-            },
-            "Truck_01_Base": {
-                "RpmMaxMeters": 150.0,
-                "RpmIdleMeters": 60.0
-            }
+```json
+"Vehicles": {
+    "Noise": {
+        "all": {
+            "RpmMaxMeters": 120.0,
+            "RpmIdleMeters": 40.0
+        },
+        "Truck_01_Base": {
+            "RpmMaxMeters": 150.0,
+            "RpmIdleMeters": 60.0
         }
     }
+}
+```
 
 Where:
 * _RpmIdleMeters_
