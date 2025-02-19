@@ -7,10 +7,11 @@ If you know of any additional compatibility details not covered in this guide, p
 Please note that the dot in the Inedia parameter indicates JSON nesting.
 
 That is, for example, the parameter _Zombies.ParameterName_ means:
-
-    "Zombies": {
-        "ParameterName": ...
-    }
+```json
+"Zombies": {
+    "ParameterName": ...
+}
+```
 
 ### ☑️ 1) _Zombies.SearchBodyToViewCargo_ parameter
 
@@ -37,40 +38,43 @@ While you can use both systems simultaneously, it may create some confusion in u
 I also noticed that some debuffs reducing shock work strangely in Syberia, it feels like the shock from injured arms is reduced in a way that doesn't match the intended design. Moreover, I believe this is just the tip of the iceberg, so I strongly advise against using the Inedia pain system alongside Syberia. Using two pain systems is illogical and could lead to odd issues.
 
 Therefore, you need to completely disable the Inedia pain system:
-
-    "Players": {
-        ...
-        "PainSystemIsActive": 0,
-        ...
-    },
+```json
+"Players": {
+    ...
+    "PainSystemIsActive": 0,
+    ...
+},
+```
 
 However, if you still want to use Inedia pain debuffs in some form, I recommend keeping only the pain system, disabling fractures, deep wounds, bullet wounds, internal bleeding, and increasing the pain reduction speed, thus making Inedia pain debuffs something temporary and short-lived, but still capable of causing problems in a fight with an infected:
-
-    "Players": {
-        ...
-        "PainSystemIsActive": 1,
-        "PainHealingRatePerSecondPercent": 0.5,
-        "LimbsBreakSystemIsActive": 0,
-        "LimbsDeepWoundSystemIsActive": 0,
-        "LimbsBulletSystemIsActive": 0,
-        "InternalBleedingSystemIsActive": 0,
-        ...
-    },
+```json
+"Players": {
+    ...
+    "PainSystemIsActive": 1,
+    "PainHealingRatePerSecondPercent": 0.5,
+    "LimbsBreakSystemIsActive": 0,
+    "LimbsDeepWoundSystemIsActive": 0,
+    "LimbsBulletSystemIsActive": 0,
+    "InternalBleedingSystemIsActive": 0,
+    ...
+},
+```
 
 ### ☑️ 5) _Players.NoiseMultiplier*_ parameters
 
 "Syberia Project" has its own increased multipliers of noise produced by the player, which are multiplied by the multipliers of this mod, and infected start hearing the player too well.
 
 To prevent this, it is necessary to set all the noise multipliers of "InediaInfectedAI" to "1":
-
-    "Players": {
-        ...
-        "NoiseMultiplierDay": 1,
-        "NoiseMultiplierNight": 1,
-        "NoiseMultiplierCrouchDay": 1,
-        "NoiseMultiplierCrouchNight": 1,
-        ...
-    },
+```json
+"Players": {
+    ...
+    "NoiseMultiplierDay": 1,
+    "NoiseMultiplierNight": 1,
+    "NoiseMultiplierCrouchDay": 1,
+    "NoiseMultiplierCrouchNight": 1,
+    ...
+},
+```
 
 ### ☑️ 6) Transmission of disease agents
 
@@ -83,8 +87,9 @@ By default, the mod is configured to transmit vanilla sepsis when the player get
 Essentially, this mechanic is fully compatible with "Syberia Project", and you can use it to transmit any custom diseases to the player.
 
 However, the default parameters are not suitable for "Syberia Project", and if you do not need to transmit any custom diseases to the player, simply disable it in "InediaInfectedAI":
-
-    Zombies.DiseasesToPlayerHandlerIsActive = 0
+```cpp
+Zombies.DiseasesToPlayerHandlerIsActive = 0
+```
 
 ### ☑️ 7) Mechanics of attacking unconscious players
 
