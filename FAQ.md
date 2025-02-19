@@ -563,9 +563,9 @@ Where:
 Exapmle:
 
 For example, we have an object that emits a loud noise within a radius of 120 meters at a certain moment. In this case, when the noise trigger activates, we simply call the aforementioned static method for this object:
-
-    InediaInfectedAI_IrritantsManager.ModMassSearchActivation(object.GetPosition(), 120, 2);
-
+```cpp
+InediaInfectedAI_IrritantsManager.ModMassSearchActivation(object.GetPosition(), 120, 2);
+```
 ***
 
 ### How does vanilla weather affect the mechanics of this mod?
