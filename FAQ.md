@@ -84,36 +84,37 @@ If you are using a custom mod that applies statuses due to this animation and th
 Below are all the mechanics that depend on block penetration animation and activate it if they are active themselves:
 
 The logic of block piercing animation appearance:
-
-    Zombies.DamageToPlayerHandlerIsActive = 1
-    AND
+```sql
+Zombies.DamageToPlayerHandlerIsActive = 1
+AND
+(
+    Zombies.DamageToPlayerInBlockHealthMultiplier > 0
+    OR
+    Zombies.DamageToPlayerInBlockShockMultiplier > 0
+    OR
     (
-        Zombies.DamageToPlayerInBlockHealthMultiplier > 0
-        OR
-        Zombies.DamageToPlayerInBlockShockMultiplier > 0
-        OR
+        Zombies.DamageToPlayerBleedingHandlerIsActive = 1
+        AND
+        Zombies.DamageToPlayerInBlockBleedingChancePercent > 0
+    )
+    OR
+    (
+        Players.PainSystemIsActive = 1
+        AND
+        Zombies.PainToPlayerHandlerIsActive = 1
+        AND
         (
-            Zombies.DamageToPlayerBleedingHandlerIsActive = 1
-            AND
-            Zombies.DamageToPlayerInBlockBleedingChancePercent > 0
-        )
-        OR
-        (
-            Players.PainSystemIsActive = 1
-            AND
-            Zombies.PainToPlayerHandlerIsActive = 1
-            AND
-            (
-                Zombies.PainToPlayerHeadInBlockMultiplier > 0
-                OR
-                Zombies.PainToPlayerArmsInBlockMultiplier > 0
-                OR
-                Zombies.PainToPlayerLegsInBlockMultiplier > 0
-                OR
-                Zombies.PainToPlayerTorsoInBlockMultiplier > 0
-            )
+            Zombies.PainToPlayerHeadInBlockMultiplier > 0
+            OR
+            Zombies.PainToPlayerArmsInBlockMultiplier > 0
+            OR
+            Zombies.PainToPlayerLegsInBlockMultiplier > 0
+            OR
+            Zombies.PainToPlayerTorsoInBlockMultiplier > 0
         )
     )
+)
+```
 
 Remember that if there is block piercing animation, regardless of whether the character takes damage or not, the character's clothing will be damaged. To disable clothing damage, you will need to completely disable the block piercing animation by following the conditions above.
 
@@ -177,21 +178,22 @@ This is designed this way in this modification, they are allowed to build a path
 It's toggled via the game config, so this mod cannot provide a setting for toggling it off.
 
 However, you can modify the game configuration by connecting your mod with the following contents in config.cpp:
+```cpp
+class CfgPatches {
+    class InediaInfectedAI_PathGraphFiltersNoWater {
+        requiredAddons[] = {"InediaInfectedAI"};
+    };
+};
 
-    class CfgPatches {
-        class InediaInfectedAI_PathGraphFiltersNoWater {
-            requiredAddons[] = {"InediaInfectedAI"};
+class PathGraphFilters {
+    class ZombieAlerted {
+        class Flags {
+            include[] = {"walk", "door", "inside", "jump", "climb"};
+            exclude[] = {"disabled", "crawl", "crouch"};
         };
     };
-
-    class PathGraphFilters {
-        class ZombieAlerted {
-            class Flags {
-                include[] = {"walk", "door", "inside", "jump", "climb"};
-                exclude[] = {"disabled", "crawl", "crouch"};
-            };
-        };
-    };
+};
+```
 
 Alternatively, you can use [this mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3119213010) (repackaging is allowed) that will do this for you.
 
@@ -206,27 +208,28 @@ It's impossible to achieve through the configuration of this modification due to
 Due to the above-mentioned reasons, it's not possible to influence the damage of individual projectiles, it can only be adjusted universally for all projectiles, as they all use ammo "InediaInfectedAI_ThrowingProjectile".
 
 To modify the damage caused by ammo "InediaInfectedAI_ThrowingProjectile", you need to create your own modification of config.cpp with the following content:
-
-    class CfgPatches {
-        class InediaInfectedAI_ThrowingProjectile {
-            requiredAddons[] = {"InediaInfectedAI"};
-        };
+```cpp
+class CfgPatches {
+    class InediaInfectedAI_ThrowingProjectile {
+        requiredAddons[] = {"InediaInfectedAI"};
     };
+};
 
-    class CfgAmmo
+class CfgAmmo
+{
+    class MeleeDamage;
+    class InediaInfectedAI_ThrowingProjectile: MeleeDamage
     {
-        class MeleeDamage;
-        class InediaInfectedAI_ThrowingProjectile: MeleeDamage
+        class DamageApplied
         {
-            class DamageApplied
+            class Health
             {
-                class Health
-                {
-                    damage=10
-                };
+                damage=10
             };
         };
     };
+};
+```
 
 Instead of "damage=10", you can specify any damage value greater than 0 and less than 30. The default damage is set to 10. It's advisable not to set it higher than 30, as hitting a player in the head could result in death, since the head has just over 30 hit points.
 
@@ -319,18 +322,20 @@ Also, please note that damage from projectiles is not considered damage from inf
 If for some reason you are not satisfied with the projectile throwing system, or if another mod handles this mechanic and you want to disable it, you can do so using parameter [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive), simply set it to "0".
 
 Within this mechanic, a pleasant bonus has been implemented: projectiles thrown by players at infected, animals or other players now deal damage to them. To disable this mechanic, you will need to deactivate the [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive) parameter for class "SurvivorBase":
-
-    "ThrowingProjectilesHandlerIsActive": {
-        "all": 1,
-        "SurvivorBase": 0
-    },
+```json
+"ThrowingProjectilesHandlerIsActive": {
+    "all": 1,
+    "SurvivorBase": 0
+},
+```
 
 Alternatively, if you want to prevent infected from throwing projectiles but allow projectiles thrown by players to cause damage to infected, set this parameter as follows:
-
-    "ThrowingProjectilesHandlerIsActive": {
-        "all": 0,
-        "SurvivorBase": 1
-    },
+```json
+"ThrowingProjectilesHandlerIsActive": {
+    "all": 0,
+    "SurvivorBase": 1
+},
+```
 
 ***
 
@@ -355,11 +360,12 @@ You can also disable any type of injury (fractures/deep wounds/bullet wounds/int
 You can read more about the Inedia pain system [here](Inedia-Pain-system-guide).
 
 If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase":
-
-    "PainToPlayerHandlerIsActive": {
-        "all": 1,
-        "SurvivorBase": 0
-    },
+```json
+"PainToPlayerHandlerIsActive": {
+    "all": 1,
+    "SurvivorBase": 0
+},
+```
 
 Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
 The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
@@ -385,18 +391,19 @@ You can read about the medical items introduced by this mod, as well as how to m
 There are several ways to address this issue.
 
 You can disable the bleeding system entirely for the specific boss/mutant by setting the parameter _Zombies.BloodHandlerIsActive_ to "0" for that boss/mutant:
-
-    {
-        "Zombies": {
-            ...
-            "BloodHandlerIsActive": {
-                "all": 1,
-                "YourBossMutantClass": 0
-            },
-            ...
+```json
+{
+    "Zombies": {
+        ...
+        "BloodHandlerIsActive": {
+            "all": 1,
+            "YourBossMutantClass": 0
         },
         ...
-    }
+    },
+    ...
+}
+```
 
 If you don't want to disable the bleeding system entirely, you can try increasing the blood volume with _Zombies.BloodVolumeMl_ parameter. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
 
@@ -528,22 +535,23 @@ Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is dis
 ### How can I activate the search mode for infected in my scripts?
 
 For this purpose, the class _InediaInfectedAI_IrritantsManager_ has a special static method _ModMassSearchActivation(...)_:
+```cpp
+class InediaInfectedAI_IrritantsManager
+{
+    ...
 
-    class InediaInfectedAI_IrritantsManager
-    {
-        ...
+    static void ModMassSearchActivation(
+        vector fromPosition,
+        float irritantRadius,
+        int irritantType = 0,
+        int irritantPriority = 777,
+        vector toPosition = vector.Zero
+    )
+    { ... }
 
-        static void ModMassSearchActivation(
-            vector fromPosition,
-            float irritantRadius,
-            int irritantType = 0,
-            int irritantPriority = 777,
-            vector toPosition = vector.Zero
-        )
-        { ... }
-
-        ...
-    }
+    ...
+}
+```
 
 Where:
 * **fromPosition** - The epicenter of the irritation sphere is usually the coordinates of the irritant's position;
