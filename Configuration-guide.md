@@ -124,7 +124,7 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
     * [Players.NoiseMultiplier*](Description#playersnoisemultiplierday)
 * There is an option to make any clothing camouflage, affecting its visibility multipliers. It is possible to set the multiplier to "0", and infected will not see the player at all.
     * [Players.CamoClothingVisibilityMultipliers](Description#playerscamoclothingvisibilitymultipliers)
-* This modification includes a mechanic that irritates the infected if a suppressed shot is fired more than once every 5 seconds. This is configured by this parameter:
+* This modification includes a mechanic that irritates the infected if a suppressed shot is fired more than once every 5 seconds. This is configured by this parameter.
     * [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds)
 * Settings for the search sphere and extended search mode. Typically, this is not required, as the functionality has been thoroughly tested and is currently well-balanced and functioning as intended. You can learn about what search spheres are by watching [this video](https://youtu.be/bjz2MtyO4Co?t=268) (enable subtitles).
     * [Zombies.SearchSphere*](Description#zombiessearchhandlerisactive)
