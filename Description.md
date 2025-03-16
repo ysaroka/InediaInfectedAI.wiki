@@ -2621,6 +2621,8 @@ A value of "1" means the chance remains unchanged, i.e., the default chance. Set
 
 By setting the value to "0", you can disable the ability of this creature to inflict deep wounds entirely.
 
+Keep in mind that this parameter only applies to melee attacks.
+
 This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_, _Players.PainSystemIsActive_ or _Players.LimbsDeepWoundSystemIsActive_ parameters are disabled.
