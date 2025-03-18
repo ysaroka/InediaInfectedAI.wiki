@@ -14,6 +14,7 @@
 * [How to configure the projectile throwing system?](#how-to-configure-the-projectiles-throwing-system)
 * [When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?](#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this)
 * [How does the player pain system work?](#how-does-the-player-pain-system-work)
+* [How to set up the character's armor to protect against pain system debuffs?](#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs)
 * [How to affect the Inedia pain system with custom medicines and statuses from other mods?](#how-to-affect-the-inedia-pain-system-with-custom-medicines-and-statuses-from-other-mods)
 * [Strong bosses and mutants on my server are dying from bleeding, how can I adjust this?](#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 * [How does the blood and bleeding system work?](#how-does-the-blood-and-bleeding-system-work)
@@ -45,6 +46,8 @@ Just copy contents of the file, paste it into text area and click "Validate JSON
 Also be sure to check the server crash report, as the online validator cannot detect parameter type mismatch errors:
 
     %DayZserverDir%/profiles/crash_*.log
+
+However, to avoid constantly checking the configuration file for errors, I recommend adding your SteamID to the administrators configuration to gain access to additional commands (entered in the game chat) and features of this mod. For example, this will allow you to reload the mod configuration without restarting the server or receive chat notifications about the damage dealt to a zombie, animal, or survivor. Most importantly, in case of errors in the configuration file, you as an administrator will receive a message about it in the game chat when logging into the server or reloading the configuration, preventing any issues with a non-working config. Learn more about how to do this [here](Description#admin-privileges-and-commands).
 
 ***
 
@@ -377,6 +380,71 @@ You can find information on how to configure the parameters for different types 
 ### How does the player pain system work?
 
 Due to the fact that the section describing the pain system is very large, it has been moved [here](Inedia-Pain-system-guide).
+
+***
+
+### How to set up the character's armor to protect against pain system debuffs?
+
+This information is intended only for those who know how to override the vanilla game configuration through the config.cpp of their own mod. If you don't, you need to familiarize yourself with how to do this, as this information does not pertain to this mod.
+
+The pain system in this modification is built around the vanilla shock damage and vanilla blood damage mechanics. Therefore, by increasing the armor's defense in `config.cpp` against various types of damage, you also increase its protection against the pain system debuffs.
+* Increasing armor's `Shock` damage protection will reduce the amount of pain damage the character receives on the limb with armor equipped, and will also indirectly lower the chances of a fracture.
+* Increasing armor's `Blood` damage protection will lower the chances of the character sustaining a deep wound in the limb with armor equipped. Consequently, this also reduces the chances of gunshot wounds and internal bleeding.
+
+For example, this is how you can change the `Shock` protection and `Blood` damage protection of the armor using `config.cpp`:
+```cpp
+class CfgVehicles
+{
+    class Clothing;
+    class YourClotingItem: Clothing
+    {
+        class DamageSystem
+        {
+            class GlobalArmor
+            {
+                class Projectile
+                {
+                    class Blood
+                    {
+                        damage=0.1;
+                    };
+                    class Shock
+                    {
+                        damage=0.6;
+                    };
+                };
+                class Melee
+                {
+                    class Blood
+                    {
+                        damage=0;
+                    };
+                    class Shock
+                    {
+                        damage=0.2;
+                    };
+                };
+                class Infected
+                {
+                    class Blood
+                    {
+                        damage=0;
+                    };
+                    class Shock
+                    {
+                        damage=0.2;
+                    };
+                };
+            };
+        };
+    };
+```
+
+In this case, a player with the clothing item _YourClotingItem_ equipped on their limb will receive only 20% of the close-range pain damage (Shock multiplier -> `damage=0.2;`), and the chance of receiving a deep wound from close-range damage will be zero (Blood multiplier -> `damage=0;`).
+
+However, when taking damage from bullets (`Projectile`), they will receive significantly more pain damage, 60% (Shock multiplier -> `damage=0.6;`), and the probability of receiving a deep wound, and therefore a gunshot wound/internal bleeding, will be just 10% (Blood multiplier -> `damage=0.1;`).
+
+Keep in mind that for bullet damage, the Blood defense multiplier cannot exceed 50%, i.e., Blood multiplier -> `damage=0.5`, because any blood damage greater than 50% when calculating the chance of a deep wound from a gunshot is considered 100%. This is done to prevent situations where a bullet, for example, loses 20% of its energy due to distance but hits an unprotected character and doesn't result in a deep wound.
 
 ***
 
