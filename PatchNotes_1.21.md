@@ -6,9 +6,15 @@ Now, the chance of receiving a deep wound will be calculated based on blood dama
 This change allows for the creation of armor that gives players a small chance of receiving deep wounds (and consequently bullet wounds with internal bleeding). To achieve this, you need to configure the armor parameter in config.cpp, setting "GlobalArmor -> Melee/Infected/Projectile -> Blood" to a value greater than "0" (>0%) but below "1" (<100%), for Projectile - below or equal "0.5" (<=50%). Keep in mind that for bullets (Projectile), the chance will only be calculated when blood damage is 50% or lower, otherwise, it will always be 100%. This is designed to prevent illogical situations where a bullet loses 20% of its blood damage due to distance and is then stopped by a jacket that provides another 20% reduction. So, if you want to configure the chance of receiving wounds from bullets, you must set the armor's "Blood" protection to no more than "0.5".
 
 You can read more about how to configure the character's armor to protect against pain system debuffs here:
-https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs
+* https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs
 
-### ☑️ 2) Added flashing of the pain icon at critical pain level (>90%).
+### ☑️ 2) Fixed an issue where infected would react to gunfire from friendly Expansion AI bots.
+Fixed an issue where infected continued to react to gunfire from Expansion bots belonging to factions that are set as friendly with the infected in "DayZ-Expansion-AI", such as the "Shaman" faction. Now, the infected will no longer react to bots from such factions in any way.
+
+However, for those who were used to this bug or found it an interesting mechanic, the _Zombies.ReactFriendlyWeaponShotNoise_ parameter has been added, allowing you to customize the infected's reaction to gunfire from friendly NPCs, similar to how it is configured for other irritants. By default, the reaction to friendly NPC gunfire is disabled.
+* https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfriendlyweaponshotnoise
+
+### ☑️ 3) Added flashing of the pain icon at critical pain level (>90%).
 Before this, players often didn't understand why their health was decreasing, as the critical pain level looked the same as the red level.
 Now, at the critical pain level, the pain icon will flash, making it clear to players why they are losing health and allowing them to address it by taking painkillers.
 
@@ -16,16 +22,16 @@ Accordingly, visual guides have been updated to reflect this information:
 * EN: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-EN
 * RU: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-RU
 
-### ☑️ 3) Added a configuration parameter _Players.HealthDrainWithRedPainLimbPerSecondPercent_.
+### ☑️ 4) Added a configuration parameter _Players.HealthDrainWithRedPainLimbPerSecondPercent_.
 This parameter allows you to set HP loss for a character when the pain in their limb reaches the red zone (50%-90%). By default, this parameter is disabled.
-https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playershealthdrainwithredpainlimbpersecondpercent
+* https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playershealthdrainwithredpainlimbpersecondpercent
 
 Additionally, the _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ parameter, which controls HP loss at a critical pain level (>90%), has been renamed to _Players.HealthDrainWithCriticalPainLimbPerSecondPercent_, and its default value has been increased from "0.1" to "0.15", as now the character does not lose HP due to pain shock while unconscious and can therefore take painkillers in advance.
 
 You can always check what has changed in the default configuration file, which is updated after each modification update:
-https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
+* https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
 
-### ☑️ 4) Added support for the "Athletic -> StrongBones" perk from the "TerjeSkills" mod.
+### ☑️ 5) Added support for the "Athletic -> StrongBones" perk from the "TerjeSkills" mod.
 Now, leveling up this skill will affect the chance of fractures, regardless of whether they are caused by creature damage or falling.
 
 By default, at max level, the skill reduces the chance of fractures by 75%. In my opinion, that's too much, but I didn't change anything - feel free to adjust this value as you see fit or leave it as is.
@@ -36,4 +42,4 @@ By default, at max level, the skill reduces the chance of fractures by 75%. In m
 - The functionality of opening and closing broken doors has been significantly reworked. Now, InediaInfectedAI no longer monopolizes the hooks ActionCloseDoors.OnStartServer() and ActionOpenDoors.OnStartServer(), allowing other mods to add their own logic. This should eliminate any compatibility issues with mods that use these hooks.
 - Sakhal containers ("ContainerLockedBase") that require a key to open have been added to the list of doors that cannot be opened quiety, as well as to the list of doors that infected cannot break down. I recommend updating your configurations for the "Zombies.BreakingDoorsRestrictedDoors" and "Players.QuietDoorOpeningMechanicRestrictedBuildings" parameters. You can view the new values in the default configuration file [here](
 https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file).
-- Fixed a bug where infected continued to react to gunfire from Expansion bots belonging to factions that are set as friendly with the infected in "DayZ-Expansion-AI", such as the "Shaman" faction. Now, the infected will no longer react to bots from such factions in any way.
+- The random spread of the delayed initialization time for infected configs has been increased from 3 to 10 seconds, which theoretically should eliminate minor lags that could occur when a huge number of infected spawn simultaneously on servers with low player counts, where result caching happens very rarely.
