@@ -8,7 +8,7 @@ This change allows for the creation of armor that gives players a small chance o
 You can read more about how to configure the character's armor to protect against pain system debuffs here:
 * https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs
 
-### ☑️ 2) Fixed an issue where infected would react to gunfire from friendly Expansion AI bots.
+### ☑️ 2) Added the _Zombies.ReactFriendlyWeaponShotNoise_ parameter since infected will no longer react to gunfire from friendly NPCs by default.
 Fixed an issue where infected continued to react to gunfire from Expansion bots belonging to factions that are set as friendly with the infected in "DayZ-Expansion-AI", such as the "Shaman" faction. Now, the infected will no longer react to bots from such factions in any way.
 
 However, for those who were used to this bug or found it an interesting mechanic, the _Zombies.ReactFriendlyWeaponShotNoise_ parameter has been added, allowing you to customize the infected's reaction to gunfire from friendly NPCs, similar to how it is configured for other irritants. By default, the reaction to friendly NPC gunfire is disabled.
@@ -39,7 +39,7 @@ By default, at max level, the skill reduces the chance of fractures by 75%. In m
 ### ☑️ *) Fixes + Rebalance:
 - Fixed an issue where a character had a small chance of receiving a deep leg wound even from a minor fall. Now, a deep wound from falling can only occur if the shock damage from the fall exceeds 30% or if the player loses consciousness upon impact.
 - The _Zombies.PainToPlayerLimbsDeepWoundChancesMultiplier_ parameter now affects only melee damage to exclude its influence on the chance of causing a deep wound from character bullets, as bullets should almost always have a 100% chance of causing a deep wound.
-- The functionality of opening and closing broken doors has been significantly reworked. Now, InediaInfectedAI no longer monopolizes the hooks ActionCloseDoors.OnStartServer() and ActionOpenDoors.OnStartServer(), allowing other mods to add their own logic. This should eliminate any compatibility issues with mods that use these hooks.
+- The functionality of opening and closing broken doors has been significantly reworked. Now, "InediaInfectedAI" no longer monopolizes the hooks ActionCloseDoors.OnStartServer() and ActionOpenDoors.OnStartServer(), allowing other mods to add their own logic. This should eliminate any compatibility issues with mods that use these hooks.
 - Sakhal containers ("ContainerLockedBase") that require a key to open have been added to the list of doors that cannot be opened quiety, as well as to the list of doors that infected cannot break down. I recommend updating your configurations for the "Zombies.BreakingDoorsRestrictedDoors" and "Players.QuietDoorOpeningMechanicRestrictedBuildings" parameters. You can view the new values in the default configuration file [here](
 https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file).
 - The random spread of the delayed initialization time for infected configs has been increased from 3 to 10 seconds, which theoretically should eliminate minor lags that could occur when a huge number of infected spawn simultaneously on servers with low player counts, where result caching happens very rarely.
