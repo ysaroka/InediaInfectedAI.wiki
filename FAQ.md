@@ -180,7 +180,7 @@ This is designed this way in this modification, they are allowed to build a path
 
 It's toggled via the game config, so this mod cannot provide a setting for toggling it off.
 
-However, you can modify the game configuration by connecting your mod with the following contents in config.cpp:
+However, you can modify the game configuration by connecting your mod with the following contents in `config.cpp`:
 ```cpp
 class CfgPatches {
     class InediaInfectedAI_PathGraphFiltersNoWater {
@@ -206,11 +206,13 @@ Also, keep in mind that "InediaInfectedAI" includes a special projectile called 
 
 ### How to change the damage of players clothing by projectiles thrown by infected and players?
 
-It's impossible to achieve through the configuration of this modification due to the specific implementation details of damage application in this modification. It utilizes the vanilla method of damage application, which calculates player clothing damage based on the ammo type provided. For all projectiles, it uses ammo "InediaInfectedAI_ThrowingProjectile", so by modifying the damage of ammo "InediaInfectedAI_ThrowingProjectile" in config.cpp, we can influence the degree of clothing damage caused to the player when hit by a projectile.
+This information is intended only for those who know how to override the vanilla game configuration through the `config.cpp` of their own mod. If you don't, you need to familiarize yourself with how to do this, as this information does not pertain to this mod.
+
+Now, regarding the change in clothing damage from projectiles. It's impossible to achieve through the configuration of this modification due to the specific implementation details of damage application in this modification. It utilizes the vanilla method of damage application, which calculates player clothing damage based on the ammo type provided. For all projectiles, it uses ammo "InediaInfectedAI_ThrowingProjectile", so by modifying the damage of ammo "InediaInfectedAI_ThrowingProjectile" in `config.cpp`, we can influence the degree of clothing damage caused to the player when hit by a projectile.
 
 Due to the above-mentioned reasons, it's not possible to influence the damage of individual projectiles, it can only be adjusted universally for all projectiles, as they all use ammo "InediaInfectedAI_ThrowingProjectile".
 
-To modify the damage caused by ammo "InediaInfectedAI_ThrowingProjectile", you need to create your own modification of config.cpp with the following content:
+To modify the damage caused by ammo "InediaInfectedAI_ThrowingProjectile", you need to create your own modification of `config.cpp` with the following content:
 ```cpp
 class CfgPatches {
     class InediaInfectedAI_ThrowingProjectile {
@@ -385,7 +387,7 @@ Due to the fact that the section describing the pain system is very large, it ha
 
 ### How to set up the character's armor to protect against pain system debuffs?
 
-This information is intended only for those who know how to override the vanilla game configuration through the config.cpp of their own mod. If you don't, you need to familiarize yourself with how to do this, as this information does not pertain to this mod.
+This information is intended only for those who know how to override the vanilla game configuration through the `config.cpp` of their own mod. If you don't, you need to familiarize yourself with how to do this, as this information does not pertain to this mod.
 
 The pain system in this modification is built around the vanilla shock damage and vanilla blood damage mechanics. Therefore, by increasing the armor's defense in `config.cpp` against various types of damage, you also increase its protection against the pain system debuffs.
 * Increasing armor's `Shock` damage protection will reduce the amount of pain damage the character receives on the limb with armor equipped, and will also indirectly lower the chances of a fracture.

@@ -45,7 +45,7 @@ A description of the new medical system is available [here](Inedia-Medicine-guid
 * When the fracture system is active, all vanilla actions related to applying the splint are removed from the vanilla _Splint_ item. However, the Inedia limb stabilization actions are added, which include the ability to adjust the regeneration multiplier and shock reduction for any item. This information is provided in case the vanilla splint actions have been modified on your server in some way.
 
 ### ☑️ 3) Support for Syberia Project and TerjeMods (Syberia 2.0).
-The config that modified head damage for the infected was removed from config.cpp because it created conflicts with some mods that changed the same parameters, such as the "Syberia Project".
+The config that modified head damage for the infected was removed from `config.cpp` because it created conflicts with some mods that changed the same parameters, such as the "Syberia Project".
 
 Now, the increase in head damage to the infected is handled through scripts, rather than through the game configuration.
 

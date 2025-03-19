@@ -788,7 +788,7 @@ Disables all _Zombies.AttackAnimal*_ functions.
 
 I recommend disabling this parameter only if the processing of relationships between infected and animals is handled by another mod, otherwise, by disabling this parameter, all infected and animals will default to being enemies.
 
-Keep in mind that _Zombies.AttackAnimals*_ parameters may not function correctly if one of your mods affects the relationships between infected and predators in the config.cpp file. For instance, some mods may make infected and predators friends by altering the parameters:
+Keep in mind that _Zombies.AttackAnimals*_ parameters may not function correctly if one of your mods affects the relationships between infected and predators in the `config.cpp` file. For instance, some mods may make infected and predators friends by altering the parameters:
 
 `AIParams AgentTeams Predator friends[]` or `AIParams AgentTeams Zombies friends[]`
 
@@ -913,11 +913,11 @@ If _Zombies.AttackAnimalsHandlerIsActive_ parameter is disabled, this parameter 
 
 ### Zombies.FriendlyNPC
 
-With this parameter, you can specify the classes or base classes of survivor NPCs (including AI bots) that creatures will not attack. They will also not react to the irritants of these NPCs, such as shots, smells, noise, and light. An important condition is that the NPC class must be a descendant of "SurvivorBase".
+With this parameter, you can specify the classes or base classes of survivor NPCs (including AI bots) that creatures will not attack. They will also not react to the irritants of these NPCs, such as weapon shots, smells, noise, and light. An important condition is that the NPC class must be a descendant of "SurvivorBase". Some users prefer that the infected do not attack NPCs but still react to their shots by rushing towards them. To enable this behavior for the infected, see parameter _Zombies.ReactFriendlyWeaponShotNoise_.
 
 Thus, it becomes possible to make certain creatures friendly towards NPCs, while leaving others hostile.
 
-Currently, NPC support from the "DayZ-Expansion-AI" modification is fully implemented. This means that if an NPC from this modification is specified, not only will the creature cease attacking it, but the NPC will also stop attacking the creature.
+Currently, NPC support from the "DayZ-Expansion-AI" modification is fully implemented. This means that if an NPC from this modification is specified, not only will the creature cease attacking it, but the NPC will also stop attacking the creature. Also, keep in mind that infected will not attack Expansion NPCs from friendly factions, such as "Shaman".
 
 As for other modifications, it's hard to say. Most likely, using this parameter will disable attacks by creature on NPCs, but not vice versa. This is because to disable attacks by NPCs on creature, one would need to study and modify the specific mod. This has been done for "DayZ-Expansion-AI" but not for other mods.
 
@@ -1927,6 +1927,16 @@ Zombie reaction to weapon shot noise.
 Keep in mind that this parameter only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameter was introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
 Be careful when disabling this parameter, as infected in MINDSTATE_ALERTED mode won't be able to react to vanilla gunshot noise until they exit this mode and calm down.
+
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactFriendlyWeaponShotNoise
+
+Zombie reaction to friendly NPC weapon shots, see parameter _Zombies.FriendlyNPC_.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -2963,7 +2973,7 @@ You can specify any weapon, whether it's melee or ranged.
 
 You can specify not only the exact class name but also the name of the base class from which it inherits.
 
-In addition to specifying the weapon class, it is possible to specify the ammo class used to inflict damage. Remember that the ammo class is not the item class. Ammo classes can be found in the vanilla "CfgAmmo" configuration (weapons/projectiles/config.cpp and weapons/melee/config.cpp). Ammo classes is case-sensitive, and you cannot use base classes.
+In addition to specifying the weapon class, it is possible to specify the ammo class used to inflict damage. Remember that the ammo class is not the item class. Ammo classes can be found in the vanilla "CfgAmmo" configuration (`weapons/projectiles/config.cpp` and `weapons/melee/config.cpp`). Ammo classes is case-sensitive, and you cannot use base classes.
 
 For example, you can double the damage of any weapon that uses "9x19" ammunition this way:
 ```json
@@ -3277,7 +3287,7 @@ Set "0" to disable attraction zombies by other zombies screaming.
 
 Please note that in this modification, the vanilla attraction of infected by officers is disabled via the game config, as the vanilla attraction always triggered with a 100% chance when the officer entered chase mode. Now, the chance of triggering and the attraction radius by officers can be configured through this mod's settings.
 
-To restore the vanilla method of attracting infected by officers, you need to create your own modification of config.cpp with the following content:
+To restore the vanilla method of attracting infected by officers, you need to create your own modification of `config.cpp` with the following content:
 ```cpp
 class CfgPatches {
     class InediaInfectedAI_RestoreVanillaOfficerBehavior {
@@ -3882,7 +3892,7 @@ The parameter takes a boolean value, "0" or "1".
 
 Using this parameter, you can disable hints that players receive when performing actions involving medical items introduced by this mod. For example, medication effects and duration will not be displayed, and the success chance for surgical procedures will not be shown.
 
-This parameter disables all hints for all medical items. If you want to disable hints for a specific item only, use the game configuration file config.cpp:
+This parameter disables all hints for all medical items. If you want to disable hints for a specific item only, use the game configuration file `config.cpp`:
 ```cpp
 class YourItemClass
 {
@@ -3907,13 +3917,29 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
-### Players.HealthDrainWithOverPainedLimbPerSecondPercent
+### Players.HealthDrainWithCriticalPainLimbPerSecondPercent
 
 The parameter takes a float value >=0.
 
 Using this parameter, you can specify the percentage of health a character will lose per second if their limb is damaged by more than 90% (InediaInfectedAI pain system).
 
 This value is cumulative for each limb. For example, if it is set to 0.1%, then when both arms and legs are damaged by more than 90%, the total health loss rate would be 0.1% + 0.1% = 0.2% per second.
+
+Set this parameter to 0 to disable this mechanic.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
+### Players.HealthDrainWithRedPainLimbPerSecondPercent
+
+The parameter takes a float value >=0.
+
+This parameter allows you to specify the percentage of health a character will lose per second if the pain in their limb is in the red zone, i.e., the limb is damaged from 50% to 90% (InediaInfectedAI pain system).
+
+This value is cumulative for each limb. For example, if it is set to 0.1%, then when both arms and legs are damaged by more than 90%, the total health loss rate would be 0.1% + 0.1% = 0.2% per second.
+
+Set this parameter to 0 to disable this mechanic.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 

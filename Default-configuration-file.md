@@ -798,6 +798,9 @@
         "ReactWeaponShotNoise": {
             "all": 1.0
         },
+        "ReactFriendlyWeaponShotNoise": {
+            "all": 0.0
+        },
         "ReactFootstepsJogDayNoise": {
             "all": 1.0
         },
@@ -1561,7 +1564,8 @@
         "ShowPainBlur": 1,
         "ShowMedicationInfo": 1,
         "PainHealingRatePerSecondPercent": 0.10000000149011612,
-        "HealthDrainWithOverPainedLimbPerSecondPercent": 0.10000000149011612,
+        "HealthDrainWithCriticalPainLimbPerSecondPercent": 0.15000000596046449,
+        "HealthDrainWithRedPainLimbPerSecondPercent": 0.0,
         "VehicleCrashPainMultiplier": 1.0,
         "VehicleCollisionsPainMultiplier": 1.0,
         "FallPainMultiplier": 1.0,
