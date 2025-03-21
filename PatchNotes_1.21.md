@@ -11,7 +11,7 @@ You can read more about how to configure the character's armor to protect agains
 ### ☑️ 2) Added the _Zombies.ReactFriendlyWeaponShotNoise_ parameter since infected will no longer react to gunfire from friendly NPCs by default.
 Fixed an issue where infected continued to react to gunfire from Expansion bots belonging to factions that are set as friendly with the infected in "DayZ-Expansion-AI", such as the "Shaman" faction. Now, the infected will no longer react to bots from such factions in any way.
 
-However, for those who were used to this bug or found it an interesting mechanic, the _Zombies.ReactFriendlyWeaponShotNoise_ parameter has been added, allowing you to customize the infected's reaction to gunfire from friendly NPCs, similar to how it is configured for other irritants. By default, the reaction to friendly NPC gunfire is disabled.
+However, for those who were used to this bug or found it an interesting mechanic, the _Zombies.ReactFriendlyWeaponShotNoise_ parameter has been added, allowing you to customize the infected's reaction to gunfire from friendly NPCs, similar to how it is configured for other irritants. Accordingly, it is now possible to set up the reaction to shots from friendly NPCs for different types of infected separately. By default, the reaction to friendly NPC gunfire is disabled for all infected.
 * https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfriendlyweaponshotnoise
 
 ### ☑️ 3) Added flashing of the pain icon at critical pain level (>90%).
