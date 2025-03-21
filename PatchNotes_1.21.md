@@ -34,7 +34,7 @@ You can always check what has changed in the default configuration file, which i
 ### ☑️ 5) Added support for the "Athletic -> StrongBones" perk from the "TerjeSkills" mod.
 Now, leveling up this skill will affect the chance of fractures, regardless of whether they are caused by creature damage or falling.
 
-By default, at max level, the skill reduces the chance of fractures by 75%. In my opinion, that's too much, but I didn't change anything - feel free to adjust this value as you see fit or leave it as is.
+By default, at max level, the skill reduces the chance of fractures by 75%. In my opinion, that's too much, but I didn't change anything, so feel free to adjust this value in the "TerjeSkills" settings at your discretion.
 
 ### ☑️ 6) Added an Inedia-irritant for horse hoofstep noise when it runs (mod "DayZ Horse").
 The Inedia irritant was added because infected reacted very weakly to the vanilla irritation method. Now, they will respond to the noise of horse hooves from a distance of approximately 60 meters (depending on the surface type).
