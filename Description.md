@@ -1957,7 +1957,22 @@ Keep in mind that this parameters only affects the range of the Inedia irritant,
 
 Be careful when disabling this parameters, as infected in MINDSTATE_ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down.
 
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
+If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReactHorseFootstepsDayNoise
+### Zombies.ReactHorseFootstepsNightNoise
+
+Zombie reaction to the noise of a horse running with a player riding it ("DayZ Horse" mod), with separate settings for day and night. The setting only affects the horse's running, infected do not react to the horse's walking.
+
+[Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
+
+Keep in mind that this parameters only affects the range of the Inedia irritant, but there is also a vanilla "DayZ Horse" irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
+
+Be careful when disabling this parameters, as infected in MINDSTATE_ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down.
 
 If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -2193,6 +2208,8 @@ Fixed range (meters) for various irritants:
 * Footsteps noise when crouch sprinting, day+night = 15
 * Footsteps noise when sprinting, day+night = 40
     * Footstep noise depends on the surface (grass reduces noise by 20%, while gravel increases it by 20%) and on the type of footwear: heavy boots have 100% audibility, boots with the "Sneakers" sound type have 80% audibility, and being barefoot results in 60% audibility
+* Horse footsteps noise when running ("DayZ Horse" mod), day+night = 60
+    * Horse footstep noise depends on the surface (grass reduces noise by 20%, while gravel increases it by 20%)
 * Symptoms noise (cough, sneeze, laugh, heavy pain, vomit), day+night = 40
 * Whisper voice noise, day+night = 10 (when using the megaphone - 50)
 * Talk voice noise, day+night = 40 (when using the megaphone - 80)
