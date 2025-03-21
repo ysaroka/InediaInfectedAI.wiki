@@ -1963,8 +1963,8 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 
 ***
 
-### Zombies.ReactHorseFootstepsDayNoise
-### Zombies.ReactHorseFootstepsNightNoise
+### Zombies.ReactHorseHoofstepsDayNoise
+### Zombies.ReactHorseHoofstepsNightNoise
 
 Zombie reaction to the noise of a horse running with a player riding it ("DayZ Horse" mod), with separate settings for day and night. The setting only affects the horse's running, infected do not react to the horse's walking.
 
@@ -2208,8 +2208,8 @@ Fixed range (meters) for various irritants:
 * Footsteps noise when crouch sprinting, day+night = 15
 * Footsteps noise when sprinting, day+night = 40
     * Footstep noise depends on the surface (grass reduces noise by 20%, while gravel increases it by 20%) and on the type of footwear: heavy boots have 100% audibility, boots with the "Sneakers" sound type have 80% audibility, and being barefoot results in 60% audibility
-* Horse footsteps noise when running ("DayZ Horse" mod), day+night = 60
-    * Horse footstep noise depends on the surface (grass reduces noise by 20%, while gravel increases it by 20%)
+* Horse hoofsteps noise when running ("DayZ Horse" mod), day+night = 60
+    * Horse hoofstep noise depends on the surface (grass reduces noise by 20%, while gravel increases it by 20%)
 * Symptoms noise (cough, sneeze, laugh, heavy pain, vomit), day+night = 40
 * Whisper voice noise, day+night = 10 (when using the megaphone - 50)
 * Talk voice noise, day+night = 40 (when using the megaphone - 80)
