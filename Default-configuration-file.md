@@ -819,6 +819,12 @@
         "ReactFootstepsSprintNightNoise": {
             "all": 1.0
         },
+        "ReactHorseFootstepsDayNoise": {
+            "all": 1.0
+        },
+        "ReactHorseFootstepsNightNoise": {
+            "all": 1.0
+        },
         "ReactDoorsDayNoise": {
             "all": 1.0
         },
