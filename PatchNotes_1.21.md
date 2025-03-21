@@ -36,6 +36,12 @@ Now, leveling up this skill will affect the chance of fractures, regardless of w
 
 By default, at max level, the skill reduces the chance of fractures by 75%. In my opinion, that's too much, but I didn't change anything - feel free to adjust this value as you see fit or leave it as is.
 
+### ☑️ 6) Added an Inedia irritant for horse hoofstep noise when it runs (mod "DayZ Horse").
+The Inedia irritant was added because infected reacted very weakly to the vanilla irritation method. Now, they will respond to the noise of horse hooves from a distance of approximately 60 meters (depending on the surface type).
+
+Accordingly, parameters have been added to adjust the infected's reaction to this sound:
+* https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreacthorsehoofstepsdaynoise
+
 ### ☑️ *) Fixes + Rebalance:
 - Fixed an issue where a character had a small chance of receiving a deep leg wound even from a minor fall. Now, a deep wound from falling can only occur if the shock damage from the fall exceeds 30% or if the player loses consciousness upon impact.
 - The _Zombies.PainToPlayerLimbsDeepWoundChancesMultiplier_ parameter now affects only melee damage to exclude its influence on the chance of causing a deep wound from character bullets, as bullets should almost always have a 100% chance of causing a deep wound.
