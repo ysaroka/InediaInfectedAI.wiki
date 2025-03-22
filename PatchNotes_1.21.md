@@ -1,4 +1,13 @@
-### ☑️ 1) Now, the amount of blood damage affects the chance of receiving a deep wound.
+### ☑️ 1) Added two Inedia medkits, medicine aggregators.
+Added a small medkit ("InediaPain_FirstAidKit") and a large case ("InediaPain_FirstAidCase"). Both medkits attach to the player's belt instead of a canteen.
+
+You can check their appearance and available slots on the Steam page of the "InediaPain" mod:
+https://steamcommunity.com/sharedfiles/filedetails/?id=3381261297
+
+You can also read here how to bind your own medical items to slots in these medkits:
+https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Medicine-guide#how-to-make-your-custom-item-attachable-to-inedia-medkit-slots
+
+### ☑️ 2) Now, the amount of blood damage affects the chance of receiving a deep wound.
 Previously, a character would always receive a deep wound or a gunshot wound if blood damage exceeded 0%. This led to illogical situations where armor providing, for example, 80% protection against blood damage was no different from armor with zero protection.
 
 Now, the chance of receiving a deep wound will be calculated based on blood damage. This means that even armor that does not provide 100% protection against blood damage will have a certain chance to protect the character.
@@ -8,13 +17,13 @@ This change allows for the creation of armor that gives players a small chance o
 You can read more about how to configure the character's armor to protect against pain system debuffs here:
 * https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs
 
-### ☑️ 2) Added the _Zombies.ReactFriendlyWeaponShotNoise_ parameter since infected will no longer react to gunfire from friendly NPCs by default.
+### ☑️ 3) Added the _Zombies.ReactFriendlyWeaponShotNoise_ parameter since infected will no longer react to gunfire from friendly NPCs by default.
 Fixed an issue where infected continued to react to gunfire from Expansion bots belonging to factions that are set as friendly with the infected in "DayZ-Expansion-AI", such as the "Shaman" faction. Now, the infected will no longer react to bots from such factions in any way.
 
 However, for those who were used to this bug or found it an interesting mechanic, the _Zombies.ReactFriendlyWeaponShotNoise_ parameter has been added, allowing you to customize the infected's reaction to gunfire from friendly NPCs, similar to how it is configured for other irritants. Accordingly, it is now possible to set up the reaction to shots from friendly NPCs for different types of infected separately. By default, the reaction to friendly NPC gunfire is disabled for all infected.
 * https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfriendlyweaponshotnoise
 
-### ☑️ 3) Added flashing of the pain icon at critical pain level (>90%).
+### ☑️ 4) Added flashing of the pain icon at critical pain level (>90%).
 Before this, players often didn't understand why their health was decreasing, as the critical pain level looked the same as the red level.
 Now, at the critical pain level, the pain icon will flash, making it clear to players why they are losing health and allowing them to address it by taking painkillers.
 
@@ -22,7 +31,7 @@ Accordingly, visual guides have been updated to reflect this information:
 * EN: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-EN
 * RU: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-RU
 
-### ☑️ 4) Added a configuration parameter _Players.HealthDrainWithRedPainLimbPerSecondPercent_.
+### ☑️ 5) Added a configuration parameter _Players.HealthDrainWithRedPainLimbPerSecondPercent_.
 This parameter allows you to set HP loss for a character when the pain in their limb reaches the red zone (50%-90%). By default, this parameter is disabled.
 * https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playershealthdrainwithredpainlimbpersecondpercent
 
@@ -31,12 +40,12 @@ Additionally, the _Players.HealthDrainWithOverPainedLimbPerSecondPercent_ parame
 You can always check what has changed in the default configuration file, which is updated after each modification update:
 * https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
 
-### ☑️ 5) Added support for the "Athletic -> StrongBones" perk from the "TerjeSkills" mod.
+### ☑️ 6) Added support for the "Athletic -> StrongBones" perk from the "TerjeSkills" mod.
 Now, leveling up this skill will affect the chance of fractures, regardless of whether they are caused by creature damage or falling.
 
 By default, at max level, the skill reduces the chance of fractures by 75%. In my opinion, that's too much, but I didn't change anything, so feel free to adjust this value in the "TerjeSkills" settings at your discretion.
 
-### ☑️ 6) Added an Inedia-irritant for horse hoofstep noise when it runs (mod "DayZ Horse").
+### ☑️ 7) Added an Inedia-irritant for horse hoofstep noise when it runs (mod "DayZ Horse").
 The Inedia irritant was added because infected reacted very weakly to the vanilla irritation method. Now, they will respond to the noise of horse hooves from a distance of approximately 60 meters (depending on the surface type).
 
 Accordingly, parameters have been added to adjust the infected's reaction to this sound:
