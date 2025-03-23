@@ -59,6 +59,11 @@ The Inedia irritant was added because infected reacted very weakly to the vanill
 Accordingly, parameters have been added to adjust the infected's reaction to this sound:
 * https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreacthorsehoofstepsdaynoise
 
+### ☑️ 8) Visual and other changes to the pain system tools.
+* The splint kit can now be attached to the belt instead of a canteen;
+* The splint kit texture has been improved;
+* Surgical kit texture has also been enhanced and changed to a more realistic one;
+
 ### ☑️ *) Fixes + Rebalance:
 - Fixed an issue where a character had a small chance of receiving a deep leg wound even from a minor fall. Now, a deep wound from falling can only occur if the shock damage from the fall exceeds 30% or if the player loses consciousness upon impact.
 - The _Zombies.PainToPlayerLimbsDeepWoundChancesMultiplier_ parameter now affects only melee damage to exclude its influence on the chance of causing a deep wound from character bullets, as bullets should almost always have a 100% chance of causing a deep wound.
