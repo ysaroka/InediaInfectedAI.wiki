@@ -15,7 +15,21 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Medicine-guide#how-to-ma
 
 The types have been updated, they are still located in the mod's root directory under the `types` folder.
 
-### ☑️ 2) Now, the amount of blood damage affects the chance of receiving a deep wound.
+### ☑️ 2) Added flashing of the pain icon at critical pain level (>90%).
+Before this, players often didn't understand why their health was decreasing, as the critical pain level looked the same as the red level.
+Now, at the critical pain level, the pain icon will flash, making it clear to players why they are losing health and allowing them to address it by taking painkillers.
+
+Accordingly, visual guides have been updated to reflect this information:
+* EN: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-EN
+* RU: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-RU
+
+### ☑️ 3) Added the _Zombies.ReactFriendlyWeaponShotNoise_ parameter since infected will no longer react to gunfire from friendly NPCs by default.
+Fixed an issue where infected continued to react to gunfire from Expansion bots belonging to factions that are set as friendly with the infected in "DayZ-Expansion-AI", such as the "Shaman" faction. Now, the infected will no longer react to bots from such factions in any way.
+
+However, for those who were used to this bug or found it an interesting mechanic, the _Zombies.ReactFriendlyWeaponShotNoise_ parameter has been added, allowing you to customize the infected's reaction to gunfire from friendly NPCs, similar to how it is configured for other irritants. Accordingly, it is now possible to set up the reaction to shots from friendly NPCs for different types of infected separately. By default, the reaction to friendly NPC gunfire is disabled for all infected.
+* https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfriendlyweaponshotnoise
+
+### ☑️ 4) Now, the amount of blood damage affects the chance of receiving a deep wound.
 Previously, a character would always receive a deep wound or a gunshot wound if blood damage exceeded 0%. This led to illogical situations where armor providing, for example, 80% protection against blood damage was no different from armor with zero protection.
 
 Now, the chance of receiving a deep wound will be calculated based on blood damage. This means that even armor that does not provide 100% protection against blood damage will have a certain chance to protect the character.
@@ -24,20 +38,6 @@ This change allows for the creation of armor that gives players a small chance o
 
 You can read more about how to configure the character's armor to protect against pain system debuffs here:
 * https://github.com/ysaroka/InediaInfectedAI/wiki/FAQ#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs
-
-### ☑️ 3) Added the _Zombies.ReactFriendlyWeaponShotNoise_ parameter since infected will no longer react to gunfire from friendly NPCs by default.
-Fixed an issue where infected continued to react to gunfire from Expansion bots belonging to factions that are set as friendly with the infected in "DayZ-Expansion-AI", such as the "Shaman" faction. Now, the infected will no longer react to bots from such factions in any way.
-
-However, for those who were used to this bug or found it an interesting mechanic, the _Zombies.ReactFriendlyWeaponShotNoise_ parameter has been added, allowing you to customize the infected's reaction to gunfire from friendly NPCs, similar to how it is configured for other irritants. Accordingly, it is now possible to set up the reaction to shots from friendly NPCs for different types of infected separately. By default, the reaction to friendly NPC gunfire is disabled for all infected.
-* https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactfriendlyweaponshotnoise
-
-### ☑️ 4) Added flashing of the pain icon at critical pain level (>90%).
-Before this, players often didn't understand why their health was decreasing, as the critical pain level looked the same as the red level.
-Now, at the critical pain level, the pain icon will flash, making it clear to players why they are losing health and allowing them to address it by taking painkillers.
-
-Accordingly, visual guides have been updated to reflect this information:
-* EN: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-EN
-* RU: https://github.com/ysaroka/InediaInfectedAI/wiki/Inedia-Pain-System-Visual-Guide-RU
 
 ### ☑️ 5) Added a configuration parameter _Players.HealthDrainWithRedPainLimbPerSecondPercent_.
 This parameter allows you to set HP loss for a character when the pain in their limb reaches the red zone (50%-90%). By default, this parameter is disabled.
