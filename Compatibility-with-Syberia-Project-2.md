@@ -10,7 +10,7 @@ Below is a list of actions (compatibility details) provided by mod users that ne
 
 If you know of any additional compatibility details not covered in this guide, please write about them in Discord, and I will update the guide.
 
-### Information on compatibility with TerjeMods received from other players
+### Information on compatibility with TerjeMods received from mod users
 
 Please note that the dot in the Inedia parameter indicates JSON nesting.
 
