@@ -602,7 +602,7 @@
             "all": 0.5
         },
         "InjuryHandlerInjuredBothArmsPainMultiplier": {
-            "all": 0.0
+            "all": 0.20000000298023225
         },
         "InjuryHandlerInjuredOneArmBleedingChanceMultiplier": {
             "all": 0.5
