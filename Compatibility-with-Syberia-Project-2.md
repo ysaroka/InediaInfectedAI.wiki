@@ -1,5 +1,13 @@
 # Compatibility with TerjeMods (Syberia 2.0)
 
+"InediaInfectedAI" is fully compatible with the "TerjeSkills" and "TerjeMedicine" mods.
+
+Inedia noise irritants from footsteps take into account "TerjeSkills" perks: _Stealth->QuietStep_, _Stealth->Ninja_, and _Stealth->ShadowTracker_.
+
+If you use "TerjeSkills" without "TerjeMedicine", the _Athletic->StrongBones_ perk will affect the chance of fractures added by the Inedia pain system.
+
+Below is a list of actions (compatibility details) provided by mod users that need to be performed for proper compatibility between "InediaInfectedAI", "TerjeSkills", and "TerjeMedicine".
+
 If you know of any additional compatibility details not covered in this guide, please write about them in Discord, and I will update the guide.
 
 ### Information on compatibility with TerjeMods received from other players
@@ -14,6 +22,8 @@ That is, for example, the parameter _Zombies.ParameterName_ means:
 ```
 
 ### ☑️ 1) Inedia Pain System
+
+This point is relevant only if you are using the "TerjeMedicine" mod.
 
 The "InediaInfectedAI" modification includes a fully-fledged [limb pain debuff system](Inedia-Pain-system-guide).
 
@@ -48,6 +58,8 @@ However, if you still want to use Inedia pain debuffs in some form, I recommend 
 
 ### ☑️ 2) _Players.NoiseMultiplier*_ parameters
 
+This point is relevant only if you are using the "TerjeSkills" mod.
+
 "TerjeSkills" has its own increased multipliers of noise produced by the player, which are multiplied by the multipliers of this mod, and infected start hearing the player too well.
 
 To prevent this, it is necessary to set all the noise multipliers of "InediaInfectedAI" to "1":
@@ -64,6 +76,8 @@ To prevent this, it is necessary to set all the noise multipliers of "InediaInfe
 
 ### ☑️ 3) Transmission of disease agents
 
+This point is relevant only if you are using the "TerjeMedicine" mod.
+
 The "InediaInfectedAI" supports transmitting disease agents to the player when taking damage from infected.
 
 By default, the mod is configured to transmit vanilla sepsis when the player gets a cut.
@@ -79,6 +93,8 @@ Zombies.DiseasesToPlayerHandlerIsActive = 0
 
 ### ☑️ 4) Mechanics of attacking unconscious players
 
-If you are using "TerjeSkills", disable the "InediaInfectedAI" parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_, allowing "TerjeSkills" to fully manage infected attacks on unconscious players.
+This point is relevant only if you are using the "TerjeSkills" mod.
+
+Disable the "InediaInfectedAI" parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_, allowing "TerjeSkills" to fully manage infected attacks on unconscious players.
 
 If you do not do this, the perk "TerjeSkills" that allows the player to disable these attacks will not work.
