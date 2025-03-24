@@ -71,6 +71,7 @@ Accordingly, parameters have been added to adjust the infected's reaction to thi
 - The _Zombies.PainToPlayerLimbsDeepWoundChancesMultiplier_ parameter now affects only melee damage to exclude its influence on the chance of causing a deep wound from character bullets, as bullets should almost always have a 100% chance of causing a deep wound.
 - Fixed a bug where infected attacked friendly NPCs who were unconscious.
 - Fixed a bug where infected killed enemy NPCs who were unconscious, ignoring the _Zombies.AttackPlayersUnconsciousHitsLimit_ parameter.
+- Fixed a bug where infected, while chasing the player, would sometimes illogically jump off obstacles, breaking their legs or dying, such as on fire escapes in buildings.
 - The functionality of opening and closing broken doors has been significantly reworked. Now, "InediaInfectedAI" no longer monopolizes the hooks ActionCloseDoors.OnStartServer() and ActionOpenDoors.OnStartServer(), allowing other mods to add their own logic. This should eliminate any compatibility issues with mods that use these hooks.
 - Sakhal containers ("ContainerLockedBase") that require a key to open have been added to the list of doors that cannot be opened quiety, as well as to the list of doors that infected cannot break down. I recommend updating your configurations for the "Zombies.BreakingDoorsRestrictedDoors" and "Players.QuietDoorOpeningMechanicRestrictedBuildings" parameters. You can view the new values in the default configuration file [here](
 https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file).
