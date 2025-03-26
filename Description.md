@@ -2524,6 +2524,7 @@ Where:
     * The parameter takes a boolean value, "0" or "1".
     * If the parameter value is set to "1", the infected will be able to transmit agents to the player only if the player is actively bleeding;
     * If bleeding occurs at the moment of hit, the agents are also transmitted;
+    * In the case of deep wound bleeding (Inedia Pain System), this logic will only trigger if a direct hit lands on the bleeding limb. If the limb is bandaged, it is not considered bleeding, however, if the bandage starts leaking, it will be treated as bleeding, and this logic will trigger.
 
 You can set up multiple agents for one infected, and each of them will be transmitted to the player upon hitting them. For example, this is how you can inflict cholera and sepsis on the player with a 100% chance upon them receiving damage:
 ```json
