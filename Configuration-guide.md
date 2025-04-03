@@ -20,8 +20,16 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Zombies.BreakingDoors*](Description#zombiesbreakingdoorshandlerisactive)
 * When attempting to open a door destroyed by infected, the player receives an informational message. With this parameter, you can customize the type of this message (pop-up notification, in-game chat, disable the message):
     * [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype)
-* The HP of the zombies (separate setting for legs HP), as well as the defence of zombies against players, vehicles, and explosions for various body parts, are configured using these parameters.
+* In this parameter group, you can configure the HP of zombies (with a separate setting for leg HP), zombie defense against players/vehicles/explosions for various body parts, disable multi-damage (piercing damage affecting multiple body parts with a single hit), adjust zombie knockback when taking damage (shock), and set damage multipliers for different weapons against various creatures (including animals and characters):
     * [Zombies.DamageToZombie*](Description#zombiesdamagetozombiehandlerisactive)
+    * [Zombies.DamageToZombieHealthPoints*](Description#zombiesdamagetozombiehealthpoints)
+    * [Zombies.DamageToZombieHead*Multiplier](Description#zombiesdamagetozombieheadmeleemultiplier)
+    * [Zombies.DamageToZombieBody*Multiplier](Description#zombiesdamagetozombiebodymeleemultiplier)
+    * [Zombies.DamageToZombieFromCarsMultiplier](Description#zombiesdamagetozombiefromcarsmultiplier)
+    * [Zombies.DamageToZombieFromExplosionsMultiplier](Description#zombiesdamagetozombiefromexplosionsmultiplier)
+    * [Zombies.DamageToZombieBodyPartsPiercingIsActive](Description#zombiesdamagetozombiebodypartspiercingisactive)
+    * [Zombies.DamageToZombieShockToStun*](Description#zombiesdamagetozombieshocktostunhandlerisactive)
+    * [Zombies.DamageToZombieWeaponsMultipliers](Description#zombiesdamagetozombieweaponsmultipliers)
 * Infected and animals in this mod have a blood system, meaning they can die from blood loss when wounded. Using these parameters, you can configure various aspects of the blood system, such as blood volume, bleeding severity, regeneration rate. You can also disable blood splatters when creatures take damage or turn off the blood trails that wounded creatures leave on the ground. Additionally, if your clients experience performance issues due to a large number of blood particles, there are server parameters that allow you to globally configure a limit on the number of particles and their duration for all clients (_BloodParticlesLimit_, _BloodParticleDurationSeconds_). Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
     * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
     * [BloodParticlesLimit](Description#bloodparticleslimit)
@@ -102,10 +110,6 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
     * [Zombies.ItemsAfterButchering](Description#zombiesitemsafterbutchering)
 * When taking damage from zombies, the player's camera shakes, but this can be disabled.
     * [Zombies.CameraShakeToPlayerIntensity](Description#zombiescamerashaketoplayerintensity)
-* There is also the option to configure the knockback of zombies when they receive damage (shock).
-    * [Zombies.DamageToZombieShockToStun*](Description#zombiesdamagetozombieshocktostunhandlerisactive)
-* There is a possibility to flexibly adjust the damage of various weapons against different types of zombies. These settings only affect damage to zombies.
-    * [Zombies.DamageToZombieWeaponsMultipliers](Description#zombiesdamagetozombieweaponsmultipliers)
 * There is an option to configure the resistance of zombies to chemical zones.
     * [Zombies.ResistContaminatedEffect](Description#zombiesresistcontaminatedeffect)
 * You can disable players ability to cripple infected legs, as well as configure the spawn of zombies with crippled legs.
