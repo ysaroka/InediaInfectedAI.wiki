@@ -48,7 +48,7 @@ Using the following parameters, you can adjust the infected slow chance and cool
 * In this modification, there is a mechanic that allows infected to jump toward players when approaching them, attempting to stun. This adds extra challenges in dealing with the infected, as they gain an attack that always stuns the player while bringing the infected right up close.
 Using the following parameters, you can adjust the jump probability and cooldown, or disable this mechanic altogether.
     * [Zombies.JumpAttack*](Description#zombiesjumpattackhandlerisactive)
-* Settings for various types of damage (health, shock, stamina, bleeding) inflicted by zombies on players.
+* Settings for various types of damage (health, shock, stamina, blood, bleeding chance) inflicted by zombies on players. Separate settings for each type of damage in a block.
     * [Zombies.DamageToPlayer*](Description#zombiesdamagetoplayerhandlerisactive)
 * The ability for infected to attack unconscious players (by default, this option is enabled, meaning they will attack unconscious players).
     * [Zombies.AttackPlayersUnconscious](Description#zombiesattackplayersunconscious)
