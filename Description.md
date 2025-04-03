@@ -2279,10 +2279,11 @@ Other parameters _Zombies.DamageToPlayer*_ do not work for players.
 ***
 
 ### Zombies.DamageToPlayerHealthMultiplier
+### Zombies.DamageToPlayerInBlockHealthMultiplier
 
 This parameter accepts float values from "0" to infinity.
 
-Multiplier for health damage dealt by zombie to player.
+Multiplier for health damage dealt by zombie to player. Separate setting for blockable attacks.
 
 "1" is the vanilla damage multiplier.
 
@@ -2292,25 +2293,12 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ***
 
-### Zombies.DamageToPlayerInBlockHealthMultiplier
-
-This parameter accepts float values from "0" to infinity.
-
-Multiplier for health damage dealt by zombie to player when the player is in a block.
-
-"1" is the vanilla damage multiplier.
-
-In other words, if, for example, a player on the block receives 80 HP of vanilla health damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
 ### Zombies.DamageToPlayerShockMultiplier
+### Zombies.DamageToPlayerInBlockShockMultiplier
 
 This parameter accepts float values from "0" to infinity.
 
-Multiplier for shock damage dealt by zombie to player.
+Multiplier for shock damage dealt by zombie to player. Separate setting for blockable attacks.
 
 "1" is the vanilla shock multiplier.
 
@@ -2320,49 +2308,19 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ***
 
-### Zombies.DamageToPlayerInBlockShockMultiplier
-
-This parameter accepts float values from "0" to infinity.
-
-Multiplier for shock damage dealt by zombie to player when the player is in a block.
-
-"1" is the vanilla shock multiplier.
-
-In other words, if, for example, a player on the block receives 80 HP of vanilla shock damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
 ### Zombies.DamageToPlayerStaminaPercent
-
-Stamina damage percentage inflicted by the infected to the player while the player is not in a block.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
 ### Zombies.DamageToPlayerInBlockStaminaPercent
 
-Stamina damage percentage inflicted by the infected on the player while the player is in a block.
+Stamina damage percentage inflicted by the infected to the player while the player is not in a block. Separate setting for blockable attacks.
 
 This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
 ### Zombies.DamageToPlayerBloodPercent
-
-Using this parameter, you can specify the percentage of blood damage inflicted by an infected when hitting the player.
-
-100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
 ### Zombies.DamageToPlayerInBlockBloodPercent
 
-Using this parameter, you can specify the percentage of blood damage inflicted by an infected on the player who is blocking the attack.
+Using this parameter, you can specify the percentage of blood damage inflicted by an infected when hitting the player. Separate setting for blockable attacks.
 
 100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
 
@@ -2383,60 +2341,37 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 ***
 
 ### Zombies.DamageToPlayerBleedingChancePercent
-
-The parameter takes a float values >=0.
-
-Percent chance that player is bleeding when zombie hits them.
-
-This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
-
-***
-
 ### Zombies.DamageToPlayerInBlockBleedingChancePercent
 
 The parameter takes a float values >=0.
 
-Percent chance that player in block is bleeding when zombie hits them. Vanilla chance = 0%.
+Percent chance that player is bleeding when zombie hits them. Separate setting for blockable attacks.
 
 This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
 
 ***
 
 ### Zombies.StunToPlayerChancePercent
+### Zombies.StunToPlayerInBlockChancePercent
 
 The parameter takes a float values >=0.
 
 In this parameter, the percentage chance is set that when hit from zombie, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
 
-***
-
-### Zombies.StunToPlayerInBlockChancePercent
-
-The parameter takes a float values >=0.
-
-In this parameter, the percentage chance is set that when taking damage from zombie to the block, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
+Separate setting for damage when the character blocks an attack.
 
 ***
 
 ### Zombies.DisarmToPlayerChancePercent
-
-The parameter takes a float values >=0.
-
-This parameter allows you to specify the chance that a creature, when performing a melee attack on a character, will cause the character to drop their weapon.
-
-This parameter works independently of parameter _Zombies.PainToPlayerArms*DisarmMultiplier_ and was created to allow control over the weapon knock-out chance independently of the Inedia pain system and arms damage level.
-
-The weapon knock-out chance triggers on any melee hit to any part of the body and is not dependent on anything other than the chance you have specified.
-
-This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
-
-***
-
 ### Zombies.DisarmToPlayerInBlockChancePercent
 
 The parameter takes a float values >=0.
 
-This parameter is similar to parameter _Zombies.DisarmToPlayerChancePercent_ but works only when the character is in a block.
+This parameter allows you to specify the chance that a creature, when performing a melee attack on a character, will cause the character to drop their weapon. Separate setting for damage when the character blocks an attack.
+
+This parameter works independently of parameter _Zombies.PainToPlayerArms*DisarmMultiplier_ and was created to allow control over the weapon knock-out chance independently of the Inedia pain system and arms damage level.
+
+The weapon knock-out chance triggers on any melee hit to any part of the body and is not dependent on anything other than the chance you have specified.
 
 This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
