@@ -30,6 +30,8 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Zombies.DamageToZombieBodyPartsPiercingIsActive](Description#zombiesdamagetozombiebodypartspiercingisactive)
     * [Zombies.DamageToZombieShockToStun*](Description#zombiesdamagetozombieshocktostunhandlerisactive)
     * [Zombies.DamageToZombieWeaponsMultipliers](Description#zombiesdamagetozombieweaponsmultipliers)
+* Settings for various types of damage (health, shock, stamina, blood, bleeding chance) inflicted by zombies on players. Separate settings for each type of damage in a block.
+    * [Zombies.DamageToPlayer*](Description#zombiesdamagetoplayerhandlerisactive)
 * Infected and animals in this mod have a blood system, meaning they can die from blood loss when wounded. Using these parameters, you can configure various aspects of the blood system, such as blood volume, bleeding severity, regeneration rate. You can also disable blood splatters when creatures take damage or turn off the blood trails that wounded creatures leave on the ground. Additionally, if your clients experience performance issues due to a large number of blood particles, there are server parameters that allow you to globally configure a limit on the number of particles and their duration for all clients (_BloodParticlesLimit_, _BloodParticleDurationSeconds_). Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
     * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
     * [BloodParticlesLimit](Description#bloodparticleslimit)
@@ -48,8 +50,6 @@ Using the following parameters, you can adjust the infected slow chance and cool
 * In this modification, there is a mechanic that allows infected to jump toward players when approaching them, attempting to stun. This adds extra challenges in dealing with the infected, as they gain an attack that always stuns the player while bringing the infected right up close.
 Using the following parameters, you can adjust the jump probability and cooldown, or disable this mechanic altogether.
     * [Zombies.JumpAttack*](Description#zombiesjumpattackhandlerisactive)
-* Settings for various types of damage (health, shock, stamina, blood, bleeding chance) inflicted by zombies on players. Separate settings for each type of damage in a block.
-    * [Zombies.DamageToPlayer*](Description#zombiesdamagetoplayerhandlerisactive)
 * The ability for infected to attack unconscious players (by default, this option is enabled, meaning they will attack unconscious players).
     * [Zombies.AttackPlayersUnconscious](Description#zombiesattackplayersunconscious)
 * When hit by zombies, the player may become stunned (animation is interrupted, for about a second they cannot do anything, and they may also be pushed back and potentially fall from their elevated position). These parameters can be used to adjust the chance or disable this mechanic altogether.
