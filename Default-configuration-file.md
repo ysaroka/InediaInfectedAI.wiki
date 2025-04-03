@@ -968,11 +968,23 @@
             "mediumstr": 1.2999999523162842,
             "lowstr": 1.2000000476837159
         },
+        "DamageToPlayerInBlockHealthMultiplier": {
+            "all": 0.6000000238418579,
+            "highstr": 0.699999988079071,
+            "mediumstr": 0.6499999761581421,
+            "lowstr": 0.6000000238418579
+        },
         "DamageToPlayerShockMultiplier": {
             "all": 1.2000000476837159,
             "highstr": 1.399999976158142,
             "mediumstr": 1.2999999523162842,
             "lowstr": 1.2000000476837159
+        },
+        "DamageToPlayerInBlockShockMultiplier": {
+            "all": 0.6000000238418579,
+            "highstr": 0.699999988079071,
+            "mediumstr": 0.6499999761581421,
+            "lowstr": 0.6000000238418579
         },
         "DamageToPlayerStaminaPercent": {
             "all": 12.0,
@@ -980,7 +992,16 @@
             "mediumstr": 16.0,
             "lowstr": 12.0
         },
+        "DamageToPlayerInBlockStaminaPercent": {
+            "all": 6.0,
+            "highstr": 10.0,
+            "mediumstr": 8.0,
+            "lowstr": 6.0
+        },
         "DamageToPlayerBloodPercent": {
+            "all": 0.0
+        },
+        "DamageToPlayerInBlockBloodPercent": {
             "all": 0.0
         },
         "DamageToPlayerBleedingHandlerIsActive": {
@@ -991,27 +1012,6 @@
             "highstr": 16.0,
             "mediumstr": 13.0,
             "lowstr": 10.0
-        },
-        "DamageToPlayerInBlockHealthMultiplier": {
-            "all": 0.6000000238418579,
-            "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
-        },
-        "DamageToPlayerInBlockShockMultiplier": {
-            "all": 0.6000000238418579,
-            "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
-        },
-        "DamageToPlayerInBlockStaminaPercent": {
-            "all": 6.0,
-            "highstr": 10.0,
-            "mediumstr": 8.0,
-            "lowstr": 6.0
-        },
-        "DamageToPlayerInBlockBloodPercent": {
-            "all": 0.0
         },
         "DamageToPlayerInBlockBleedingChancePercent": {
             "all": 5.0,
