@@ -2292,6 +2292,20 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ***
 
+### Zombies.DamageToPlayerInBlockHealthMultiplier
+
+This parameter accepts float values from "0" to infinity.
+
+Multiplier for health damage dealt by zombie to player when the player is in a block.
+
+"1" is the vanilla damage multiplier.
+
+In other words, if, for example, a player on the block receives 80 HP of vanilla health damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
 ### Zombies.DamageToPlayerShockMultiplier
 
 This parameter accepts float values from "0" to infinity.
@@ -2306,6 +2320,20 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ***
 
+### Zombies.DamageToPlayerInBlockShockMultiplier
+
+This parameter accepts float values from "0" to infinity.
+
+Multiplier for shock damage dealt by zombie to player when the player is in a block.
+
+"1" is the vanilla shock multiplier.
+
+In other words, if, for example, a player on the block receives 80 HP of vanilla shock damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
 ### Zombies.DamageToPlayerStaminaPercent
 
 Stamina damage percentage inflicted by the infected to the player while the player is not in a block.
@@ -2314,9 +2342,27 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ***
 
+### Zombies.DamageToPlayerInBlockStaminaPercent
+
+Stamina damage percentage inflicted by the infected on the player while the player is in a block.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
 ### Zombies.DamageToPlayerBloodPercent
 
 Using this parameter, you can specify the percentage of blood damage inflicted by an infected when hitting the player.
+
+100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
+
+This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
+
+***
+
+### Zombies.DamageToPlayerInBlockBloodPercent
+
+Using this parameter, you can specify the percentage of blood damage inflicted by an infected on the player who is blocking the attack.
 
 100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
 
@@ -2343,52 +2389,6 @@ The parameter takes a float values >=0.
 Percent chance that player is bleeding when zombie hits them.
 
 This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ or _Zombies.DamageToPlayerHandlerIsActive_  parameters is disabled.
-
-***
-
-### Zombies.DamageToPlayerInBlockHealthMultiplier
-
-This parameter accepts float values from "0" to infinity.
-
-Multiplier for health damage dealt by zombie to player when the player is in a block.
-
-"1" is the vanilla damage multiplier.
-
-In other words, if, for example, a player on the block receives 80 HP of vanilla health damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.DamageToPlayerInBlockShockMultiplier
-
-This parameter accepts float values from "0" to infinity.
-
-Multiplier for shock damage dealt by zombie to player when the player is in a block.
-
-"1" is the vanilla shock multiplier.
-
-In other words, if, for example, a player on the block receives 80 HP of vanilla shock damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.DamageToPlayerInBlockStaminaPercent
-
-Stamina damage percentage inflicted by the infected on the player while the player is in a block.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
-
-***
-
-### Zombies.DamageToPlayerInBlockBloodPercent
-
-Using this parameter, you can specify the percentage of blood damage inflicted by an infected on the player who is blocking the attack.
-
-100% represents the amount of blood from full to critical. That is, if the player has full blood, receiving 100% of this damage will reduce the blood value to critical. If the player with full blood receives 101% or even 100.001%, they will die.
-
-This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
 
 ***
 
