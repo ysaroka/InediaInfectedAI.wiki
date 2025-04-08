@@ -657,7 +657,7 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 ### Zombies.BreakingDoorsDestroyAfterOpenChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 Chance that door will be broken when opened and can no longer be closed.
 
@@ -671,7 +671,7 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 ### Zombies.BreakingDoorsOpenChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 Chance that when hitting door - it will be opened.
 
@@ -683,7 +683,7 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 ### Zombies.BreakingDoorsOpenLockPickChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 Chance that when hitting a door locked with lockpick - it will be opened.
 
@@ -695,7 +695,7 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 ### Zombies.BreakingDoorsLossInterestAfterHitChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 Chance that after hitting a door  - zombie will lose interest in its current goal and choose a new goal.
 
@@ -709,7 +709,7 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 ### Zombies.BreakingDoorsLossInterestAfterHitLockPickChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 Chance that after hitting a door closed with lockpick - zombie will lose interest in its current goal and choose a new goal.
 
@@ -1110,7 +1110,7 @@ This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 ### Zombies.UpJumpImpulseDamageChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 With this parameter, you can set the percentage chance that a zombie, during the moment of collision with a player while jumping, will inflict damage on them.
 
@@ -1120,7 +1120,7 @@ This parameter will not work if _Zombies.UpJumpHandlerIsActive_ is disabled.
 
 ### Zombies.UpJumpChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 With this parameter, you can specify the chance in percent that the infected will jump when given the opportunity.
 
@@ -1246,7 +1246,7 @@ You can find more detailed information about the injury mechanics [here](FAQ#how
 
 ### Zombies.InjuryHandlerInjuryOnExplosiveDamageChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 With this parameter, you can adjust the chance that a creature takes limb injury when it takes explosion damage.
 
@@ -1554,6 +1554,8 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarWindowDamagePercent
 
+The parameter takes a float values >=0 and <=100.
+
 Percentage of damage to window when it is hit by zombie or animals (bears, wolves).
 
 This parameter can be configured not only for infected but also for animals.
@@ -1562,7 +1564,7 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarDoorDamagePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 Percentage of damage to car door when it is hit by zombie or animals (bears, wolves).
 
@@ -1572,7 +1574,7 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarDoorChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 The chance that when attacking the player, a zombie will damage a door, thus the door will act as a shield for the player, absorbing damage on their behalf.
 
@@ -1582,6 +1584,8 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarRadiatorDamagePercent
 
+The parameter takes a float values >=0 and <=100.
+
 Percentage of damage to radiator when it is hit by zombie or animals (bears, wolves).
 
 This parameter can be configured not only for infected but also for animals.
@@ -1589,6 +1593,8 @@ This parameter can be configured not only for infected but also for animals.
 ***
 
 ### Zombies.AttackCarCarBatteryDamagePercent
+
+The parameter takes a float values >=0 and <=100.
 
 Percentage of damage to car battery when it is hit by zombie or animals (bears, wolves).
 
@@ -1598,6 +1604,8 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarPlugDamagePercent
 
+The parameter takes a float values >=0 and <=100.
+
 Percentage of damage to spark or glow plug when it is hit by zombie or animals (bears, wolves).
 
 This parameter can be configured not only for infected but also for animals.
@@ -1605,6 +1613,8 @@ This parameter can be configured not only for infected but also for animals.
 ***
 
 ### Zombies.AttackCarEngineDamagePercent
+
+The parameter takes a float values >=0 and <=100.
 
 Percentage of damage to car engine when it is hit by zombie or animals (bears, wolves).
 
@@ -1614,6 +1624,8 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarLightsDamagePercent
 
+The parameter takes a float values >=0 and <=100.
+
 Percentage of damage to car headlight when it is hit by zombie or animals (bears, wolves).
 
 This parameter can be configured not only for infected but also for animals.
@@ -1621,6 +1633,8 @@ This parameter can be configured not only for infected but also for animals.
 ***
 
 ### Zombies.AttackCarFenderDamagePercent
+
+The parameter takes a float values >=0 and <=100.
 
 Percentage of damage to fender when it is hit by zombie or animals (bears, wolves).
 
@@ -1630,6 +1644,8 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarBumperDamagePercent
 
+The parameter takes a float values >=0 and <=100.
+
 Percentage of damage to bumper when it is hit by zombie or animals (bears, wolves).
 
 This parameter can be configured not only for infected but also for animals.
@@ -1638,6 +1654,8 @@ This parameter can be configured not only for infected but also for animals.
 
 ### Zombies.AttackCarHoodDamagePercent
 
+The parameter takes a float values >=0 and <=100.
+
 Percentage of damage to hood when it is hit by zombie or animals (bears, wolves).
 
 This parameter can be configured not only for infected but also for animals.
@@ -1645,6 +1663,8 @@ This parameter can be configured not only for infected but also for animals.
 ***
 
 ### Zombies.AttackCarFuelTankDamagePercent
+
+The parameter takes a float values >=0 and <=100.
 
 Percentage of damage to fuel tank when it is hit by zombie or animals (bears, wolves).
 
@@ -2311,6 +2331,8 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 ### Zombies.DamageToPlayerStaminaPercent
 ### Zombies.DamageToPlayerInBlockStaminaPercent
 
+The parameter takes a float values >=0 and <=100.
+
 Stamina damage percentage inflicted by the infected to the player while the player is not in a block. Separate setting for blockable attacks.
 
 This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ parameter is disabled.
@@ -2319,6 +2341,8 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 
 ### Zombies.DamageToPlayerBloodPercent
 ### Zombies.DamageToPlayerInBlockBloodPercent
+
+The parameter takes a float values >=0 and <=100.
 
 Using this parameter, you can specify the percentage of blood damage inflicted by an infected when hitting the player. Separate setting for blockable attacks.
 
@@ -2343,7 +2367,7 @@ This parameter will not work if _Zombies.DamageToPlayerHandlerIsActive_ paramete
 ### Zombies.DamageToPlayerBleedingChancePercent
 ### Zombies.DamageToPlayerInBlockBleedingChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 Percent chance that player is bleeding when zombie hits them. Separate setting for blockable attacks.
 
@@ -2354,7 +2378,7 @@ This parameter will not work if _Zombies.DamageToPlayerBleedingHandlerIsActive_ 
 ### Zombies.StunToPlayerChancePercent
 ### Zombies.StunToPlayerInBlockChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 In this parameter, the percentage chance is set that when hit from zombie, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
 
@@ -2365,7 +2389,7 @@ Separate setting for damage when the character blocks an attack.
 ### Zombies.DisarmToPlayerChancePercent
 ### Zombies.DisarmToPlayerInBlockChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 This parameter allows you to specify the chance that a creature, when performing a melee attack on a character, will cause the character to drop their weapon. Separate setting for damage when the character blocks an attack.
 
@@ -2379,7 +2403,7 @@ This parameter can be configured not only for infected but also for animals and 
 
 ### Zombies.FastAttackToPlayerChancePercent
 
-The parameter takes a float values >=0.
+The parameter takes a float values >=0 and <=100.
 
 This parameter defines the probability (in percentage) that a zombie will skip the delay after an attack, making the next attack occur more quickly. Higher values increase the frequency of consecutive fast attacks on the player.
 
@@ -3122,6 +3146,8 @@ If the _Zombies.BloodHandlerIsActive_ parameter is disabled, this parameter will
 
 ### Zombies.BloodOnExplosiveDamageChancePercent
 
+The parameter takes a float values >=0 and <=100.
+
 With this parameter, you can adjust the chance that a creature will bleed when it takes damage from an explosion.
 
 You can find more detailed information about the mechanics of blood and bleeding [here](FAQ#how-does-the-blood-and-bleeding-system-work).
@@ -3226,6 +3252,8 @@ This parameter does not affect zombies spawning in a crawling state (parameter _
 
 ### Zombies.RespawnInCrawlingChancePercent
 
+The parameter takes a float values >=0 and <=100.
+
 Using this parameter, you can specify the percentage chance of spawning zombies in crawling state.
 
 The _Zombies.AllowCrawling_ parameter does not affect the spawning of zombies in crawling state when the chance is triggered.
@@ -3269,6 +3297,8 @@ This parameter will not work if _Zombies.ScreamHandlerIsActive_ is disabled.
 ***
 
 ### Zombies.ScreamChancePercent
+
+The parameter takes a float values >=0 and <=100.
 
 Chance that when a player is detected - the zombie will scream.
 
@@ -3332,11 +3362,15 @@ Set this parameter to "1" if you want to enable body search on zombies only when
 
 ### Zombies.SearchBodyWithoutGlovesBloodyHandsChancePercent
 
+The parameter takes a float values >=0 and <=100.
+
 Chance that when searching body of zombie without gloves, player will receive effect of bloody hands.
 
 ***
 
 ### Zombies.SearchBodyWithoutMaskVomitChancePercent
+
+The parameter takes a float values >=0 and <=100.
 
 Chance that when searching body of zombie without mask, player will vomit.
 
@@ -3356,11 +3390,15 @@ Time in seconds that player will spend butchering body of zombie.
 
 ### Zombies.ButcheringWithoutGlovesBloodyHandsChancePercent
 
+The parameter takes a float values >=0 and <=100.
+
 Chance that when butchering zombie body without gloves, player will receive effect of bloody hands.
 
 ***
 
 ### Zombies.ButcheringWithoutMaskVomitChancePercent
+
+The parameter takes a float values >=0 and <=100.
 
 Chance that when butchering zombie body without mask, player will vomit.
 
@@ -3862,7 +3900,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.PainHealingRatePerSecondPercent
 
-The parameter takes a float value >0.
+The parameter takes a float value >0 and <=100.
 
 With this parameter, you can specify the percentage by which the pain in the injured limb will decrease every second.
 
@@ -3872,7 +3910,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.HealthDrainWithCriticalPainLimbPerSecondPercent
 
-The parameter takes a float value >=0.
+The parameter takes a float value >=0 and <=100.
 
 Using this parameter, you can specify the percentage of health a character will lose per second if their limb is damaged by more than 90% (InediaInfectedAI pain system).
 
@@ -3886,7 +3924,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.HealthDrainWithRedPainLimbPerSecondPercent
 
-The parameter takes a float value >=0.
+The parameter takes a float value >=0 and <=100.
 
 This parameter allows you to specify the percentage of health a character will lose per second if the pain in their limb is in the red zone, i.e., the limb is damaged from 50% to 90% (InediaInfectedAI pain system).
 
@@ -4158,7 +4196,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ### Players.LimbsBreakPainThresholdPercent
 
-This parameter accepts float values from "0" to "100".
+The parameter takes a float values >=0 and <=100.
 
 With this parameter, you can set the pain threshold of a limb, starting from which a fracture of the limb becomes possible after receiving damage.
 
