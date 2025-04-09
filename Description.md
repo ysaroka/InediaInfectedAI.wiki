@@ -2020,8 +2020,6 @@ Zombie reaction to noise of the player falling from obstacles, separate settings
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
@@ -2036,8 +2034,6 @@ Also, it's important to remember that if a zombie has reacted to a body fall onc
 Separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -2054,8 +2050,6 @@ Separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
@@ -2066,8 +2060,6 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 When the player coughs, sneezes, laughs, makes a heavy pain sound, or when the player vomits, they irritate the infected. This parameter allows adjusting the infected's reaction to player symptoms. Separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -2099,8 +2091,6 @@ Zombie reaction to the noise of light (resulting in small stones and firewood) a
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
@@ -2112,8 +2102,6 @@ Zombie reaction to the noise of building produced by the player, separate settin
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
-
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
@@ -2124,8 +2112,6 @@ If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not
 Zombie reaction to the sounds of the player sawing planks from a stack, separate settings for day and night.
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
-
-Disables only search mode activation, this does not affect vanilla functionality, which remained unchanged.
 
 If _Zombies.ReactHandlerIsActive_ parameter is disabled, this parameter will not work.
 
