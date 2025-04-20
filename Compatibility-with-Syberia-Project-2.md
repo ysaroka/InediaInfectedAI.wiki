@@ -60,9 +60,9 @@ However, if you still want to use Inedia pain debuffs in some form, I recommend 
 
 This point is only relevant if you are using the "TerjeSkills" mod and not using the "TerjeMedicine" mod. If you are using "TerjeMedicine", it is recommended to completely disable the fracture system, as mentioned above in point 1), and in that case, this point becomes irrelevant.
 
-By default in "TerjeSkills", the level 5 athletics perk "StrongBones" reduces the chance of the character getting a fracture by too much (-75%), which breaks immersion, as the infected in the "InediaInfectedAI" mod can break the player's limbs.
+By default in "TerjeSkills", the level 5 athletics perk "StrongBones" reduces the chance of the character getting a fracture by too much (-75%), which breaks immersion, as the infected in the "InediaInfectedAI" mod can break the player's limbs. If you're fine with this behavior, no changes are necessary.
 
-It is recommended to reduce this value to -50%, maintaining the usefulness of the skill while avoiding imbalance in the fracture system. You can do this in your own modification by editing `config.cpp`:
+However, if you're not satisfied with this fracture chance reduction, you can adjust it. It is recommended to reduce this value to -50%, maintaining the usefulness of the skill while avoiding imbalance in the fracture system. You can do this in your own modification by editing `config.cpp`:
 ```cpp
 class CfgPatches {
     class InediaInfectedAI_TerjeSkillsCompatibility {
