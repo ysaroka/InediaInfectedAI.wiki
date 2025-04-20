@@ -56,7 +56,32 @@ However, if you still want to use Inedia pain debuffs in some form, I recommend 
 },
 ```
 
-### ☑️ 2) _Players.NoiseMultiplier*_ parameters
+### ☑️ 2) Inedia Fracture System
+
+This point is only relevant if you are using the "TerjeSkills" mod and not using the "TerjeMedicine" mod. If you are using "TerjeMedicine", it is recommended to completely disable the fracture system, as mentioned above in point 1), and in that case, this point becomes irrelevant.
+
+By default in "TerjeSkills", the level 5 athletics perk "StrongBones" reduces the chance of the character getting a fracture by too much (-75%), which breaks immersion, as the infected in the "InediaInfectedAI" mod can break the player's limbs.
+
+It is recommended to reduce this value to -50%, maintaining the usefulness of the skill while avoiding imbalance in the fracture system. You can do this in your own modification by editing `config.cpp`:
+```cpp
+class CfgPatches {
+    class InediaInfectedAI_TerjeSkillsCompatibility {
+        requiredAddons[] = {"TerjeSkills"};
+    };
+};
+
+class CfgTerjeSkills {
+    class Athletic {
+        class Perks {
+            class StrongBones {
+                values[] = {-0.05, -0.1, -0.2, -0.3, -0.4, -0.5};
+            };
+        };
+    };
+};
+```
+
+### ☑️ 3) _Players.NoiseMultiplier*_ parameters
 
 This point is relevant only if you are using the "TerjeSkills" mod.
 
@@ -74,7 +99,7 @@ To prevent this, it is necessary to set all the noise multipliers of "InediaInfe
 },
 ```
 
-### ☑️ 3) Transmission of disease agents
+### ☑️ 4) Transmission of disease agents
 
 This point is relevant only if you are using the "TerjeMedicine" mod.
 
@@ -91,7 +116,7 @@ However, the default parameters are not suitable for "TerjeMedicine", and if you
 Zombies.DiseasesToPlayerHandlerIsActive = 0
 ```
 
-### ☑️ 4) Mechanics of attacking unconscious players
+### ☑️ 5) Mechanics of attacking unconscious players
 
 This point is relevant only if you are using the "TerjeSkills" mod.
 
