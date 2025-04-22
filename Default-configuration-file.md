@@ -133,7 +133,8 @@
             "matches": {
                 "Classes": [
                     "Single_Match",
-                    "New_Candle"
+                    "New_Candle",
+                    "PetrolLighter"
                 ],
                 "RadiusOutdoorDay": 0.0,
                 "RadiusOutdoorNight": 40.0,
