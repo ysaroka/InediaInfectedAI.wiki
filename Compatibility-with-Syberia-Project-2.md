@@ -21,7 +21,12 @@ That is, for example, the parameter _Zombies.ParameterName_ means:
 }
 ```
 
-### ☑️ 1) Inedia Pain System
+### ☑️ 1) Compatibility mod with TerjeSkills
+This point is relevant only if you are using the "TerjeSkills" mod.
+
+For proper compatibility of this mod with "TerjeSkills", it is recommended to use the compatibility mod [InediaTerjeCompatibility](https://steamcommunity.com/sharedfiles/filedetails/?id=3471553607). Please note that this is a general compatibility mod for all Inedia mods with Terje mods, which, in addition to the necessary fixes, also makes some balancing adjustments to the bonuses provided by various perks. For more details, refer to the compatibility mod's steam page. You are free to modify, repackage, and do anything you like with the compatibility mod.
+
+### ☑️ 2) Inedia Pain System
 
 This point is relevant only if you are using the "TerjeMedicine" mod.
 
@@ -54,31 +59,6 @@ However, if you still want to use Inedia pain debuffs in some form, I recommend 
     "InternalBleedingSystemIsActive": 0,
     ...
 },
-```
-
-### ☑️ 2) Inedia Fracture System
-
-This point is only relevant if you are using the "TerjeSkills" mod and not using the "TerjeMedicine" mod. If you are using "TerjeMedicine", it is recommended to completely disable the fracture system, as mentioned above in point 1), and in that case, this point becomes irrelevant.
-
-By default in "TerjeSkills", the level 5 athletics perk "StrongBones" reduces the chance of the character getting a fracture by too much (-75%), which breaks immersion, as in "InediaInfectedAI" the character can suffer a fracture in any limb. If you're fine with this behavior, no changes are necessary.
-
-However, if you're not satisfied with this fracture chance reduction, you can adjust it. It is recommended to reduce this value to -50%, maintaining the usefulness of the skill while avoiding imbalance in the fracture system. You can do this in your own modification by editing `config.cpp`:
-```cpp
-class CfgPatches {
-    class InediaInfectedAI_TerjeSkillsCompatibility {
-        requiredAddons[] = {"TerjeSkills"};
-    };
-};
-
-class CfgTerjeSkills {
-    class Athletic {
-        class Perks {
-            class StrongBones {
-                values[] = {-0.05, -0.1, -0.2, -0.3, -0.4, -0.5};
-            };
-        };
-    };
-};
 ```
 
 ### ☑️ 3) _Players.NoiseMultiplier*_ parameters
