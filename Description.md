@@ -2896,13 +2896,23 @@ The parameter takes a boolean value, "0" or "1".
 
 If this parameter is enabled, then shock damage, which triggers the stun animation, will accumulate cumulatively.
 
-By default, this parameter is enabled, which means that to trigger the stun animation, not the first received shock damage will be used, but the shock damage accumulated over the last 200 milliseconds.
+By default, this parameter is enabled, which means that to trigger the stun animation, not the first received shock damage will be used, but the shock damage accumulated over the last 0.1 seconds (it can be modified using the parameter _Zombies.DamageToZombieShockToStunCumulativeDamageTimeFrameSeconds_).
 
 This is necessary for weapons that inflict small damage with a single bullet to have a chance to stun the infected if they inflict damage with multiple bullets within a unit of time.
 
 For example, when firing a shotgun with buckshot, shock damage will be determined for all buckshot pellets, and therefore when firing a shotgun from close range, the infected will almost always be stunned.
 
 The same applies to rapid-fire submachine guns, such as the MP5. The infected will not be stunned if you shoot with a single bullet. However, if you hold down the trigger and hit more than 2 bullets within 200 milliseconds, the infected will be stunned.
+
+This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.DamageToZombieShockToStunCumulativeDamageTimeFrameSeconds
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to specify the time frame in seconds during which shock damage accumulation, activated by the parameter _Zombies.DamageToZombieShockToStunCumulativeDamage_, will be active.
 
 This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 

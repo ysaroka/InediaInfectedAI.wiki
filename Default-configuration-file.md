@@ -1245,6 +1245,9 @@
         "DamageToZombieShockToStunCumulativeDamage": {
             "all": 1
         },
+        "DamageToZombieShockToStunCumulativeDamageTimeFrameSeconds": {
+            "all": 0.10000000149011612
+        },
         "DamageToZombieWeaponsMultipliers": {
             "all": {
                 "all": 1.0
@@ -1613,6 +1616,8 @@
         "ArmsDeepWoundDurationSeconds": 1800.0,
         "LegsDeepWoundDurationSeconds": 1800.0,
         "TorsoDeepWoundDurationSeconds": 1800.0,
+        "LimbsDeepWoundConsciousBleedRateMultiplier": 1.0,
+        "LimbsDeepWoundUnconsciousBleedRateMultiplier": 1.0,
         "LimbsDeepWoundVanillaCutBleedRateMultiplier": 0.10000000149011612,
         "LimbsDeepWoundFromFalls": 1,
         "LegsDeepWoundFromTraps": 1,
