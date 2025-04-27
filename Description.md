@@ -4265,7 +4265,7 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 ### Players.LimbsDeepWoundConsciousBleedRateMultiplier
 ### Players.LimbsDeepWoundUnconsciousBleedRateMultiplier
 
-These parameters accepts float values from "0" to "1".
+These parameters accepts float values from "0" to infinity.
 
 These parameters allow you to modify the bleed rate multiplier for deep wounds, with a separate parameter for unconscious characters.
 
