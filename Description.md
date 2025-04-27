@@ -4250,7 +4250,7 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 ### Players.LegsDeepWoundDurationSeconds
 ### Players.TorsoDeepWoundDurationSeconds
 
-This parameter accepts float values from "0" to infinity.
+These parameters accepts float values from "0" to infinity.
 
 These parameters allow you to specify how long deep wounds of the head/arms/legs/torso will last after they are sustained.
 
@@ -4264,6 +4264,8 @@ These parameters are meaningless and will not work if the entire InediaInfectedA
 
 ### Players.LimbsDeepWoundConsciousBleedRateMultiplier
 ### Players.LimbsDeepWoundUnconsciousBleedRateMultiplier
+
+These parameters accepts float values from "0" to "1".
 
 These parameters allow you to modify the bleed rate multiplier for deep wounds, with a separate parameter for unconscious characters.
 
