@@ -2904,7 +2904,7 @@ For example, when firing a shotgun with buckshot, shock damage will be determine
 
 The same applies to rapid-fire submachine guns, such as the MP5. The infected will not be stunned if you shoot with a single bullet. However, if you hold down the trigger and hit more than 2 bullets within 200 milliseconds, the infected will be stunned.
 
-This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
 ***
 
@@ -2914,7 +2914,7 @@ This parameter accepts float values from "0" to infinity.
 
 This parameter allows you to specify the time frame in seconds during which shock damage accumulation, activated by the parameter _Zombies.DamageToZombieShockToStunCumulativeDamage_, will be active.
 
-This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
 ***
 
