@@ -3,7 +3,7 @@ A flaw has been fixed that prevented the following skills from increasing the ch
 * Strength -> LightAttacksForce (increases damage of light attacks against all creatures)
 * Strength -> HeavyAttacksForce (increases damage of heavy attacks against all creatures)
 * Hunting -> ExperiencedHunter (increases ranged weapon damage against animals)
-* Hunting -> KnowledgeAnatomy (increases melee damage against animals, multiplied by the Strength-multiplier for all creatures)
+* Hunting -> KnowledgeAnatomy (increases melee damage against animals)
 
 Fixed a compatibility issue, where the "Stealth -> ShadowTracker" skill was incorrectly affecting the footstep noise of a sprinting character (it should not affect a sprinting character).
 
