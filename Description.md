@@ -1011,7 +1011,7 @@ Based on my tests, these values correspond to the following types of movement:
 * "2.1" - jogging
 * "3" - sprinting
 
-#### Useful information
+#### Useful information on adjusting speed parameters
 * Those who adjust the speed of the infected in vanilla mode (chase mode) often confuse jogging with sprinting. Keep in mind that an unloaded character will outrun an infected jogging in any pose, but won’t be able to escape an infected sprinting.
     * In vanilla mode, the infected have 3 movement speeds:
         * Walking
