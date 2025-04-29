@@ -1011,11 +1011,15 @@ Based on my tests, these values correspond to the following types of movement:
 * "2.1" - jogging
 * "3" - sprinting
 
-Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation.
-
-To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter descriptions.
-
-Remember that:
+#### Useful information
+* Those who adjust the speed of the infected in vanilla mode (chase mode) often confuse jogging with sprinting. Keep in mind that an unloaded character will outrun an infected jogging in any pose, but won’t be able to escape an infected sprinting.
+    * In vanilla mode, the infected have 3 movement speeds:
+        * Walking
+        * Jogging
+        * Sprinting
+    * In addition, the infected can move in two animation poses (slower and faster), so each of these speeds has two sub-speeds, resulting in a total of 6 movement animations.
+    * You might be confusing one of the jogging poses with one of the sprinting poses. The infected switch between poses randomly, and this cannot be adjusted, you can only configure one of the three movement speeds.
+* Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation in vanilla mode. To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter descriptions.
 * The infected speed in search mode cannot be less than "1", so values of parameter _Zombies.SpeedLimitInSearchMode_ below "1" are meaningless.
 
 If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will not work.
