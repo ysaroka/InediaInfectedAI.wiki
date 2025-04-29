@@ -1032,7 +1032,7 @@ If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will no
 
 The parameters accepts float values.
 
-Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation. Therefore, these parameters were introduced to enhance or diminish the influence on the infected's speed.
+Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation in vanilla mode. Therefore, these parameters were introduced to enhance or diminish the influence on the infected's speed.
 
 If the value of this parameter is different from "1", then each frame the position of the infected will be shifted in the direction or against the direction of its movement depending on the multiplier. A multiplier of "0.5" means that the infected speed will be half of the vanilla speed, while a multiplier of "2" means that the infected speed will be twice the vanilla speed. If the multiplier is "1", there will be no influence on the speed.
 
