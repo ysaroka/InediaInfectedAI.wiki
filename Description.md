@@ -195,7 +195,7 @@ There are also base classes that allow you to set values for any type of creatur
 }
 ```
 
-An exact class name takes precedence over a base class, while a base class takes precedence over a group, and a group takes precedence over "all".
+In case a creature falls under multiple rules, an exact class name takes precedence over a base class, a base class takes precedence over a group, and a group takes precedence over "all".
 
 You can find more detailed information about the groups in the description of parameter [Zombies.Groups](Description#zombiesgroups).
 
