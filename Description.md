@@ -2666,39 +2666,13 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 ***
 
 ### Zombies.DamageToZombieHeadMeleeMultiplier
-
-This parameter accepts float values from "0" to infinity.
-
-Zombie head taken damage from melee weapons, multiplier.
-
-"1" is the vanilla damage multiplier.
-
-In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
-
-This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
-
-***
-
 ### Zombies.DamageToZombieHeadRangeMultiplier
-
-This parameter accepts float values from "0" to infinity.
-
-Zombie head taken damage from range weapons, multiplier.
-
-"1" is the vanilla damage multiplier.
-
-In other words, if, for example, a zombie receives 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
-
-This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled.
-
-***
-
 ### Zombies.DamageToZombieBodyMeleeMultiplier
 ### Zombies.DamageToZombieBodyRangeMultiplier
 
 This parameter accepts float values from "0" to infinity.
 
-The parameter allows you to configure the multiplier for vanilla damage received by infected (i.e., their defense). There are separate settings for melee and ranged weapons.
+The parameter allows you to configure the multiplier for vanilla damage received by infected (i.e., their defense). There are separate settings for melee and ranged weapons, as well as for head and body damage.
 
 "1" is the vanilla damage multiplier.
 
