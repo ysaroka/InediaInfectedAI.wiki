@@ -2672,7 +2672,7 @@ This parameter will not work if _Zombies.DamageToZombieHandlerIsActive_ paramete
 
 This parameter accepts float values from "0" to infinity.
 
-The parameter allows you to configure the multiplier for vanilla damage received by infected (i.e., their defense). There are separate settings for melee and ranged weapons, as well as for head and body damage.
+These parameters allow you to configure the multiplier for vanilla damage received by the infected (i.e., their defense). There are separate settings for melee and ranged weapons, as well as for head and body damage.
 
 "1" is the vanilla damage multiplier.
 
