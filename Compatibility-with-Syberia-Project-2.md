@@ -91,15 +91,51 @@ By default, the mod is configured to transmit vanilla sepsis when the player get
 
 Essentially, this mechanic is fully compatible with "TerjeMedicine", and you can use it to transmit any custom diseases to the player.
 
-However, the default parameters are not suitable for "TerjeMedicine", and if you do not need to transmit any custom diseases to the player, simply disable it in "InediaInfectedAI":
+However, the default parameters are not suitable for "TerjeMedicine", and if you do not need to transmit any custom diseases to the player, simply disable it in "InediaInfectedAI" config:
 ```cpp
-Zombies.DiseasesToPlayerHandlerIsActive = 0
+"Zombies": {
+    ...
+    "DiseasesToPlayerHandlerIsActive": {
+        "all": 0
+    },
+    ...
+},
 ```
 
 ### ☑️ 5) Mechanics of attacking unconscious players
 
 This point is relevant only if you are using the "TerjeSkills" mod.
 
-Disable the "InediaInfectedAI" parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_, allowing "TerjeSkills" to fully manage infected attacks on unconscious players.
+Disable the "InediaInfectedAI" parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_, allowing "TerjeSkills" to fully manage infected attacks on unconscious players:
+```cpp
+"Zombies": {
+    ...
+    "AttackPlayersUnconsciousHandlerIsActive": {
+        "all": 0
+    },
+    ...
+},
+```
 
 If you do not do this, the perk "TerjeSkills" that allows the player to disable these attacks will not work.
+
+### ☑️ 6) Disabling Inedia-damage from infected to player stamina
+
+This point is relevant only if you are using the "TerjeSkills" mod.
+
+"TerjeSkills" already includes its own stamina damage system, which depends on certain perks. Therefore, it is recommended to completely disable Inedia stamina damage.
+If not disabled, stamina damage will be applied both by "TerjeSkills" and "InediaInfectedAI". However, "TerjeSkills" perks do not affect the damage from "InediaInfectedAI", which will break the intended perk logic.
+
+Inedia stamina damage from infected can be disabled via the Inedia-config:
+```cpp
+"Zombies": {
+    ...
+    "DamageToPlayerStaminaPercent": {
+        "all": 0
+    },
+    "DamageToPlayerInBlockStaminaPercent": {
+        "all": 0
+    },
+    ...
+},
+```
