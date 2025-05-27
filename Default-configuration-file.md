@@ -1659,7 +1659,7 @@
             }
         },
         "CollisionsSoundThreshold": {
-            "all": 30.0
+            "all": 50.0
         },
         "CollisionsSpeedReductionMultiplier": {
             "all": 1.0
