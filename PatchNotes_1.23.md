@@ -1,5 +1,5 @@
-### ☑️ 1) XXX
-*
+### ☑️ *) A new section related to stamina damage has been added to the compatibility guide with Terje mods.
+https://github.com/ysaroka/InediaInfectedAI/wiki/Compatibility-with-Syberia-Project-2#%EF%B8%8F-6-disabling-inedia-damage-from-infected-to-player-stamina
 
 ### ☑️ *) Fixes:
 - Fixed an issue where infected sometimes didn’t throw projectiles at certain types of vehicles because the vanilla vehicle coordinates were slightly underground, causing the condition for detecting a target on an obstacle to fail. It may have also affected projectile throws by infected when the player was underground inside certain mapping objects.
