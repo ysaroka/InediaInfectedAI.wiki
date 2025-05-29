@@ -250,7 +250,7 @@ When receiving gunshot or piercing weapon damage to the torso from other players
 ***
 
 # Other settings and parameters.
-* Using parameters _Players.VehicleCrashPainMultiplier_, _Players.VehicleCollisionsPainMultiplier_, _Players.FallPainMultiplier_, and _Players.ExplosionsPainMultiplier_, you can specify the pain multipliers that the character receives from vehicle crashes, collisions with vehicles, falls from height, and explosions.
+* Using parameters _Players.VehicleCrashPainMultiplier_, _Players.VehicleCollisionsPainMultiplier_, _Players.FallPainMultiplier_, _Players.ExplosionsPainMultiplier_, and _Players.FireDamagePainMultiplier_, you can specify the pain multipliers that the character receives from vehicle crashes, collisions with vehicles, falls from height, explosions and fireplace.
 * Using the parameter _Players.ArmsPainUnrestrainItems_ you can adjust the amount of pain damage per second for any item from which the character attempts to break free (e.g., handcuffs).
 * If you want to keep the pain system and debuffs but only disable debuff badges, use parameter _Players.ShowPainBadges_.
 * The _Players.PainSystemNotificationsType_ parameter allows you to change the notification type for the pain system (to in-game chat, pop-up, or disable notifications altogether).

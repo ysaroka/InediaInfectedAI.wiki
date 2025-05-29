@@ -3945,6 +3945,18 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 
 ***
 
+### Players.FireDamagePainMultiplier
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to specify the pain multiplier that the character receives from fire damage (fireplace).
+
+For example, by setting the multiplier to "0.5", you can reduce the pain by half, and by setting it to "2", you can double the pain.
+
+This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
 ### Players.UnconsciousWhenHeadBreak
 
 The parameter takes a boolean value, "0" or "1".
