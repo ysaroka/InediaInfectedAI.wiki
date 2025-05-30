@@ -1,4 +1,16 @@
-### ☑️ 1) A new section related to stamina damage has been added to the compatibility guide with Terje mods.
+### ☑️ 1) Major changes in the smell mechanics to add immersion and realism.
+The smell mechanics as they were before were not very realistic because, instead of actually searching for the player, the infected essentially just walked straight to the player and found them.
+
+To prevent this from happening, the parameter _Zombies.SmellsChaseMultiplier_ was added:
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiessmellschasemultiplier
+
+Its purpose is that after detecting the player, the infected starts searching not exactly at the player’s position but at one of the points located between the player and the infected, thereby creating the appearance of a genuine search. By default, this parameter is set to `0.6`. If you want to revert to the old mechanic, where infected would go straight to the player after detection, you can set this parameter to `1`.
+
+Additionally, the parameter _Zombies.SmellsSphereRadius_ was split into two parameters: _Zombies.SmellsSphereRadiusInCalmMode_ and _Zombies.SmellsSphereRadiusInSearchMode_. This means infected will now bother players much less in calm mode, allowing stealth to be used more often, but at the same time they have become much more dangerous in terms of smell detection in search mode.
+
+In fact, all these changes to the smell system, which might seem like a nerf, are actually a prelude to a mechanic I plan to add once I have a bit more time. I won’t go into all the details, but the essence is to make infected in search mode much more dangerous when it comes to detecting players than they are now, because search mode is essentially the infected’s high-alert state. This will eliminate some current exploits, such as clearing military locations by shooting near the object to lure infected out without killing or risk. Soon, making such shots and triggering infected into search mode will be a very risky move for both the shooter and anyone nearby.
+
+### ☑️ 2) A new section related to stamina damage has been added to the compatibility guide with Terje mods.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Compatibility-with-Syberia-Project-2#%EF%B8%8F-6-disabling-inedia-damage-from-infected-to-player-stamina
 
 ### ☑️ *) Fixes:
