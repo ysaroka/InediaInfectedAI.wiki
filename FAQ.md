@@ -11,7 +11,7 @@
 * [Conflict with mods that modify damage to players or survivors, such as PVEZ.](#conflict-with-mods-that-modify-damage-to-players-or-survivors-such-as-pvez)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
 * [How does the logic of vehicle attack work?](#how-does-the-logic-of-vehicle-attack-work)
-* [How to configure the projectile throwing system?](#how-to-configure-the-projectiles-throwing-system)
+* [How to configure the projectiles throwing system?](#how-to-configure-the-projectiles-throwing-system)
 * [When dealing damage, the infected stun the player and apply various debuffs. How can I configure this?](#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this)
 * [How does the player pain system work?](#how-does-the-player-pain-system-work)
 * [How to set up the character's armor to protect against pain system debuffs?](#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs)
@@ -306,7 +306,9 @@ If no players are detected around the entity, all possible elements of the vehic
 
 First and foremost, you need to configure the projectiles themselves, their type, conditions of use, this is done using parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
 
-If you have an updated configuration file, then by default the following types of projectiles are already set up: "GarbageIfPlayerOnObstacle", "FlashGrenade", "HEGrenade", "GasGrenade", as well as some thematic projectiles. If you have an old configuration file or you deleted some projectiles, you can always find the default parameter values in the [default configuration file](Default-configuration-file).
+To make it easier to understand how the entire system works, you can think of each projectile in this list as something like a weapon permanently attached to the infected. This weapon will shoot according to certain rules that you set (for example, ammo type, damage, ammo limits, shooting conditions depending on the target’s position, characteristics of the target itself, and so on). After configuring the projectile (weapon), you will then attach it to the infected. If more than one projectile (weapon) is attached to an infected, it will randomly switch between them while checking the conditions and the possibility to shoot.
+
+If you have an updated configuration file, then by default the following projectiles are already set up: "GarbageIfPlayerOnObstacle", "FlashGrenade", "HEGrenade", "GasGrenade", as well as some thematic projectiles. If you have an old configuration file or you deleted some projectiles, you can always find the default parameter values in the [default configuration file](Default-configuration-file).
 
 After you have configured the projectiles or if you are satisfied with the default projectiles, you need to bind them to the infected. This is done using parameter [Zombies.ThrowingProjectilesHandlerProjectilesList](Description#zombiesthrowingprojectileshandlerprojectileslist).
 
@@ -318,7 +320,7 @@ After binding the projectiles, or if you are satisfied with the default binding,
 
 Since the same projectile, for example a stick, can cause different damage depending on the person who threw it, a multiplier [Zombies.ThrowingProjectilesHandlerDamageMultiplier](Description#zombiesthrowingprojectileshandlerdamagemultiplier) has been added. This global multiplier allows for adjusting the damage of all projectiles associated with the infected, thereby implementing the logic of damage alteration based on the infected's strength. By default, this parameter is already configured for infected groups "lowstr", "mediumstr", and "highstr".
 
-You can also disable their ability to throw projectiles at vehicles using parameter [Zombies.ThrowingProjectilesHandlerVehiclesDamageMultiplier](Description#zombiesthrowingprojectileshandlervehiclesdamagemultiplier). Simply set the value of this parameter to "0".
+You can also disable or adjust the damage that different types of infected deal to vehicles with projectiles by using the parameter [Zombies.ThrowingProjectilesHandlerVehiclesDamageMultiplier](Description#zombiesthrowingprojectileshandlervehiclesdamagemultiplier). Simply set the value of this parameter within the range "0...1", or set it to "0" to completely disable vehicle damage for the infected type you want.
 
 Keep in mind that regardless of the conditions, the infected cannot make a throw more often than once every 3 seconds, and also cannot make a throw if the distance to the player exceeds 50 meters. This is done to save server FPS, reduce the distance of raycasts, and their quantity. He can also throw projectiles only in a state of chasing, otherwise he simply does not see the target.
 

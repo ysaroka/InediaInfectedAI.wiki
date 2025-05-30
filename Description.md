@@ -456,10 +456,11 @@ Now let's explore the parameters further:
 * Default value: 1
 #### _Parameters.ThrowConditionAllowThrowingToPlayers_
 * Should infected be allowed to throw this projectile at players? This parameter takes a boolean value, 0 or 1.
+* Keep in mind that if a player is riding a horse ("DayZ Horse" mod), this condition will not work. To disable throwing projectiles at players on horses, use the parameter _Parameters.ThrowConditionAllowThrowingToHorsePlayers_.
 * Default value: 1
 #### _Parameters.ThrowConditionAllowThrowingToHorsePlayers_
-* Should infected be allowed to throw this projectile at players riding horses? This parameter takes a boolean value, 0 or 1.
-* This parameter will not work if the _Parameters.ThrowConditionAllowThrowingToPlayers_ parameter is disabled.
+* Should infected be allowed to throw this projectile at players riding horses ("DayZ Horse" mod)? This parameter takes a boolean value, 0 or 1.
+* Keep in mind that this parameter only affects players on horseback ("DayZ Horse" mod) and does not influence the logic for throwing projectiles at dismounted players. To configure the logic for throwing projectiles at dismounted players, use the parameter _Parameters.ThrowConditionAllowThrowingToPlayers_.
 * Default value: 1
 #### _Parameters.ThrowConditionAllowThrowingToAnimals_
 * Should infected be allowed to throw this projectile at animals? This parameter takes a boolean value, 0 or 1.
