@@ -457,6 +457,10 @@ Now let's explore the parameters further:
 #### _Parameters.ThrowConditionAllowThrowingToPlayers_
 * Should infected be allowed to throw this projectile at players? This parameter takes a boolean value, 0 or 1.
 * Default value: 1
+#### _Parameters.ThrowConditionAllowThrowingToHorsePlayers_
+* Should infected be allowed to throw this projectile at players riding horses? This parameter takes a boolean value, 0 or 1.
+* This parameter will not work if the _Parameters.ThrowConditionAllowThrowingToPlayers_ parameter is disabled.
+* Default value: 1
 #### _Parameters.ThrowConditionAllowThrowingToAnimals_
 * Should infected be allowed to throw this projectile at animals? This parameter takes a boolean value, 0 or 1.
 * Default value: 1
