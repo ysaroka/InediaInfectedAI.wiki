@@ -1079,15 +1079,13 @@ If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will no
 
 This parameters accepts float values from "0" to "1".
 
-This parameter allows you to adjust how aggressively the infected chase the player after detecting their smell.
+This parameter allows you to adjust the intensity of the infected's chase of the player after detecting their smell.
 
-In simple terms, once the player’s smell is detected, the infected draws a straight line (a distance) between itself and the player who emitted the smell, and then activates search mode at the end of that line. This parameter is a multiplier for that distance: the lower the value, the farther from the player the infected will begin its search, the higher the value, the closer to the player the search will start.
+Simply put, after detecting the player's smell, the infected starts searching for the player at one of the points located on the line between the infected and the player. This parameter acts as a multiplier of that line (distance): the lower the value, the farther from the player and closer to the infected’s position the infected will start searching; the higher the value, the closer to the player and farther from the infected’s position the search will begin.
 
-The parameter accepts float values from "0...1". Setting it to "1" means that once the smell is detected, the distance remains unchanged and the infected will head directly toward the player. Setting it to "0.5" means the infected will move to the nearest available point somewhere between itself and the player, thus simulating a search behavior.
+For example, if set to "1", after detecting the player’s smell, the infected will start searching exactly at the player’s position, meaning it will quickly find them. If set to "0.5", the infected will start searching at the nearest available point between the infected and the player. In this case, if the infected’s smell perception radius in chase mode (parameter Zombies.SmellsSphereRadiusInSearchMode) is set fairly large, the infected will slowly approach the player, continuously detecting their smell, thus creating a realistic, immersive chase experience.
 
-If the radius of the sphere in search mode is set large enough, the infected will slowly approach the player, constantly detecting their smell along the way, creating a more realistic and immersive search.
-
-I do not recommend setting this parameter to "0" or "1", as in the first case the infected will almost never find the player, and in the second case it will find the player every time.
+I do not recommend setting this parameter to "0" or "1", because in the first case the infected will almost never find the player, and in the second case, the infected will find the player every time after detecting their smell.
 
 If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
