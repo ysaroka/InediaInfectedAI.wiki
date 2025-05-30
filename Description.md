@@ -1062,9 +1062,32 @@ Whether smells handler is active. If "1" - zombie will react to players smells.
 
 ***
 
-### Zombies.SmellsSphereRadius
+### Zombies.SmellsSphereRadiusInCalmMode
+### Zombies.SmellsSphereRadiusInSearchMode
 
-The radius of sphere around zombie that it smells inside.
+This parameters accepts float values from "0" to infinity.
+
+The radius of the sphere around the zombie within which it can smell. Separate parameters for calm and search modes.
+
+The radius of the sphere is affected by rain and, to a lesser extent, fog, depending on the intensity.
+
+If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.SmellsChaseMultiplier
+
+This parameters accepts float values from "0" to "1".
+
+This parameter allows you to adjust how aggressively the infected chase the player after detecting their smell.
+
+In simple terms, once the player’s smell is detected, the infected draws a straight line (a distance) between itself and the player who emitted the smell, and then activates search mode at the end of that line. This parameter is a multiplier for that distance: the lower the value, the farther from the player the infected will begin its search, the higher the value, the closer to the player the search will start.
+
+The parameter accepts float values from "0...1". Setting it to "1" means that once the smell is detected, the distance remains unchanged and the infected will head directly toward the player. Setting it to "0.5" means the infected will move to the nearest available point somewhere between itself and the player, thus simulating a search behavior.
+
+If the radius of the sphere in search mode is set large enough, the infected will slowly approach the player, constantly detecting their smell along the way, creating a more realistic and immersive search.
+
+I do not recommend setting this parameter to "0" or "1", as in the first case the infected will almost never find the player, and in the second case it will find the player every time.
 
 If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1076,7 +1099,7 @@ The parameter takes a boolean value, "0" or "1".
 
 If the parameter is enabled, the infected will not react to the player smell when they are nearby from behind the infected. This eliminates situations where the infected would respond to the smell of a player attempting a stealth kill, preventing them from completing it. Now, performing a stealth kill will be much easier.
 
-The player being nearby means being within a distance less than _Zombies.SmellsSphereRadius_ * 3 meters.
+The player being nearby means being within a distance less than `[smells sphere radius] * 3` meters.
 
 If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -1086,7 +1109,7 @@ If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will no
 
 The parameter allows specifying the number of seconds for which the smell mechanics will be disabled after the infected detects the player's smell.
 
-This is necessary in situations where the radius of the infected's olfaction sphere (parameter _Zombies.SmellsSphereRadius_) is significantly increased.
+This is necessary in situations where the radius of the infected's olfaction sphere (parameter _Zombies.SmellsSphereRadiusInCalmMode_ or _Zombies.SmellsSphereRadiusInSearchMode_) is significantly increased.
 
 For example, if the olfaction sphere radius is set to 30 meters, infected will constantly react to the player's smell and won't disperse even if the player hides on a rooftop, preventing them from escaping.
 

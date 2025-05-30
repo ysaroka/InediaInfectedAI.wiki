@@ -521,8 +521,14 @@
         "SmellsHandlerIsActive": {
             "all": 1
         },
-        "SmellsSphereRadius": {
-            "all": 2.0
+        "SmellsSphereRadiusInCalmMode": {
+            "all": 1.5
+        },
+        "SmellsSphereRadiusInSearchMode": {
+            "all": 3.0
+        },
+        "SmellsChaseMultiplier": {
+            "all": 0.6000000238418579
         },
         "SmellsAllowStealthKills": {
             "all": 1
