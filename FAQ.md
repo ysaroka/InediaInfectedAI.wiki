@@ -145,7 +145,7 @@ As for the parameters _Zombies.React*_ that overlap with the vanilla mechanics a
 
 ### The infected can hear the silencer shot very well. Why is that?
 
-First of all, you need to realize that there are several irritants that you might have confused with the reaction of infected to a shot from a silencer:
+First of all, you need to understand that there are several irritants you might have confused with the vanilla reaction of the infected to a shot from a silencer:
 * Reaction to the fall of another infected's body (about 15 meters radius from where the body falls by default);
 * Reaction to the fall of the bullet if you shoot into a bush, ground or wall - the infected hear it well and react;
 * Also, this modification includes a mechanic that irritates the infected if a suppressed shot is fired more than once every 5 seconds. This slightly reduces the overpowered nature of silent weapons in the game, while still keeping them effective if you shoot no more than once every 5 seconds. This is configured by the [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) parameter (set it to "0" if you want to disable this mechanic, or you can also set the value of this parameter to something like "0.3" if you want the infected not to hear single suppressed shots, but still be able to hear automatic or burst fire, even when using a suppressor);
