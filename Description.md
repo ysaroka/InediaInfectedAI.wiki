@@ -4576,11 +4576,13 @@ This modification introduces a mechanic that allows the infected to hear suppres
 
 This parameter allows you to set that time interval.
 
-By default, it is set to "5" seconds, meaning the infected will not hear a suppressed shot if it occurs less often than once every "5" seconds, but they will hear it clearly if shots are fired more frequently than that.
+By default, it is set to "5" seconds, meaning the infected will not hear a suppressed shot if it occurs less often than once every "5" seconds, but they will hear it clearly if shots are fired more frequently than that. This slightly reduces the overpowered nature of silent weapons in the game, while still keeping them effective if you shoot no more than once every "5" seconds.
 
-The hearing radius of a suppressed shot depends on the weapon type but cannot exceed 120 meters.
+You can also set the value of this parameter to something like "0.3" if you want the infected not to hear single suppressed shots, but still be able to hear automatic or burst fire, even when using a suppressor.
 
 If you want to disable this mechanic, set this parameter to "0".
+
+The hearing radius of a suppressed shot depends on the weapon type but cannot exceed 120 meters.
 
 ***
 
