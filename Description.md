@@ -4187,6 +4187,8 @@ The parameter takes a boolean value, "0" or "1".
 
 If this parameter is set to "0", the extended limb fracture system will be completely disabled, reverting everything to the vanilla conditions. In other words, limb pain will no longer affect fractures at all, including leg fractures and creatures will no longer break the player's limbs (including legs) by any method other than the vanilla one - keep that in mind.
 
+If you want to disable limb fractures for specific limbs, use the [Players.#LIMB#BreakDurationSeconds](#playersheadbreakdurationseconds) parameters.
+
 You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
@@ -4251,6 +4253,8 @@ This parameter is meaningless and will not work if the entire InediaInfectedAI p
 The parameter takes a boolean value, "0" or "1".
 
 If this parameter is set to "0", the limb deep wound system will be completely disabled, reverting everything to the vanilla conditions.
+
+If you want to disable deep wounds for specific limbs, use the [Players.#LIMB#DeepWoundDurationSeconds](#playersheaddeepwounddurationseconds) parameters.
 
 You can read more about the deep wound system [here](Inedia-Pain-system-guide#deep-wounds-system).
 
