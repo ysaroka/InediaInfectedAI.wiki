@@ -50,6 +50,11 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Zombies.AttackCar*](Description#zombiesattackcarhandlerisactive)
 * Adjusting the zombie movement speed in different modes.
     * [Zombies.Speed*](Description#zombiesspeedhandlerisactive)
+* Settings for jumping infected up and down (уou can configure the maximum jump height, jump frequency, and jump chance).
+Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ that allows infected to jump towards the player while attempting to escape from a stuck position. This parameter is independent of the up and down jump handlers and must be disabled separately.
+    * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
+    * [Zombies.DownJump*](Description#zombiesdownjumphandlerisactive)
+    * [Zombies.StuckJumpHandlerIsActive](Description#zombiesstuckjumphandlerisactive)
 * Infected can react to various irritants, such as light and noise items, player noise, door noise, the noise of another infected's body falling, and the screaming of another infected. Their reaction to such irritants, as well as their ability to destroy light and noise items, is customized by the _Zombies.React*_ parameters.
     * [Zombies.React*](Description#zombiesreacthandlerisactive)
     * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
@@ -57,11 +62,6 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
     * [BloodParticlesLimit](Description#bloodparticleslimit)
     * [BloodParticleDurationSeconds](Description#bloodparticledurationseconds)
-* Settings for jumping infected up and down (уou can configure the maximum jump height, jump frequency, and jump chance).
-Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ that allows infected to jump towards the player while attempting to escape from a stuck position. This parameter is independent of the up and down jump handlers and must be disabled separately.
-    * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
-    * [Zombies.DownJump*](Description#zombiesdownjumphandlerisactive)
-    * [Zombies.StuckJumpHandlerIsActive](Description#zombiesstuckjumphandlerisactive)
 * In this modification, infected have the ability to throw projectiles at players. Similarly, players can throw projectiles at infected and animals. Below are the settings related to this mechanic. You can also refer to the [FAQ section](FAQ#how-to-configure-the-projectiles-throwing-system) for configuring this mechanic.
     * [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles)
     * [Zombies.ThrowingProjectilesHandler*](Description#zombiesthrowingprojectileshandlerisactive)
