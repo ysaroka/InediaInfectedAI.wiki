@@ -2,7 +2,7 @@ Welcome to the InediaInfectedAI wiki!
 
 ### Introduction
 
-📋 [Configuration guide](Configuration-guide) for setting up the modification if you have installed the modification for the first time and don't know where to start.
+📋 [Configuration guide](Configuration-guide) for setting up the modification if you have installed the modification for the first time and don't know where to start. This configuration guide contains comprehensive information on setting up the "InediaInfectedAI" modification. If you didn't find something, it is most likely because such mechanics are not present in the modification. The guide includes descriptions of all the existing mechanics in the modification, with links to the parameters that allow you to configure these mechanics, as well as providing links and information on how to adjust these parameters.
 
 ⚠ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
 
