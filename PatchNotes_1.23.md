@@ -39,6 +39,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Compatibility-with-Syberia-Proj
 - Now, if an infected strikes a vehicle with a melee attack, the sound of a heavy hit will only play if the damage exceeds `3%`. In other cases, a light hit sound will be played. This adds a bit more realism when hitting vehicles with high protection.
 - The default value of the parameter _Vehicles.CollisionsSoundThreshold_ has been changed to `50 km/h`, as it is unlikely that a loud sound of vehicle destruction from colliding with an infected body would occur at lower speeds.
 - Fixed a bug where infected that jumped onto user vehicles or objects were unable to jump off.
+- Fixed an issue in the "StuckJumpHandler" functionality that allowed infected to jump through the geometry of certain objects. The bug was most noticeable with train cars - in chase mode, infected could jump into a car through its walls and attack the player. This behavior has been fully prevented.
 
 You can always check what has changed in the default configuration file, which is updated after each modification update:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
