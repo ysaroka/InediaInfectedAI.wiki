@@ -67,11 +67,19 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
 * Infected can react to various irritants, such as light and noise items, player noise, door noise, the noise of another infected's body falling, and the screaming of another infected. Their reaction to such irritants, as well as their ability to destroy light and noise items, is customized by the _Zombies.React*_ parameters.
     * [Zombies.React*](Description#zombiesreacthandlerisactive)
     * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
+* You can also influence the time after which an infected will lose interest in the irritant if it cannot reach it. This is a global parameter and cannot be configured for a specific type of zombie.
+    * [LossInterestToIrritantAfterSeconds](Description#lossinteresttoirritantafterseconds)
 * There is also an option to configure custom irritants, such as mod items that can be turned on and off.
     * [Zombies.CustomIrritants](Description#zombiescustomirritants)
     * [Zombies.ReactCustomIrritants](Description#zombiesreactcustomirritants)
 * With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
     * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
+* In the _Vehicles.*_ section, there is an option to influence the noise emitted by the vehicle, flexibly adjust the radius of attracting zombies by the noise of various vehicles. Also, in the _Vehicles.*_ section, you can influence the sound emitted by the vehicle when colliding with infected and the vehicle slowdown when colliding with infected.
+    * [Vehicles.Noise](Description#vehiclesnoise)
+    * [Vehicles.CollisionsSoundThreshold](Description#vehiclescollisionssoundthreshold)
+    * [Vehicles.CollisionsSpeedReductionMultiplier](Description#vehiclescollisionsspeedreductionmultiplier)
+* Since infected in the game can hear the sound of doors opening/closing, there is a mechanic for silently opening/closing doors in the game. If you disable the mechanic of quiet door opening/closing for players, zombies will also stop hearing the sound of door opening/closing. By default, the quiet door opening function is disabled in the modification, and only the quiet door closing function is active. However, if for any reason you wish to enable the quiet door opening function, please make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
+    * [Players.QuietDoorOpeningMechanic*](Description#playersquietdooropeningmechanicisactive)
 * Infected in close combat have become slightly smarter.
 Now they recklessly rush only towards the player who has turned their back to them.
 However, if the player is facing them directly, the infected analyze the threat and may slow down at a certain moment, thereby dodging a powerful blow.
@@ -99,14 +107,6 @@ Using the following parameters, you can adjust the jump probability and cooldown
     * [Zombies.Smells*](Description#zombiessmellshandlerisactive)
 * The ability for infected to attack animals. If your server features custom animals and you want to flexibly configure their friendship with the infected, pay attention to parameter [Zombies.AttackAnimalsCustom](Description#zombiesattackanimalscustom).
     * [Zombies.AttackAnimals*](Description#zombiesattackanimalshandlerisactive)
-* In the _Vehicles.*_ section, there is an option to influence the noise emitted by the vehicle, flexibly adjust the radius of attracting zombies by the noise of various vehicles. Also, in the _Vehicles.*_ section, you can influence the sound emitted by the vehicle when colliding with infected and the vehicle slowdown when colliding with infected.
-    * [Vehicles.Noise](Description#vehiclesnoise)
-    * [Vehicles.CollisionsSoundThreshold](Description#vehiclescollisionssoundthreshold)
-    * [Vehicles.CollisionsSpeedReductionMultiplier](Description#vehiclescollisionsspeedreductionmultiplier)
-* You can also influence the time after which an infected will lose interest in the irritant if it cannot reach it. This is a global parameter and cannot be configured for a specific type of zombie.
-    * [LossInterestToIrritantAfterSeconds](Description#lossinteresttoirritantafterseconds)
-* Since infected in the game can hear the sound of doors opening/closing, there is a mechanic for silently opening/closing doors in the game. If you disable the mechanic of quiet door opening/closing for players, zombies will also stop hearing the sound of door opening/closing. By default, the quiet door opening function is disabled in the modification, and only the quiet door closing function is active. However, if for any reason you wish to enable the quiet door opening function, please make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
-    * [Players.QuietDoorOpeningMechanic*](Description#playersquietdooropeningmechanicisactive)
 * You can enable or disable the ability to butcher zombies like animals, and also configure the list of items that will drop from them.
     * [Zombies.CanBeButchered](Description#zombiescanbebutchered)
     * [Zombies.Butchering*](Description#zombiesbutcheringseconds)
