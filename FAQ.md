@@ -477,7 +477,23 @@ You can disable the bleeding system entirely for the specific boss/mutant by set
 }
 ```
 
-If you don't want to disable the bleeding system entirely, you can try increasing the blood volume with _Zombies.BloodVolumeMl_ parameter. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time.
+If you don't want to disable the bleeding system entirely, you can try increasing the blood volume with _Zombies.BloodVolumeMl_ parameter. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time:
+```json
+{
+    "Zombies": {
+        ...
+        "BloodVolumeMl": {
+            "all": 0,
+            "Horse_Base": 30000,
+            "Animal_BosTaurus": 30000,
+            "Animal_BosTaurusF": 30000,
+            "YourBossMutantClass": 30000
+        },
+        ...
+    },
+    ...
+}
+```
 
 Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
 
