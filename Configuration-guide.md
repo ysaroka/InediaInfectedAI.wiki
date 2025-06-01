@@ -58,6 +58,8 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
 * Infected can react to various irritants, such as light and noise items, player noise, door noise, the noise of another infected's body falling, and the screaming of another infected. Their reaction to such irritants, as well as their ability to destroy light and noise items, is customized by the _Zombies.React*_ parameters.
     * [Zombies.React*](Description#zombiesreacthandlerisactive)
     * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
+* With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
+    * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
 * Infected and animals in this mod have a blood system, meaning they can die from blood loss when wounded. Using these parameters, you can configure various aspects of the blood system, such as blood volume, bleeding severity, regeneration rate. You can also disable blood splatters when creatures take damage or turn off the blood trails that wounded creatures leave on the ground. Additionally, if your clients experience performance issues due to a large number of blood particles, there are server parameters that allow you to globally configure a limit on the number of particles and their duration for all clients (_BloodParticlesLimit_, _BloodParticleDurationSeconds_). Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
     * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
     * [BloodParticlesLimit](Description#bloodparticleslimit)
@@ -90,8 +92,6 @@ Using the following parameters, you can adjust the jump probability and cooldown
     * [Zombies.StunToPlayer*](Description#zombiesstuntoplayerchancepercent)
 * If you need the weapon to be knocked out of the player's hands with a certain chance when they receive damage from a creature, use these parameters. By default, these chances are set to 0%, meaning creatures do not knock weapons out of the character's hands. Do not confuse these parameters with parameter [Zombies.PainToPlayerArms*DisarmMultiplier](Description#zombiespaintoplayerarmsdisarmmultiplier), which depends on the Inedia pain system and only works when the hands are damaged.
     * [Zombies.DisarmToPlayer*ChancePercent](Description#zombiesdisarmtoplayerchancepercent)
-* With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
-    * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
 * Settings for infected smell perception, as well as other mechanics related to smells.
     * [Zombies.Smells*](Description#zombiessmellshandlerisactive)
 * The ability for infected to attack animals. If your server features custom animals and you want to flexibly configure their friendship with the infected, pay attention to parameter [Zombies.AttackAnimalsCustom](Description#zombiesattackanimalscustom).
