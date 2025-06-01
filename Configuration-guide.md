@@ -55,11 +55,6 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
     * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
     * [Zombies.DownJump*](Description#zombiesdownjumphandlerisactive)
     * [Zombies.StuckJumpHandlerIsActive](Description#zombiesstuckjumphandlerisactive)
-* Infected can react to various irritants, such as light and noise items, player noise, door noise, the noise of another infected's body falling, and the screaming of another infected. Their reaction to such irritants, as well as their ability to destroy light and noise items, is customized by the _Zombies.React*_ parameters.
-    * [Zombies.React*](Description#zombiesreacthandlerisactive)
-    * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
-* With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
-    * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
 * Infected and animals in this mod have a blood system, meaning they can die from blood loss when wounded. Using these parameters, you can configure various aspects of the blood system, such as blood volume, bleeding severity, regeneration rate. You can also disable blood splatters when creatures take damage or turn off the blood trails that wounded creatures leave on the ground. Additionally, if your clients experience performance issues due to a large number of blood particles, there are server parameters that allow you to globally configure a limit on the number of particles and their duration for all clients (_BloodParticlesLimit_, _BloodParticleDurationSeconds_). Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
     * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
     * [BloodParticlesLimit](Description#bloodparticleslimit)
@@ -69,6 +64,14 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
     * [Zombies.ThrowingProjectilesHandler*](Description#zombiesthrowingprojectileshandlerisactive)
 * If, for some reason, you are not satisfied with the projectile throwing mechanics or jumping mechanics, this modification offers another mechanic that prevents players from killing infected while sitting on obstacles without consequences. This is the mechanic of ranged attacks, whereby infected will reach out to attack the player at approximately the same distance at which the player reaches them. By default, it is turned off, but you can enable it, adjust the radius, obstacle height, or leave the parameters at their default values.
     * [Zombies.RangeAttacksHandler*](Description#zombiesrangeattackshandlerisactive)
+* Infected can react to various irritants, such as light and noise items, player noise, door noise, the noise of another infected's body falling, and the screaming of another infected. Their reaction to such irritants, as well as their ability to destroy light and noise items, is customized by the _Zombies.React*_ parameters.
+    * [Zombies.React*](Description#zombiesreacthandlerisactive)
+    * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
+* There is also an option to configure custom irritants, such as mod items that can be turned on and off.
+    * [Zombies.CustomIrritants](Description#zombiescustomirritants)
+    * [Zombies.ReactCustomIrritants](Description#zombiesreactcustomirritants)
+* With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
+    * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
 * Infected in close combat have become slightly smarter.
 Now they recklessly rush only towards the player who has turned their back to them.
 However, if the player is facing them directly, the infected analyze the threat and may slow down at a certain moment, thereby dodging a powerful blow.
@@ -100,9 +103,6 @@ Using the following parameters, you can adjust the jump probability and cooldown
     * [Vehicles.Noise](Description#vehiclesnoise)
     * [Vehicles.CollisionsSoundThreshold](Description#vehiclescollisionssoundthreshold)
     * [Vehicles.CollisionsSpeedReductionMultiplier](Description#vehiclescollisionsspeedreductionmultiplier)
-* There is also an option to configure custom irritants, such as mod items that can be turned on and off.
-    * [Zombies.CustomIrritants](Description#zombiescustomirritants)
-    * [Zombies.ReactCustomIrritants](Description#zombiesreactcustomirritants)
 * You can also influence the time after which an infected will lose interest in the irritant if it cannot reach it. This is a global parameter and cannot be configured for a specific type of zombie.
     * [LossInterestToIrritantAfterSeconds](Description#lossinteresttoirritantafterseconds)
 * Since infected in the game can hear the sound of doors opening/closing, there is a mechanic for silently opening/closing doors in the game. If you disable the mechanic of quiet door opening/closing for players, zombies will also stop hearing the sound of door opening/closing. By default, the quiet door opening function is disabled in the modification, and only the quiet door closing function is active. However, if for any reason you wish to enable the quiet door opening function, please make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
