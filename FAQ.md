@@ -586,7 +586,20 @@ The _Zombies.BloodParticlesBirthRateLimit_ parameter allows you to reduce the "b
 
 There are several ways to address this issue.
 
-You can disable the injury system entirely for the specific boss/mutant by setting the parameter _Zombies.InjuryHandlerIsActive_ to "0".
+You can disable the injury system entirely for the specific boss/mutant by setting the parameter _Zombies.InjuryHandlerIsActive_ to "0":
+```json
+{
+    "Zombies": {
+        ...
+        "InjuryHandlerIsActive": {
+            "all": 1,
+            "YourBossMutantClass": 0
+        },
+        ...
+    },
+    ...
+}
+```
 
 If you don't want to disable the injury system entirely, you can try increasing the amount of damage the infected needs to incur limb injury (parameters _InjuryHandlerDamageThresholdToInjury(Arm/Leg)_). By default, it is set to 30 HP, but you can adjust it to 500 HP, 1000 HP, and beyond.
 
