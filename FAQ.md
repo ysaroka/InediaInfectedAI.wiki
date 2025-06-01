@@ -477,17 +477,14 @@ You can disable the bleeding system entirely for the specific boss/mutant by set
 }
 ```
 
-If you don't want to disable the bleeding system entirely, you can try increasing the blood volume with _Zombies.BloodVolumeMl_ parameter. The default value for a regular zombie is 5000 ml. Depending on the boss's strength, you can set it to 10000, 20000, or even 30000, and the boss/mutant will bleed for a much longer time:
+If you disable _Zombies.BloodHandlerIsActive_, the mutant will no longer bleed - meaning it will be considered as having no blood. As a result, there will be no blood splatter when it's hit, and no blood puddle will remain after its death. If this doesn't suit you and you still want bleeding effects, but without the mutant dying from blood loss, you can increase its blood volume by setting it to a very high value, such as 1 000 000 ml. The default value for a regular zombie is 5000 ml.
 ```json
 {
     "Zombies": {
         ...
         "BloodVolumeMl": {
-            "all": 0,
-            "Horse_Base": 30000,
-            "Animal_BosTaurus": 30000,
-            "Animal_BosTaurusF": 30000,
-            "YourBossMutantClass": 30000
+            ...,
+            "YourBossMutantClass": 1000000
         },
         ...
     },
@@ -495,7 +492,20 @@ If you don't want to disable the bleeding system entirely, you can try increasin
 }
 ```
 
-Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 20 ml or even 10 ml, and the boss will bleed very slowly.
+Alternatively, you can reduce _Zombies.BloodLossRateMaxMl_. This setting limits the maximum bleeding rate. If you set it to a low value, the mutant will also bleed slowly. However, keep in mind that this will also affect the size of the blood droplets the mutant leaves on the ground and walls, as well as the size of the blood puddles left after death. The default value is 50 ml, which means that regardless of injuries, the bleeding rate cannot exceed 50 ml. Set it to 10 ml or even 5 ml, and the boss will bleed very slowly:
+```json
+{
+    "Zombies": {
+        ...
+        "BloodLossRateMaxMl": {
+            ...,
+            "YourBossMutantClass": 5
+        },
+        ...
+    },
+    ...
+}
+```
 
 This modification also includes a mechanic for blood splatters when a creature takes damage, blood trails when a creature is wounded, and blood pools that form when a creature dies with an open wound. Using the _Zombies.BloodSplatParticlesIsActive_, _Zombies.BloodTrailParticlesIsActive_ and _Zombies.BloodPoolParticlesIsActive_ parameters, you can enable/disable this blood particles.
 
