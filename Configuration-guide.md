@@ -22,7 +22,7 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Zombies.BreakingDoors*](Description#zombiesbreakingdoorshandlerisactive)
     * When attempting to open a door destroyed by infected, the player receives an informational message. With this parameter, you can customize the type of this message (pop-up notification, in-game chat, disable the message):
         * [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype)
-* In this parameter group (_DamageToZombie_), you can configure the HP of zombies (with a separate setting for leg HP), zombie defense against players/vehicles/explosions for various body parts, disable multi-damage (piercing damage affecting multiple body parts with a single hit), adjust zombie knockback when taking damage (shock), and set damage multipliers for different weapons against various creatures (including animals and characters):
+* In this parameter group (_DamageToZombie*_), you can configure the HP of zombies (with a separate setting for leg HP), zombie defense against players/vehicles/explosions for various body parts, disable multi-damage (piercing damage affecting multiple body parts with a single hit), adjust zombie knockback when taking damage (shock), and set damage multipliers for different weapons against various creatures (including animals and characters):
     * [Zombies.DamageToZombie*](Description#zombiesdamagetozombiehandlerisactive)
     * [Zombies.DamageToZombieHealthPoints*](Description#zombiesdamagetozombiehealthpoints)
     * [Zombies.DamageToZombieHead*Multiplier](Description#zombiesdamagetozombieheadmeleemultiplier)
