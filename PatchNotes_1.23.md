@@ -1,5 +1,7 @@
 ### ☑️ 1) Major changes in the smell mechanics to add immersion and realism.
-If you have the parameter _Zombies.SmellsHandlerIsActive_ disabled, meaning the smell mechanics are turned off, then this update item is not relevant to you and can be skipped.
+If you have the parameter _Zombies.SmellsHandlerIsActive_ disabled, meaning the smell mechanics are turned off, then this update item is not relevant to you and can be skipped. Or you can try the updated mechanic, which has become slightly more realistic and should no longer cause strange situations where it seemed like the infected saw or heard the player through a wall, even when the player wasn't moving.
+
+Now, about the change itself.
 
 The smell mechanics as they were before were not very realistic because, instead of actually searching for the player, the infected essentially just walked straight to the player and found them.
 
