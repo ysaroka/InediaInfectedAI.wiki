@@ -40,6 +40,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Compatibility-with-Syberia-Proj
 - The default value of the parameter _Vehicles.CollisionsSoundThreshold_ has been changed to `50 km/h`, as it is unlikely that a loud sound of vehicle destruction from colliding with an infected body would occur at lower speeds.
 - Fixed a bug where infected that jumped onto user vehicles or objects were unable to jump off.
 - Fixed an issue in the "StuckJumpHandler" functionality that allowed infected to jump through the geometry of certain objects. The bug was most noticeable with train cars - in chase mode, infected could jump into a car through its walls and attack the player. This behavior has been fully prevented.
+- Fixed an issue where injuries (deep wounds, gunshot wounds, internal bleeding) would still occur even when the _Zombies.PainToPlayer#LIMB#Multiplier_ was set to "0".
 
 You can always check what has changed in the default configuration file, which is updated after each modification update:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
