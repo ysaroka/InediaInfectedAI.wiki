@@ -12,6 +12,40 @@ Visual guide for the Inedia Pain System:
 
 ***
 
+# Brief overview and main configuration parameters
+
+Characters (players, npc-survivors) have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. These are debuffs such as reduced movement speed, decreased attack speed, stamina depletion, and disarming items from the player's arms, depending on the type of damaged limb. The pain system also includes injuries like deep wounds, fractures, gunshot injuries and internal bleeding. These debuffs also activated from player and animal damage.
+
+If you want to completely disable the pain system, set the parameter _Players.PainSystemIsActive_ to "0", this will completely disable the entire pain system, including debuffs and injuries (deep wounds, fractures, gunshot wounds), reverting everything to vanilla behavior.
+
+You can also completely disable the pain system specifically for damage caused by certain types of creatures. For example, you can disable it for players while keeping it enabled for infected, or disable it for animals, or for a specific type of infected. To do this, use the _Zombies.PainToPlayerHandlerIsActive_ parameter along with the base or exact classes of the creatures you want to target (in the example, the pain system is disabled for animals):
+```json
+{
+    "Zombies": {
+        ...
+        "PainToPlayerHandlerIsActive": {
+            "all": 1,
+            "SurvivorBase": 1,
+            "ZombieBase": 1,
+            "AnimalBase": 0
+        },
+        ...
+    },
+    ...
+}
+```
+
+There is also the possibility to influence the resulting pain damage for any type of infected or creature and any limb using multipliers, parameters _Zombies.PainToPlayer#LIMB#Multiplier_ and _Zombies.PainToPlayer#LIMB#InBlockMultiplier_. This way, you can create stronger and weaker creatures that inflict different amounts of pain, you can also use these parameters to disable the pain system for any specific limb by setting its value to "0".
+
+This mod also introduces a system of fractures, deep wounds, and gunshot injuries for each limb, as well as internal bleeding. If for any reason you want to disable these systems separately, you can set _Players.LimbsBreakSystemIsActive_, _Players.LimbsDeepWoundSystemIsActive_, _Players.LimbsBulletSystemIsActive_, or _Players.InternalBleedingSystemIsActive_ to "0".
+
+As for the system of deep wounds and fractures, you don't have to disable it entirely. Instead, you can, for example, adjust the chances of these injuries occurring for each creature individually using the _Zombies.PainToPlayerLimbsDeepWoundChancesMultiplier_ and _Zombies.PainToPlayerLimbsBreakChancesMultiplier_ parameters.
+
+Please note that in the "InediaInfectedAI" modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
+The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
+
+***
+
 # Pain system
 
 When receiving shock damage to any limb (head, arms, legs, torso), the player incurs pain that apply a specific debuff corresponding to that body part.
@@ -24,12 +58,7 @@ Each limb has a percentage of pain ranging from 0% to 100%. When an pain is sust
 
 The pain received by limbs depends on the character's armor, so it makes sense to wear a helmet and vest even on PvE servers to reduce pain and injuries. You can read about how to set up the character's armor to protect against pain system debuffs [here](FAQ#how-to-set-up-the-characters-armor-to-protect-against-pain-system-debuffs).
 
-There is also the possibility to influence the resulting damage for any type of infected using multipliers, parameters _Zombies.PainToPlayer#LIMB#Multiplier_ and _Zombies.PainToPlayer#LIMB#InBlockMultiplier_. If you want to disable pain to a particular limb, simply set this multiplier to "0".
-
-If you want to completely disable the pain system, set parameter _Players.PainSystemIsActive_ to "0".
-
-If you want to disable the pain system for the damage that players receive from other players but leave it for damage from infected and animals, disable the parameter _Zombies.PainToPlayerHandlerIsActive_ for the class "SurvivorBase". Please note that in the InediaInfectedAI modification, there is also damage from projectiles, which are separate entities themselves, inflicting damage and not affected by this parameter. To disable the pain inflicted by projectiles, it is necessary to set the projectile parameter _Parameters.TargetPainMultiplier_ to "0" for all projectiles.
-The projectiles themselves are configured in the parameter [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles).
+There is also the possibility to influence the resulting pain damage for any type of infected and any limb using multipliers, parameters _Zombies.PainToPlayer#LIMB#Multiplier_ and _Zombies.PainToPlayer#LIMB#InBlockMultiplier_. If you want to disable pain to a particular limb, simply set this multiplier to "0".
 
 Pain in each limb naturally decreases at a rate of 0.1% per second by default, but this can be adjusted using parameter _Players.PainHealingRatePerSecondPercent_. If you need to accelerate limb recovery (debuffs will be active for less time), simply increase the value of this parameter.
 
