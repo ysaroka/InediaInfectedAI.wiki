@@ -421,7 +421,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactroadfla
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesreactanddestroyroadflarenoise
 ☑️ 7) The mechanics of ranged attacks by infected have been introduced. By default, this mechanic is disabled.
 Typically, this is necessary to prevent situations where a player kills infected with melee attacks by climbing onto obstacles. That is, the player can reach them, but they cannot reach the player. This mechanic addresses this issue by allowing infected to reach the player in such situations.
-In this modification, there are other mechanics as well that allow infected to reach the player. For example, jumping mechanics ("Zombies.UpJumpHandlerIsActive") or projectile throwing ("Zombies.ThrowingHandlerIsActive") mechanics.
+In this modification, there are other mechanics as well that allow infected to reach the player. For example, jumping mechanics ("Zombies.UpJumpHandlerIsActive") or projectile throwing ("Zombies.ThrowingProjectilesHandlerIsActive") mechanics.
 Only use this mechanic if the aforementioned mechanics for some reason do not suit you and are disabled.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesrangeattackshandlerisactive
 https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesrangeattackshandlerzombieplayerdistance

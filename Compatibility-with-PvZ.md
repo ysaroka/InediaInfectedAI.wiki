@@ -101,5 +101,5 @@ Zombies_Throw_Stones.Zombies_Throw_Stones_Activated = 0
 
 Disabling the projectiles throwing system in "InediaInfectedAI":
 ```cpp
-Zombies.ThrowingHandlerIsActive = 0
+Zombies.ThrowingProjectilesHandlerIsActive = 0
 ```
