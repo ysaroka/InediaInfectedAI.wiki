@@ -41,6 +41,7 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Compatibility-with-Syberia-Proj
 - Fixed a bug where infected that jumped onto user vehicles or objects were unable to jump off.
 - Fixed an issue in the "StuckJumpHandler" functionality that allowed infected to jump through the geometry of certain objects. The bug was most noticeable with train cars - in chase mode, infected could jump into a car through its walls and attack the player. This behavior has been fully prevented.
 - Fixed an issue where injuries (deep wounds, gunshot wounds, internal bleeding) would still occur even when the _Zombies.PainToPlayer#LIMB#Multiplier_ was set to "0".
+- Compatibility issues between the Inedia pain system and "Namalsk Survival" as well as other mods that monopolize vanilla character recovery methods have been fixed. These issues previously caused certain Inedia medicine modifiers (such as HP restoration, blood recovery, bone regeneration, etc.) to stop working.
 
 You can always check what has changed in the default configuration file, which is updated after each modification update:
 https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file
