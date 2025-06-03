@@ -131,7 +131,7 @@ Also after adding the SteamID, the following testing commands (entered in the ga
     * The parameters [distance] and [amount] are optional, if not specified, a [distance] = 10 meters and [amount] = 1 will be used;
 * **\iclear [radius]** - Removes all zombies, animals, test players, items and vehicles within a radius of [radius] meters around the player.
     * The [radius] parameter is optional, if not specified, a value of 500 meters will be used.
-* **\ieai, \ieaishaman [distance] ** - To use this commands, you must have the "DayZ-Expansion-AI" modification installed. It spawns a bot from the "DayZ-Expansion-AI" mod, either a regular one or from the "Shamans" faction (they do not attack the infected). Caution: Bots are aggressive and armed with firearms, so they may kill you upon spawning. To prevent this, enable god mode before using the command: \igm.
+* **\ieai, \ieaishaman [distance]** - To use this commands, you must have the "DayZ-Expansion-AI" modification installed. It spawns a bot from the "DayZ-Expansion-AI" mod, either a regular one or from the "Shamans" faction (they do not attack the infected). Caution: Bots are aggressive and armed with firearms, so they may kill you upon spawning. To prevent this, enable god mode before using the command: \igm.
     * The parameters [distance] are optional, if not specified, a [distance] = 10 will be used;
 
 # Configuration options
