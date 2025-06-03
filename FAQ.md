@@ -170,7 +170,7 @@ To prevent the entire infected city from flocking to you after such shots, you c
 
 Yes, you can do it using parameter "[Zombies.FriendlyNPC](Description#zombiesfriendlynpc)".
 
-Unfortunately, this parameter only allows you to make the infected friendly toward the NPC, but not the other way around. That is, the infected will stop attacking the specified NPC, but the NPC may still attack the infected. To prevent this from happening, you need to configure the NPC’s friendliness toward the infected in the specific mod you’re using. For example, if you are using "DayZ-Expansion-AI", you can add the bot to the "Shamans" faction, and it will stop attacking the infected.
+Unfortunately, this parameter only allows you to make the creatures friendly toward the NPC, but not the other way around. That is, the infected will stop attacking the specified NPC, but the NPC may still attack the infected. To prevent this from happening, you need to configure the NPC’s friendliness toward the infected in the specific mod you’re using. For example, if you are using "DayZ-Expansion-AI", you can add the bot to the "Shamans" faction, and it will stop attacking the infected.
 
 This parameter can be set not only for infected classes, but also for animals, meaning animals can be befriended with NPC and AI bots.
 

@@ -922,7 +922,7 @@ With this parameter, you can specify the classes or base classes of survivor NPC
 
 Thus, it becomes possible to make certain creatures friendly towards NPCs, while leaving others hostile.
 
-Unfortunately, this parameter only allows you to make the infected friendly toward the NPC, but not the other way around. That is, the infected will stop attacking the specified NPC, but the NPC may still attack the infected. To prevent this from happening, you need to configure the NPC’s friendliness toward the infected in the specific mod you’re using. For example, if you are using "DayZ-Expansion-AI", you can add the bot to the "Shamans" faction, and it will stop attacking the infected.
+Unfortunately, this parameter only allows you to make the creatures friendly toward the NPC, but not the other way around. That is, the infected will stop attacking the specified NPC, but the NPC may still attack the infected. To prevent this from happening, you need to configure the NPC’s friendliness toward the infected in the specific mod you’re using. For example, if you are using "DayZ-Expansion-AI", you can add the bot to the "Shamans" faction, and it will stop attacking the infected.
 
 <!--
 Currently, NPC support from the "DayZ-Expansion-AI" modification is fully implemented. This means that if an NPC from this modification is specified, not only will the creature cease attacking it, but the NPC will also stop attacking the creature. Also, keep in mind that infected will not attack Expansion NPCs from friendly factions, such as "Shaman".
