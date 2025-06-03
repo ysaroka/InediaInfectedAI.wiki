@@ -781,7 +781,7 @@ If you want the infected to ignore unconscious players, set this parameter value
 
 I'll describe how losing interest in an unconscious player works now, to avoid unnecessary questions and misunderstandings. After losing consciousness - the player becomes a beacon, which every 5 seconds puts all infected within a radius of 50 meters in vanilla mode for 5 seconds, thus keeping in vanilla mode all the infected around, including those who have entered the area of the beacon again. Since in vanilla mode the infected don't kick down doors and don't search for players - here it is possible to abuse, when one player is unconscious and the other player kills the infected safely. To prevent this, the above logic of switching infected to vanilla mode will not work if there is another player within 30 meters of the unconscious player. In essence, this means that the infected will not scatter away from the unconscious player if another player is within 30 meters.
 
-If _Zombies.AttackPlayersUnconsciousHandlerIsActive_ or _Zombies.AttackPlayersUnconscious_ parameters is disabled, this parameter will not work.
+If _Zombies.AttackPlayersUnconsciousHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 

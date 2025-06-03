@@ -86,7 +86,7 @@ Features_Activation.Zombies_Hit_Unconscious_Players_Activated = 0
 
 Disabling these mechanics for "InediaInfectedAI" mod:
 ```cpp
-Zombies.AttackPlayersUnconscious = 0
+Zombies.AttackPlayersUnconsciousHandlerIsActive = 0
 ```
 
 ### ☑️ 6) Disabling projectile throwing system in one of the mods
