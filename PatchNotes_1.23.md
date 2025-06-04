@@ -26,7 +26,11 @@ https://github.com/ysaroka/InediaInfectedAI/wiki/Description#parametersthrowcond
 
 Thanks to this parameter, you can disable the infected’s ability to throw projectiles at players on horseback, while still keeping the projectile-throwing functionality in all other cases. Or, on the contrary - if the whole projectile-throwing mechanic annoys you, but players on horses annoy you even more 😂 - you can enable _Parameters.ThrowConditionAllowThrowingToHorsePlayers_ parameter for the projectile (e.g., for "GarbageIfPlayerOnObstacle") while disabling the infected’s ability to throw projectiles at regular players using the _Parameters.ThrowConditionAllowThrowingToPlayers_ parameter. These parameters are independent of each other and treat players on horseback and on foot as separate entities.
 
-### ☑️ 3) A new section related to stamina damage has been added to the compatibility guide with Terje mods.
+### ☑️ 3) A new sub-parameter _AddOnlyToPlayers_ has been added for parameter _Zombies.DiseasesToPlayerAgents_.
+For disease agents transmitted by infected during player attacks (configured in parameter _Zombies.DiseasesToPlayerAgents_), a sub-parameter _AddOnlyToPlayers_ was added, allowing transmission only to real players, ignoring NPCs and bots.
+https://github.com/ysaroka/InediaInfectedAI/wiki/Description#zombiesdiseasestoplayeragents
+
+### ☑️ 4) A new section related to stamina damage has been added to the compatibility guide with Terje mods.
 https://github.com/ysaroka/InediaInfectedAI/wiki/Compatibility-with-Syberia-Project-2#%EF%B8%8F-6-disabling-inedia-damage-from-infected-to-player-stamina
 
 ### ☑️ *) Fixes:
