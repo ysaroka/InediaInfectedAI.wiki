@@ -2482,12 +2482,10 @@ Where:
         * Chemical poison: 32
         * Blood infection (sepsis): 64
         * Heavy metal poisoning: 256
-    * Default value: 64
 * _AddChance_
 * _AddChanceInBlock_
     * The parameter accepts float values from "0" to "100".
     * The percentage chance that an attempt to transmit the agent will occur upon hitting the player (separate chance for regular attacks and attacks while blocking);
-    * Default value: _AddChance_ = 100, _AddChanceInBlock_ = 0
 * _AddAmount_
 * _AddAmountInBlock_
     * The parameter accepts float values from "0" to infinity.
@@ -2501,21 +2499,17 @@ Where:
         * Chemical poison: 500
         * Blood infection (sepsis): 500
         * Heavy metal poisoning: 600
-    * Default value: _AddAmount_ = 1, _AddAmountInBlock_ = 0
 * _AddAmountNoMoreThan_
     * The parameter accepts float values from "0" to infinity.
     * With this parameter, you can specify the maximum number of agents that an infected can transmit to the player. For example, if this parameter is set to 100, the infected will transmit agents until the player accumulates 100 agents. If the player already has 100 agents before being hit, the infected will not transmit any new agents to them upon hits;
-    * Default value: 500
 * _AddOnlyIfBleeding_
     * The parameter takes a boolean value, "0" or "1".
     * If the parameter value is set to "1", the infected will be able to transmit agents to the player only if the player is actively bleeding;
     * If bleeding occurs at the moment of hit, the agents are also transmitted;
     * In the case of deep wound bleeding (Inedia Pain System), this logic will only trigger if a direct hit lands on the bleeding limb. If the limb is bandaged, it is not considered bleeding, however, if the bandage starts leaking, it will be treated as bleeding, and this logic will trigger.
-    * Default value: 1
 * _AddOnlyToPlayers_
     * The parameter takes a boolean value, "0" or "1".
     * If the parameter value is set to "1", the infected will be able to transmit agents only if the target is a real player character, agents will not be transmitted to NPC or AI-controlled characters;
-    * Default value: 1
 
 You can set up multiple agents for one infected, and each of them will be transmitted to the player upon hitting them. For example, this is how you can infect the player with Cholera and Sepsis with a 100% chance upon receiving damage and bleeding:
 ```json
