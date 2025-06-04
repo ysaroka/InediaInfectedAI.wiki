@@ -2517,7 +2517,7 @@ Where:
     * If the parameter value is set to "1", the infected will be able to transmit agents only if the target is a real player character, agents will not be transmitted to NPC or AI-controlled characters;
     * Default value: 1
 
-You can set up multiple agents for one infected, and each of them will be transmitted to the player upon hitting them. For example, this is how you can inflict cholera and sepsis on the player with a 100% chance upon them receiving damage:
+You can set up multiple agents for one infected, and each of them will be transmitted to the player upon hitting them. For example, this is how you can infect the player with Cholera and Sepsis with a 100% chance upon receiving damage and bleeding:
 ```json
 "Zombies": {
     ...
