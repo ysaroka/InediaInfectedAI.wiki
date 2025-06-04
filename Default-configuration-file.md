@@ -1059,7 +1059,8 @@
                     "AddAmount": 10.0,
                     "AddAmountInBlock": 5.0,
                     "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
                 }
             ],
             "all": [],
@@ -1071,7 +1072,8 @@
                     "AddAmount": 10.0,
                     "AddAmountInBlock": 5.0,
                     "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
                 }
             ],
             "lowstr": [
@@ -1082,7 +1084,8 @@
                     "AddAmount": 10.0,
                     "AddAmountInBlock": 5.0,
                     "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
                 }
             ],
             "mediumstr": [
@@ -1093,7 +1096,8 @@
                     "AddAmount": 10.0,
                     "AddAmountInBlock": 5.0,
                     "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
                 }
             ]
         },
