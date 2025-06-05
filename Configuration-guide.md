@@ -49,6 +49,11 @@ By default, the majority of these features are enabled (unless stated otherwise)
     * [Zombies.DiseasesToPlayerAgents](Description#zombiesdiseasestoplayeragents)
 * Settings for zombie attacks on vehicles, vehicle damage, attacks on players inside vehicles, vehicle durability, as well as damage from collisions with vehicles. Also, if you're interested, you can read [here](FAQ#how-does-the-logic-of-vehicle-attack-work) about how the logic of attacking vehicles works.
     * [Zombies.AttackCar*](Description#zombiesattackcarhandlerisactive)
+* In the _Vehicles.*_ section, the _Vehicles.Noise_ parameter allows you to flexibly adjust the radius of zombie attraction caused by the noise of various vehicles. The _Vehicles.CollisionsSoundThreshold_ parameter controls the sound emitted by the vehicle upon collision with infected, depending on the vehicle's speed. The _Vehicles.CollisionsSpeedReductionMultiplier_ parameter sets the slowdown multiplier for the vehicle when colliding with infected. The _Vehicles.CollisionsDamageSpeedThresholdKmH_ parameter sets the minimum speed threshold, above which the vehicle will start taking damage from collisions with creatures.
+    * [Vehicles.Noise](Description#vehiclesnoise)
+    * [Vehicles.CollisionsSoundThreshold](Description#vehiclescollisionssoundthreshold)
+    * [Vehicles.CollisionsSpeedReductionMultiplier](Description#vehiclescollisionsspeedreductionmultiplier)
+    * [Vehicles.CollisionsDamageSpeedThresholdKmH](Description#vehiclescollisionsdamagespeedthresholdkmh)
 * Adjusting the zombie movement speed in different modes.
     * [Zombies.Speed*](Description#zombiesspeedhandlerisactive)
 * Settings for jumping infected up and down (уou can configure the maximum jump height, jump frequency, and jump chance).
@@ -75,10 +80,6 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
     * [Zombies.ReactCustomIrritants](Description#zombiesreactcustomirritants)
 * With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
     * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
-* In the _Vehicles.*_ section, there is an option to influence the noise emitted by the vehicle, flexibly adjust the radius of attracting zombies by the noise of various vehicles. Also, in the _Vehicles.*_ section, you can influence the sound emitted by the vehicle when colliding with infected and the vehicle slowdown when colliding with infected.
-    * [Vehicles.Noise](Description#vehiclesnoise)
-    * [Vehicles.CollisionsSoundThreshold](Description#vehiclescollisionssoundthreshold)
-    * [Vehicles.CollisionsSpeedReductionMultiplier](Description#vehiclescollisionsspeedreductionmultiplier)
 * Since infected in the game can hear the sound of doors opening/closing, there is a mechanic for silently opening/closing doors in the game. If you disable the mechanic of quiet door opening/closing for players, zombies will also stop hearing the sound of door opening/closing. By default, the quiet door opening function is disabled in the modification, and only the quiet door closing function is active. However, if for any reason you wish to enable the quiet door opening function, please make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
     * [Players.QuietDoorOpeningMechanic*](Description#playersquietdooropeningmechanicisactive)
 * Infected in close combat have become slightly smarter.

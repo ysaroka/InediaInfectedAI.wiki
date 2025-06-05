@@ -1477,7 +1477,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 
 The parameter takes a boolean value, "0" or "1".
 
-If "0" - disables all _Zombies.AttackCar*_ functions.
+If "0" - disables all _Zombies.AttackCar*_ functions. This means that if you disable this parameter, all creatures will stop attacking vehicles, and vehicles will also stop taking damage from collisions with creatures.
 
 All _Zombies.AttackCar*_ parameters can also accept animals (predator classes groups: "bears", "wolves") alongside zombie classes.
 
