@@ -1,3 +1,24 @@
+# Contents
+
+* [Introduction](#introduction)
+* [Brief overview and main configuration parameters](#brief-overview-and-main-configuration-parameters)
+
+* [Pain system](#pain-system)
+    * [Arm pain](#arm-pain)
+    * [Leg pain](#leg-pain)
+    * [Torso pain](#torso-pain)
+    * [Head pain](#head-pain)
+    * [Medications that affect pain mechanics](#medications-that-affect-pain-mechanics)
+* [Fractures system](#fractures-system)
+    * [Medications that affect fractures](#medications-that-affect-fractures)
+* [Deep wounds system](#deep-wounds-system)
+    * [Medications that affect deep wounds](#medications-that-affect-deep-wounds)
+* [Bullet wounds system](#bullet-wounds-system)
+    * [Medicine that affects bullet wounds](#medicine-that-affects-bullet-wounds)
+* [Internal bleeding system](#internal-bleeding-system)
+
+* [Other settings and parameters](#other-settings-and-parameters)
+
 # Introduction
 
 This modification introduces a pain system that includes various debuffs and injuries that a player can incur on different limbs.
@@ -154,7 +175,7 @@ Depending on the level of pain, corresponding debuffs are applied to the limb:
 
 \* The blur effect from head pain is 3 times stronger than the same effect from pain in other limbs.
 
-### Medications that affect pain mechanics.
+### Medications that affect pain mechanics
 
 * The vanilla **Painkillers** reduce limb pain percentage by 30% during their effect. Thus, previously almost useless painkiller tablets now become much more useful as they can slightly alleviate pain, thereby removing debuff symptoms. They also double the character's HP recovery speed while active.
 * The vanilla **Epinephrine** reduces the pain level by 30% while active.
@@ -181,7 +202,7 @@ When receiving damage from various creatures, the player can suffer fractures to
     * If, after receiving pain damage to a limb, its pain level exceeds or equals _Players.LimbsBreakPainThresholdPercent_ percent, the character has a chances to suffer a fracture of that limb. The fracture chance in percent is calculated using the formula: `0.03125 * 2 ^ (LimbPainPercent / 10)`, where "^" denotes exponentiation. A limb fracture cannot occur more than once per minute.
     * With the _Zombies.PainToPlayerLimbsBreakChancesMultiplier_ parameter, you can influence the chance of getting a fracture when taking damage from any type of creature.
 
-### Medications that affect fractures.
+### Medications that affect fractures
 * The vanilla splint can accelerate the recovery of leg fractures by 1.5 times, but it only works on legs and arms fractures and does not work on other types of fractures. The vanilla splint also reduces shock debuffs from fractures by 1.5 times.
 * This modification introduces a special item, "Splint Kit", the item class _InediaPain_SplintKit_, that allows the player to apply splints (plastic bandages and dressings) to any limb. This type of splint increases the limb's recovery time by 3 times and also reduces limbs pain shock debuffs by 3 times.
 * Also this modification added item "Calcium hydroxyapatite caps", the item class _InediaPain_Calcium_. By default, the capsule lasts for 5 minutes after use, doubling the fracture recovery speed. Please note that the medication also affects the healing speed of vanilla leg breaks.
@@ -212,7 +233,7 @@ When receiving damage from various creatures, the player can suffer deep wounds 
     * The chance of infected causing deep wounds has been reduced by 3 times when dealing damage to the head and by 10 times when dealing damage to other parts of the body.
     * With the _Zombies.PainToPlayerLimbsDeepWoundChancesMultiplier_ parameter, you can influence the chance of getting a deep wound when taking damage from any type of creature.
 
-### Medications that affect deep wounds.
+### Medications that affect deep wounds
 
 * You can stitch a deep wound only while under the effect of a painkiller higher than low level ("Morphine", "Codeine", "Adrenaline", "Vodka" liquid, "Tramadol", item class _InediaPain_Tramadol_).
 * If the character performs surgery with an unsterilized item, they will get a blood infection with a 100% chance.
@@ -247,7 +268,7 @@ When receiving damage from firearms to unprotected parts of the body, the charac
     * An important condition for sustaining a bullet wound is receiving a deep wound.
     * The chance of sustaining a bullet wound is calculated based on the damage caused by the bullet but cannot be less than 30%. Additionally, there is a minimum damage threshold below which a bullet cannot cause a bullet wound and will instead leave only a deep wound. The more powerful the bullet, the lower the chance it will remain in the body. For example, a .22 LR bullet has a very high chance of staying in the body (almost 100%) but causes only minor bleeding. In contrast, a rifle bullet has a much lower chance of remaining in the body (as it is more likely to pass through) but will leave a deep wound with severe bleeding.
 
-### Medicine that affects bullet wounds.
+### Medicine that affects bullet wounds
 
 * The bullet can only be extracted under the effect of a medium or higher level painkiller ("Morphine", "Tramadol", item class _InediaPain_Tramadol_), or the character may be unconscious.
 * If the character performs surgery with an unsterilized item, they will get a blood infection with a 100% chance.
@@ -278,7 +299,7 @@ When receiving gunshot or piercing weapon damage to the torso from other players
 
 ***
 
-# Other settings and parameters.
+# Other settings and parameters
 * Using parameters _Players.VehicleCrashPainMultiplier_, _Players.VehicleCollisionsPainMultiplier_, _Players.FallPainMultiplier_, _Players.ExplosionsPainMultiplier_, and _Players.FireDamagePainMultiplier_, you can specify the pain multipliers that the character receives from vehicle crashes, collisions with vehicles, falls from height, explosions and fireplace.
 * Using the parameter _Players.ArmsPainUnrestrainItems_ you can adjust the amount of pain damage per second for any item from which the character attempts to break free (e.g., handcuffs).
 * If you want to keep the pain system and debuffs but only disable debuff badges, use parameter _Players.ShowPainBadges_.
