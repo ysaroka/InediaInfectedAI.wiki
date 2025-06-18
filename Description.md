@@ -1017,7 +1017,7 @@ The parameters accepts float values from "0" to "3".
 
 Using these parameters, you can specify the maximum and minimum speed of infected in calm, search and chase modes.
 
-Based on my tests, these values correspond to the following types of movement:
+These are the speed values that I pass to the vanilla method for changing speed, so I can't say exactly how the infected will behave at a given speed, but based on my tests, these values correspond to the following types of movement:
 * "1" - walking
 * "2.1" - jogging
 * "3" - sprinting
