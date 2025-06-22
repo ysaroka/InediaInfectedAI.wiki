@@ -80,7 +80,7 @@ Also, please note that there is a parameter _Zombies.StuckJumpHandlerIsActive_ t
 * There is also an option to configure custom irritants, such as mod items that can be turned on and off.
     * [Zombies.CustomIrritants](Description#zombiescustomirritants)
     * [Zombies.ReactCustomIrritants](Description#zombiesreactcustomirritants)
-* With these parameters, you can adjust how zombies are attracted by the screams of other zombies.
+* Using the parameters in the _Zombies.Scream*_ group, you can configure various mechanics related to the infected's scream. For example, the probability that an infected will scream upon seeing the player (if the infected doesn't scream, they will attack silently, which also adds an element of surprise). You can also adjust the radius within which other infected are attracted by the scream, as well as the cooldown time before the next scream after one has been made.
     * [Zombies.Scream*](Description#zombiesscreamhandlerisactive)
 * Since infected in the game can hear the sound of doors opening/closing, there is a mechanic for silently opening/closing doors in the game. If you disable the mechanic of quiet door opening/closing for players, zombies will also stop hearing the sound of door opening/closing. By default, the quiet door opening function is disabled in the modification, and only the quiet door closing function is active. However, if for any reason you wish to enable the quiet door opening function, please make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
     * [Players.QuietDoorOpeningMechanic*](Description#playersquietdooropeningmechanicisactive)
