@@ -1580,7 +1580,7 @@ Damage multiplier of zombies or animals (bears, wolves) against a specific class
 
 In other words, if, for example, a vehicle receives from attacker 80 HP of vanilla damage, then if you set the multiplier to "0.1", it will receive only 80 * 0.1 = 8 HP of damage.
 
-You can specify not only the exact class name but also the name of the base class from which it inherits.
+You can specify not only the exact class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 Class name is not case-sensitive.
 
@@ -2947,7 +2947,7 @@ However, if you set the multiplier to, for example, "100", then it will receive 
 
 You can specify any weapon, whether it's melee or ranged.
 
-You can specify not only the exact class name but also the name of the base class from which it inherits.
+You can specify not only the exact class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 In addition to specifying the weapon class, it is possible to specify the ammo class used to inflict damage. Remember that the ammo class is not the item class. Ammo classes can be found in the vanilla "CfgAmmo" configuration (`weapons/projectiles/config.cpp` and `weapons/melee/config.cpp`). Ammo classes is case-sensitive, and you cannot use base classes.
 
@@ -4095,7 +4095,7 @@ List of vanilla items that can be used to restrain the character:
 
 Since there is always a chance of sustaining a break when damage is dealt to the arms, the character always has a chance to avoid a break when attempting to escape, but this chance is very low at high pain damage values. However, you can set the parameter value of the item to "100", in which case the character will always sustain a break when trying to escape from the item.
 
-You can specify not only the exact item class name but also the name of the base class from which it inherits.
+You can specify not only the exact item class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 This parameter is meaningless and will not work if the entire InediaInfectedAI pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -4464,7 +4464,7 @@ If you are wearing multiple camouflage clothing items, their multipliers will mu
 
 For example, if you are simultaneously wearing clothing with a multiplier of 0.5 and clothing with a multiplier of 0.8, the resulting multiplier will be: 0.5 * 0.8 = 0.4.
 
-You can specify not only the exact clothing class name but also the name of the base class from which it inherits.
+You can specify not only the exact clothing class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 Class name is not case-sensitive.
 
@@ -4500,7 +4500,7 @@ If _Vehicles_ or _Noise_ option is missing in configuration, the following param
 _RpmIdleMeters_ = 40
 _RpmMaxMeters_ = 120
 
-You can specify not only the exact vehicle class name but also the name of the base class from which it inherits.
+You can specify not only the exact vehicle class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 The class name of the vehicle is not case-sensitive.
 
@@ -4514,7 +4514,7 @@ If you set this parameter to "0", the zombie collision sounds with vehicle will 
 
 Default value for this parameter is 50 km/h.
 
-You can specify not only the exact vehicle class name but also the name of the base class from which it inherits.
+You can specify not only the exact vehicle class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 The class name of the vehicle is not case-sensitive.
 
@@ -4544,7 +4544,7 @@ If this parameter is greater than "1", influence will increase, i.e. higher valu
 
 Default value for this parameter is "1".
 
-You can specify not only the exact vehicle class name but also the name of the base class from which it inherits.
+You can specify not only the exact vehicle class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 The class name of the vehicle is not case-sensitive.
 
@@ -4559,6 +4559,8 @@ This parameter accepts float values from "0" to infinity.
 This parameter allows specifying the minimum speed (in km/h) for any vehicle at which the vehicle starts taking damage from collisions with creatures.
 
 If the vehicle's speed is below the specified threshold, it will not receive any damage from collisions. If the speed exceeds the threshold, the vehicle will incur damage based on the configured collision damage multiplier.
+
+You can specify not only the exact vehicle class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 ***
 
