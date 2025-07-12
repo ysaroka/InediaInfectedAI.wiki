@@ -1612,6 +1612,7 @@
         "MovementCoordinationImpairmentWhenHeadReceivingHits": 1,
         "PainArmsWhenHitWithoutGloves": 1,
         "ShockIfRunsWithPainedLegs": 1,
+        "ShockIfRunsWithPainedArms": 1,
         "ShockIfAttackingWithPainedArms": 1,
         "LimbsBreakSystemIsActive": 1,
         "LimbsBreakPainThresholdPercent": 30.0,
