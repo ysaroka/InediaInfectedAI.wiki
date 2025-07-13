@@ -92,14 +92,14 @@ Depending on the level of pain, corresponding debuffs are applied to the limb:
 
 ## Arm pain
 * ![pain-arms-yellow](pain-arms-yellow-32.png) **Level 1 (10-30%)**:
-    * Slight hand tremors when aiming (effect is influenced by fractures and bullets);
+    * Slight hand sway when aiming (effect is influenced by fractures and bullets);
     * Close combat damage reduced by 20% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
     * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
     * When aiming, the character's arms lower after a certain duration (effect is influenced by fractures and bullets). A large amount of aiming time, which depends on the level of pain in the arms and the weight of the weapon. At the same time, it is still possible to hold the weapon from the hip, but shock regeneration will be disabled, and the player will take medium shock damage. While prone, the aforementioned debuffs will not apply, allowing for comfortable aiming and shooting. The arms lowering mechanic is disabled by the parameter _Players.ArmsLowerWhenAimingWithPainedArms_;
     * When performing various animated actions (crafting, reloading weapons, chopping wood, etc.), the character receives minor shock damage (effect is influenced by fractures and bullets). You can adjust the shock damage of any action using the parameter _Players.ArmsPainShockDamageActions_.
 * ![pain-arms-orange](pain-arms-orange-32.png) **Level 2 (30-50%)**:
     * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
-    * Medium hand tremors when aiming (effect is influenced by fractures and bullets);
+    * Medium hand sway when aiming (effect is influenced by fractures and bullets);
     * Close combat damage reduced by 40% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
     * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
     * In close combat, the character won't be able to heavily stun the infected;
@@ -110,7 +110,7 @@ Depending on the level of pain, corresponding debuffs are applied to the limb:
     * If a character climbs a ladder, they will receive 1% shock damage. This mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedArms_;
 * ![pain-arms-red](pain-arms-red-32.png) **Level 3 (50-100%)**:
     * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
-    * Strong hand tremors when aiming (effect is influenced by fractures and bullets);
+    * Strong hand sway when aiming (effect is influenced by fractures and bullets);
     * Close combat damage reduced by 60% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
     * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
     * In close combat, the character won't be able to heavily stun the infected;
@@ -123,7 +123,7 @@ Depending on the level of pain, corresponding debuffs are applied to the limb:
     * If arms pain exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithCriticalPainLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious. At the same time, the pain icon in the critical zone will flash;
     * You can also configure the HP loss for the character when the pain in their limb is in the red zone (pain from 50% to 90%) using the parameter _Players.HealthDrainWithRedPainLimbPerSecondPercent_, however, by default, this mechanic is disabled;
 
-\* If the character is lying down, the debuff of lowering the weapon, as well as the debuffs from arm tremors, do not apply.
+\* If the character is lying down, the debuff of lowering the weapon, as well as the debuffs from arm sway, do not apply.
 
 \* If the percentage of arms pain exceeds 10%, there is a chance that a creature, when dealing damage to the player's arms, will disarm them (the chance is adjusted by parameters _Zombies.PainToPlayerArms\*DisarmMultiplier_).
 
