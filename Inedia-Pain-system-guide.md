@@ -109,7 +109,7 @@ Depending on the level of pain, corresponding debuffs are applied to the limb:
     * If the character is carrying an item weighing more than 10 kg in their hands, they will receive shock damage starting at 1%, depending on the item's weight. This damage also varies based on whether the limb has a fracture or a bullet lodged in it. This mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedArms_;
     * If a character climbs a ladder, they will receive 1% shock damage. This mechanic is disabled by the parameter _Players.ShockIfRunsWithPainedArms_;
 * ![pain-arms-red](pain-arms-red-32.png) **Level 3 (50-100%)**:
-    * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
+    * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
     * Strong hand sway when aiming (effect is influenced by fractures and bullets);
     * Close combat damage reduced by 60% (damage reduction to creature due to damaged arms will not work when the parameter Zombies.DamageToZombieHandlerIsActive is disabled);
     * Cannot use combo attacks (combination attacks with frequent left mouse button presses);
@@ -150,7 +150,7 @@ Depending on the level of pain, corresponding debuffs are applied to the limb:
     * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
     * 10% chance per second of completely draining stamina (effect is influenced by fractures and bullets);
 * ![pain-torso-red](pain-torso-red-32.png) **Level 3 (50-100%)**:
-    * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
+    * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
     * 15% chance per second of completely draining stamina (effect is influenced by fractures and bullets);
     * If the percentage of torso pain exceeds 90% after receiving damage, the character will be forced to crouch. This mechanic is disabled by the parameter _Players.CrouchWhenOverPainedTorsoReceivingHits_;
     * If the torso pain exceeds 90%, the player will begin to lose health from pain shock at a rate of _Players.HealthDrainWithCriticalPainLimbPerSecondPercent_ percent HP per second. Since it’s pain shock, the health drain will not occur while the player is unconscious. At the same time, the pain icon in the critical zone will flash;
@@ -164,7 +164,7 @@ Depending on the level of pain, corresponding debuffs are applied to the limb:
     * With a 0.2% chance per second (effect is influenced by fractures and bullets), the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes). This mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_;
     * With a 0.1% chance per second (effect is influenced by fractures and bullets), the player might vomit, but it doesn't work if the character is in a resting pose. Vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_;
 * ![pain-head-red](pain-head-red-32.png) **Level 3 (50-100%)**:
-    * Medium decrease in movement speed (~10 km/h – jogging, ~15 km/h – sprinting);
+    * Slight decrease in movement speed (~12 km/h – jogging, ~20 km/h – sprinting);
     * With a 0.3% chance per second (effect is influenced by fractures and bullets), the player hears auditory hallucinations (infected sounds, gunfire, bullet whizzes). This mechanic is disabled by the parameter _Players.AuditoryHallucinationsWithPainedHead_;
     * With a 0.2% chance per second (effect is influenced by fractures and bullets), the player might vomit, but it doesn't work if the character is in a resting pose. Vomiting mechanic is disabled by the parameter _Players.VomitWithPainedHead_;
     * If the percentage of head pain exceeds 90% after receiving damage, the character loses consciousness for a long time. This mechanic is disabled by the parameter _Players.UnconsciousWhenOverPainedHeadReceivingHits_.
