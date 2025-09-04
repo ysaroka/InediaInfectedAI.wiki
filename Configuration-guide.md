@@ -12,7 +12,7 @@ Now regarding its configuration...
 
 First and foremost, it's important to understand that ⚠ **ANY** ⚠ _Zombies.*_ parameter (excluding the _Zombies.Groups_, _Zombies.CustomIrritants_ and _Zombies.ThrowingProjectiles_ configuration lists) can be configured for various types of zombies, while some parameters are also configurable for animals and survivors, as typically indicated in the parameter description.
 
-Instructions on configuring parameters for different types of zombies can be found [here](Description#configuration-options).
+Instructions for configuring any parameter for different classes, base classes, as well as groups that zombies can be combined into, can be found [here](Description#configuration-options).
 
 Next, I will simply provide descriptions of the features and mechanics present in the modification and provide links to the parameters used to configure these features.
 
