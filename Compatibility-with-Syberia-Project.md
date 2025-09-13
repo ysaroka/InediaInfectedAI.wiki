@@ -95,7 +95,7 @@ Zombies.DiseasesToPlayerHandlerIsActive = 0
 
 Judging by player feedback, the unconscious player attack mechanic in "Syberia Project" completely overrides the similar "InediaInfectedAI" mechanic, and nothing needs to be done for compatibility.
 
-However, just to be safe, I recommend disabling the _Zombies.AttackPlayersUnconsciousHandlerIsActive_ parameter so that the Inedia mechanic cannot affect the Syberia Project mechanic in any way:
+However, just to be safe, I recommend disabling the _Zombies.AttackPlayersUnconsciousHandlerIsActive_ parameter so that the "InediaInfectedAI" unconscious player attack mechanic cannot affect the "Syberia Project" mechanic in any way:
 ```cpp
 Zombies.AttackPlayersUnconsciousHandlerIsActive = 0
 ```
