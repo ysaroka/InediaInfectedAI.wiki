@@ -93,11 +93,14 @@ Zombies.DiseasesToPlayerHandlerIsActive = 0
 
 ### ☑️ 7) Mechanics of attacking unconscious players
 
-Both mods have a mechanic that allows infected to attack unconscious players.
+Judging by player feedback, the unconscious player attack mechanic in "Syberia Project" completely overrides the similar "InediaInfectedAI" mechanic, and nothing needs to be done for compatibility.
 
-Therefore, if you need to disable this mechanic, you must disable it in both mods: the _CfgSyberia.ZombieSystem.zombieAttackPlayersInUnconscious_ parameter for "Syberia Project" and the _Zombies.AttackPlayersUnconsciousHandlerIsActive_ parameter for "InediaInfectedAI".
+However, just to be safe, I recommend disabling the _Zombies.AttackPlayersUnconsciousHandlerIsActive_ parameter so that the Inedia mechanic cannot affect the Syberia Project mechanic in any way:
+```cpp
+Zombies.AttackPlayersUnconsciousHandlerIsActive = 0
+```
 
-In case you need to enable finishing off unconscious players, keep in mind that in "InediaInfectedAI" there is a parameter _Zombies.AttackPlayersUnconsciousHitsLimit_ that allows infected to deliver a limited number of blows while the character is unconscious. If you want the finishing off of infected in "Syberia Project" to work correctly, you need to set this parameter's value to "-1".
+As for the "InediaInfectedAI" unconscious player attack mechanic itself, in particular the _Zombies.AttackPlayersUnconsciousHealthDamageLimit_ parameter - it won’t work at all, since "Syberia Project" completely monopolizes the vanilla target handlers.
 
 ### ☑️ 8) _Zombies.VisionRangeMultiplier*_ parameters
 
