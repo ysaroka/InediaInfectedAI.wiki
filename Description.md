@@ -293,7 +293,7 @@ The same problem can also be solved in another way by placing the special symbol
 
 If you have several groups with a special symbol, for example, `~Group1` and `~Group2`, and you want `Group1` to have a lower priority than `Group2`, simply add one more `~` symbol to it, resulting in `~Group2` and `~~Group1`.
 
-If the groups do not have any special symbols, they will be processed in alphabetical order.
+If the groups do not have any special symbols, they will be processed in ASCII-alphabetical order (letters in uppercase have priority over letters in lowercase).
 
 I recommend setting a lower priority (`~~` or lower) right from the start for all your groups that cover a large number of infected, such as tier groups, groups modifying damage and defense, etc., so that they don’t conflict with the more selective smaller groups.
 
