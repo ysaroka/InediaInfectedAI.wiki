@@ -1426,6 +1426,8 @@ In this modification, there is a mechanic that allows the infected to escape fro
 
 With this parameter, you can disable this mechanic if necessary.
 
+☝️ But keep in mind that _Zombies.StuckJumpHandlerIsActive_ is an extremely useful mechanic that allows infected to get out of stuck positions and also reach places where vanilla infected can’t go due to the lack of a navigation mesh - for example, narrow spots that players often abuse to exploit vanilla infected, or areas completely enclosed by walls, such as small pools or reinforced concrete rings like those in the "Stroitel" camp. If you disable this parameter, zombies won’t be able to get there, and players will be able to deal with large numbers of infected for free.
+
 ***
 
 ### Zombies.FallHandlerIsActive
