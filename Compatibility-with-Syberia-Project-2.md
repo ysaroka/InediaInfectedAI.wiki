@@ -106,7 +106,15 @@ However, the default parameters are not suitable for "TerjeMedicine", and if you
 
 This point is relevant only if you are using the "TerjeSkills" mod.
 
-Disable the "InediaInfectedAI" parameter _Zombies.AttackPlayersUnconsciousHandlerIsActive_, allowing "TerjeSkills" to fully manage infected attacks on unconscious players:
+In summary, this point is less about compatibility and more for **informational purposes**, as some players might wonder why their character occasionally dies even with the **SurvivalInstinct** skill from the "TerjeSkills" set leveled up.
+
+In "InediaInfectedAI", there is a parameter [Zombies.AttackPlayersUnconsciousHealthDamageLimit](Description#zombiesattackplayersunconscioushealthdamagelimit) that allows infected to deal a certain amount of Health damage to a player after they have lost consciousness. For the purpose of this, see the parameter description.
+
+In "TerjeSkills", there is the **SurvivalInstinct** perk, which, when leveled up, prevents infected from finishing off unconscious players.
+
+These mechanics are fully compatible. That is, while the perk is not leveled, infected will still finish off the player. After leveling up the perk, if the aforementioned Inedia mechanic is active, the character will receive a certain amount of damage upon losing consciousness, and whether the infected finishes them off or not will depend on the character’s HP at the moment of unconsciousness.
+
+If you are not satisfied with this Inedia mechanic, you can disable it by setting the _AttackPlayersUnconsciousHandlerIsActive_ parameter to `0`:
 ```json
 "Zombies": {
     ...
@@ -116,8 +124,6 @@ Disable the "InediaInfectedAI" parameter _Zombies.AttackPlayersUnconsciousHandle
     ...
 },
 ```
-
-If you do not do this, the perk "TerjeSkills" that allows the player to disable these attacks will not work.
 
 ### ☑️ 6) Disabling Inedia-damage from infected to player stamina
 

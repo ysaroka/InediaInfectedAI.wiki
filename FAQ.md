@@ -2,6 +2,8 @@
 * [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
+* [How to affect the vision range of the infected?](#how-to-affect-the-vision-range-of-the-infected)
+* [How does the smell mechanic work?](#how-does-the-smell-mechanic-work)
 * [Why do some Zombies.React* parameters not affect the irritation radius of the infected?](#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected)
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
 * [Infected deal damage through blocking. How can this be configured?](#infected-deal-damage-through-blocking-how-can-this-be-configured)
@@ -71,6 +73,126 @@ This multipliers is not dependent on the zombie type and only modifies the vanil
 For the second case, there is a flexible configuration for the response of any zombie type to the sound of footsteps during different player movement types.
 
 You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned _Players.NoiseMultiplier*_ and should be adjusted independently.
+
+***
+
+### How to affect the vision range of the infected?
+
+In this mod, infected have two types of vision.
+
+#### Vanilla Vision
+
+This vision type is the same as in the vanilla game and remains unchanged, except for the fact that you can adjust its multipliers through the parameters _Zombies.VisionRangeMultiplierDay_ and _Zombies.VisionRangeMultiplierNight_.
+By default, the strength of vanilla vision is increased several times during the day and decreased at night.
+If you want to completely return to the vanilla mechanics of this vision, set both parameters to `1`.
+
+However, regardless of the multipliers, vanilla vision does **not** allow an infected to see further than **40 meters**, which in certain situations wasn’t enough for realism.
+Because of this, a custom **Inedia Long Vision** mechanic was introduced.
+
+#### Inedia Long Vision
+
+The core of this mechanic is that infected can see up to **120 meters** (this distance is configurable via the parameters _Zombies.LongVisionMetersInSearchModeDay_ and _Zombies.LongVisionMetersInSearchModeNight_ for day and night).
+However, they can only use this vision when they are **agitated**, meaning in **Search mode**, or, if the **Search mode** ended very quickly, for up to `5` minutes after being agitated (this duration can be adjusted using parameter _Zombies.LongVisionPersistAfterIrritationSeconds_).
+This means that if a player or event **agitates** an infected, it becomes extremely dangerous and capable of seeing very far.
+You can allow them to use this vision in **any state**, even **CALM** mode, by enabling the parameters _Zombies.LongVisionMetersInCalmMode\*_, but I have not tested enabling these parameters for a very large number of infected (I only tested 300 infected at the same time and didn’t notice any issues), so use it **at your own risk**. At the very least, it’s recommended to test server performance after enabling it. I also believe you can safely enable these parameters for a small number of infected, such as bosses, to make them more dangerous.
+
+The **Inedia Long Vision** mechanic works very simply:
+Every **10 seconds**, the infected checks whether it can see **moving players** ahead of it within a **120-meter** radius.
+If a player is **standing still**, the infected **cannot** see them through this mechanic (except in cases where the infected has already seen the player and is chasing them).
+The **detection chance** is calculated depending on the player’s **stance/movement speed/chase status**:
+
+* If the infected is chasing the player, then in any player state, even when stationary – **100% detection chance** for 30 seconds after the last detection
+* Player running upright – **100% detection chance**
+* Player running crouched – **50% detection chance**
+* Player walking upright – **20% detection chance**
+* Player walking crouched – **10% detection chance**
+* Player crawling/prone – **0% detection chance**
+* Player not moving – **0% detection chance**
+
+**Distance** does **not affect** the **detection chance** (at least for now, as I’ve decided it’s unnecessary), since there’s no point in adding distance-based scaling: in reality, a person would notice **fast movement** with **100% certainty**, whether it occurs **40 meters** or **120 meters** away - especially when actively **searching for movement**, which is exactly what the infected do in **Search mode**. Distances **up to 40 meters** are handled well by the vanilla mechanics. Moreover, this makes the configuration of the infected’s long-range visual acuity more predictable, regardless of their viewing distance. It **will still be tested**, and I may add **distance dependence** in the future, but **for now, it is absent**.
+
+For the most part, this mechanic is about **preventing exploits** where players would, for example, shoot near a military base to lure infected away without risk, then loot freely.
+Now, if players **agitate** the infected in this way, the infected will become **highly alert** and can easily spot those who are irritating them. The rule is very simple - you must not irritate the infected in any way, especially large groups, because now, after that, they turn into extremely alert and dangerous opponents.
+
+With the _Zombies.LongVisionVisualAcuity\*_ parameters, you can **influence** the above-mentioned player **detection chances** (except in chase mode, where it is always `100%`), i.e., essentially adjust the infected’s **visual acuity**. This way, for example, you can create a boss that can detect even slowly moving players very effectively. For more details, see the parameter descriptions.
+
+**Additional factors affecting long-range vision:**
+
+* **Weather conditions** such as rain, snow, and fog.
+* **Player camouflage**, defined in the parameter _Players.CamoClothingVisibilityMultipliers_.
+
+You can make an infected **ignore weather effects** by enabling the parameter _Zombies.LongVisionAllowIgnoreWeather_, allowing it to see clearly through rain, snow, or fog.
+
+Finally, you can **completely disable** this mechanic by setting the parameter _Zombies.LongVisionHandlerIsActive_ to `false`.
+Once disabled, infected will no longer be able to see at long distances.
+
+***
+
+### How does the smell mechanic work?
+
+Every 10 seconds, the player generates a smell with a certain radius. This radius is configured in the parameter _Players.SmellRadiusDefault_ for a healthy player, in _Players.SmellRadiusWounded_ for a wounded player and in _Players.SmellRadiusBandaged_ for a bandaged player.
+The larger the smell radius, the higher the chance that an infected will detect the player.
+The radius of created smells depends on weather conditions - it is reduced by rain and fog proportionally to their intensity.
+If you set the smell radius to "0", the infected will stop reacting to such smells (this allows, for example, infected to ignore healthy players and respond only to wounded ones).
+
+The lifetime of a smell is set by the parameter _Players.SmellLifetimeSeconds_ and is also affected by weather conditions.
+
+Every 10 seconds, all smells created by players move in the direction of the wind.
+
+Each infected has a smell detection sphere, the radius of which can be configured individually for each infected.
+Use the parameter _Zombies.SmellsSphereRadiusInCalmMode_ for the CALM mode and _Zombies.SmellsSphereRadiusInSearchMode_ for the Search mode.
+The detection sphere radius is affected by weather conditions - it decreases in rain and fog proportionally to their intensity.
+
+Every 10 seconds, the infected checks whether any player smell has intersected with its detection sphere.
+If a smell is detected, the infected switches to the Search mode and moves toward a point located on the straight line between the infected and the player whose smell was detected.
+The exact position of this point (closer to or farther from the player) is configured in _Zombies.SmellsChaseMultiplier_.
+
+You can also configure _Zombies.SmellsLossInterestAfterReactionForSeconds_, which sets the time during which the infected will ignore new smells after reacting to one.
+This is usually not needed but can be useful if your detection spheres are too large, causing infected to react too frequently and impacting server performance.
+
+If a player is inside a building, they do not generate new smells, but smells created earlier will still remain active and continue to attract infected.
+
+Sometimes this mechanic can interfere with stealth kills.
+To handle this, there is a parameter _Zombies.SmellsAllowStealthKills_, which, when enabled, makes infected ignore the player's smells if the player is behind them within the smell detection range.
+This parameter is enabled by default.
+
+The _Players.SmellsCountOnMapLimit_ parameter lets you specify the maximum number of smells allowed on the map for all players combined.
+By default, this value is 1000, and when the total smell count exceeds this limit, the oldest smells will be removed.
+Normally, you don’t need to change this setting, but you can try lowering it if you notice performance issues.
+
+Using the _Players.SmellsHandlerIsActive_ parameter, you can completely disable the smell mechanic.
+Additionally, with the _Zombies.SmellsHandlerIsActive_ parameter, you can completely disable the smell response mechanic for a specific type of infected.
+
+In rare cases, users may increase the radii of infected spheres or player smells to large values, around 500 meters - for example, to make the entire city of slow infected gradually converge on the player. In such cases, performance drops are possible, and to address this issue, I recommend reviewing the description of parameter _Zombies.SmellsDisableVanillaIrritationSound_ and enabling it.
+
+Summary:
+The essence of the smell mechanic is that the infected will constantly and slowly move closer to the player, reacting to the smells they generate.
+If the player is wounded and their smell radius is increased, the infected will find them much faster.
+
+This modification provides a method that allows you to influence the radius of smells generated by a player from your own mod by overriding this method.
+This can be useful, for example, if you have a skill system that affects the smell radius or a hygiene system that should change how strong the player's smells are.
+You can implement all this logic inside that method:
+```cpp
+modded class InediaInfectedAI_Restrictions
+{
+// PLAYER SMELL RADIUS MODIFICATION ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    static float SmellsSystem_ModifyPlayerSmellRadius(PlayerBase player, int woundStatus, float defaultRadiusMeters)
+    {
+        /*
+            int woundStatus: (0 - no wounds, 1 - bandaged, 2 - wounded);
+
+            By overriding this method in your modification, you can affect the player's current smell radius based on your own conditions.
+            For example, this is how you can increase the smell radius by a few meters,
+            slightly increasing the chance of the player being detected by infected through smell:
+            if ( #your conditions# ) {
+                return defaultRadiusMeters + 2;
+            }
+        */
+
+        return defaultRadiusMeters;
+    }
+}
+```
 
 ***
 
@@ -148,7 +270,7 @@ As for the parameters _Zombies.React*_ that overlap with the vanilla mechanics a
 First of all, you need to understand that there are several irritants you might have confused with the vanilla reaction of the infected to a shot from a silencer:
 * Reaction to the fall of another infected's body (about 15 meters radius from where the body falls by default);
 * Reaction to the fall of the bullet if you shoot into a bush, ground or wall - the infected hear it well and react;
-* Also, this modification includes a mechanic that irritates the infected if a suppressed shot is fired more than once every 5 seconds. This slightly reduces the overpowered nature of silent weapons in the game, while still keeping them effective if you shoot no more than once every 5 seconds. This is configured by the [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) parameter (set it to "0" if you want to disable this mechanic, or you can also set the value of this parameter to something like "0.3" if you want the infected not to hear single suppressed shots, but still be able to hear automatic or burst fire, even when using a suppressor);
+* Also, this modification includes a mechanic that irritates the infected if a suppressed shot is fired more than once every 5 seconds. This slightly reduces the overpowered nature of silent weapons in the game, while still keeping them effective if you shoot no more than once every 5 seconds. This is configured by the [SuppressorShotCooldownSeconds](Description#suppressorshotcooldownseconds) parameter (set it to "0" if you want to disable this mechanic, or you can also set the value of this parameter to something like "0.3" if you want the infected not to hear single suppressed shots, but still be able to hear automatic or burst fire). The parameter [SuppressorShotOverfireDistanceMeters](Description#suppressorshotoverfiredistancemeters) allows you to set the audibility radius of a shot from a silenced weapon if firing occurs too frequently;
 
 If it's not about these irritants, consider how the vanilla mechanics of infected irritation work. In vanilla mechanics, zombies have a cumulative irritation scale. If you shoot with a silencer too often - it will reach a critical level and irritation will occur. Try to shoot once every 5 seconds - and there will be no problems, because the irritation scale is lowered if there are no sounds.
 
@@ -687,7 +809,7 @@ InediaInfectedAI_IrritantsManager.ModMassSearchActivation(object.GetPosition(), 
     - Linearly reduces the effectiveness of noise irritants by up to 60% depending on the intensity of the rain. For example, at 100% rain intensity, the range of noise irritants will be only 40% of their default range.
     - Linearly reduces the effectiveness of visual irritants by up to 30% depending on the intensity of the rain. For example, at 100% rain intensity, the range of visual irritants will be only 70% of their default range.
     - Affects the smell detection radius of infected, linearly reducing it by up to 100% depending on the intensity of the rain. For example, at 100% rain intensity, the smell detection radius of the infected will be zero.
-    - Affects the lifespan of player smells, linearly reducing it by up to 100% depending on the intensity of the rain. For example, at 100% rain intensity, the player will not emit any smells.
+    - Affects the lifespan of player smells and the radius of the player's smell, linearly reducing it by up to 100% depending on the intensity of the rain. For example, at 100% rain intensity, the player will not emit any smells.
 
 - **Snowfall (introduced in DayZ 1.26)**
     - The effect of snowfall on noise irritants depends on the wind speed:
@@ -699,12 +821,12 @@ InediaInfectedAI_IrritantsManager.ModMassSearchActivation(object.GetPosition(), 
             - Linearly reduces the effectiveness of noise irritants by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of noise irritants will be 40% of their default range.
     - Linearly reduces the effectiveness of visual irritants by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the range of visual irritants will be only 40% of their default range.
     - Affects the smell detection radius of infected, linearly reducing it by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the smell detection radius of the infected will be 40% of its original size.
-    - Affects the lifespan of player smells, linearly reducing it by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the lifespan of player smells will be only 40% of their original lifespan.
+    - Affects the lifespan of player smells and the radius of the player's smell, linearly reducing it by up to 60% depending on the intensity of the snowfall. For example, at 100% snowfall intensity, the lifespan of player smells will be only 40% of their original lifespan.
 
 - **Fog**
-    - Does not affect visual and noise irritants.
+    - Does not affect visual and noise irritants, but can limit the infected’s line of sight, preventing it from detecting the player using long-distance vision (_Zombies.LongVisionHandlerIsActive_ mechanic). Generally, the fog starts having a significant impact at a fog level of 90%, since before 90%, the fog only visually reduces visibility in DayZ to about 100 meters, which does not interfere with long-distance vision.
     - Affects the smell detection radius of infected, linearly reducing it by up to 30% depending on the intensity of the fog. For example, at 100% fog intensity, the smell detection radius of the infected will be 70% of its original size.
-    - Affects the lifespan of player smells, linearly reducing it by up to 30% depending on the intensity of the fog. For example, at 100% fog intensity, the lifespan of player smells will be only 70% of their original lifespan.
+    - Affects the lifespan of player smells and the radius of the player's smell, linearly reducing it by up to 30% depending on the intensity of the fog. For example, at 100% fog intensity, the lifespan of player smells will be only 70% of their original lifespan.
 
 - **Wind**
     - Affects the effectiveness of noise irritants during snowfall, for more details, see the snowfall description.

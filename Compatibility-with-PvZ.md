@@ -77,16 +77,14 @@ More information about speed parameters [here](Description#zombiesspeedhandleris
 
 ### ☑️ 5) Mechanics of attacking unconscious players
 
-To prevent zombies from attacking unconscious players, you need to disable this mechanic in both mods.
+In "InediaInfectedAI", there is a parameter [Zombies.AttackPlayersUnconsciousHealthDamageLimit](Description#zombiesattackplayersunconscioushealthdamagelimit) that allows infected to deal a certain amount of Health damage to a player after they have lost consciousness. For the purpose of this, see the parameter description.
 
-Disabling these mechanics for "PvZ" mod (PvZmoD_CustomisableZombies_Globals.xml):
+In PvZ, there is a parameter _Features_Activation.Zombies_Hit_Unconscious_Players_Activated_ which, when enabled, allows infected to finish off unconscious characters. Accordingly, if this parameter is enabled, the aforementioned Inedia mechanic becomes meaningless.
+Therefore, if you want to preserve this mechanic, you need to disable the ability for infected to finish off unconscious characters in PvZ:
+
+Disabling the mechanic of infected finishing off characters in the "PvZ" mod (`PvZmoD_CustomisableZombies_Globals.xml`):
 ```cpp
 Features_Activation.Zombies_Hit_Unconscious_Players_Activated = 0
-```
-
-Disabling these mechanics for "InediaInfectedAI" mod:
-```cpp
-Zombies.AttackPlayersUnconsciousHandlerIsActive = 0
 ```
 
 ### ☑️ 6) Disabling projectile throwing system in one of the mods

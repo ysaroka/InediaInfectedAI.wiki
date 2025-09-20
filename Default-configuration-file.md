@@ -3,15 +3,39 @@
 {
     "Zombies": {
         "Groups": {
-            "priests": [
-                "ZmbM_priestPopSkinny_Base"
+            "~~mediumstr": [
+                "medics",
+                "industrial",
+                "priests",
+                "prisoners"
             ],
-            "lowstr": [
-                "city",
-                "villagers",
-                "fishermen"
+            "~~~animals": [
+                "AnimalBase"
             ],
-            "city": [
+            "~bears": [
+                "Animal_UrsusArctos"
+            ],
+            "~medics": [
+                "ZmbF_DoctorSkinny_Base",
+                "ZmbF_NurseFat_Base",
+                "ZmbF_ParamedicNormal_Base",
+                "ZmbM_ParamedicNormal_Base",
+                "ZmbM_DoctorFat_Base",
+                "ZmbF_PatientOld_Base",
+                "ZmbM_PatientSkinny_Base"
+            ],
+            "~fishermen": [
+                "ZmbM_FishermanOld_Base"
+            ],
+            "~police": [
+                "ZmbF_PoliceWomanNormal_Base",
+                "ZmbM_PolicemanFat_Base",
+                "ZmbM_PolicemanSpecForce_Base"
+            ],
+            "~prisoners": [
+                "ZmbM_PrisonerSkinny_Base"
+            ],
+            "~city": [
                 "ZmbF_CitizenANormal_Base",
                 "ZmbF_CitizenBSkinny_Base",
                 "ZmbF_Clerk_Normal_Base",
@@ -36,54 +60,48 @@
                 "ZmbM_JournalistSkinny_Base",
                 "ZmbM_MotobikerFat_Base"
             ],
-            "prisoners": [
-                "ZmbM_PrisonerSkinny_Base"
-            ],
-            "mediumdef": [
+            "~~mediumdef": [
                 "medics",
                 "industrial",
                 "priests",
                 "prisoners"
             ],
-            "firefighters": [
-                "ZmbM_FirefighterNormal_Base"
+            "~cattle": [
+                "Animal_BosTaurus",
+                "Animal_BosTaurusF",
+                "Horse_Base"
             ],
-            "lowdef": [
-                "city",
-                "villagers",
-                "fishermen"
-            ],
-            "medics": [
-                "ZmbF_DoctorSkinny_Base",
-                "ZmbF_NurseFat_Base",
-                "ZmbF_ParamedicNormal_Base",
-                "ZmbM_ParamedicNormal_Base",
-                "ZmbM_DoctorFat_Base",
-                "ZmbF_PatientOld_Base",
-                "ZmbM_PatientSkinny_Base"
-            ],
-            "police": [
-                "ZmbF_PoliceWomanNormal_Base",
-                "ZmbM_PolicemanFat_Base",
-                "ZmbM_PolicemanSpecForce_Base"
-            ],
-            "highdef": [
+            "~~highstr": [
                 "military",
                 "police",
                 "firefighters",
                 "hunters",
                 "ZmbM_Gamedev_Base"
             ],
-            "industrial": [
-                "ZmbF_BlueCollarFat_Base",
-                "ZmbF_MechanicNormal_Base",
-                "ZmbM_ConstrWorkerNormal_Base",
-                "ZmbM_HandymanNormal_Base",
-                "ZmbM_HeavyIndustryWorker_Base",
-                "ZmbM_MechanicSkinny_Base",
-                "ZmbM_OffshoreWorker_Base"
+            "~~lowstr": [
+                "city",
+                "villagers",
+                "fishermen"
             ],
-            "villagers": [
+            "~hunters": [
+                "ZmbM_HunterOld_Base"
+            ],
+            "~~highdef": [
+                "military",
+                "police",
+                "firefighters",
+                "hunters",
+                "ZmbM_Gamedev_Base"
+            ],
+            "~priests": [
+                "ZmbM_priestPopSkinny_Base"
+            ],
+            "~~lowdef": [
+                "city",
+                "villagers",
+                "fishermen"
+            ],
+            "~villagers": [
                 "ZmbF_Runner_Base",
                 "ZmbF_MilkMaidOld_Base",
                 "ZmbF_MilkMaidOld_LT_Base",
@@ -100,33 +118,27 @@
                 "ZmbM_HermitSkinny_Base",
                 "ZmbM_HikerSkinny_Base"
             ],
-            "wolves": [
-                "Animal_CanisLupus"
+            "~firefighters": [
+                "ZmbM_FirefighterNormal_Base"
             ],
-            "bears": [
-                "Animal_UrsusArctos"
+            "~~predators": [
+                "bears",
+                "wolves"
             ],
-            "highstr": [
-                "military",
-                "police",
-                "firefighters",
-                "hunters",
-                "ZmbM_Gamedev_Base"
+            "~industrial": [
+                "ZmbF_BlueCollarFat_Base",
+                "ZmbF_MechanicNormal_Base",
+                "ZmbM_ConstrWorkerNormal_Base",
+                "ZmbM_HandymanNormal_Base",
+                "ZmbM_HeavyIndustryWorker_Base",
+                "ZmbM_MechanicSkinny_Base",
+                "ZmbM_OffshoreWorker_Base"
             ],
-            "fishermen": [
-                "ZmbM_FishermanOld_Base"
-            ],
-            "hunters": [
-                "ZmbM_HunterOld_Base"
-            ],
-            "mediumstr": [
-                "medics",
-                "industrial",
-                "priests",
-                "prisoners"
-            ],
-            "military": [
+            "~military": [
                 "ZmbM_SoldierNormal_Base"
+            ],
+            "~wolves": [
+                "Animal_CanisLupus"
             ]
         },
         "CustomIrritants": {
@@ -432,8 +444,8 @@
         "AttackPlayersUnconsciousHandlerIsActive": {
             "all": 1
         },
-        "AttackPlayersUnconsciousHitsLimit": {
-            "all": 5.0
+        "AttackPlayersUnconsciousHealthDamageLimit": {
+            "all": 20.0
         },
         "AttackAnimalsHandlerIsActive": {
             "all": 1
@@ -480,7 +492,7 @@
             "all": 0.0
         },
         "SearchSphereRadiusMax": {
-            "all": 50.0
+            "all": 40.0
         },
         "SearchSphereRadiusBurst": {
             "all": 60.0
@@ -522,7 +534,7 @@
             "all": 1
         },
         "SmellsSphereRadiusInCalmMode": {
-            "all": 1.5
+            "all": 1.0
         },
         "SmellsSphereRadiusInSearchMode": {
             "all": 3.0
@@ -535,6 +547,48 @@
         },
         "SmellsLossInterestAfterReactionForSeconds": {
             "all": 0.0
+        },
+        "SmellsDisableVanillaIrritationSound": {
+            "all": 0
+        },
+        "LongVisionHandlerIsActive": {
+            "all": 1
+        },
+        "LongVisionMetersInSearchModeDay": {
+            "all": 120.0
+        },
+        "LongVisionMetersInSearchModeNight": {
+            "all": 0.0
+        },
+        "LongVisionMetersInCalmModeDay": {
+            "all": 0.0
+        },
+        "LongVisionMetersInCalmModeNight": {
+            "all": 0.0
+        },
+        "LongVisionVisualAcuityInSearchModeDay": {
+            "all": 1.0
+        },
+        "LongVisionVisualAcuityInSearchModeNight": {
+            "all": 1.0
+        },
+        "LongVisionVisualAcuityInCalmModeDay": {
+            "all": 0.10000000149011612
+        },
+        "LongVisionVisualAcuityInCalmModeNight": {
+            "all": 0.10000000149011612
+        },
+        "LongVisionPersistAfterIrritationSeconds": {
+            "all": 300.0
+        },
+        "LongVisionAllowIgnoreWeather": {
+            "all": 0
+        },
+        "ReturnToSpawnHandlerIsActive": {
+            "all": 1
+        },
+        "ReturnToSpawnRadiusMeters": {
+            "all": 80.0
         },
         "UpJumpHandlerIsActive": {
             "all": 1
@@ -629,7 +683,7 @@
         },
         "InjuryHandlerRestoreInjuredLegAfterSeconds": {
             "all": 0.0,
-            "AnimalBase": 900.0
+            "animals": 900.0
         },
         "InjuryHandlerInjuredOneLegSpeedLimit": {
             "all": 2.0999999046325685
@@ -1051,7 +1105,8 @@
             "all": 1
         },
         "DiseasesToPlayerAgents": {
-            "AnimalBase": [
+            "all": [],
+            "predators": [
                 {
                     "AgentId": 64,
                     "AddChance": 10.0,
@@ -1063,7 +1118,6 @@
                     "AddOnlyToPlayers": 1
                 }
             ],
-            "all": [],
             "highstr": [
                 {
                     "AgentId": 64,
@@ -1258,6 +1312,18 @@
         "DamageToZombieShockToStunCumulativeDamageTimeFrameSeconds": {
             "all": 0.10000000149011612
         },
+        "DamageToZombieShockToStunIgnoreMeleeHitChancePercent": {
+            "all": 10.0
+        },
+        "DamageToZombieShockToStunIgnoreRangedHitChancePercent": {
+            "all": 10.0
+        },
+        "DamageToZombieShockToStunImmunityAfterMeleeHitSeconds": {
+            "all": 4.0
+        },
+        "DamageToZombieShockToStunImmunityAfterRangedHitSeconds": {
+            "all": 4.0
+        },
         "DamageToZombieWeaponsMultipliers": {
             "all": {
                 "all": 1.0
@@ -1286,15 +1352,16 @@
         },
         "BloodVolumeMl": {
             "all": 0.0,
-            "Horse_Base": 30000.0,
-            "Animal_BosTaurus": 30000.0,
-            "Animal_BosTaurusF": 30000.0
+            "cattle": 30000.0,
+            "bears": 15000.0
         },
         "BloodLossRateMinMl": {
             "all": 5.0
         },
         "BloodLossRateMaxMl": {
-            "all": 60.0
+            "all": 60.0,
+            "cattle": 120.0,
+            "bears": 120.0
         },
         "BloodLossRateRegenMl": {
             "all": 0.20000000298023225
@@ -1542,6 +1609,9 @@
     },
     "Players": {
         "SmellsHandlerIsActive": 1,
+        "SmellRadiusDefault": 1.0,
+        "SmellRadiusWounded": 6.0,
+        "SmellRadiusBandaged": 3.0,
         "SmellLifetimeSeconds": 120.0,
         "SmellsCountOnMapLimit": 1000,
         "FootstepsNoiseHandlerIsActive": 1,
@@ -1609,6 +1679,7 @@
         "TinnitusWhenHeadReceivingHits": 1,
         "BlurWhenHeadReceivingHits": 1,
         "SoundAttenuationWhenHeadReceivingHits": 1,
+        "WeaponSwayWhenHeadReceivingHits": 1,
         "MovementCoordinationImpairmentWhenHeadReceivingHits": 1,
         "PainArmsWhenHitWithoutGloves": 1,
         "ShockIfRunsWithPainedLegs": 1,
@@ -1623,6 +1694,7 @@
         "LimbsBreakFromFalls": 1,
         "LegsBreakFromTraps": 1,
         "UnconsciousWhenHeadBreak": 1,
+        "DisableVanillaBrokenLegWalk": 1,
         "LimbsDeepWoundSystemIsActive": 1,
         "HeadDeepWoundDurationSeconds": 1800.0,
         "ArmsDeepWoundDurationSeconds": 1800.0,
@@ -1685,6 +1757,7 @@
     "LightInHouseMultiplier": 0.20000000298023225,
     "SoundInHouseMultiplier": 0.5,
     "SuppressorShotCooldownSeconds": 5.0,
+    "SuppressorShotOverfireDistanceMeters": 80.0,
     "BloodParticlesLimit": 1000.0,
     "BloodParticleDurationSeconds": 600.0,
     "SaveConfigAfterInit": 0

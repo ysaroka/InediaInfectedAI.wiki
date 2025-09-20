@@ -102,8 +102,12 @@ After adding your SteamID, you will become an administrator, and if there are an
 
 Also after adding the SteamID, the following testing commands (entered in the game chat) become available for this player:
 * **\ireload** - With this command, you can reload the game configuration file (InediaInfectedAIConfig.json) without restarting the server. That is, after making changes to the configuration file, it is not necessary to restart the server, it is sufficient to execute this command. If there are errors in the configuration file after reloading, the default configuration file will be used, and a corresponding warning will be displayed in the in-game chat. Please note that the configs for creatures are reloaded only for living beings;
-* **\idmgdebug** - The command enables the damage debugging mode for incoming damage to infected/animals/players. When activated, administrators will receive chat messages with information about the damage received by the infected or players (source class, ammo, target class, damage zone, damage, shock damage, remaining HP). Keep in mind that this command may not work correctly with mods that affect damage, as in some cases the damage processing in such mods occurs after the Inedia handler, and it is unable to detect the additional damage. It may also function incorrectly when the _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled;
-* **\iirrdebug** - The command enables the output of debug messages about various Inedia-irritants affecting the activation of the infected search mode (irritant name, irritant type, irritant radius, etc.). Note that the command shows a fixed radius of effect for the irritant, without taking into account the sensitivity of the infected, which is configured individually for each infected;
+* **\idebug [ruleName]** - The command allows you to activate various debuggers or stop all active ones, calling the command without a rule will display a list of available rules:
+    * **\idebug dmg** - This debugger enables the damage debugging mode for incoming damage to infected/animals/players. When activated, administrators will receive chat messages with information about the damage received by the infected or players (source class, ammo, target class, damage zone, damage, shock damage, remaining HP). Keep in mind that this command may not work correctly with mods that affect damage, as in some cases the damage processing in such mods occurs after the Inedia handler, and it is unable to detect the additional damage. It may also function incorrectly when the _Zombies.DamageToZombieHandlerIsActive_ parameter is disabled;
+    * **\idebug irr** - This debugger enables the output of debug messages about various Inedia-irritants affecting the activation of the infected search mode (irritant name, irritant type, irritant radius, etc.). Note that the command shows a fixed radius of effect for the irritant, without taking into account the sensitivity of the infected, which is configured individually for each infected;
+    * **\idebug search** - The command allows the player to see the infected's search spheres as well as the vectors of their current path. This debugger works **only in diagnostic mode**, when the client and server are launched via `DayZDiag_x64.exe`, otherwise, this command will not work;
+    * **\idebug smells** - This command allows the player to see smells and their radii, as well as the radii of the infected's smell perception spheres. This debugger works **only in diagnostic mode**, when the client and server are launched via `DayZDiag_x64.exe`, otherwise, this command will not work;
+    * **\idebug stop** - Stops all active debuggers;
 * **\ihide [playerName|playerSteamID]** - Activates/deactivates hide mode for the current or specified player. This means that creatures will stop seeing the player, and infected ones will stop reacting to the player's irritants such as smells, footsteps, shots, light, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
 * **\igm [playerName|playerSteamID]** - Activates/deactivates god (invincibility) mode for the current or specified player. This means that creatures will stop dealing any damage to the player, but will still react to them as usual. Additionally, this command disables any other damage, such as from falls, collisions, explosions, etc. If [playerName|playerSteamID] is not specified, the command will be executed for the current player. There is also a command \ifgm, which activates invisibility, invincibility, infinite ammo, and automatic equipment repair (the command only enables all these features, they will have to be disabled individually);
 * **\iheal [playerName|playerSteamID]** - Heals the current or specified player, including this mod's specialized debuffs. If [playerName|playerSteamID] is not specified, the command will be executed for the current player;
@@ -138,6 +142,12 @@ Also after adding the SteamID, the following testing commands (entered in the ga
 
 ⚠ **ANY** ⚠ _Zombies.*_ configuration parameter (excluding the _Zombies.Groups_, _Zombies.CustomIrritants_ and _Zombies.ThrowingProjectiles_ configuration lists) can be set for a specific class, for a base class, for a group, or for all zombies on the server.
 
+Some parameters, ⚠ **this is indicated in their description** ⚠, can also be configured for animals or survivors. When setting a parameter for survivors, a special class "SurvivorBase" is used. If the parameter description doesn't specify which creatures it applies to, it ⚠ **works only for infected and does not apply to survivors or animals** ⚠.
+
+> I specifically highlighted the information above with exclamation marks and placed it at the top, since almost half of the questions about the "InediaInfectedAI" mod are exactly these questions.
+
+Now, regarding the configuration of the parameters themselves...
+
 Class names of zombies are not case-sensitive.
 
 For example, this is how you can set resistance to toxic zones only for NBC zombies:
@@ -155,8 +165,20 @@ For example, this is how you can set resistance to toxic zones only for NBC zomb
 
 In this case - NBC zombies will be immune to toxic zones, while all other zombies will not.
 
-"all" - means that this value will be applied to all zombies on the server if a separate value is not configured for them, "all" is a sort of default value applied to creatures that don't have their own settings,
-"all" is always present, even if you delete "all" in the config, the mod will set it to the default value hardcoded in the code.
+`all` - means that this value will be applied to all zombies on the server if a separate value is not configured for them, `all` is a sort of default value applied to creatures that don't have their own settings,
+`all` is always present, even if you delete `all` in the config, the mod will set it to the default value hardcoded in the code.
+
+There is also an option to configure creatures by specifying their base classes. You can either specify general classes for infected, animals, or survivors (`ZombieBase`, `AnimalBase`, `SurvivorBase`), or more specific ones, such as `ZmbM_SoldierNormal_Base`, which serves as the base for all military infected. For example, this is how you can disable weapon knocking for players for all zombies while keeping this ability for other creatures:
+```json
+"Zombies": {
+    ...
+    "DisarmToPlayerChancePercent": {
+        "all": 1,
+        "ZombieBase": 0
+    },
+    ...
+}
+```
 
 You can also set parameter for specific group of zombies (уou can read more about the groups in the description of the [Zombies.Groups](Description#zombiesgroups) parameter).
 
@@ -172,36 +194,30 @@ For example, this is how you can give all military zombies immunity to toxic zon
 }
 ```
 
-Or, for example, in chase mode, we'll limit the speed of all zombies to walking, while fast-running zombies (will specify their base classes) will jog:
+#### What happens if an infected falls under multiple rules, as in the following example?
 ```json
 "Zombies": {
     ...
-    "SpeedLimitInChaseMode": {
-        "all": 1,
-        "ZmbM__Runner_Base": 2.1
-        "ZmbF_Runner_Base": 2.1
+    "BreakingDoorsOpenChancePercent": {
+        "all": 10,
+        "ZmbM_PatrolNormal_Base": 40,
+        "military": 30,
+        "other_group": 20,
+        "ZmbM_PatrolNormal_Autumn": 50
     },
     ...
 }
 ```
 
-There are also base classes that allow you to set values for any type of creature (ZombieBase, AnimalBase, SurvivorBase). For example, this is how you can disable weapon knocking for players for all zombies while keeping this ability for other creatures:
-```json
-"Zombies": {
-    ...
-    "DisarmToPlayerChancePercent": {
-        "all": 1,
-        "ZombieBase": 0
-    },
-    ...
-}
-```
+In this example, the infected `ZmbM_PatrolNormal_Autumn` falls under all the rules, since it has the base class `ZmbM_PatrolNormal_Base`, belongs to the `military` group, and also matches the exact class rule `ZmbM_PatrolNormal_Autumn`.
+* When determining the value of a parameter, the value specified for the `exact class` `ZmbM_PatrolNormal_Autumn` is taken first, as it has the highest priority. In this case, the value `50` will be used.
+* If there were no rule for `ZmbM_PatrolNormal_Autumn` for this parameter, the value `40` for the `base class` `ZmbM_PatrolNormal_Base` would be used, which has slightly lower priority.
+* If there were no rule for the base class `ZmbM_PatrolNormal_Base`, all the groups specified for this parameter would be checked in **alphabetical order** until a value is found, `military` => `30`. It is also possible to assign priority between groups themselves, which is explained in more detail [here](Description#one-infected-in-multiple-groups).
+* Finally, if the infected does not fall under any group, the `all` rule is applied (`10`). The `all` rule always has the **lowest priority** and is used last. It is always present, so there is no need to remove it. Even if deleted, it will still exist in the parameter with a default value.
 
-In case a creature falls under multiple rules, an exact class name takes precedence over a base class, a base class takes precedence over a group, and a group takes precedence over "all".
+Thus, in summary, in case a creature falls under multiple rules, an `exact class` name takes precedence over a `base class`, a `base class` takes precedence over a `group`, and a `group` takes precedence over `all`. It is also possible to set priorities between the groups themselves, you can read about this [here](Description#one-infected-in-multiple-groups).
 
 You can find more detailed information about the groups in the description of parameter [Zombies.Groups](Description#zombiesgroups).
-
-Some parameters, ⚠ **this is indicated in their description** ⚠, can also be configured for animals or survivors. When setting a parameter for survivors, a special class "SurvivorBase" is used. If the parameter description doesn't specify which creatures it applies to, it ⚠ **works only for infected and does not apply to survivors or animals** ⚠.
 
 ***
 
@@ -236,18 +252,52 @@ Following groups were created for animals:
 * bears
 * wolves
 
-**All groups support nesting**
+#### All groups support nesting
 
 That is, for example, we can add groups "police" and "military" inside the "highstr" group. After that, all settings configured for the "highstr" group will also apply to the "police" and "military" groups.
-The maximum allowed nesting is 10. If exceeded, the game's crash log will display a corresponding warning about the recursion depth. This is done to prevent situations where groups loop back on themselves, for example, if in the above example, the "highstr" group is added inside the "police" group, these two groups will loop back on themselves, resulting in a crash log message with the name of the group where the looping occurred.
+The maximum allowed nesting is `10`. If exceeded, the game's crash log will display a corresponding warning about the recursion depth. This is done to prevent situations where groups loop back on themselves, for example, if in the above example, the "highstr" group is added inside the "police" group, these two groups will loop back on themselves, resulting in a crash log message with the name of the group where the looping occurred.
 
-**One infected in multiple groups**
+#### One infected in multiple groups
 
-If an infected belongs to multiple groups, and these groups are used in the same configuration parameter, the multiplier of the first encountered group will be selected. Currently, there is no implemented priority between groups, and due to the peculiarities of the JSON parser's operation, the priority is independent of the sequence, thus, a completely random group may be selected.
+It often happens that a single infected can belong to multiple groups, causing it to receive a parameter value different from the one intended.
+For example, an NBC infected can simultaneously belong to both the `ATier` group and the `NBC` group. This will cause a problem if you try to disable damage, for instance, from toxic zones (parameter _Zombies.ResistContaminatedEffect_) for the `NBC` group while keeping it enabled for `ATier`. In such cases, when initializing parameter _Zombies.ResistContaminatedEffect_, the infected will choose the value from the alphabetically closest group, which in this case is the `ATier` group. This means that the NBC infected will take damage from toxic zones because the value `1` from `ATier` is used.
 
-Therefore, if a zombie belongs to multiple groups, the optimal solution would be to specify the multiplier for the exact or base class of that zombie, as the exact or base class takes precedence over the group.
+This is not what was intended, so this mod allows you to set the priority of groups relative to each other in the _Zombies.Groups_ names using special symbols: `!` (highest priority) and `~` (lowest priority).
 
-**The default content of the groups**
+In this case, the problem can be solved simply by setting a lower priority (`~`) for the `ATier` group as follows:
+```cpp
+"Zombies": {
+    "Groups": {
+        // ...
+        "~ATier": [
+            // ...
+        ],
+        "NBC": [
+            // ...
+        ],
+        // ...
+    },
+    // ...
+    "ResistContaminatedEffect": {
+        "all": 0,
+        "ATier": 0,
+        "NBC": 1
+    },
+    // ...
+}
+```
+
+In this case, the infected will receive the parameter from the `ATier` group last, i.e., only when it does not match any other group.
+
+The same problem can also be solved in another way by placing the special symbol `!` before the `NBC` group. In this case, the `NBC` group will have priority over the other groups, and this will work as well.
+
+If you have several groups with a special symbol, for example, `~Group1` and `~Group2`, and you want `Group1` to have a lower priority than `Group2`, simply add one more `~` symbol to it, resulting in `~Group2` and `~~Group1`.
+
+If the groups do not have any special symbols, they will be processed in alphabetical order.
+
+I recommend setting a lower priority (`~~` or lower) right from the start for all your groups that cover a large number of infected, such as tier groups, groups modifying damage and defense, etc., so that they don’t conflict with the more selective smaller groups.
+
+#### The default content of the groups
 
 The contents of the groups can be viewed in the [default configuration file](Default-configuration-file). You can modify or add your own groups in your configuration file.
 
@@ -421,7 +471,7 @@ Now let's explore the parameters further:
 * Default value: 1
 #### _Parameters.TargetDeepWoundChanceMultiplier_
 * If a projectile causes vanilla bleeding upon impact, the logic for receiving a deep wound (Inedia pain system) is triggered. The player's chance of getting a deep wound is calculated based on the bleeding chance parameter (_Parameters.TargetBleedingChancePercent_). However, using this parameter as a multiplier, you can adjust this chance or completely disable deep wounds for the projectile by setting it to "0".
-* Default value: 1
+* Default value: 0.5
 #### _Parameters.TargetArmsPainDisarmMultiplier_
 * TMultiplier used to calculate the chance that upon hitting a player's damaged arm, the projectile will disarm them. This parameter functions similarly to its counterpart for infected _Zombies.PainToPlayerArmsDisarmMultiplier_. For a better understanding of its operation, refer to the description of this parameter.
 * Default value: 0.3
@@ -445,7 +495,7 @@ Now let's explore the parameters further:
     * _Parameters.ThrowConditionZombieTargetVerticalDistanceMin_ = -25
     * _Parameters.ThrowConditionZombieTargetHorizontalDistanceMax_ = 25
     * _Parameters.ThrowConditionZombieTargetHorizontalDistanceMin_ = 0
-    * _Parameters.ThrowConditionGroundTargetDistanceMax_ = 50
+    * _Parameters.ThrowConditionGroundTargetDistanceMax_ = 1000000
     * _Parameters.ThrowConditionGroundTargetDistanceMin_ = 0
 #### _Parameters.ThrowConditionTargetInWater_
 * Determines whether the projectile can be thrown based on whether the target is in water or not. This parameter accepts the following values:
@@ -473,7 +523,7 @@ Now let's explore the parameters further:
 * Default value: 1
 #### _Parameters.ThrowConditionAllowThrowingAtDaytime_
 #### _Parameters.ThrowConditionAllowThrowingAtNight_
-* This parameters takes only two values, "0" or "1".
+* These parameters takes only two values, "0" or "1".
 * Conditions allowing the projectile to be thrown only at specific times of the day.
 * Default values
     * _Parameters.ThrowConditionAllowThrowingAtDaytime_ = 1
@@ -590,9 +640,11 @@ The parameter takes a boolean value, "0" or "1".
 
 Enable or disable door breaking handler.
 
-This parameter **will not work and makes no sense if** the _Zombies.SearchHandlerIsActive_ parameter is disabled, as infected interactions with doors only occur in search mode.
+This parameter **will not work and makes no sense if** the **Search mode** (_Zombies.SearchHandlerIsActive_ parameter) is disabled, as infected interactions with doors only occur in **Search mode**.
 
-If the search mode is enabled, then this parameter should only be disabled if you are using door-breaking functionality from another mod. If you disable this functionality without connecting the features of another mod, the infected will get stuck at the doors for a long time, attempting to pass through.
+> **Explanation of why a Search handler is needed for this feature to work:** Any mod that adds the door-breaching mechanic generally works like this: the infected simply scans for nearby doors and smashes them, while the process of leading the infected to those doors is handled by the vanilla game mechanics. However, there’s a problem with this setup. In the vanilla system, infected only run toward doors when they are actively chasing a player - that is, when they see the player or for about 10 seconds after losing sight of them. As a result, vanilla infected can’t keep breaking down a door for more than 10 seconds (in practice, it’s about 5 seconds, since the player disappears from sight long before the infected reaches the door). They also don’t always move directly toward doors; sometimes they just stay near a window if a player is standing there, which allows the player to safely kill them without any real danger. In "InediaInfectedAI", things work differently. The mod uses its own script to guide the infected to doors, completely ignoring players standing at windows. It also continues to direct the infected toward the player even after the vanilla chase mode has ended. This means that the infected can keep trying to break down a door for quite a long time - even for several minutes. To make this continuous pursuit through doors possible, a **Search mode** - in other words, a **Search handler** - is required. Without it, the door-breaching mechanic would look pathetic and wouldn’t pose any real threat to players.
+
+If the **Search mode** is **enabled**, then this parameter should only be disabled if you are using **door-breaking functionality from another mod** ("InediaInfectedAI" will handle guiding the infected, while the other mod will handle breaking the doors). If you disable this functionality without connecting the features of another mod, the infected will get stuck at the doors for a long time, attempting to pass through.
 
 If you are not using other mods but still want to disable the door-breaking feature, do it through parameters _Zombies.BreakingDoorsOpenChancePercent_ and _Zombies.BreakingDoorsOpenLockPickChancePercent_ by setting the door-breaking chance to 0%. In this case, the infected will lose interest in the door after one hit, change the target and everything will work correctly.
 
@@ -756,34 +808,31 @@ If this parameter is disabled, the game will use the fully vanilla mechanics or 
 
 ***
 
-### Zombies.AttackPlayersUnconsciousHitsLimit
+### Zombies.AttackPlayersUnconsciousHealthDamageLimit
 
-The parameters accepts integer values from "-1" to infinity.
+Parameter accepts float values from "0" to "100".
 
-This parameter allows you to specify the number of hits that infected are allowed to make on the player while the player is unconscious.
+This parameter defines the maximum total amount of health (HP) that the infected are allowed to take from a player after they have lost consciousness.
 
-This parameter prevents the infected from hitting the player more than the specified number of times.
-It works as follows:
-* The player has a counter that tracks the number of hits received while unconscious, which is global for all infected.
-* When the player loses consciousness, this counter is reset.
-* The infected checks the value of this parameter (which can be adjusted for any type of infected) against the counter, and if the parameter is greater, the infected hits the player and increases the counter until it reaches the parameter's value.
-Thus, the player loses the ability to safely lose consciousness, as even when unconscious, they can be noticed by the infected and the counter will be completed.
+Behavior:
+- When a player falls unconscious, the player's damage counter is set to `0`.
+- Each hit from any infected adds the actual damage value of that hit to the damage counter.
+- Infected may continue attacking while the damage counter is less than the configured limit.
+- Once the damage counter reaches or exceeds the configured value, infected stop attacking and lose interest in the unconscious player.
+- The damage counter for the player is shared among all infected. That is, if the value of this parameter is, for example, `20`, and one of the infected has already dealt `20` damage, the other infected will lose interest in the player.
 
-The purpose of introducing this parameter is to prevent abuse, where, with attacks on unconscious players disabled, players with fractures could deliberately lose consciousness in dangerous moments to avoid threats.
+The purpose of introducing this mechanic:
+- I have often observed players with broken arms or legs calmly walking among crowds of infected, deliberately going unconscious at the right moment, thereby abusing the mechanic where infected lose interest in unconscious players. Now, the player will always lose a specified amount of HP upon falling unconscious, which prevents such abuse. For example, if this value is set to `20`, the player is unlikely to survive a third loss of consciousness.
 
-Now, losing consciousness will always cost the player a certain number of hits, making them think twice about whether it's worth the risk. And at least in the behavior of the zombie, some logic appears. It hits the body for a while, after which it thinks the victim is dead and loses interest in them, as they cannot determine whether the victim is alive or not. There will also no longer be illogical behavior where a zombie immediately loses interest in the prey it's chasing if the prey loses consciousness. With this parameter, the infected will always hit a target a certain number of times before losing interest, preventing her from "hiding" in unconsciousness.
-
-According to my tests, the ideal value for this parameter in the default configuration was "5" hits, which generally prevents the player from dying but leaves serious consequences from losing consciousness, often resulting in fractures. As a result, players will think twice before engaging in an unequal fight.
-
-If you want the infected to always kill unconscious players, set the value of this parameter to "-1".
-
-If you want the infected to ignore unconscious players, set this parameter value to "0".
-
-#### Description of the logic behind the loss of interest by zombies in search mode towards unconscious players.
-
-I'll describe how losing interest in an unconscious player works now, to avoid unnecessary questions and misunderstandings. After losing consciousness - the player becomes a beacon, which every 5 seconds puts all infected within a radius of 50 meters in vanilla mode for 5 seconds, thus keeping in vanilla mode all the infected around, including those who have entered the area of the beacon again. Since in vanilla mode the infected don't kick down doors and don't search for players - here it is possible to abuse, when one player is unconscious and the other player kills the infected safely. To prevent this, the above logic of switching infected to vanilla mode will not work if there is another player within 30 meters of the unconscious player. In essence, this means that the infected will not scatter away from the unconscious player if another player is within 30 meters.
+If you want the infected to always finish off unconscious players, set this parameter to `100`. If the parameter is set to `0`, infected completely ignore unconscious players.
 
 If _Zombies.AttackPlayersUnconsciousHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.AttackPlayersUnconsciousHitsLimit
+
+This parameter is **DEPRECATED** and no longer used. Please use _Zombies.AttackPlayersUnconsciousDamageLimit_ instead.
 
 ***
 
@@ -795,11 +844,17 @@ Disables all _Zombies.AttackAnimal*_ functions.
 
 I recommend disabling this parameter only if the processing of relationships between infected and animals is handled by another mod, otherwise, by disabling this parameter, all infected and animals will default to being enemies.
 
-Keep in mind that _Zombies.AttackAnimals*_ parameters may not function correctly if one of your mods affects the relationships between infected and predators in the `config.cpp` file. For instance, some mods may make infected and predators friends by altering the parameters:
+***
 
-`AIParams AgentTeams Predator friends[]` or `AIParams AgentTeams Zombies friends[]`
+### Zombies.AttackAnimalsWolfs
+### Zombies.AttackAnimalsBears
 
-Be cautious not to waste a lot of time figuring out potential issues.
+☝️These parameters no longer work and are not used.
+
+Due to one of the DayZ updates, the ability to adjust the relationships between predators and infected through the method `ZombieBase.CanBeTargetedByAI(...)` disappeared, it was decided to completely remove the predator-infected relationship mechanic.
+Now they are always friendly towards each other, i.e., the vanilla mechanic is used.
+Accordingly, the _Zombies.AttackAnimalsWolfs_ and _Zombies.AttackAnimalsBears_ parameters have been removed and are no longer relevant.
+If you need to make the infected and predators enemies, this can only be done by modifying `config.cpp`. For this purpose, you can use a mod that makes this modification, such as the [Zombies vs Wolves](https://steamcommunity.com/sharedfiles/filedetails/?id=2026455681) server mod.
 
 ***
 
@@ -956,13 +1011,17 @@ This parameter can be set not only for infected classes, but also for animals.
 
 The parameter takes a boolean value, "0" or "1".
 
-Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (breaking doors, reaction to light, noise, smells, screams) will not work.
+Enables or disables search mode, in which zombie searches for a player for a long time. When this mode is disabled, many other functions (breaking doors, reaction to light, noise, smells, screams, long vision) will not work.
 
 ***
 
 ### Zombies.SearchSphereRadiusIncreaseEverySeconds
 
+These parameters accepts float values from "0" to infinity.
+
 By how many meters will radius of search sphere increase every second.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, these parameters will not work.
 
 ***
 
@@ -972,27 +1031,41 @@ Parameter accepts float values from "0" to "1".
 
 The multiplier by which distance from zombie to source of irritation will be multiplied and as a result radius of search sphere will be obtained.
 
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, these parameters will not work.
+
 ***
 
 ### Zombies.SearchSphereRadiusMin
+
+These parameters accepts float values from "0" to infinity.
 
 Minimum radius of search sphere.
 
 If, after creating the sphere, its radius is less than the value specified in this parameter, it will be set to the value specified in this parameter.
 
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, these parameters will not work.
+
 ***
 
 ### Zombies.SearchSphereRadiusMax
+
+These parameters accepts float values from "0" to infinity.
 
 The maximum radius of search sphere.
 
 If, after creating the sphere, its radius exceeds the value specified in this parameter, it will be set to the value specified in this parameter.
 
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, these parameters will not work.
+
 ***
 
 ### Zombies.SearchSphereRadiusBurst
 
+These parameters accepts float values from "0" to infinity.
+
 The maximum radius of search sphere. If this radius is exceeded, the sphere bursts and zombie goes into vanilla calm mode.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, these parameters will not work.
 
 ***
 
@@ -1018,9 +1091,10 @@ The parameters accepts float values from "0" to "3".
 Using these parameters, you can specify the maximum and minimum speed of infected in calm, search and chase modes.
 
 These are the speed values that I pass to the vanilla method for changing speed, so I can't say exactly how the infected will behave at a given speed, but based on my tests, these values correspond to the following types of movement:
-* "1" - walking
-* "2.1" - jogging
-* "3" - sprinting
+* `1.0` - walking
+* `2.0` - something strange, they jog, but sometimes they walk
+* `2.1` - jogging
+* `3.0` - sprinting
 
 #### Useful information on adjusting speed parameters
 * Those who adjust the speed of the infected in vanilla mode (chase mode) often confuse jogging with sprinting. Keep in mind that an unloaded character will outrun an infected jogging in any pose, but won’t be able to escape an infected sprinting.
@@ -1030,10 +1104,10 @@ These are the speed values that I pass to the vanilla method for changing speed,
         * Sprinting
     * In addition, the infected can move in two animation poses (slower and faster), so each of these speeds has two sub-speeds, resulting in a total of 6 movement animations.
     * You might be confusing one of the jogging poses with one of the sprinting poses. The infected switch between poses randomly, and this cannot be adjusted, you can only configure one of the three movement speeds.
-* Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation in vanilla mode. To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter descriptions.
-* The infected speed in search mode cannot be less than "1", so values of parameter _Zombies.SpeedLimitInSearchMode_ below "1" are meaningless.
+* Vanilla infected do not support speeds higher than `3.0`, and there is also no possibility to speed up/slow down the infected in the walking or jogging animation in vanilla mode. To have the ability to influence these speeds more flexibly, you can use the _Zombies.SpeedMultiplier*_ parameters. For more details on how they work, refer to the parameter [descriptions](Description#zombiesspeedmultiplierincalmmode).
+* The infected speed in search mode cannot be less than `1.0`, so values of parameter _Zombies.SpeedLimitInSearchMode_ below `1.0` are meaningless.
 
-If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will not work.
+If _Zombies.SpeedHandlerIsActive_ parameter is disabled, these parameters will not work.
 
 ***
 
@@ -1041,21 +1115,23 @@ If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will no
 ### Zombies.SpeedMultiplierInSearchMode
 ### Zombies.SpeedMultiplierInChaseMode
 
-The parameters accepts float values.
+These parameters accepts float values from ">0" to infinity.
 
-Vanilla infected do not support speeds higher than "3", and there is also no possibility to speed up/slow down the infected in the walking or jogging animation in vanilla mode. Therefore, these parameters were introduced to enhance or diminish the influence on the infected's speed.
+Vanilla infected do not support speeds higher than `3.0`, and there is also no possibility to speed up/slow down the infected in the walking or jogging animation in vanilla mode. Therefore, these parameters were introduced to enhance or diminish the influence on the infected's speed.
 
-If the value of this parameter is different from "1", then each frame the position of the infected will be shifted in the direction or against the direction of its movement depending on the multiplier. A multiplier of "0.5" means that the infected speed will be half of the vanilla speed, while a multiplier of "2" means that the infected speed will be twice the vanilla speed. If the multiplier is "1", there will be no influence on the speed.
+If the value of this parameter is different from `1`, then each frame the position of the infected will be shifted in the direction or against the direction of its movement depending on the multiplier. A multiplier of `0.5` means that the infected speed will be half of the vanilla speed, while a multiplier of `2` means that the infected speed will be twice the vanilla speed. If the multiplier is `1`, there will be no influence on the speed.
 
 Thus, this parameter does not alter the animation of the infected but merely nudges them in one direction or another. Therefore, in the case of high speeds, a skating effect will be observed, these are the costs of this functionality.
 
-No matter what value is set for this parameter, the speed of the infected will never exceed ~50 km/h and will be capped at this value. This is because at high speeds, the distance moved by the infected within one frame becomes very large, allowing them to pass through doors and textures.
+No matter what value is set for this parameter, the speed of the infected will never exceed `~50 km/h` and will be capped at this value. This is because at high speeds, the distance moved by the infected within one frame becomes very large, allowing them to pass through doors and textures.
 
-If _Zombies.SpeedHandlerIsActive_ parameter is disabled, this parameters will not work.
+If _Zombies.SpeedHandlerIsActive_ parameter is disabled, these parameters will not work.
 
 ***
 
 ### Zombies.SpeedNoLimitsFromDistanceMeters
+
+These parameters accepts float values from "0" to infinity.
 
 This parameter allows specifying the distance in meters between the player and the infected, within which there will be no speed restrictions for the infected.
 
@@ -1071,24 +1147,34 @@ The parameter takes a boolean value, "0" or "1".
 
 Whether smells handler is active. If "1" - zombie will react to players smells.
 
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
+
 ***
 
 ### Zombies.SmellsSphereRadiusInCalmMode
 ### Zombies.SmellsSphereRadiusInSearchMode
 
-This parameters accepts float values from "0" to infinity.
+These parameters accepts float values from "0" to infinity.
 
 The radius of the sphere around the zombie within which it can smell. Separate parameters for calm and search modes.
 
 The radius of the sphere is affected by rain and, to a lesser extent, fog, depending on the intensity.
 
+In rare cases, users may increase the radii of infected spheres or player smells to large values, around 500 meters - for example, to make the entire city of slow infected gradually converge on the player. In such cases, performance drops are possible, and to address this issue, I recommend reviewing the description of parameter _Zombies.SmellsDisableVanillaIrritationSound_ and enabling it.
+
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
 If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, these parameters will not work.
 
 ***
 
 ### Zombies.SmellsChaseMultiplier
 
-This parameters accepts float values from "0" to "1".
+These parameters accepts float values from "0" to "1".
 
 This parameter allows you to adjust the intensity of the infected's chase of the player after detecting their smell.
 
@@ -1098,7 +1184,11 @@ For example, if set to "1", after detecting the player’s smell, the infected w
 
 I do not recommend setting this parameter to "0" or "1", because in the first case the infected will almost never find the player, and in the second case, the infected will find the player every time after detecting their smell.
 
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
 If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1110,11 +1200,17 @@ If the parameter is enabled, the infected will not react to the player smell whe
 
 The player being nearby means being within a distance less than `[smells sphere radius] * 3` meters.
 
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
 If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
 ### Zombies.SmellsLossInterestAfterReactionForSeconds
+
+These parameters accepts float values from "0" to infinity.
 
 The parameter allows specifying the number of seconds for which the smell mechanics will be disabled after the infected detects the player's smell.
 
@@ -1124,7 +1220,137 @@ For example, if the olfaction sphere radius is set to 30 meters, infected will c
 
 If you set this parameter to, for example, 300 seconds (5 minutes), after the initial reaction, the infected won't respond to the player's smell for 5 minutes. Consequently, they will disperse while the player remains on the rooftop, thus enabling the player to escape.
 
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
 If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.SmellsDisableVanillaIrritationSound
+
+The parameter takes a boolean value, "0" or "1".
+
+By default, in this modification, the vanilla sound irritation is used to pull an infected out of their idle state. Generally, this does not cause issues; however, the functionality of this irritation can significantly reduce server FPS if the sound is generated very frequently - for example, when irritating 300 infected at once.
+
+If you are using the default smell settings, you don’t need to adjust this parameter, as more than one or two infected won’t be irritated at the same time, and no problems occur.
+
+However, if for some reason you have greatly increased the detection radii of infected smell spheres, or significantly increased the player’s smell radii - for example, sometimes done when you want the entire city of slow infected to gradually converge on the player - then it’s common for more than 100 of these vanilla sounds to be generated simultaneously, which may cause performance drops. And by this, I mean radii of around 500 meters, not 50–100 meters (in which case there won’t be any problems).
+
+Ultimately, this parameter allows you to disable the generation of such sounds. The trade-off of disabling it is that infected won’t enter an alerted state, won’t speed up, and won’t detect the player well (which, in the cases described above where slow infected are used, is usually unnecessary).
+
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
+If _Zombies.SmellsHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.LongVisionHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to completely disable the Inedia Long Vision mechanic, which enables infected to see at greater distances.
+
+You can get detailed information about how the Inedia Long Vision mechanic works [here](FAQ#how-to-affect-the-vision-range-of-the-infected).
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.LongVisionMetersInSearchModeDay
+### Zombies.LongVisionMetersInSearchModeNight
+### Zombies.LongVisionMetersInCalmModeDay
+### Zombies.LongVisionMetersInCalmModeNight
+
+These parameters accept float values from "0" to infinity.
+
+These parameters allow you to set the infected's vision range during the day or night (Inedia Long Vision mechanic) if it is in **Search** (i.e., irritated) or **CALM** modes.
+
+I have not tested values above `120` meters, so increase this value at your own risk, making sure to test whether it affects server performance.
+
+Regarding infected in **CALM** mode. I have not tested enabling parameters _Zombies.LongVisionMetersInCalmMode\*_ for a very large number of infected (I only tested 300 infected at the same time and didn’t notice any issues), so use it **at your own risk**. At the very least, it’s recommended to test server performance after enabling it. I also believe you can safely enable this parameter for a small number of infected, such as bosses, to make them more dangerous.
+
+You can get detailed information about how the Inedia Long Vision mechanic works [here](FAQ#how-to-affect-the-vision-range-of-the-infected).
+
+If _Zombies.LongVisionHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, these parameters will not work.
+
+***
+
+### Zombies.LongVisionVisualAcuityInSearchModeDay
+### Zombies.LongVisionVisualAcuityInSearchModeNight
+### Zombies.LongVisionVisualAcuityInCalmModeDay
+### Zombies.LongVisionVisualAcuityInCalmModeNight
+
+These parameters accept float values from "0" to infinity.
+
+These parameters allow you to specify what in ophthalmology is called visual acuity. Essentially, they are just multipliers for the default detection chances of infected detecting players (except in chase mode, where it is always `100%`).
+
+The value of parameter `1` corresponds to normal vision; values below indicate worse vision, while values above indicate better-than-normal vision. For example, if the default chance of detecting a running player is `100%`, setting this parameter to `0.5` would reduce that chance to `50%`. At the same time, we could set this parameter to `2`, and the infected would detect the target twice as effectively. This won’t affect detection of a running target, since that chance is already `100%`, but, for example, it would increase the chance of detecting a crouching walking target, which by default is `10%`, to `20%` with a multiplier of `2`. The same logic applies to other detection chances.
+
+You can get detailed information about how the Inedia Long Vision mechanic works [here](FAQ#how-to-affect-the-vision-range-of-the-infected).
+
+If _Zombies.LongVisionHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, these parameters will not work.
+
+***
+
+### Zombies.LongVisionPersistAfterIrritationSeconds
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to specify the time in seconds during which the infected can use long vision (Inedia Long Vision mechanic) after being agitated, regardless of whether the search mode has ended or not.
+
+In other words, for _Zombies.LongVisionPersistAfterIrritationSeconds_ seconds after irritation, the infected will use the _Zombies.LongVisionMetersInSearchMode\*_ parameters instead of _Zombies.LongVisionMetersInCalmMode\*_ in CALM mode, allowing them to see in CALM mode even if it is normally disabled by default.
+
+You can get detailed information about how the Inedia Long Vision mechanic works [here](FAQ#how-to-affect-the-vision-range-of-the-infected).
+
+If _Zombies.LongVisionHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.LongVisionAllowIgnoreWeather
+
+The parameter takes a boolean value, "0" or "1".
+
+If this parameter is enabled, the infected, when using long-range vision (Inedia Long Vision mechanic), will completely ignore weather conditions and will be able to see players clearly through rain, snow, and fog.
+
+You can get detailed information about how the Inedia Long Vision mechanic works [here](FAQ#how-to-affect-the-vision-range-of-the-infected).
+
+If _Zombies.LongVisionHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReturnToSpawnHandlerIsActive
+
+The parameter takes a boolean value, "0" or "1".
+
+This parameter allows you to enable or disable the mechanic that returns the infected to its spawn area after its search mode has ended.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+***
+
+### Zombies.ReturnToSpawnRadiusMeters
+
+This parameter accepts float values from _Zombies.SearchSphereRadiusBurst_ to infinity.
+
+This parameter allows you to specify the radius around the infected's spawn point to which it will return.
+
+This radius can be larger but cannot be smaller than the _Zombies.SearchSphereRadiusBurst_ parameter, since the return process uses the Search mode. Therefore, even after reaching the spawn point, the infected will continue to search within the search sphere, i.e., within a radius of _Zombies.SearchSphereRadiusBurst_, for some time.
+
+If _Zombies.ReturnToSpawnHandlerIsActive_ parameter is disabled, this parameter will not work.
+
+If _Zombies.SearchHandlerIsActive_ parameter is disabled, this parameter will not work.
 
 ***
 
@@ -1321,7 +1547,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredOneArmAttackMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier
 
-This parameters accepts float values from "0" to infinity.
+These parameters accept float values from "0" to infinity.
 
 Attack multiplier for the infected when one or both their arms is damaged.
 
@@ -1336,7 +1562,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier
 
-This parameters accepts float values from "0" to infinity.
+These parameters accept float values from "0" to infinity.
 
 The multiplier for the chance of infected breaking down doors when one or both their arms is damaged.
 
@@ -1349,7 +1575,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier
 
-This parameters accepts float values from "0" to infinity.
+These parameters accept float values from "0" to infinity.
 
 Chance multiplier for stunning the player (_Zombies.StunToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
@@ -1362,7 +1588,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredOneArmPainMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsPainMultiplier
 
-This parameters accepts float values from "0" to infinity.
+These parameters accept float values from "0" to infinity.
 
 A multiplier for pain inflicted on the player (_Zombies.PainToPlayer*_ mechanic), applied when one or both infected's arms is damaged.
 
@@ -1375,7 +1601,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier
 ### Zombies.InjuryHandlerInjuredBothArmsBleedingChanceMultiplier
 
-This parameters accepts float values from "0" to infinity.
+These parameters accept float values from "0" to infinity.
 
 A multiplier for the chance of causing bleeding to a player (_Zombies.DamageToPlayerBleeding*_ mechanic), applied when one or both infected's arms is damaged.
 
@@ -1444,7 +1670,7 @@ This parameter will not work if parameter _Zombies.InjuryHandlerIsActive_ is dis
 ### Zombies.InjuryHandlerInjuredOneLegJumpHeightMultiplier
 ### Zombies.InjuryHandlerInjuredBothLegsJumpHeightMultiplier
 
-This parameters accepts float values from "0" to infinity.
+These parameters accept float values from "0" to infinity.
 
 Multiplier of the infected's maximum up jump height if one or both legs is damaged.
 
@@ -2009,9 +2235,9 @@ Zombie reaction to noise of player jogging, sprinting or crouch sprinting, separ
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Keep in mind that this parameters only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
+Keep in mind that these parameters only affects the range of the Inedia irritant, but there is also a vanilla irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
-Be careful when disabling this parameters, as infected in MINDSTATE_ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down.
+Be careful when disabling these parameters, as infected in MINDSTATE_ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down.
 
 If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -2026,9 +2252,9 @@ Zombie reaction to the noise of a horse running with a player riding it ("DayZ H
 
 [Here](#more-information-about-zombiesreactirritant-parameters) you can read about the values this parameter can take.
 
-Keep in mind that this parameters only affects the range of the Inedia irritant, but there is also a vanilla "DayZ Horse" irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
+Keep in mind that these parameters only affects the range of the Inedia irritant, but there is also a vanilla "DayZ Horse" irritant that cannot be influenced by this parameter. You can read more about why this react-parameters were introduced and what can still be done [here](FAQ#why-do-some-zombiesreact-parameters-not-affect-the-irritation-radius-of-the-infected).
 
-Be careful when disabling this parameters, as infected in MINDSTATE_ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down.
+Be careful when disabling these parameters, as infected in MINDSTATE_ALERTED mode won't be able to react to player footsteps noise until they exit this mode and calm down.
 
 If _Players.FootstepsNoiseHandlerIsActive_ parameter is disabled, this parameter will not work.
 
@@ -2308,11 +2534,12 @@ The parameter takes a boolean value, "0" or "1".
 
 Disables all _Zombies.DamageToPlayer*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to players is controlled by another mod.
 
-Apart from the infected, this parameter also works for players, as they have a simplified damage control system. This system is needed, for example, to reduce the damage that players with injured arms deal to other players or to increase damage to players from weapon multipliers. Therefore, if you have another mod that handles player damage and you want to disable that mod's handler, disable this parameter for the "SurvivorBase" class:
+Apart from the infected, this parameter also applies to players and animals, as they have a simplified damage control system. This system is needed, for example, to reduce the damage that players with injured arms deal to other players or to increase damage to players from weapon multipliers. Therefore, if you have another mod that manages damage for players or animals and you want to disable that mod's handler, disable this parameter for the "SurvivorBase" class to disable player-to-player damage modification and for the "AnimalBase" class to disable animal-to-player damage modification:
 ```json
 "DamageToPlayerHandlerIsActive": {
     "all": 1,
-    "SurvivorBase": 0
+    "SurvivorBase": 0,
+    "AnimalBase": 0
 },
 ```
 
@@ -2590,7 +2817,7 @@ Please note that in the InediaInfectedAI modification, there is also damage from
 ### Zombies.PainToPlayerTorsoMultiplier
 ### Zombies.PainToPlayerTorsoInBlockMultiplier
 
-This parameters accepts float values from "0" to infinity.
+These parameters accept float values from "0" to infinity.
 
 Upon receiving shock damage, the player incurs injury (pain) to the limb that was hit.
 
@@ -2604,7 +2831,7 @@ Keep in mind that if parameter _Zombies.DamageToPlayerHandlerIsActive_ is disabl
 
 The parameter _Zombies.PainToPlayerHeadInBlockMultiplier_ currently doesn't make sense and doesn't work because an infected cannot hit a character in the head if the character is blocking the attack. However, a setting might be introduced in the future that allows this to be ignored, so the parameter is retained.
 
-This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+These parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
 
@@ -2620,7 +2847,7 @@ A value of "1" means the chance remains unchanged, i.e., the default chance. For
 
 Setting the value to "0" disables the ability to inflict breaks for this creature entirely.
 
-This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_, _Players.PainSystemIsActive_ or _Players.LimbsBreakSystemIsActive_ parameters are disabled.
 
@@ -2638,7 +2865,7 @@ By setting the value to "0", you can disable the ability of this creature to inf
 
 Keep in mind that this parameter only applies to melee attacks.
 
-This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+This parameter can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_, _Players.PainSystemIsActive_ or _Players.LimbsDeepWoundSystemIsActive_ parameters are disabled.
 
@@ -2647,7 +2874,7 @@ This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_, _Players.
 ### Zombies.PainToPlayerArmsDisarmMultiplier
 ### Zombies.PainToPlayerArmsInBlockDisarmMultiplier
 
-This parameters accepts float values from "0" to infinity.
+These parameters accept float values from "0" to infinity.
 
 Using these parameters, you can influence the chance that a creature, when dealing damage to the player's arms, will disarm an item from the player's injured arms. There are two parameters for regular damage and block damage.
 
@@ -2661,7 +2888,7 @@ Keep in mind that fractures and gunshot wounds to the arms increase the chance o
 
 You can read more about the pain system [here](Inedia-Pain-system-guide).
 
-This parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
+These parameters can be configured not only for infected but also for animals and players. For players, use the class "SurvivorBase".
 
 This parameter will not work if _Zombies.PainToPlayerHandlerIsActive_ parameter is disabled.
 
@@ -2673,7 +2900,7 @@ The parameter takes a boolean value, "0" or "1".
 
 Disables all _Zombies.DamageToZombie*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to creatures is controlled by another mod.
 
-In addition to the infected, this parameter also configured for animals, as they have a simplified damage control system. This system is necessary, for example, to reduce the damage animals receive from players with injured arms or to increase damage to animals from weapon multipliers. Therefore, if another mod handles damage to animals and you want to disable that mod's handler, disable this parameter for the "AnimalBase" class. Other parameters _Zombies.DamageToZombie*_ except _Zombies.DamageToZombieWeaponsMultipliers_ do not work for animals.
+In addition to the infected, this parameter also configured for animals/survivors, as they have a simplified damage control system. This system is necessary, for example, to reduce the damage animals/survivors receive from players with injured arms or to increase damage to animals/survivors from weapon multipliers. Therefore, if another mod handles damage to animals/survivors and you want to disable that mod's handler, disable this parameter for the "AnimalBase"/"SurvivorBase" classes. Other parameters _Zombies.DamageToZombie*_ except _Zombies.DamageToZombieWeaponsMultipliers_ do not work for animals/survivors.
 
 ***
 
@@ -2858,7 +3085,7 @@ As you've already understood, these parameters cannot fully disable the shock an
 
 Keep in mind that in close combat, if the [Inedia pain system](Inedia-Pain-system-guide) is active and the character's arms are injured beyond the yellow level, the character won’t be able to inflict a heavy stun to the infected.
 
-This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+These parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
 ***
 
@@ -2871,9 +3098,9 @@ Using these parameters, you can adjust the threshold shock damage that an infect
 
 The shock damage threshold can be adjusted separately for heavy melee and ranged attacks. For regular melee attacks, vanilla logic is used and it cannot be customized.
 
-Important to remember that this parameters does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
+Important to remember that these parameters does not affect zombies in the CALM state, meaning zombies in this state will always become stunned.
 
-This parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+These parameters will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
 ***
 
@@ -2916,6 +3143,38 @@ This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive
 This parameter accepts float values from "0" to infinity.
 
 This parameter allows you to specify the time frame in seconds during which shock damage accumulation, activated by the parameter _Zombies.DamageToZombieShockToStunCumulativeDamage_, will be active.
+
+This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.DamageToZombieShockToStunIgnoreMeleeHitChancePercent
+### Zombies.DamageToZombieShockToStunIgnoreRangedHitChancePercent
+
+These parameters accept float values from "0" to "100".
+
+Using these parameters, you can set the percentage chance that when receiving a heavy stun from a melee/ranged attack, the infected will ignore it, and a weak stun will be applied instead.
+
+This adds a random element to the game, where, for example, when dealing damage, a weapon might slip with a certain probability, or a bullet can pass cleanly through soft tissue and fail to knock the infected back.
+
+Set this parameter to "0" to disable this mechanic.
+
+This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
+
+***
+
+### Zombies.DamageToZombieShockToStunImmunityAfterMeleeHitSeconds
+### Zombies.DamageToZombieShockToStunImmunityAfterRangedHitSeconds
+
+These parameters accept float values from "0" to infinity.
+
+Using these parameters, you can specify the duration in seconds during which, after receiving a heavy stun from a melee/ranged attack, the infected will have immunity to heavy stuns from melee/ranged attacks, and a weak stun will be applied instead.
+
+This adds an element to the game where, after taking a heavy stun, the infected will be prepared for the next similar hit for a short period of time, bracing and mitigating its effect.
+
+This prevents players from abusing stun-lock by cornering infected with sufficient stamina or by keeping them at bay in the case of ranged attacks.
+
+Set this parameter to "0" to disable this mechanic.
 
 This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
@@ -3004,7 +3263,7 @@ The following is a list of vanilla ammo types that you can use to adjust damage:
 * "Bullet_FlareGreen" - green signal flare;
 * "Bullet_FlareBlue" - blue signal flare;
 
-You can also determine the exact weapon class and ammo by enabling damage debugging for infected with the command **\idmgdebug** and inflicting damage to the infected entity in the desired manner. This command can only be used with [admin privileges activated](#admin-privileges-and-commands).
+You can also determine the exact weapon class and ammo by enabling damage debugging for infected with the command **\idebug dmg** and inflicting damage to the infected entity in the desired manner. This command can only be used with [admin privileges activated](#admin-privileges-and-commands).
 
 The weapon class is case-insensitive, and you can also use base classes. Meanwhile, the ammo class is case-sensitive, and you cannot use base classes.
 
@@ -3499,7 +3758,7 @@ Disable it if another mod handles this functionality.
 ### Zombies.SizeFromMultiplier
 ### Zombies.SizeToMultiplier
 
-This parameters accepts float values from ">0" to infinity.
+These parameters accepts float values from ">0" to infinity.
 
 Using these parameters, you can specify the range of sizes in which zombies will spawn.
 
@@ -3680,21 +3939,83 @@ The parameter takes a boolean value, "0" or "1".
 
 Whether smells handler is active. If "0" - players will not create smells, and smells will not be processed by server.
 
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
+***
+
+### Players.SmellRadiusDefault
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to set the default radius of smells emitted by the player. The larger the radius, the higher the chance that infected will detect the player by smell.
+
+If you set the smell radius to "0", the infected will stop reacting to such smells.
+
+In rare cases, users may increase the radii of infected spheres or player smells to large values, around 500 meters - for example, to make the entire city of slow infected gradually converge on the player. In such cases, performance drops are possible, and to address this issue, I recommend reviewing the description of parameter _Zombies.SmellsDisableVanillaIrritationSound_ and enabling it.
+
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
+If the _Players.SmellsHandlerIsActive_ parameter is disabled, these settings will not work.
+
+***
+
+### Players.SmellRadiusWounded
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to specify the default radius of odors that the player emits when wounded (minor cuts/deep wounds/bloody hands). The larger the radius, the higher the chance that infected will detect the player by smell.
+
+If you set the smell radius to "0", the infected will stop reacting to such smells.
+
+In rare cases, users may increase the radii of infected spheres or player smells to large values, around 500 meters - for example, to make the entire city of slow infected gradually converge on the player. In such cases, performance drops are possible, and to address this issue, I recommend reviewing the description of parameter _Zombies.SmellsDisableVanillaIrritationSound_ and enabling it.
+
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
+If the _Players.SmellsHandlerIsActive_ parameter is disabled, these settings will not work.
+
+***
+
+### Players.SmellRadiusBandaged
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to set the default radius of smells emitted by the player when they have a bandaged, non-bleeding deep wound (Inedia Pain System). The larger the radius, the higher the chance that infected will detect the player by smell.
+
+If you set the smell radius to "0", the infected will stop reacting to such smells.
+
+In rare cases, users may increase the radii of infected spheres or player smells to large values, around 500 meters - for example, to make the entire city of slow infected gradually converge on the player. In such cases, performance drops are possible, and to address this issue, I recommend reviewing the description of parameter _Zombies.SmellsDisableVanillaIrritationSound_ and enabling it.
+
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
+If the _Players.SmellsHandlerIsActive_ parameter is disabled, these settings will not work.
+
 ***
 
 ### Players.SmellLifetimeSeconds
 
+This parameter accepts float values from "0" to infinity.
+
 Lifetime of player smell in seconds.
+
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
+If the _Players.SmellsHandlerIsActive_ parameter is disabled, these settings will not work.
 
 ***
 
 ### Players.SmellsCountOnMapLimit
+
+This parameter accepts integer values from "0" to infinity.
 
 The maximum number of players smells that can be present on the map. If this limit is reached, new smells will not be added until the old ones expire. If the smell mechanic is causing performance issues, you can try reducing this parameter. However, make sure that it is indeed the smell mechanic causing the problems. To do so, you can attempt to disable the smell handler by setting _Players.SmellsHandlerIsActive_ to "0" and test the functionality with the smell mechanic completely turned off. Only after that, you can attempt to reduce this parameter.
 
 The parameter only accepts positive whole numbers.
 
 By default, the parameter value is set to 1000.
+
+You can find more detailed information about how the smell system works [here](FAQ#how-does-the-smell-mechanic-work).
+
+If the _Players.SmellsHandlerIsActive_ parameter is disabled, these settings will not work.
 
 ***
 
@@ -4005,6 +4326,16 @@ These parameters are meaningless and will not work if the entire Inedia pain sys
 
 ***
 
+### Players.DisableVanillaBrokenLegWalk
+
+The parameter takes a boolean value, "0" or "1".
+
+In the vanilla game, the character has the ability to walk with a broken leg. This option allows you to disable that ability.
+
+These parameters are meaningless and will not work if the entire Inedia pain system (parameter _Players.PainSystemIsActive_) is disabled or the extended fracture system (parameter _Players.LimbsBreakSystemIsActive_) is disabled.
+
+***
+
 ### Players.UnconsciousWhenOverPainedHeadReceivingHits
 
 The parameter takes a boolean value, "0" or "1".
@@ -4151,6 +4482,16 @@ This parameter is meaningless and will not work if the entire Inedia pain system
 
 ***
 
+### Players.WeaponSwayWhenHeadReceivingHits
+
+The parameter takes a boolean value, "0" or "1".
+
+With this parameter, you can disable the weapon sway effect that occurs when the player receives stunning head damage (Inedia pain system). The weapon will otherwise sway at a fixed speed while the player is stunned.
+
+This parameter is meaningless and will not work if the entire Inedia pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
 ### Players.MovementCoordinationImpairmentWhenHeadReceivingHits
 
 The parameter takes a boolean value, "0" or "1".
@@ -4187,7 +4528,7 @@ This parameter is meaningless and will not work if the entire Inedia pain system
 
 The parameter takes a boolean value, "0" or "1".
 
-Using this parameter, you can disable shock damage that the character receives when carrying an item weighing more than 10 kg in damaged hands or when climbing a ladder with damaged hands (Inedia pain system).
+Using this parameter, you can disable shock damage that the character receives when carrying an item weighing more than 10 kg in damaged hands or when climbing a ladder with damaged hands (Inedia pain system) or when crawling prone.
 
 This parameter is meaningless and will not work if the entire Inedia pain system (parameter _Players.PainSystemIsActive_) is disabled.
 
@@ -4225,7 +4566,7 @@ With this parameter, you can set the pain threshold of a limb, starting from whi
 
 You can read more about the fracture system [here](Inedia-Pain-system-guide#fractures-system).
 
-These parameter are meaningless and will not work if the entire Inedia pain system (parameter _Players.PainSystemIsActive_) is disabled or the extended fracture system (parameter _Players.LimbsBreakSystemIsActive_) is disabled.
+This parameter are meaningless and will not work if the entire Inedia pain system (parameter _Players.PainSystemIsActive_) is disabled or the extended fracture system (parameter _Players.LimbsBreakSystemIsActive_) is disabled.
 
 ***
 
@@ -4394,7 +4735,7 @@ This parameter allows you to set the character's internal bleeding rate (ml/sec)
 
 You can read more about the internal bleeding system [here](Inedia-Pain-system-guide#internal-bleeding-system).
 
-These parameter are meaningless and will not work if the entire Inedia pain system (parameter _Players.PainSystemIsActive_) is disabled or the internal bleeding system (parameter _Players.InternalBleedingSystemIsActive_) is disabled.
+This parameter are meaningless and will not work if the entire Inedia pain system (parameter _Players.PainSystemIsActive_) is disabled or the internal bleeding system (parameter _Players.InternalBleedingSystemIsActive_) is disabled.
 
 ***
 
@@ -4600,17 +4941,31 @@ Range multiplier for all noisy items inside building.
 
 This parameter accepts float values from "0" to infinity.
 
-This modification introduces a mechanic that allows the infected to hear suppressed gunshots if shots are fired more frequently than once per a specified time interval.
+This modification introduces a mechanic that allows the infected to hear silent gunshots if shots are fired more frequently than once per a specified time interval.
 
-This parameter allows you to set that time interval.
+This parameter allows you to set that time interval. If shots are fired more frequently than the number of seconds specified in this parameter, the audibility of the shot will increase to the value specified in parameter _SuppressorShotOverfireDistanceMeters_.
 
-By default, it is set to "5" seconds, meaning the infected will not hear a suppressed shot if it occurs less often than once every "5" seconds, but they will hear it clearly if shots are fired more frequently than that. This slightly reduces the overpowered nature of silent weapons in the game, while still keeping them effective if you shoot no more than once every "5" seconds.
+By default, the _SuppressorShotCooldownSeconds_ parameter is set to "5" seconds, meaning the infected will not hear a silent shot if it occurs less often than once every "5" seconds, but they will hear it clearly if shots are fired more frequently than that. This slightly reduces the overpowered nature of silent weapons in the game, while still keeping them effective if you shoot no more than once every "5" seconds.
 
-You can also set the value of this parameter to something like "0.3" if you want the infected not to hear single suppressed shots, but still be able to hear automatic or burst fire, even when using a suppressor.
+You can also set the value of this parameter to something like "0.3" if you want the infected not to hear single silent shots, but still be able to hear automatic or burst fire.
 
 If you want to disable this mechanic, set this parameter to "0".
 
-The hearing radius of a suppressed shot depends on the weapon type but cannot exceed 120 meters.
+The hearing radius of a silent shot is set in the _SuppressorShotOverfireDistanceMeters_ parameter and is `80` meters by default.
+
+Keep in mind that these parameters only affects the Inedia silent shot mechanics. The vanilla mechanics also work and remain unchanged.
+
+***
+
+### SuppressorShotOverfireDistanceMeters
+
+This parameter accepts float values from "0" to infinity.
+
+This parameter allows you to set the audibility radius of a shot from a silenced weapon if firing occurs too frequently. The allowed firing rate is specified in parameter _SuppressorShotCooldownSeconds_.
+
+By default, the value of this parameter is `80` meters.
+
+Keep in mind that these parameters only affects the Inedia silent shot mechanics. The vanilla mechanics also work and remain unchanged.
 
 ***
 
