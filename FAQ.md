@@ -1,6 +1,7 @@
 * [Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?](#is-there-a-guide-for-initial-configuration-where-can-i-find-the-configuration-options-related-to-the-functionality-i-need)
 * [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
+* [After installing the mod, the server FPS dropped significantly](#after-installing-the-mod-the-server-fps-dropped-significantly)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [How to affect the vision range of the infected?](#how-to-affect-the-vision-range-of-the-infected)
 * [How does the smell mechanic work?](#how-does-the-smell-mechanic-work)
@@ -56,6 +57,22 @@ However, to avoid constantly checking the configuration file for errors, I recom
 ### Where can I view the default configuration file?
 
 If you've changed a parameter and want to revert it back without deleting the current configuration file, you can check the current configuration file with default values [here](Default-configuration-file). It gets updated after each modification update.
+
+***
+
+### After installing the mod, the server FPS dropped significantly
+
+Test for the presence of the issue under the following conditions:
+> "InediaInfectedAI" without any other mods (except for administration mods) and with a mandatory server wipe.
+I don’t think the problem will persist.
+
+I spawned `300` infected and didn’t notice any performance issues, **not even on a top-tier server**, but on my **old laptop**, where in addition to the server, the game client was also running.
+
+Also, I think this information will be useful:
+> Performance issues can occur if one of the installed mods stores data in some kind of global variable context - for example, in the vanilla user variable context (which is considered bad practice). As a result, **installing or removing** any other mod can **break the server**, causing strange behavior with the variables in memory for any installed mod, they may start to take on random values. Various "oddities" that may occur on the server are usually caused by similar issues - for example, missing sounds or sounds being replaced with others. However, these problems are usually not critical and often go unnoticed.
+> "InediaInfectedAI" is **very sensitive to such issues** because it contains many configuration variables that are sensitive to changes. In the default configuration, everything is optimally set up, and there are no performance problems. However, **if these settings are broken randomly** - for example, by increasing the infected's smell perception radius to 1 km - the server FPS will drop significantly.
+> Therefore, the performance issues are **not caused by** "InediaInfectedAI" itself, rather, this mod **acts as a catalyst**, revealing that the **server is broken**.
+> Usually, the **problem of a broken server is resolved by wiping the server**.
 
 ***
 
