@@ -4820,6 +4820,8 @@ If you are wearing multiple camouflage clothing items, their multipliers will mu
 
 For example, if you are simultaneously wearing clothing with a multiplier of 0.5 and clothing with a multiplier of 0.8, the resulting multiplier will be: 0.5 * 0.8 = 0.4.
 
+☝️ Keep in mind that when the **Inedia Long Vision** mechanic (parameter _Zombies.LongVisionHandlerIsActive_) is active, the camouflage multiplier affects not the infected's visibility range, but the chance of detecting the target.
+
 You can specify not only the exact clothing class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 Class name is not case-sensitive.
