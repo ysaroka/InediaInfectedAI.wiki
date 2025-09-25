@@ -393,6 +393,7 @@
         },
         "BreakingDoorsRestrictedDoors": {
             "all": {
+                "jmc_dungeon_Door06_Double": [],
                 "DNA_Lockout_ColourBase": [],
                 "Jmc_Security_Door_Carrier": [],
                 "DNA_Strongroom_Open_Base": [],
@@ -1644,6 +1645,7 @@
             "Land_WarheadStorage_Main",
             "Jmc_Security_Door",
             "Jmc_Security_Door_Carrier",
+            "jmc_dungeon_Door06_Double",
             "ContainerLockedBase"
         ],
         "DisableVanillaDoorNoiseSystem": 1,
