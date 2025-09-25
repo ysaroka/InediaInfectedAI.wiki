@@ -90,9 +90,10 @@ Infected and animals in this mod have a blood system, meaning they can die from 
 * [BloodParticleDurationSeconds](Description#bloodparticledurationseconds)
 ---
 #### Projectile Throwing System
-In this modification, infected have the ability to throw projectiles at players. Similarly, players can throw projectiles at infected and animals. Below are the settings related to this mechanic. You can also refer to the [FAQ section](FAQ#how-to-configure-the-projectiles-throwing-system) for configuring this mechanic.
-* [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles)
+In this modification, infected have the ability to throw projectiles at players. Similarly, players can throw projectiles at infected and animals. This mechanic can be completely disabled using the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter, but keep in mind that this also disables damage from projectiles thrown by players.
+To disable projectile throwing only for the infected, refer to the description of the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter. Below are the settings related to this mechanic. You can also refer to the [FAQ section](FAQ#how-to-configure-the-projectiles-throwing-system) for configuring this mechanic.
 * [Zombies.ThrowingProjectilesHandler*](Description#zombiesthrowingprojectileshandlerisactive)
+* [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles)
 ---
 #### Zombie Range Attack Mechanic
 If, for some reason, you are not satisfied with the projectile throwing mechanics or jumping mechanics, this modification offers another mechanic that prevents players from killing infected while sitting on obstacles without consequences. This is the mechanic of ranged attacks, whereby infected will reach out to attack the player at approximately the same distance at which the player reaches them. By default, it is turned off, but you can enable it, adjust the radius, obstacle height, or leave the parameters at their default values.
