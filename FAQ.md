@@ -89,7 +89,8 @@ This multipliers is not dependent on the zombie type and only modifies the vanil
 
 For the second case, there is a flexible configuration for the response of any zombie type to the sound of footsteps during different player movement types.
 
-You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned _Players.NoiseMultiplier*_ and should be adjusted independently.
+You can try configuring the response of specific zombies to footsteps using the parameters [Zombies.ReactFootsteps*](Description#zombiesreactfootstepsjogdaynoise). This functionality is not related to the vanilla mechanics but is part of the irritant mechanics of this mod, so it is separate from the aforementioned _Players.NoiseMultiplier*_ and should be adjusted independently. Keep in mind that this will disable their reaction to the character's footsteps. If you also want to disable their reaction to other Inedia irritants (flashlights, generator noise, car noise, etc.), you need to use the _Zombies.React*_ parameters for each irritant separately.
+Alternatively, you can disable their reaction to all irritants at once using the [Zombies.ReactHandlerIsActive](Description#zombiesreacthandlerisactive) parameter.
 
 ***
 
