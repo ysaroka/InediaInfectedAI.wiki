@@ -226,6 +226,7 @@ This modification uses its own custom damage distribution system for limbs. For 
 ---
 #### Ability for Zombies to walk on water
 In this modification, pathfinding for infected is enabled by default both on water and underwater. This is done through the game config (`config.cpp`) and cannot be disabled through the configuration of this modification. However, you can disable their ability to walk on water, for this, please refer to [this FAQ item](FAQ#infected-walk-in-water-and-underwater-how-can-this-be-fixed).
+
 ---
 
 If you still have any questions, you can check the [FAQ](FAQ) section, ask them on [Discord](https://discord.gg/y2kF9PjPts) or [Telegram](https://t.me/inediadayzmods), or browse other sections of the [InediaInfectedAIWiki](Home).
