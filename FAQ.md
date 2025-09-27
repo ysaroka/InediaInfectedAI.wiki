@@ -140,7 +140,7 @@ With the _Zombies.LongVisionVisualAcuity\*_ parameters, you can **influence** th
 
 You can make an infected **ignore weather effects** by enabling the parameter _Zombies.LongVisionAllowIgnoreWeather_, allowing it to see clearly through rain, snow, or fog.
 
-Finally, you can **completely disable** this mechanic by setting the parameter _Zombies.LongVisionHandlerIsActive_ to `false`.
+Finally, you can **completely disable** this mechanic by setting the parameter _Zombies.LongVisionHandlerIsActive_ to `0`.
 Once disabled, infected will no longer be able to see at long distances.
 
 ***
