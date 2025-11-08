@@ -50,13 +50,15 @@ Zombies.AttackCarHandlerIsActive = 0
 
 For damage mechanics against players and zombies to work correctly you can disable this mechanic for "InediaInfectedAI" mod.
 
-I tried to find a way to disable these mechanics in "PvZ" and keep the "InediaInfectedAI" mechanics, but nothing worked for me. Zombies are either simply invulnerable or cannot be killed while in a crawling state. Therefore, please just disable these mechanics in "InediaInfectedAI" and use "PvZ". In that case, there were no issues found.
-
 Disabling these mechanics for "InediaInfectedAI" mod:
 ```cpp
 Zombies.DamageToPlayerHandlerIsActive = 0
 Zombies.DamageToZombieHandlerIsActive = 0
 ```
+
+According to information from players - if you’re using "PvZ Dark Horde" and don’t want to disable Inedia damage control system, but with Inedia enabled the infected become invulnerable, you can try setting exact HP values for the infected in the Inedia config. In this case, everything should work: the infected will die, and the damage control system will function. You can specify exact HP values for infected in the _Zombies.DamageToZombieHealthPoints_ parameter, but this requires manually configuring the HP for different types of infected, bosses, etc.
+
+The solution of setting HP works, but it’s quite complicated if you have many bosses and mutants. Therefore, as an alternative, to avoid changing the _Zombies.DamageToZombieHealthPoints_ parameter and manually configuring all infected, you can remove the "PvZ Dark Horde" modification of the `DamageSystem` for `ZombieBase` from `config.cpp` (repacking "PvZ Dark Horde" is allowed). In this case, everything should also work.
 
 ### ☑️ 4) Disabling speed control system in one of the mods
 
