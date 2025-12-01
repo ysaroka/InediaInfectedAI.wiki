@@ -1687,6 +1687,7 @@
         "ShockIfRunsWithPainedLegs": 1,
         "ShockIfRunsWithPainedArms": 1,
         "ShockIfAttackingWithPainedArms": 1,
+        "DisableStaminaRegenWhenTorsoPainDurationSeconds": 10.0,
         "LimbsBreakSystemIsActive": 1,
         "LimbsBreakPainThresholdPercent": 30.0,
         "HeadBreakDurationSeconds": 1800.0,

@@ -4550,6 +4550,16 @@ This parameter is meaningless and will not work if the entire Inedia pain system
 
 ***
 
+### Players.DisableStaminaRegenWhenTorsoPainDurationSeconds
+
+This parameter accepts float values from "1" to infinity.
+
+This parameter allows you to set the number of seconds during which stamina regeneration will be disabled when the stamina reset condition is triggered due to torso pain (Inedia pain system).
+
+This parameter is meaningless and will not work if the entire Inedia pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
 ### Players.LimbsBreakSystemIsActive
 
 The parameter takes a boolean value, "0" or "1".
