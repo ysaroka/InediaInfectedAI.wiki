@@ -5,6 +5,8 @@ Now the character will always play the backstab animation; however, if their arm
 However, this will only work if the infected has damage processing enabled - parameter _Zombies.DamageToZombieHandlerIsActive_ = 1.
 Otherwise, the logic remains the same: the character simply won’t perform the backstab.
 
+Due to this change, the chances of stamina depletion were reduced from 5%–15% per second to 3%–10% per second.
+
 ### ☑️ 2) Inedia Pain System: Torso pain debuff updated.
 As experience has shown, the torso pain was not a very strong debuff, especially on servers with high stamina regeneration multipliers (stamina recovered very quickly between reset intervals).
 
