@@ -101,6 +101,7 @@ If, for some reason, you are not satisfied with the projectile throwing mechanic
 ---
 #### Zombie Irritant Reactions and Destruction
 Infected can react to various irritants, such as light and noise items, player noise, door noise, the noise of another infected's body falling, and the screaming of another infected. Their reaction to such irritants, as well as their ability to destroy light and noise items, is customized by the _Zombies.React*_ parameters.
+* [Information about Zombies.React#IRRITANT#* parameters](Description#more-information-about-zombiesreactirritant-parameters)
 * [Zombies.React*](Description#zombiesreacthandlerisactive)
 * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
 ---
