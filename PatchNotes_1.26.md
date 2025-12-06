@@ -1,5 +1,5 @@
 ### ☑️ 1) The old backstab logic with injured hands has been changed.
-With the old logic, the backstab simply wouldn’t trigger and players often couldn’t understand why, assuming it was a bug.
+With the old logic, if you tried to perform a backstab while your arms were in pain, it simply wouldn’t trigger, and players often couldn’t understand why, assuming it was a bug.
 Now the character will always play the backstab animation; however, if their arms are injured, they will make a pain sound, and the infected won’t die at the end of the animation.
 
 However, this will only work if the infected has damage processing enabled - parameter _Zombies.DamageToZombieHandlerIsActive_ = 1.
