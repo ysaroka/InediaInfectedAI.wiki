@@ -96,7 +96,7 @@ To disable projectile throwing only for the infected, refer to the description o
 * [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles)
 ---
 #### Zombie Range Attack Mechanic
-If, for some reason, you are not satisfied with the projectile throwing mechanics or jumping mechanics, this modification offers another mechanic that prevents players from killing infected while sitting on obstacles without consequences. This is the mechanic of ranged attacks, whereby infected will reach out to attack the player at approximately the same distance at which the player reaches them. By default, it is turned off, but you can enable it, adjust the radius, obstacle height, or leave the parameters at their default values.
+If, for some reason, you are not satisfied with the projectile throwing mechanics or jumping mechanics, this modification offers another mechanic that prevents players from killing infected while sitting on obstacles without consequences. This is the mechanic of ranged attacks, whereby infected will reach out to attack the player at approximately the same distance at which the player reaches them. You can adjust the radius, obstacle height, or leave the parameters at their default values.
 * [Zombies.RangeAttacksHandler*](Description#zombiesrangeattackshandlerisactive)
 ---
 #### Zombie Irritant Reactions and Destruction
