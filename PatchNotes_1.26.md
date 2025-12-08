@@ -1,4 +1,13 @@
-### ☑️ 1) The _Zombies.RangeAttacksHandlerIsActive_ parameter is now enabled by default.
+### ☑️ 1) Infected cannot enter any location, or they pass through doors.
+These issues are not related to my mod, so there’s no need to report them to me.
+
+They are connected to the vanilla navigation mesh that my mod uses, which started causing problems in the vanilla game after Bohemia rolled the patch back to 1.28. You can easily verify this by simply removing my mod and checking everything with vanilla infected—unreachable areas will remain inaccessible to them.
+
+At the moment, it is known that infected can no longer access the spiral staircase in the fire station, and they can also pass through some doors without breaking them.
+
+I believe that with the release of DayZ 1.29, BI will fix this, since the issue seems to be that in 1.28, due to the rollback, the game is using the new navigation mesh from 1.29.
+
+### ☑️ 2) The _Zombies.RangeAttacksHandlerIsActive_ parameter is now enabled by default.
 This change will not affect configurations that have already been generated, only new ones. Therefore, those who already have generated configs will need to enable this parameter manually. Below I will explain which issues it addresses:
 ```json
 "Zombies": {
@@ -21,21 +30,21 @@ Here are a few examples of locations that could previously be abused:
 
 I’m sure there are still many potential abuse opportunities related to safe melee distance, which will be addressed by activating this parameter.
 
-### ☑️ 2) The old backstab logic with injured hands has been changed.
+### ☑️ 3) The old backstab logic with injured hands has been changed.
 With the old logic, if you tried to perform a backstab while your arms were in pain, it simply wouldn’t trigger, and players often couldn’t understand why, assuming it was a bug.
 Now the character will always play the backstab animation; however, if their arms are injured, they will make a pain sound, and the infected won’t die at the end of the animation.
 
 However, this will only work if the infected has damage processing enabled - parameter _Zombies.DamageToZombieHandlerIsActive_ = 1.
 Otherwise, the logic remains the same: the character simply won’t perform the backstab.
 
-### ☑️ 3) Inedia Pain System: Torso pain debuff updated.
+### ☑️ 4) Inedia Pain System: Torso pain debuff updated.
 As experience has shown, the torso pain was not a very strong debuff, especially on servers with high stamina regeneration multipliers (stamina recovered very quickly between reset intervals).
 
 Therefore, stamina regeneration has been disabled for a certain number of seconds after a reset. By default, this value is `10` seconds, and it can be changed using the parameter [Players.DisableStaminaRegenWhenTorsoPainDurationSeconds](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playersdisablestaminaregenwhentorsopaindurationseconds).
 
 Due to this change, the chances of stamina depletion were reduced from 5%–15% per second to 3%–10% per second.
 
-### ☑️ 4) Inedia Pain System: Changes to weapon sway mechanics with injured hands.
+### ☑️ 5) Inedia Pain System: Changes to weapon sway mechanics with injured hands.
 According to feedback from some mod users, the weapon sway with injured player hands was too intense and unrealistic. Therefore, small adjustments have been made to this mechanic:
 * The sway frequency on both axes has been reduced by 25%, making the movement slightly slower and smoother.
 * The sway amplitude on both axes has been halved, as it was previously too strong.
