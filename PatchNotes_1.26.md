@@ -1,18 +1,41 @@
-### ☑️ 1) The old backstab logic with injured hands has been changed.
+### ☑️ 1) The _Zombies.RangeAttacksHandlerIsActive_ parameter is now enabled by default.
+This change will not affect configurations that have already been generated, only new ones. Therefore, those who already have generated configs will need to enable this parameter manually. Below I will explain which issues it addresses:
+```json
+"Zombies": {
+    // ...
+    "RangeAttacksHandlerIsActive": {
+        "all": 1
+    },
+    // ...
+}
+```
+
+At the moment, there are many spots in the game that allow players to kill infected without any risk. All of these spots follow the same formula: the player needs to be on an obstacle that infected cannot climb, while nearby there must be a window or an impassable but visible barrier behind which there is a space the infected can reach. In this case, the pathfinding script identifies the nearest point to you that the infected can reach - behind that barrier. As a result, they end up clustering there, and the player can kill them freely while remaining protected by the obstacle.
+
+Enabling this parameter will allow infected to attack slightly further than usual when the player is on an obstacle (as described above), which prevents such exploits.
+
+Here are a few examples of locations that could previously be abused:
+* The roof of a fire station with a tower and a circular staircase. Players could lure infected into the tower without risk by standing on the roof and killing them through a window.
+* Certain village houses with small ledges along their perimeter. By standing on such a ledge and having access to a window, players could kill infected inside the house through the window.
+* In some multi-story buildings, players could open a door into a corridor, blocking infected from passing while allowing safe kills in the created opening.
+
+I’m sure there are still many potential abuse opportunities related to safe melee distance, which will be addressed by activating this parameter.
+
+### ☑️ 2) The old backstab logic with injured hands has been changed.
 With the old logic, if you tried to perform a backstab while your arms were in pain, it simply wouldn’t trigger, and players often couldn’t understand why, assuming it was a bug.
 Now the character will always play the backstab animation; however, if their arms are injured, they will make a pain sound, and the infected won’t die at the end of the animation.
 
 However, this will only work if the infected has damage processing enabled - parameter _Zombies.DamageToZombieHandlerIsActive_ = 1.
 Otherwise, the logic remains the same: the character simply won’t perform the backstab.
 
-### ☑️ 2) Inedia Pain System: Torso pain debuff updated.
+### ☑️ 3) Inedia Pain System: Torso pain debuff updated.
 As experience has shown, the torso pain was not a very strong debuff, especially on servers with high stamina regeneration multipliers (stamina recovered very quickly between reset intervals).
 
 Therefore, stamina regeneration has been disabled for a certain number of seconds after a reset. By default, this value is `10` seconds, and it can be changed using the parameter [Players.DisableStaminaRegenWhenTorsoPainDurationSeconds](https://github.com/ysaroka/InediaInfectedAI/wiki/Description#playersdisablestaminaregenwhentorsopaindurationseconds).
 
 Due to this change, the chances of stamina depletion were reduced from 5%–15% per second to 3%–10% per second.
 
-### ☑️ 3) Inedia Pain System: Changes to weapon sway mechanics with injured hands.
+### ☑️ 4) Inedia Pain System: Changes to weapon sway mechanics with injured hands.
 According to feedback from some mod users, the weapon sway with injured player hands was too intense and unrealistic. Therefore, small adjustments have been made to this mechanic:
 * The sway frequency on both axes has been reduced by 25%, making the movement slightly slower and smoother.
 * The sway amplitude on both axes has been halved, as it was previously too strong.
@@ -26,4 +49,4 @@ According to feedback from some mod users, the weapon sway with injured player h
 - Fixed an issue where the reverse damage from the test character (the \iplayer command) did not take into account the weapon damage multipliers specified by the _Zombies.DamageToZombieWeaponsMultipliers_ parameter.
 - Fixed an issue where the damage multiplier set by the _Zombies.DamageToZombieWeaponsMultipliers_ parameter did not affect the amount of bleeding received by the infected.
 
-You can always check what has changed in the [Default configuration file](Default-configuration-file), which is updated after each modification update. You can also view the configuration file DIFF between the latest versions [here](https://www.diffchecker.com/8cH7MCAG/).
+You can always check what has changed in the [Default configuration file](Default-configuration-file), which is updated after each modification update. You can also view the configuration file DIFF between the latest versions [here](https://www.diffchecker.com/pHbRuctt/).
