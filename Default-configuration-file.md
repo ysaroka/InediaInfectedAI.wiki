@@ -1599,7 +1599,7 @@
             ]
         },
         "RangeAttacksHandlerIsActive": {
-            "all": 0
+            "all": 1
         },
         "RangeAttacksHandlerZombiePlayerDistance": {
             "all": 2.0
