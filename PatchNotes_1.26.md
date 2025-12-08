@@ -58,4 +58,4 @@ According to feedback from some mod users, the weapon sway with injured player h
 - Fixed an issue where the reverse damage from the test character (the \iplayer command) did not take into account the weapon damage multipliers specified by the _Zombies.DamageToZombieWeaponsMultipliers_ parameter.
 - Fixed an issue where the damage multiplier set by the _Zombies.DamageToZombieWeaponsMultipliers_ parameter did not affect the amount of bleeding received by the infected.
 
-You can always check what has changed in the [Default configuration file](Default-configuration-file), which is updated after each modification update. You can also view the configuration file DIFF between the latest versions [here](https://www.diffchecker.com/pHbRuctt/).
+You can always check what has changed in the [Default configuration file](Default-configuration-file), which is updated after each modification update. You can also view the configuration file DIFF between the latest versions [here](https://www.diffchecker.com/n9bwUq3m/).
