@@ -1,11 +1,11 @@
 ### ☑️ 1) Infected cannot enter any location, or they pass through doors.
 These issues are not related to my mod, so there’s no need to report them to me.
 
-They are connected to the vanilla navigation mesh that my mod uses, which started causing problems in the vanilla game after Bohemia rolled the patch back to 1.28. You can easily verify this by simply removing my mod and checking everything with vanilla infected - unreachable areas will remain inaccessible to them.
+They are connected to the vanilla navigation mesh that my mod uses, which started causing problems in the vanilla game after Bohemia rolled the patch back to `1.28`. You can easily verify this by simply removing my mod and checking everything with vanilla infected - unreachable areas will remain inaccessible to them.
 
 At the moment, it is known that infected can no longer access the spiral staircase in the fire station, and they can also pass through some doors without breaking them.
 
-I believe that with the release of DayZ 1.29, BI will fix this, since the issue seems to be that in 1.28, due to the rollback, the game is using the new navigation mesh from 1.29.
+I believe that with the release of DayZ `1.29`, BI will fix this, since the issue seems to be that in `1.28`, due to the rollback, the game is using the new navigation mesh from `1.29`.
 
 ### ☑️ 2) The _Zombies.RangeAttacksHandlerIsActive_ parameter is now enabled by default.
 This change will not affect configurations that have already been generated, only new ones. Therefore, those who already have generated configs will need to enable this parameter manually. Below I will explain which issues it addresses:
