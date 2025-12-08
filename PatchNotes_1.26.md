@@ -1,4 +1,4 @@
-### ☑️ 1) Infected cannot enter any location, or they pass through doors.
+### ☑️ 1) Infected cannot enter certain areas, ignore and do not break some doors, or pass right through doors.
 These issues are not related to `InediaInfectedAI` mod, so there’s no need to report them to me.
 
 They are connected to the vanilla navigation mesh that `InediaInfectedAI` mod uses, which started causing problems in the vanilla game after Bohemia rolled the patch back to `1.28`. You can easily verify this by simply removing `InediaInfectedAI` mod and checking everything with vanilla infected - unreachable areas will remain inaccessible to them.
