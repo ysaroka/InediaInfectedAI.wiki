@@ -148,8 +148,9 @@ Configuring the relationship between zombies/animals and NPCs (including AI-cont
 * [Zombies.FriendlyNPC](Description#zombiesfriendlynpc)
 ---
 #### Zombie Injuries and Debuffs
-When infected take damage to their arms or legs from players, they receive various debuffs depending on the limb. These settings allow you to configure the strength of debuffs for damaged limbs of infected, as well as the spawning of infected with already damaged limbs. If you're interested in how the system of infected injury and debuffs works, you can read about it [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this).
+When infected take damage to their arms or legs from players, they receive various debuffs depending on the limb. These settings allow you to configure the strength of debuffs for damaged limbs of infected, as well as the spawning of infected with already damaged limbs (this allows you to globally configure the percentage of slow, medium, and fast infected). If you're interested in how the system of infected injury and debuffs works, you can read about it [here](FAQ#how-does-the-injury-and-debuff-system-for-the-infected-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this).
 * [Zombies.InjuryHandler*](Description#zombiesinjuryhandlerisactive)
+* [Zombies.InjuryHandlerSpawnWithInjured*](Description#zombiesinjuryhandlerspawnwithinjuredonearmchancepercent)
 ---
 #### Fall Damage for Zombies
 Settings for infected damage upon falling from height.
