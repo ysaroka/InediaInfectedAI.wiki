@@ -23,7 +23,7 @@ Instructions for configuring any parameter for different classes, base classes, 
 Settings for breaking doors, lockpicked doors, prohibiting the breaking of certain doors, and so on, are controlled by the parameters _Zombies.BreakingDoors*_. ⚠️ If your server uses custom doors opened by keycards - make sure to read [this FAQ item](FAQ#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it).
 * [Zombies.BreakingDoors*](Description#zombiesbreakingdoorshandlerisactive)
 * When attempting to open a door destroyed by infected, the player receives an informational message. With this parameter, you can customize the type of this message (pop-up notification, in-game chat, disable the message):
-* [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype)
+    * [Players.DestroyedDoorNotificationType](Description#playersdestroyeddoornotificationtype)
 ---
 #### Damage to Zombies
 In this parameter group (_DamageToZombie*_), you can configure the HP of zombies (with a separate setting for leg HP), zombie defense against players/vehicles/explosions for various body parts, disable multi-damage (piercing damage affecting multiple body parts with a single hit), adjust zombie knockback when taking damage (shock), and set damage multipliers for different weapons against various creatures (including animals and characters):
