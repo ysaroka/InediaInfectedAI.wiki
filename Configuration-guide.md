@@ -28,7 +28,8 @@ Settings for breaking doors, lockpicked doors, prohibiting the breaking of certa
 #### Damage to Zombies
 In this parameter group (_DamageToZombie*_), you can configure the HP of zombies (with a separate setting for leg HP), zombie defense against players/vehicles/explosions for various body parts, disable multi-damage (piercing damage affecting multiple body parts with a single hit), adjust zombie knockback when taking damage (shock), and set damage multipliers for different weapons against various creatures (including animals and characters):
 * [Zombies.DamageToZombie*](Description#zombiesdamagetozombiehandlerisactive)
-* [Zombies.DamageToZombieHealthPoints*](Description#zombiesdamagetozombiehealthpoints)
+* [Zombies.DamageToZombieHealthPoints](Description#zombiesdamagetozombiehealthpoints)
+* [Zombies.DamageToZombieHealthPointsLeg](Description#zombiesdamagetozombiehealthpointsleg)
 * [Zombies.DamageToZombieHead*Multiplier](Description#zombiesdamagetozombieheadmeleemultiplier)
 * [Zombies.DamageToZombieBody*Multiplier](Description#zombiesdamagetozombiebodymeleemultiplier)
 * [Zombies.DamageToZombieFromCarsMultiplier](Description#zombiesdamagetozombiefromcarsmultiplier)
