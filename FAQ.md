@@ -2,6 +2,7 @@
 * [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
 * [After installing the mod, the server FPS dropped significantly](#after-installing-the-mod-the-server-fps-dropped-significantly)
+* [After installing the mod, the zombies became invulnerable](#after-installing-the-mod-the-zombies-became-invulnerable)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [How to affect the vision range of the infected?](#how-to-affect-the-vision-range-of-the-infected)
 * [How does the smell mechanic work?](#how-does-the-smell-mechanic-work)
@@ -73,6 +74,18 @@ Also, I think this information will be useful:
 > "InediaInfectedAI" is **very sensitive to such issues** because it contains many configuration variables that are sensitive to changes. In the default configuration, everything is optimally set up, and there are no performance problems. However, **if these settings are broken randomly** - for example, by increasing the infected's smell perception radius to 1 km - the server FPS will drop significantly.
 > Therefore, the performance issues are **not caused by** "InediaInfectedAI" itself, rather, this mod **acts as a catalyst**, revealing that the **server is broken**.
 > Usually, the **problem of a broken server is resolved by wiping the server**.
+
+***
+
+### After installing the mod, the zombies became invulnerable
+
+This mod does not make them invulnerable, most likely you have a conflict with another mod that changes infected MaxHP, possibly PvZ/PvZ DarkHorde. In that case, please read the [Compatibility guide for PvZ](Compatibility-with-PvZ).
+
+If you are not using PvZ/PvZ DarkHorde, i.e., it’s not the cause - then read on.
+
+The problem is that some mods increase the maximum HP of infected to extremely large values, since it makes HP management easier (values around 1 000 000). "InediaInfectedAI", however, sets a zombie’s HP to its maximum when it spawns, which results in zombies having an enormous amount of HP.
+
+To prevent this, you can either disable the Inedia zombie damage handler (`Zombies.DamageToZombieHandlerIsActive`), but then they will behave like vanilla zombies and you won’t be able to control damage through the Inedia config, or you can set their HP using Inedia itself via the `Zombies.DamageToZombieHealthPoints` parameter. In that case everything will work correctly, because Inedia will set their HP on spawn not to the maximum value, but to the specified one.
 
 ***
 
