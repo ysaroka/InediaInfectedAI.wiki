@@ -56,9 +56,13 @@ Zombies.DamageToPlayerHandlerIsActive = 0
 Zombies.DamageToZombieHandlerIsActive = 0
 ```
 
+Naturally, after disabling these handlers, you will no longer be able to configure damage to infected using Inedia config - that’s the cost of compatibility. If you are using "PvZ", use the features of that mod to configure damage.
+
+However, if, for example, you are using the "PvZ Dark Horde" mod without "PvZ", there are some workarounds that allow you to keep the Inedia damage handler, though they require more manual setup.
+
 According to information from players - if you’re using "PvZ Dark Horde" and don’t want to disable Inedia damage control system, but with Inedia enabled the infected become invulnerable, you can try setting exact HP values for the infected in the Inedia config. In this case, everything should work: the infected will die, and the damage control system will function. You can specify exact HP values for infected in the _Zombies.DamageToZombieHealthPoints_ parameter, but this requires manually configuring the HP for different types of infected, bosses, etc.
 
-The solution of setting HP works, but it’s quite complicated if you have many bosses and mutants. Therefore, as an alternative, to avoid changing the _Zombies.DamageToZombieHealthPoints_ parameter and manually configuring all infected, you can remove the "PvZ Dark Horde" modification of the `DamageSystem` for `ZombieBase` from `config.cpp` (repacking "PvZ Dark Horde" is allowed). In this case, everything should also work, but again - it hasn’t been thoroughly tested. This guide is mainly based on user feedback and sometimes on assumptions, so use everything at your own risk.
+The solution of setting HP works, but it’s quite complicated if you have many bosses and mutants. Therefore, as an alternative, to avoid changing the _Zombies.DamageToZombieHealthPoints_ parameter and manually configuring all infected, you can remove the "PvZ Dark Horde" modification of the `DamageSystem` for `ZombieBase` from `config.cpp` (repacking "PvZ Dark Horde" is allowed). In this case, everything should also work, but again - it hasn’t been thoroughly tested and you may still need to manually adjust the HP of certain strong infected using the _Zombies.DamageToZombieHealthPoints_ parameter. This guide is mainly based on user feedback and sometimes on assumptions, so use everything at your own risk.
 
 ### ☑️ 4) Disabling speed control system in one of the mods
 
