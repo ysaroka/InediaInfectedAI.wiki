@@ -1,5 +1,9 @@
 # Compatibility with other mods
 
+### DayZ Expansion mods
+According to information from users, this mod is fully compatible with [DayZ-Expansion](https://steamcommunity.com/sharedfiles/filedetails/?id=2116151222) mod.
+Also, all Inedia Pain System debuffs (except for deep wounds/bullet wounds/internal bleeding, as bots are unable to treat them) from this mod apply to the bots from the [DayZ-Expansion-AI](https://steamcommunity.com/workshop/filedetails/?id=2792982069) mod.
+
 ### AntifreeZe mod
 **InediaInfectedAI** is compatible with [AntifreeZe mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3600022841), meaning there will be no server crashes or errors when they are used together. However, there are some trade-offs that occur when using them simultaneously:
 

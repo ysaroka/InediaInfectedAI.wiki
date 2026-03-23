@@ -1,5 +1,7 @@
 # Compatibility with Syberia Project (Syberia 1.0)
 
+> This is a compatibility guide for the old mod "Syberia Project 1.0". Information about compatibility with the new version, Syberia 2.0 (TerjeMods), can be found [here](Compatibility-with-Syberia-Project-2).
+
 If you know of any additional compatibility details not covered in this guide, please write about them in Discord, and I will update the guide.
 
 ### Information on compatibility with Syberia Project received from other players

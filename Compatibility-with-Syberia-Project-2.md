@@ -1,5 +1,7 @@
 # Compatibility with TerjeMods (Syberia 2.0)
 
+> This is a compatibility guide for "Terje\*" mods (the new Syberia 2.0). Information about compatibility with the older version (Syberia Project 1.0) can be found [here](Compatibility-with-Syberia-Project).
+
 "InediaInfectedAI" is fully compatible with the "TerjeSkills" and "TerjeMedicine" mods.
 
 Inedia noise irritants from footsteps take into account "TerjeSkills" perks: _Stealth->QuietStep_, _Stealth->Ninja_, and _Stealth->ShadowTracker_.
