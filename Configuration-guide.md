@@ -77,6 +77,7 @@ In the _Vehicles.*_ section, the _Vehicles.Noise_ parameter allows you to flexib
 * [Vehicles.CollisionsDamageSpeedThresholdKmH](Description#vehiclescollisionsdamagespeedthresholdkmh)
 
 Also, if you're interested, you can read [here](FAQ#how-does-the-logic-of-vehicle-attack-work) about how the logic of attacking vehicles works.
+
 ---
 #### Zombie Movement Speed
 Adjusting the zombie movement speed in different modes.
