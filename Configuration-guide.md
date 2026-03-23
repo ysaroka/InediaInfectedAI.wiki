@@ -63,16 +63,20 @@ When receiving damage from infected or animals - with a certain probability and 
 * [Zombies.DiseasesToPlayerHandlerIsActive](Description#zombiesdiseasestoplayerhandlerisactive)
 * [Zombies.DiseasesToPlayerAgents](Description#zombiesdiseasestoplayeragents)
 ---
-#### Vehicle Attack Settings
-Settings for zombie attacks on vehicles, vehicle damage, attacks on players inside vehicles, vehicle durability, as well as damage from collisions with vehicles. Also, if you're interested, you can read [here](FAQ#how-does-the-logic-of-vehicle-attack-work) about how the logic of attacking vehicles works.
-* [Zombies.AttackCar*](Description#zombiesattackcarhandlerisactive)
----
-#### Vehicle Noise and Collision Settings
+#### Vehicle Attack/Collision/Noise Settings
+Settings for zombie attacks on vehicles, vehicle damage, attacks on players inside vehicles, vehicle durability, as well as damage from collisions with vehicles.
+* [Zombies.AttackCar*](Description#zombiesattackcarhandlerisactive) - link to the list of all available parameters with descriptions;
+* [Zombies.AttackCarElementsMultiplierByCarClassId](Description#zombiesattackcarelementsmultiplierbycarclassid) - this parameter allows you to configure the durability of any vehicle class against any type of damage. With it, you can, for example, make a modded tank completely immune to any damage from infected (attacks and collisions), while still preserving damage for other, less durable types of vehicles;
+* [Zombies.AttackCarPlayersIsActive](Description#zombiesattackcarplayersisactive), [Zombies.AttackCarElementsIsActive](Description#zombiesattackcarelementsisactive), [Zombies.AttackCarElementsByCollisionsIsActive](#zombiesattackcarelementsbycollisionsisactive) - these parameters allow you to enable or disable attacks from infected of any type on the player while in a vehicle or on the vehicle itself, as well as collision damage from creatures;
+* [Zombies.AttackCarElementsGlobalDamageMultiplier](Description#zombiesattackcarelementsglobaldamagemultiplier), [Zombies.AttackCarElementsByCollisionsGlobalDamageMultiplier](Description#zombiesattackcarelementsbycollisionsglobaldamagemultiplier) - if you don’t want to globally disable infected damage to vehicles or damage from collisions with creatures, but instead want to globally reduce it for all vehicles, use these parameters;
+
 In the _Vehicles.*_ section, the _Vehicles.Noise_ parameter allows you to flexibly adjust the radius of zombie attraction caused by the noise of various vehicles. The _Vehicles.CollisionsSoundThreshold_ parameter controls the sound emitted by the vehicle upon collision with infected, depending on the vehicle's speed. The _Vehicles.CollisionsSpeedReductionMultiplier_ parameter sets the slowdown multiplier for the vehicle when colliding with infected. The _Vehicles.CollisionsDamageSpeedThresholdKmH_ parameter sets the minimum speed threshold, above which the vehicle will start taking damage from collisions with creatures.
 * [Vehicles.Noise](Description#vehiclesnoise)
 * [Vehicles.CollisionsSoundThreshold](Description#vehiclescollisionssoundthreshold)
 * [Vehicles.CollisionsSpeedReductionMultiplier](Description#vehiclescollisionsspeedreductionmultiplier)
 * [Vehicles.CollisionsDamageSpeedThresholdKmH](Description#vehiclescollisionsdamagespeedthresholdkmh)
+
+Also, if you're interested, you can read [here](FAQ#how-does-the-logic-of-vehicle-attack-work) about how the logic of attacking vehicles works.
 ---
 #### Zombie Movement Speed
 Adjusting the zombie movement speed in different modes.
