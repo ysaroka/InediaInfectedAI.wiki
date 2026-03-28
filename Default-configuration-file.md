@@ -1535,7 +1535,8 @@
             "all": 1
         },
         "ThrowingProjectilesHandlerIsActive": {
-            "all": 1
+            "all": 1,
+            "SurvivorBase": 1
         },
         "ThrowingProjectilesHandlerDamageMultiplier": {
             "all": 0.8999999761581421,
