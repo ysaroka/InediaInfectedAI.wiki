@@ -772,7 +772,7 @@ The parameter _Zombies.InjuryHandlerDamageThresholdToInjury(Arm/Leg)_ sets the d
 
 For example, if the infected arm receives several hits, one for 10 HP and another for 15 HP, and the value of this parameter is 20 HP, then the arm will be injured because (10 + 15) > 20.
 
-The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the incurred damage used in the calculation.
+The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the incurred damage used in the calculation. Also, the vanilla `TransferToGlobalCoef` multipliers do not affect the damage, i.e., the calculation uses the raw damage dealt to the arms or legs.
 
 After a limb has been injured, the following debuffs are applied:
 * If only one of the arms is injured, multiplier _Zombies.InjuryHandlerInjuredOneArmAttackMultiplier_ is applied to the damage (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmPainMultiplier_ is applied to the pain damage, introduced by the mechanics of parameters _Zombies.PainToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier_ is applied to the player's bleeding chance, introduced by the mechanics of parameters _Zombies.DamageToPlayerBleeding*_ (default - 0.5);
