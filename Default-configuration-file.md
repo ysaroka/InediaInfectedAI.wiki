@@ -1697,6 +1697,7 @@
         "TorsoBreakDurationSeconds": 1800.0,
         "LimbsBreakFromFalls": 1,
         "LegsBreakFromTraps": 1,
+        "LimbsBreakIgnoreAmmoList": [],
         "UnconsciousWhenHeadBreak": 1,
         "DisableVanillaBrokenLegWalk": 1,
         "LimbsDeepWoundSystemIsActive": 1,

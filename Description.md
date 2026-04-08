@@ -2906,7 +2906,7 @@ The parameter takes a boolean value, "0" or "1".
 
 Disables all _Zombies.DamageToZombie*_  functions and the damage control system of this mod as a whole. Disable this parameter if damage to creatures is controlled by another mod.
 
-In addition to the infected, this parameter also configured for animals/survivors, as they have a simplified damage control system. This system is necessary, for example, to reduce the damage animals/survivors receive from players with injured arms or to increase damage to animals/survivors from weapon multipliers. Therefore, if another mod handles damage to animals/survivors and you want to disable that mod's handler, disable this parameter for the "AnimalBase"/"SurvivorBase" classes. Other parameters _Zombies.DamageToZombie*_ except _Zombies.DamageToZombieWeaponsMultipliers_ do not work for animals/survivors.
+In addition to the infected, this parameter also configured for animals/survivors, as they have a simplified damage control system. This system is necessary, for example, to reduce the damage animals receive from players with injured arms or to increase damage to animals/survivors from weapon multipliers (parameter _Zombies.DamageToZombieWeaponsMultipliers_). Therefore, if another mod handles damage to animals/survivors and you want to disable that mod's handler, disable this parameter for the "AnimalBase"/"SurvivorBase" classes. Other parameters _Zombies.DamageToZombie*_ except _Zombies.DamageToZombieWeaponsMultipliers_ do not work for animals/survivors.
 
 ***
 
@@ -4627,6 +4627,20 @@ This parameter is meaningless and will not work if the entire Inedia pain system
 
 ***
 
+### Players.LimbsBreakIgnoreAmmoList
+
+This parameter allows you to specify a list of ammo to which the fracture mechanic will not apply.
+
+This is needed to exclude certain modded weapon types from the fracture system - those that deal high shock damage but should not break bones, such as a taser.
+
+To see which ammo your weapon uses to deal damage, you can use the following command from this mod: [\idebug dmg](#admin-privileges-and-commands).
+
+Ammo classes is case-sensitive, and you cannot use base classes.
+
+This parameter is meaningless and will not work if the entire Inedia pain system (parameter _Players.PainSystemIsActive_) is disabled.
+
+***
+
 ### Players.LimbsDeepWoundSystemIsActive
 
 The parameter takes a boolean value, "0" or "1".
@@ -4721,9 +4735,11 @@ This parameter is meaningless and will not work if the entire Inedia pain system
 
 ### Players.LimbsBulletTimeToSecondStageSeconds
 
-This parameter accepts float values from "0" to infinity.
+This parameter accepts float values from "-1" to infinity.
 
 This parameter allows you to set the time until the second stage begins if the player does not remove the bullet from the body.
+
+Set this parameter to `-1` to disable this mechanic.
 
 You can read more about the bullet system [here](Inedia-Pain-system-guide#bullet-wounds-system).
 
