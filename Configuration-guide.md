@@ -231,6 +231,9 @@ This modification includes a mechanic that irritates the infected if a silent sh
 #### Zombie Search Mode Settings
 Settings for the search sphere and extended search mode. Typically, this is not required, as the functionality has been thoroughly tested and is currently well-balanced and functioning as intended. You can learn about what search spheres are by watching [this video](https://youtu.be/bjz2MtyO4Co?t=268) (enable subtitles).
 * [Zombies.SearchSphere*](Description#zombiessearchhandlerisactive)
+
+☝️ Keep in mind that the search mode is essentially the core around which many features of this mod are built (breaking doors, reaction to light, noise, smells, screams, long vision), so do not disable the _Zombies.SearchHandlerIsActive_ parameter if you need any of these.
+
 ---
 #### Player Limb Damage Distribution Override
 This modification uses its own custom damage distribution system for limbs. For example, infected in this modification can attack the player's head, but if the player is blocking, the damage is redirected to the arms. If for any reason you don't like this mechanic, if you don't like that infected deal damage to the head and damage headgear, and you want to revert to the vanilla system, you can do so using this parameter.
