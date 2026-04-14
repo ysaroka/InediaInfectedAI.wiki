@@ -229,10 +229,10 @@ This modification includes a mechanic that irritates the infected if a silent sh
 * [SuppressorShotOverfireDistanceMeters](Description#suppressorshotoverfiredistancemeters)
 ---
 #### Zombie Search Mode Settings
-Settings for the search sphere and extended search mode. Typically, this is not required, as the functionality has been thoroughly tested and is currently well-balanced and functioning as intended. You can learn about what search spheres are by watching [this video](https://youtu.be/bjz2MtyO4Co?t=268) (enable subtitles).
+Settings for the search sphere and extended Search Mode. Typically, this is not required, as the functionality has been thoroughly tested and is currently well-balanced and functioning as intended. You can learn about what search spheres are by watching [this video](https://youtu.be/bjz2MtyO4Co?t=268) (enable subtitles).
 * [Zombies.SearchSphere*](Description#zombiessearchhandlerisactive)
 
-☝️ Keep in mind that the search mode is essentially the core around which many features of this mod are built (breaking doors, reaction to light, noise, smells, screams, long vision), so do not disable the _Zombies.SearchHandlerIsActive_ parameter if you need any of these.
+☝️ Keep in mind that the Search Mode is essentially the core around which many features of this mod are built (breaking doors, reaction to light, noise, smells, screams, long vision), so do not disable the _Zombies.SearchHandlerIsActive_ parameter if you need any of these.
 
 ---
 #### Player Limb Damage Distribution Override
