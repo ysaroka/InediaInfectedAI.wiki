@@ -2,7 +2,7 @@
 
 This configuration guide contains comprehensive information on setting up the "InediaInfectedAI" modification. **If you didn't find something**, it is most likely because such mechanics **are not present** in the modification. The guide includes descriptions of all the existing mechanics in the modification, with links to the parameters that allow you to configure these mechanics, as well as providing links and information on how to adjust these parameters.
 
-First, you need to add your SteamID to the administrators config to gain access to additional commands (entered in the game chat) and features of this mod. For instance, to be able to reload the mod config without restarting the server, or to receive information in the chat about the damage taken by a zombie/animal/survivor. Also, in case of errors in the configuration file, you as an administrator will receive a message about this in the game chat when logging into the server. Find out more on how to do this [here](Description#admin-privileges-and-commands).
+First, you need to add your SteamID to the administrators config to gain access to additional commands (entered in the game chat) and features of this mod. For instance, to be able to reload the mod config without restarting the server, or to receive information in the chat about the damage taken by a zombie/animal/survivor. Also, **in case of errors in the configuration file, you as an administrator will receive a message** about this in the game chat when logging into the server, ⚠ therefore, I strongly recommend making yourself an admin, as this will eliminate 99% of configuration-related troubleshooting and questions. Find out more on how to do this [here](Description#admin-privileges-and-commands).
 
 [Here](Description#configuration-file) you can find information about the mod configuration file, its location, nuances of configuring it, possible errors and reasons why configuration parameters may be ignored, as well as nuances of updating the file to a new version.
 
@@ -41,6 +41,9 @@ In this parameter group (_DamageToZombie*_), you can configure the HP of zombies
 #### Damage to Players
 This parameter group (_DamageToPlayer*_) contains settings for various types of damage (health, shock, stamina, blood, bleeding chance) inflicted by zombies on players. Separate settings for each type of damage in a block.
 * [Zombies.DamageToPlayer*](Description#zombiesdamagetoplayerhandlerisactive)
+
+[The following link](FAQ#infected-deal-damage-through-blocking-how-can-this-be-configured) contains useful information regarding the block-piercing animation, which is also affected by the parameters described above.
+
 ---
 #### Player Stun Mechanic
 When hit by zombies, the player may become stunned (animation is interrupted, for about a second they cannot do anything, and they may also be pushed back and potentially fall from their elevated position). These parameters can be used to adjust the chance or disable this mechanic altogether.
@@ -60,6 +63,8 @@ Characters (players, npc-survivors) have a pain mechanic. That is, when taking d
 * [Zombies.PainToPlayerLimbsDeepWoundChancesMultiplier](Description#zombiespaintoplayerlimbsdeepwoundchancesmultiplier) - this parameter allows you to adjust the chance of deep wounds when taking damage from **specified creatures**;
 
 For more detailed information on configuring the pain system, see [here](Inedia-Pain-system-guide). You can also read about the medical system affecting pain and injuries introduced by this mod [here](Inedia-Medicine-guide) (it also describes ways you can influence the chances and duration of surgeries, add your own medications and items, give your medications or items Inedia properties, and many other customization options).
+
+[The following link](FAQ#infected-deal-damage-through-blocking-how-can-this-be-configured) contains useful information regarding the block-piercing animation, which is also affected by the parameters described above.
 
 ---
 #### Diseases Transfer Mechanic
@@ -92,18 +97,25 @@ Settings for jumping infected up and down (уou can configure the maximum jump h
 * [Zombies.UpJump*](Description#zombiesupjumphandlerisactive)
 * [Zombies.DownJump*](Description#zombiesdownjumphandlerisactive)
 * [Zombies.StuckJumpHandlerIsActive](Description#zombiesstuckjumphandlerisactive)
+
+☝️ Keep in mind that all of these mechanics and settings apply only to the additional jump behaviors introduced by the "InediaInfectedAI" mod, and they do not affect the vanilla infected fence-climbing/jumping behavior. That vanilla behavior cannot be disabled or configured using these settings.
+
 ---
 #### Zombie and Animal Blood and Bleeding System
-Infected and animals in this mod have a blood system, meaning they can die from blood loss when wounded. Using these parameters, you can configure various aspects of the blood system, such as blood volume, bleeding severity, regeneration rate. You can also disable blood splatters when creatures take damage or turn off the blood trails that wounded creatures leave on the ground. Additionally, if your clients experience performance issues due to a large number of blood particles, there are server parameters that allow you to globally configure a limit on the number of particles and their duration for all clients (_BloodParticlesLimit_, _BloodParticleDurationSeconds_). Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
+Infected and animals in this mod have a blood system, meaning they can die from blood loss when wounded. Using these parameters, you can configure various aspects of the blood system, such as blood volume, bleeding severity, regeneration rate. You can also disable blood splatters when creatures take damage, remove the blood trails that wounded creatures leave on the ground, or turn off the pools of blood that creatures leave behind after death. Additionally, if your clients experience performance issues due to a large number of blood particles, there are server parameters that allow you to globally configure a limit on the number of particles and their duration for all clients (_BloodParticlesLimit_, _BloodParticleDurationSeconds_). Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. If interested, you can read about how the blood system for infected and animals works [here](FAQ#how-does-the-blood-and-bleeding-system-work). ⚠️ If you have mutants or bosses on your server, read [this](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this).
 * [Zombies.Blood*](Description#zombiesbloodhandlerisactive)
 * [BloodParticlesLimit](Description#bloodparticleslimit)
 * [BloodParticleDurationSeconds](Description#bloodparticledurationseconds)
 ---
 #### Projectile Throwing System
-In this modification, infected have the ability to throw projectiles at players. Similarly, players can throw projectiles at infected and animals. This mechanic can be completely disabled using the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter, but keep in mind that this also disables damage from projectiles thrown by players.
-To disable projectile throwing only for the infected, refer to the description of the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter. Below are the settings related to this mechanic. You can also refer to the [FAQ section](FAQ#how-to-configure-the-projectiles-throwing-system) for configuring this mechanic.
-* [Zombies.ThrowingProjectilesHandler*](Description#zombiesthrowingprojectileshandlerisactive)
-* [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles)
+In this modification, infected have the ability to throw projectiles at players. Similarly, players can throw projectiles at infected and animals. This mechanic can be completely disabled using the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter, but keep in mind that this also disables damage from projectiles thrown by players. To disable projectile throwing only for the infected, refer to the description of the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter. This modification also allows you to globally affect damage/accuracy/throw force (distance) for all projectiles of any type of infected. Below are the settings related to this mechanic. You can also refer to the [FAQ section](FAQ#how-to-configure-the-projectiles-throwing-system) for configuring this mechanic.
+* [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive) - using this parameter, you can enable or disable the projectiles throwing system;
+* [Zombies.ThrowingProjectilesHandlerDamageMultiplier](Description#zombiesthrowingprojectileshandlerdamagemultiplier) - with this parameter, you can adjust the damage multiplier for all projectiles used by the infected or players;
+* [Zombies.ThrowingProjectilesHandlerVehiclesDamageMultiplier](Description#zombiesthrowingprojectileshandlervehiclesdamagemultiplier) - with this parameter, you can adjust the damage multiplier inflicted by projectiles when hitting vehicles. Set the value of this parameter to `0` to completely disable projectile damage to vehicles;
+* [Zombies.ThrowingProjectilesHandlerThrowForceMultiplier](Description#zombiesthrowingprojectileshandlerthrowforcemultiplier) - with this parameter, you can adjust the throw force multiplier (initial projectile velocity) applied to all projectiles used by the infected. Indirectly, this parameter affects throw distance, since if the infected does not have enough initial velocity to reach the target, it will not perform the throw;
+* [Zombies.ThrowingProjectilesHandlerSpreadMultiplier](Description#zombiesthrowingprojectileshandlerspreadmultiplier) - using this parameter, you can adjust the projectile spread (accuracy) multiplier applied to all projectiles used by the infected;
+* [Zombies.ThrowingProjectilesHandlerProjectilesList](Description#zombiesthrowingprojectileshandlerprojectileslist) - with this parameter, you can bind projectiles defined in parameter _Zombies.ThrowingProjectiles_ to the infected;
+* [Zombies.ThrowingProjectiles](Description#zombiesthrowingprojectiles) - with this parameter, you can define projectiles and their parameters, which can later be added to any type of infected, and they will throw them at players;
 ---
 #### Zombie Range Attack Mechanic
 If, for some reason, you are not satisfied with the projectile throwing mechanics or jumping mechanics, this modification offers another mechanic that prevents players from killing infected while sitting on obstacles without consequences. This is the mechanic of ranged attacks, whereby infected will reach out to attack the player at approximately the same distance at which the player reaches them. You can adjust the radius, obstacle height, or leave the parameters at their default values.
@@ -116,9 +128,13 @@ Infected can react to various irritants, such as light and noise items, player n
 * [Zombies.ReactAndDestroy*](Description#zombiesreactanddestroyflashlightsvisual)
 ---
 #### Custom Irritants
-There is also an option to configure custom irritants, such as mod items that can be turned on and off.
+This mod supports the configuration of custom irritants, such as toggleable items from other mods. With proper configuration, infected will also react to these items when they are active.
 * [Zombies.CustomIrritants](Description#zombiescustomirritants)
 * [Zombies.ReactCustomIrritants](Description#zombiesreactcustomirritants)
+
+Additionally, this modification provides [special scripting methods](FAQ#how-can-i-activate-the-search-mode-for-infected-in-my-scripts) that can be used in your own mods to trigger the infected **Search mode**, allowing you to control infected behavior in more complex scenarios.
+For example, when there is no actual irritation item, but you still want infected to react and converge on a specific location, such as when a siren is activated or a similar event occurs.
+
 ---
 #### Loss of Interest in Irritants
 You can also influence the time after which an infected will lose interest in the irritant if it cannot reach it. This is a global parameter and cannot be configured for a specific type of zombie.
@@ -180,10 +196,11 @@ The ability for infected to attack animals. If your server features custom anima
 * [Zombies.AttackAnimals*](Description#zombiesattackanimalshandlerisactive)
 ---
 #### Zombie Butchering Mechanic
-You can enable or disable the ability to butcher zombies like animals, and also configure the list of items that will drop from them.
+You can enable or disable the ability to butcher zombies like animals, and also configure the list of items that will drop from them. You can also configure the chances of receiving debuffs (vomit, bloody hands) when butchering zombies without a mask or gloves. You can add custom headgear that protects against vomit, or remove this property from specific hats or masks (parameter _Players.HeadgearItemsWithVomitProtection_).
 * [Zombies.CanBeButchered](Description#zombiescanbebutchered)
 * [Zombies.Butchering*](Description#zombiesbutcheringseconds)
 * [Zombies.ItemsAfterButchering](Description#zombiesitemsafterbutchering)
+* [Players.HeadgearItemsWithVomitProtection](Description#playersheadgearitemswithvomitprotection)
 ---
 #### Camera Shake on Player Damage
 When taking damage from zombies, the player's camera shakes, but this can be disabled.
@@ -199,9 +216,10 @@ You can disable players ability to cripple infected legs, as well as configure t
 * [Zombies.RespawnInCrawlingChancePercent](Description#zombiesrespawnincrawlingchancepercent)
 ---
 #### Body Search Mechanic
-You can disable or enable searching of zombies/players bodies by players, as well as adjust the search time, or forbid searching if the player is holding something in their hands. You can also enable/disable debuffs if a player searches a body without gloves or a mask.
+You can disable or enable the ability for players to search zombie/player bodies, as well as adjust the search time or forbid searching if the player is holding something in their hands. There is also an option to enable/disable debuffs (vomit, bloody hands) if a player searches a body without gloves or a mask. You can also add custom headgear that protects against vomit, or remove this property from specific hats or masks (parameter _Players.HeadgearItemsWithVomitProtection_).
 * [Zombies.SearchBody*](Description#zombiessearchbodytoviewcargo)
 * [Players.SearchBodyToViewCargo](Description#playerssearchbodytoviewcargo)
+* [Players.HeadgearItemsWithVomitProtection](Description#playersheadgearitemswithvomitprotection)
 ---
 #### Ability to backstab
 If necessary, you can disable the ability for a player to perform a backstab on an infected.

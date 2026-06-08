@@ -1552,6 +1552,12 @@
             "lowstr": 1.7999999523162842,
             "mediumstr": 2.0
         },
+        "ThrowingProjectilesHandlerThrowForceMultiplier": {
+            "all": 1.0
+        },
+        "ThrowingProjectilesHandlerSpreadMultiplier": {
+            "all": 1.0
+        },
         "ThrowingProjectilesHandlerProjectilesList": {
             "police": [
                 "GarbageIfPlayerOnObstacle",
@@ -1726,6 +1732,12 @@
             "all": 1.0,
             "GhillieTop_ColorBase": 0.800000011920929,
             "GhillieHood_ColorBase": 0.800000011920929
+        },
+        "HeadgearItemsWithVomitProtection": {
+            "CrookedNose": 0,
+            "SantasBeard": 0,
+            "HockeyMask": 0,
+            "MotoHelmet_ColorBase": 1
         }
     },
     "Vehicles": {

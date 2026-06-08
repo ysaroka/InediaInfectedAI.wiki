@@ -419,11 +419,13 @@ Now let's explore the parameters further:
 * With this parameter, you can specify the percentage chance that this projectile will be available to the infected. The chance is calculated upon the spawn of the infected. If the chance does not trigger, the infected will not have this projectile.
 * Default value: 100
 #### _Parameters.InitialSpeed_
-* Initial velocity of the projectile (m/s). It determines how far the projectile will fly. Before the throw, based on the target's position and the projectile's initial velocity, the throwing angle is calculated. If the velocity is insufficient for the projectile to reach the target, there will be no throw, consider this aspect. Typically, a velocity of 20 m/s is enough to throw projectiles a distance of approximately 25 meters.
-* I do not recommend setting this parameter above 50 m/s, since the projectile hit handler may not have enough frequency to detect a hit.
+* Initial velocity of the projectile (m/s). It determines how far the projectile will fly. Before the throw, based on the target's position and the projectile's initial velocity, the throwing angle is calculated. If the velocity is insufficient for the projectile to reach the target, there will be no throw, consider this aspect, thus, this parameter can indirectly affect the throwing distance. Typically, a velocity of `20` m/s is enough to throw projectiles a distance of approximately 25 meters.
+* The value of this parameter depends on the _Zombies.ThrowingProjectilesHandlerThrowForceMultiplier_ multiplier, which can be used to customize the throw force (distance) for different types of infected.
+* The value of this parameter cannot exceed `50` m/s because the projectile hit handler may not run frequently enough to detect collisions at higher speeds.
 * Default value: 20
 #### _Parameters.AccuracySpread_
-* Accuracy spread when throwing the projectile. This value ranges from "0" to "1", but you can set it higher. Projectiles are always thrown to a point located at the player's head position. Increasing spread causes this point to shift in a random direction by a distance equal to `distanceToTarget * AccuracySpread`, where distanceToTarget is the current distance between the infected and the target.
+* Accuracy spread when throwing the projectile. This value ranges from `0` to `1`, but you can set it higher. Projectiles are always thrown to a point located at the player's head position. Increasing spread causes this point to shift in a random direction by a distance equal to `distanceToTarget * AccuracySpread`, where `distanceToTarget` is the current distance between the infected and the target.
+* The value of this parameter depends on the _Zombies.ThrowingProjectilesHandlerSpreadMultiplier_ multiplier, which can be used to customize throw spread for different types of infected.
 * Default value: 0.05
 #### _Parameters.TargetHealthDamage_
 * The Health Damage that the projectile will inflict on the target. The value ranges from 0 to 100.
@@ -803,9 +805,9 @@ This parameter will not work and makes no sense if the _Zombies.SearchHandlerIsA
 
 The parameter takes a boolean value, "0" or "1".
 
-Enables or disables the zombie attack handler for unconscious players.
+Enables or disables the mechanic that allows infected to deal a certain amount of HP damage (configured by the _Zombies.AttackPlayersUnconsciousHealthDamageLimit_ parameter) after a player becomes unconscious. Disable this setting if another mod handles infected attacks on unconscious players or if you want to restore the fully vanilla mechanic.
 
-If this parameter is disabled, the game will use the fully vanilla mechanics or mechanics from other mods.
+The purpose of introducing this mechanic is to prevent abuse, where players with fractures or low health could deliberately lose consciousness in dangerous situations to avoid threats.
 
 ***
 
@@ -3638,6 +3640,8 @@ The parameter takes a float values >=0 and <=100.
 
 Chance that when searching body of zombie without mask, player will vomit.
 
+With parameter [Players.HeadgearItemsWithVomitProtection](#playersheadgearitemswithvomitprotection), you can include or exclude headgear items that provide protection against vomit caused by this mechanic.
+
 ***
 
 ### Zombies.CanBeButchered
@@ -3665,6 +3669,8 @@ Chance that when butchering zombie body without gloves, player will receive effe
 The parameter takes a float values >=0 and <=100.
 
 Chance that when butchering zombie body without mask, player will vomit.
+
+With parameter [Players.HeadgearItemsWithVomitProtection](#playersheadgearitemswithvomitprotection), you can include or exclude headgear items that provide protection against vomit caused by this mechanic.
 
 ***
 
@@ -3858,9 +3864,37 @@ If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these
 
 Parameter accepts float values from "0" to infinity.
 
-With this parameter, you can adjust the damage multiplier inflicted by projectiles when hitting vehicles. Set the value of this parameter to "0" to completely disable projectile damage to vehicles.
+With this parameter, you can adjust the damage multiplier inflicted by projectiles when hitting vehicles. Set the value of this parameter to `0` to completely disable projectile damage to vehicles.
 
 This parameter can be configured not only for infected but also for players. For players, use the class "SurvivorBase".
+
+You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+
+If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these settings will not work.
+
+***
+
+### Zombies.ThrowingProjectilesHandlerThrowForceMultiplier
+
+Parameter accepts float values from "0" to infinity.
+
+With this parameter, you can adjust the throw force multiplier (initial projectile velocity) applied to all projectiles used by the infected. Indirectly, this parameter affects throw distance, since if the infected does not have enough initial velocity to reach the target, it will not perform the throw. By default, the initial velocity of all projectiles is `20` m/s, which roughly corresponds to a distance of 25 meters, but the actual distance will naturally depend on the height difference between the infected and the target.
+
+The idea is that different types of infected can have different throwing force for the same projectile. This multiplier also allows you to indirectly influence the throwing distance globally for all used projectiles. Essentially, this multiplier is applied to the projectiles [Parameters.InitialSpeed](#parametersinitialspeed) parameter.
+
+You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
+
+If the _Zombies.ThrowingProjectilesHandlerIsActive_ parameter is disabled, these settings will not work.
+
+***
+
+### Zombies.ThrowingProjectilesHandlerSpreadMultiplier
+
+Parameter accepts float values from "0" to infinity.
+
+Using this parameter, you can adjust the projectile spread (accuracy) multiplier applied to all projectiles used by the infected. The higher this multiplier is, the less accurately the infected will throw projectiles, correspondingly, the lower it is, the more accurate they will be. By default, the spread of all projectiles is `0.05`, and this multiplier is applied to that value. Projectiles are always thrown to a point located at the player's head position. Increasing spread causes this point to shift in a random direction by a distance equal to `distanceToTarget * Spread`, where `distanceToTarget` is the current distance between the infected and the target.
+
+The idea is that different types of infected can have different spread values for the same projectile. This multiplier also allows you to globally affect the spread of all projectiles used by the infected. Essentially, this multiplier is applied to the projectiles parameter [Parameters.AccuracySpread](#parametersaccuracyspread).
 
 You can read more about how to configure the projectile throwing system [here](FAQ#how-to-configure-the-projectiles-throwing-system).
 
@@ -4852,6 +4886,30 @@ For example, if you are simultaneously wearing clothing with a multiplier of 0.5
 You can specify not only the exact clothing class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 Class name is not case-sensitive.
+
+***
+
+### Players.HeadgearItemsWithVomitProtection
+
+With this parameter, you can include or exclude headgear items that provide protection against vomit caused by the mechanics of searching and butchering of infected bodies.
+
+By default, protection against vomit is added for motorcycle helmets, and removed for certain masks that are not supposed to provide it:
+```json
+"Players": {
+    ...
+    "HeadgearItemsWithVomitProtection": {
+        "CrookedNose": 0,
+        "SantasBeard": 0,
+        "HockeyMask": 0,
+        "MotoHelmet_ColorBase": 1
+    },
+    ...
+}
+```
+
+☝️ Keep in mind that if a mask is not included in this list, it is assumed by default to provide protection against vomit (since most masks do), and if a headwear item is not included in this list, it is assumed not to provide protection against vomit (since most headwear items do not protect against vomit).
+
+You can specify not only the exact item class name but also the name of the base class from which it inherits. The exact class will take precedence over the base class.
 
 ***
 

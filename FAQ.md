@@ -471,15 +471,17 @@ If you have an updated configuration file, projectiles such as "GarbageIfPlayerO
 
 After binding the projectiles, or if you are satisfied with the default binding, the configured infected should start throwing the specified projectiles according to the conditions described in the projectile settings.
 
-Since the same projectile, for example a stick, can cause different damage depending on the person who threw it, a multiplier [Zombies.ThrowingProjectilesHandlerDamageMultiplier](Description#zombiesthrowingprojectileshandlerdamagemultiplier) has been added. This global multiplier allows for adjusting the damage of all projectiles associated with the infected, thereby implementing the logic of damage alteration based on the infected's strength. By default, this parameter is already configured for infected groups "lowstr", "mediumstr", and "highstr".
-
-You can also disable or adjust the damage that different types of infected deal to vehicles with projectiles by using the parameter [Zombies.ThrowingProjectilesHandlerVehiclesDamageMultiplier](Description#zombiesthrowingprojectileshandlervehiclesdamagemultiplier). Simply set the value of this parameter within the range "0...1", or set it to "0" to completely disable vehicle damage for the infected type you want.
+Since the same projectile can have different damage/accuracy/throw force (distance) depending on the type of infected, parameters have been added that allow you to globally affect these characteristics for all projectiles of any infected type:
+* [Zombies.ThrowingProjectilesHandlerDamageMultiplier](Description#zombiesthrowingprojectileshandlerdamagemultiplier) - with this parameter, you can adjust the damage multiplier for all projectiles used by the infected or players;
+* [Zombies.ThrowingProjectilesHandlerVehiclesDamageMultiplier](Description#zombiesthrowingprojectileshandlervehiclesdamagemultiplier) - with this parameter, you can adjust the damage multiplier inflicted by projectiles when hitting vehicles. Set the value of this parameter to `0` to completely disable projectile damage to vehicles;
+* [Zombies.ThrowingProjectilesHandlerThrowForceMultiplier](Description#zombiesthrowingprojectileshandlerthrowforcemultiplier) - with this parameter, you can adjust the throw force multiplier (initial projectile velocity) applied to all projectiles used by the infected. Indirectly, this parameter affects throw distance, since if the infected does not have enough initial velocity to reach the target, it will not perform the throw;
+* [Zombies.ThrowingProjectilesHandlerSpreadMultiplier](Description#zombiesthrowingprojectileshandlerspreadmultiplier) - using this parameter, you can adjust the projectile spread (accuracy) multiplier applied to all projectiles used by the infected;
 
 Keep in mind that regardless of the conditions, the infected cannot make a throw more often than once every 3 seconds, and also cannot make a throw if the distance to the player exceeds 50 meters. This is done to save server FPS, reduce the distance of raycasts, and their quantity. He can also throw projectiles only in a state of chasing, otherwise he simply does not see the target.
 
 Also, please note that damage from projectiles is not considered damage from infected, so all damage configuration multipliers of this mod will not affect this damage. This is done deliberately to avoid conflicts with mods that apply various statuses on damage from infected, such as virus Z, and these statuses should not be transmitted through projectiles.
 
-If for some reason you are not satisfied with the projectile throwing system, or if another mod handles this mechanic and you want to disable it, you can do so using parameter [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive), simply set it to "0".
+If for some reason you are not satisfied with the projectile throwing system, or if another mod handles this mechanic and you want to disable it, you can do so using parameter [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive), simply set it to `0`.
 
 Within this mechanic, a pleasant bonus has been implemented: projectiles thrown by players at infected, animals or other players now deal damage to them. To disable this mechanic, you will need to deactivate the [Zombies.ThrowingProjectilesHandlerIsActive](Description#zombiesthrowingprojectileshandlerisactive) parameter for class "SurvivorBase":
 ```json
@@ -830,6 +832,10 @@ For example, we have an object that emits a loud noise within a radius of 120 me
 ```cpp
 InediaInfectedAI_IrritantsManager.ModMassSearchActivation(object.GetPosition(), 120, 2);
 ```
+
+⚠ It is not recommended to call this method too frequently for a large number of infected. In most cases, calling it once every 5–10 seconds is sufficient.
+The reason is that infected irritation is triggered using the vanilla sound-generation system near each infected, which can impact server performance if called too often (for example, 10 times per second) for a large number of infected.
+
 ***
 
 ### How does vanilla weather affect the mechanics of this mod?
