@@ -39,7 +39,7 @@ Keep in mind that if a mask is not included in this list, it is assumed by defau
 
 
 ### ☑️ *) Fixes:
-- A speed limit has been added for infected in water depending on depth: above `0.2` meters - jogging speed, above `0.8` meters - walking speed. This makes infected less dangerous at greater depths and allows the player to escape by swimming away.
+- A speed limit has been added for infected in water depending on depth: above `0.2` meters - jogging speed, above `0.7` meters - walking speed. This makes infected less dangerous at greater depths and allows the player to escape by swimming away.
 - The frequency of the infected vehicle-attack handler has been increased several times, allowing infected to detect attack opportunities more often. Overall, this has reduced cases where infected behave sluggishly near vehicles instead of attacking them.
 - Now, when a player is stunned while on a ladder, they will slightly fall to the ground as if from a light knockout. The old method of detaching a player from a ladder at great height through unconsciousness has also been removed, this will now happen via a light knockout trigger as well, without screen blackout. Actually, I quite liked the animation of this "knockout", and it’s possible that in the future a full handler and configuration parameters will be added, allowing creatures to put the player into a light knockout with various chances and conditions.
 - Added speed adjustment for infected in Search Mode based on their turning angle, resulting in smoother movement and reducing the number of situations where they got stuck on environmental objects due to overshooting their path at high speed.
