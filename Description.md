@@ -7,9 +7,10 @@ New zombies features:
 * They can kick and break down (door can no longer be closed) doors;
 * They see and hear better, more aggressive and stronger (HP, power, defense, hearing, vision, smell are configured in config);
 * At night they see much worse than during the day, but still hear well;
+* They can spot players from up to `120` meters, but only when irritated;
 * They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
 * They can break through the player's block, dealing reduced damage of various types;
-* They can attack unconscious players (number of hits can be limited);
+* They can deal fixed damage after the player is unconscious to prevent abuse;
 * They can be made hostile to any animal, including custom ones, but by default, this is disabled;
 * They can jump up and down obstacles, as well as knock players off them (jump height - configurable);
 * They can throw various items at the player from long distances, similarly, players can throw items at players/infected/animals;
