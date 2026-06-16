@@ -46,8 +46,9 @@ This parameter group (_DamageToPlayer*_) contains settings for various types of 
 
 ---
 #### Player Stun Mechanic
-When hit by zombies, the player may become stunned (animation is interrupted, for about a second they cannot do anything, and they may also be pushed back and potentially fall from their elevated position). These parameters can be used to adjust the chance or disable this mechanic altogether.
-* [Zombies.StunToPlayer*](Description#zombiesstuntoplayerchancepercent)
+When hit by zombies, the player may become stunned (animation is interrupted, for about a second they cannot do anything, and they may also be pushed back and potentially fall from their elevated position). These parameters can be used to adjust the chance or disable this mechanic altogether (set these parameters to `0`).
+* [Zombies.StunToPlayer*ChancePercent](Description#zombiesstuntoplayerchancepercent)
+
 ---
 #### Player Pain Mechanic
 Characters (players, npc-survivors) have a pain mechanic. That is, when taking damage to limbs, they will receive various debuffs depending on the limb and the extent of its damage. These are debuffs such as reduced movement speed, decreased attack speed, stamina depletion, and disarming items from the player's hands (the debuffs depend on the damaged limb). The pain system also includes injuries like deep wounds, fractures, gunshot injuries and internal bleeding. If you want to completely disable the pain system, set the parameter _Players.PainSystemIsActive_ to "0", this will completely disable the entire pain system, including debuffs and injuries (deep wounds, fractures, gunshot wounds), reverting everything to vanilla behavior.

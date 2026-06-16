@@ -2640,6 +2640,8 @@ The parameter takes a float values >=0 and <=100.
 
 In this parameter, the percentage chance is set that when hit from zombie, the player will get stunned. This means that a staggering animation will be triggered, and they won't be able to do anything for approximately one second. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
 
+Set these parameters to `0` to disable this mechanic.
+
 Separate setting for damage when the character blocks an attack.
 
 ***
