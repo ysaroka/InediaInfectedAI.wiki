@@ -142,7 +142,7 @@ You can also influence the time after which an infected will lose interest in th
 * [LossInterestToIrritantAfterSeconds](Description#lossinteresttoirritantafterseconds)
 ---
 #### Inedia Long Vision
-In this modification, there is **Inedia Long Vision** mechanic, which allows infected characters in search mode to see very far. This mechanic was introduced because vanilla vision does **not** allow an infected to see further than **40 meters**, which in certain situations wasn’t enough for realism. **By default**, the mechanic **does not work** for infected in **CALM** mode, so there’s no need to worry that it’s extremely dangerous or that they will tear apart players on your server after this update. The mechanic can be fully disabled via _Zombies.LongVisionHandlerIsActive_ parameter. Detailed information about the **Inedia Long Vision** mechanic and configuration parameters can be found [here](FAQ#inedia-long-vision).
+In this modification, there is **Inedia Long Vision** mechanic, which allows infected in search mode to see very far. This mechanic was introduced because vanilla vision does **not** allow an infected to see further than **40 meters**, which in certain situations wasn’t enough for realism. **By default**, the mechanic **does not work** for infected in **CALM** mode, so there’s no need to worry that it’s extremely dangerous or that they will tear apart players on your server after this update. The mechanic can be fully disabled via _Zombies.LongVisionHandlerIsActive_ parameter. Detailed information about the **Inedia Long Vision** mechanic and configuration parameters can be found [here](FAQ#inedia-long-vision).
 * [Zombies.LongVision*](Description#zombieslongvisionhandlerisactive)
 ---
 #### Zombie Return to Spawn Mechanic
