@@ -589,7 +589,7 @@
             "all": 1
         },
         "ReturnToSpawnRadiusMeters": {
-            "all": 80.0
+            "all": 60.0
         },
         "UpJumpHandlerIsActive": {
             "all": 1
