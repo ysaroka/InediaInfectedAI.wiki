@@ -121,7 +121,7 @@ Because of this, a custom **Inedia Long Vision** mechanic was introduced.
 #### Inedia Long Vision
 
 The core of this mechanic is that infected can see up to **120 meters** (this distance is configurable via the parameters _Zombies.LongVisionMetersInSearchModeDay_ and _Zombies.LongVisionMetersInSearchModeNight_ for day and night).
-However, they can only use this vision when they are **agitated**, meaning in **Search mode**, or, if the **Search mode** ended very quickly, for up to `5` minutes after being agitated (this duration can be adjusted using parameter _Zombies.LongVisionPersistAfterIrritationSeconds_).
+However, they can only use this vision when they are **agitated**, meaning when they are taking damage or are in **Search mode**, or, if the **Search mode** ended very quickly, for up to `5` minutes after being agitated. The duration of this heightened awareness mode can be adjusted using the parameter _Zombies.LongVisionPersistAfterIrritationSeconds_.
 This means that if a player or event **agitates** an infected, it becomes extremely dangerous and capable of seeing very far.
 You can allow them to use this vision in **any state**, even **CALM** mode, by enabling the parameters _Zombies.LongVisionMetersInCalmMode\*_, but I have not tested enabling these parameters for a very large number of infected (I only tested 300 infected at the same time and didn’t notice any issues), so use it **at your own risk**. At the very least, it’s recommended to test server performance after enabling it. I also believe you can safely enable these parameters for a small number of infected, such as bosses, to make them more dangerous.
 
