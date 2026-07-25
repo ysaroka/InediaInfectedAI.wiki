@@ -62,3 +62,5 @@ You can always check what has changed in the [Default configuration file](Defaul
 - Now, if the `Inedia Pain System` triggers vomiting, its animation will not be queued (only the food/water loss effect will remain). Previously, if a character vomited while inside a vehicle, on a ladder, or while swimming, the animation would be queued and only played after the character finished the current animation, for example, after getting out of the vehicle.
 
 You can always check what has changed in the [Default configuration file](https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file), which is updated after each modification update. You can also view the configuration file DIFF between the latest versions [here](https://www.diffchecker.com/zI2MXeUx/).
+
+<div style="height: 80vh;"></div>
