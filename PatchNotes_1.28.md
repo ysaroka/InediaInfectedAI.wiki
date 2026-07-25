@@ -60,6 +60,8 @@ You can always check what has changed in the [Default configuration file](Defaul
 - Fixed an issue where the `Inedia Long Vision` mechanic was not activated when infected became irritated without entering Search Mode, for example, after taking damage from a suppressed weapon. Now, in such cases, infected will also search for a target within a large range (`Inedia Long Vision` mechanic) for `Zombies.LongVisionPersistAfterIrritationSeconds` seconds, similarly to how it works after entering Search Mode.
 - Fixed an issue where phantom gunshot sounds from certain weapons, triggered by head pain (`Inedia Pain System`), were not being played.
 - Now, if the `Inedia Pain System` triggers vomiting, its animation will not be queued (only the food/water loss effect will remain). Previously, if a character vomited while inside a vehicle, on a ladder, or while swimming, the animation would be queued and only played after the character finished the current animation, for example, after getting out of the vehicle.
+- A bug has been fixed that caused intermittent `ScriptCallQueue::Call()`-related errors to appear in the logs and, in some cases, server crashes.
+The issue was caused by the fact that when invoking a function via `CallLater()`, `optional` parameters still had to be explicitly passed, otherwise, they were being passed as `void`, which led to the problems.
 
 You can always check what has changed in the [Default configuration file](https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file), which is updated after each modification update. You can also view the configuration file DIFF between the latest versions [here](https://www.diffchecker.com/zI2MXeUx/).
 
