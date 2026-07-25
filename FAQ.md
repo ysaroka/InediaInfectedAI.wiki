@@ -800,6 +800,8 @@ Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is dis
 
 ### How can I activate the search mode for infected in my scripts?
 
+> This section should only be read if you are familiar with modding, know how to create your own mod, and have a basic understanding of scripting. Otherwise, you should first learn these fundamentals before continuing.
+
 For this purpose, the class _InediaInfectedAI_IrritantsManager_ has a special static method _ModMassSearchActivation(...)_:
 ```cpp
 class InediaInfectedAI_IrritantsManager
