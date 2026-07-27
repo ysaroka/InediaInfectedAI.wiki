@@ -64,7 +64,7 @@ If you've changed a parameter and want to revert it back without deleting the cu
 ### After installing the mod, the server FPS dropped significantly
 
 Test for the presence of the issue under the following conditions:
-> "InediaInfectedAI" without any other mods (except for administration mods) and with a mandatory server wipe.
+> "InediaInfectedAI" without any other mods (except for administrative and [compatible](Compatibility-with-other-mods) ones) and with a mandatory server wipe.
 I don’t think the problem will persist.
 
 I spawned `300` infected and didn’t notice any performance issues, **not even on a top-tier server**, but on my **old laptop**, where in addition to the server, the game client was also running.
