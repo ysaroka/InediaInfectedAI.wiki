@@ -290,7 +290,7 @@ That's precisely why this Inedia irritants was introduced, allowing you to chang
 
 As for the parameters _Zombies.React*_ that overlap with the vanilla mechanics and how they can still be used.
 
-"InediaInfectedAI" allows you to limit the search mode activation radius for vanilla irritants. This is done using the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter. If you limit this radius to, for example, 50 meters, the only way to switch the infected to search mode outside of those 50 meters will be through the Inedia irritant, which is configured via the _Zombies.React*_ parameters. Accordingly, these parameters gain some purpose. You can read more about it in the description of the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter."
+"InediaInfectedAI" allows you to limit the search mode activation radius for vanilla irritants. This is done using the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter. If you limit this radius to, for example, `50` meters (parameter value = `0.25`), the only way to switch the infected to search mode outside of those `50` meters will be through the Inedia irritant, which is configured via the _Zombies.React*_ parameters. Accordingly, these parameters gain some purpose. You can read more about it in the description of the [Zombies.ReactVanillaMindstateChange](Description#zombiesreactvanillamindstatechange) parameter.
 
 ***
 
