@@ -1,7 +1,7 @@
 * [Is there a guide for initial configuration? Where can I find the configuration options related to the functionality I need?](#is-there-a-guide-for-initial-configuration-where-can-i-find-the-configuration-options-related-to-the-functionality-i-need)
 * [I set some parameters in configuration file, but server ignores them](#i-set-some-parameters-in-configuration-file-but-server-ignores-them)
 * [Where can I view the default configuration file?](#where-can-i-view-the-default-configuration-file)
-* [After installing the mod, the server FPS dropped significantly](#after-installing-the-mod-the-server-fps-dropped-significantly)
+* [After installing the mod, the server FPS dropped significantly, the server stopped starting, or other unexpected issues occurred](#after-installing-the-mod-the-server-fps-dropped-significantly-the-server-stopped-starting-or-other-unexpected-issues-occurred)
 * [After installing the mod, the zombies became invulnerable](#after-installing-the-mod-the-zombies-became-invulnerable)
 * [How to make zombies less sensitive to player noise?](#how-to-make-zombies-less-sensitive-to-player-noise)
 * [How to affect the vision range of the infected?](#how-to-affect-the-vision-range-of-the-infected)
@@ -61,19 +61,23 @@ If you've changed a parameter and want to revert it back without deleting the cu
 
 ***
 
-### After installing the mod, the server FPS dropped significantly
+### After installing the mod, the server FPS dropped significantly, the server stopped starting, or other unexpected issues occurred
 
-Test for the presence of the issue under the following conditions:
+As a rule, "InediaInfectedAI" is not the culprit here, the issue is caused by a corrupted server. You can easily verify this by testing whether the problem occurs under the following conditions:
 > "InediaInfectedAI" without any other mods (except for administrative and [compatible](Compatibility-with-other-mods) ones) and with a mandatory server wipe.
-I don’t think the problem will persist.
+I don't think the problem will persist.
 
-I spawned `300` infected and didn’t notice any performance issues, **not even on a top-tier server**, but on my **old laptop**, where in addition to the server, the game client was also running.
+As for performance, I spawned `300` infected and didn't notice any performance issues, **not even on a top-tier server**, but on my **old laptop**, where in addition to the server, the game client was also running.
 
-Also, I think this information will be useful:
-> Performance issues can occur if one of the installed mods stores data in some kind of global variable context - for example, in the vanilla user variable context (which is considered bad practice). As a result, **installing or removing** any other mod can **break the server**, causing strange behavior with the variables in memory for any installed mod, they may start to take on random values. Various "oddities" that may occur on the server are usually caused by similar issues - for example, missing sounds or sounds being replaced with others. However, these problems are usually not critical and often go unnoticed.
-> "InediaInfectedAI" is **very sensitive to such issues** because it contains many configuration variables that are sensitive to changes. In the default configuration, everything is optimally set up, and there are no performance problems. However, **if these settings are broken randomly** - for example, by increasing the infected's smell perception radius to 1 km - the server FPS will drop significantly.
-> Therefore, the performance issues are **not caused by** "InediaInfectedAI" itself, rather, this mod **acts as a catalyst**, revealing that the **server is broken**.
-> Usually, the **problem of a broken server is resolved by wiping the server**.
+Here's a bit of information on why a corrupted server, especially when combined with "InediaInfectedAI", so often leads to non-obvious issues:
+> When a server is corrupted, values in memory can start taking random values, which can cause certain mechanics to break. For many mods, these may be minor issues - for example, a sound might disappear, one sound might be replaced by another, or the UI might behave differently than intended. These issues can be difficult to detect and are usually not critical, so nobody pays much attention to them. You can live with this for a very long time without even realizing that anything is wrong.
+> With "InediaInfectedAI", however, things are different. The mod has more than `300` configuration parameters, many of which are sensitive to changes. If they start taking random values, nothing good will come of it. The server may either fail to start altogether or suffer from severe performance issues.
+> This is exactly where the rumors that "InediaInfectedAI" reduces server performance come from, even though that is not actually the case.
+> In short, "InediaInfectedAI" is **not the cause of the problem** - it is a **very good catalyst** for exposing the fact that your server is **already corrupted**.
+> That is precisely why the bug report section says to test only after performing a server wipe, because a **wipe fixes the corruption**.
+> I haven't figured out exactly why the server becomes corrupted - that's a question for BI, not for me. However, this most commonly happens when **installing or removing any mod without subsequently wiping the server**, and it is probably related to global variable contexts that some mods write to.
+
+> So, to rule out these kinds of issues - not necessarily with the "InediaInfectedAI" mod, but with any mods in general - as a basic rule of good server hygiene, ⚠️ **you need to wipe the server after installing or removing any mod** ⚠️.
 
 ***
 
