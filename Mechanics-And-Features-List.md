@@ -7,7 +7,7 @@
 * They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
 * They can spot players from up to `120` meters, but only when irritated, [detailed Inedia Long Vision mechanics description](FAQ#inedia-long-vision);
 * They can deal fixed damage after the player is unconscious to prevent abuse. The abuse involves players intentionally knocking themselves unconscious to escape zombies. With this mechanic, an infected will only consider a player unconscious after dealing a fixed amount of damage to them;
-* They can jump up and down obstacles, jump height - configurable (▶️[video](https://www.youtube.com/shorts/XXXXXXXXX));
+* They can jump up and down obstacles, jump height - configurable (▶️[video](https://www.youtube.com/watch?v=HUlF3Yo7-to));
 * They can swim and attack boats (▶️[video](https://www.youtube.com/shorts/R4DI4RyjADg));
 * They can break their legs when falling from a great height and can even die. They also have falling and fall-death animations (▶️[video](https://www.youtube.com/shorts/4LHGutp1Cxw));
 * They have a blood system, can die from blood loss (▶️[video blood loss](https://www.youtube.com/watch?v=7slen4aUZTw)), and blood splatters or drops fall to the ground or walls during damage and bleeding (▶️[video blood splatters](https://www.youtube.com/watch?v=R4k9jgGgRBs));
@@ -19,6 +19,7 @@
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They have an accumulative shock damage system for stunning. That is, a single shot from an MP5 won't stun the infected, but firing in bursts will definitely stun them. The same applies to shotgun shots, the stun animation depends on each pellet hitting the body.
 * They can get knocked out. The chance of being knocked out increases if the infected was already heavily stunned when the damage was dealt (▶️[video](https://www.youtube.com/shorts/hxvEkvLBuwA)).
+* They can adapt to heavy stun effects, preventing players from keeping them in a constant stun-lock (▶️[video](https://www.youtube.com/watch?v=RIQvbWo02yM)).
 * They can transmit various diseases to the player upon a hit. The probability, conditions, and agents are [adjustable](#zombiesdiseasestoplayeragents);
 * They can deal damage to different player limbs, applying various debuffs depending on the limb, and can also break any limb (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can attack vehicle and player in it if they break window glass (▶️[video](https://youtu.be/bjz2MtyO4Co?t=759));
