@@ -17,7 +17,7 @@
 * They can use long-reach attacks and other tactics if they get stuck, ▶️[preventing vanilla cheesers from carrying out their dirty deeds](https://www.youtube.com/watch?v=hCm0ML28sqQ);
 * They can break through the player's block, dealing reduced damage of various types;
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
-* They have an accumulative shock damage system for stunning. That is, a single shot from an MP5 won't stun the infected, but firing in bursts will definitely stun them. The same applies to shotgun shots, the stun animation depends on each pellet hitting the body.
+* They have an accumulative shock damage system for stunning. That is, a single shot from an MP5 won't stun the infected, but firing in bursts will definitely stun them. The same applies to shotgun shots, the stun animation depends on each pellet hitting the body (▶️[video](https://youtube.com/shorts/T9M-7O8R78Q));
 * They can get knocked out. The chance of being knocked out increases if the infected was already heavily stunned when the damage was dealt (▶️[video](https://www.youtube.com/shorts/hxvEkvLBuwA));
 * They can adapt to heavy stun effects, preventing players from keeping them in a constant stun-lock (▶️[video](https://www.youtube.com/watch?v=RIQvbWo02yM));
 * They can transmit various diseases to the player upon a hit. The probability, conditions, and agents are [adjustable](#zombiesdiseasestoplayeragents);
