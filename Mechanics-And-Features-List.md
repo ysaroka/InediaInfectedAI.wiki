@@ -1,4 +1,4 @@
-# New zombies features:
+# New zombies features
 * They have Search mode in which they search for a target for a very long time;
 * They no longer get stuck at house window if they see a player, but run to him through doors or other available ways;
 * They can use long-reach attacks and other tactics if they get stuck, preventing [vanilla cheesers from carrying out their dirty deeds](https://www.youtube.com/watch?v=hCm0ML28sqQ);
@@ -41,7 +41,7 @@
 * They can be made hostile to any animal, including custom ones, but by default, this is disabled;
 * More than 100 configuration options, customizable for any type of zombie;
 
-# Other features:
+# Other features
 * There is a [system for pain and injuries](Inedia-Pain-system-guide) (deep wounds, fractures of all limbs, internal bleeding, and gunshot wounds). Additionally, there are medical items that allow treating these injuries and relieving pain, with the ability to assign any medical properties to your custom items.
 * Vehicle sustains damage upon colliding with zombies, players, and animals. The pain system can be entirely disabled using the parameter _Players.PainSystemIsActive_;
 * Vehicle receives impulse from creature collisions and attacks, potentially flipping lightweight vehicles (e.g., motorcycles);
