@@ -39,7 +39,7 @@
 * You can configure damage multipliers against zombies for any type of weapon or ammo;
 * You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 * You can customize the speed of zombies for any mode;
-* More than 100 configuration options, customizable for any type of zombie;
+* More than `100` configuration options, customizable for any type of zombie;
 
 # Other features
 * There is a [system for pain and injuries](Inedia-Pain-system-guide) (deep wounds, fractures of all limbs, internal bleeding, and gunshot wounds). Additionally, there are medical items that allow treating these injuries and relieving pain, with the ability to assign any medical properties to your custom items.
@@ -47,5 +47,5 @@
 * Vehicle receives impulse from creature collisions and attacks, potentially flipping lightweight vehicles (e.g., motorcycles);
 * Depending on the speed, corresponding collision sounds of the vehicle with zombies, players, or animals are played;
 * Bears can attack both elements of the vehicle and the player inside it, while wolves can only attack the player if they break the glass, or if the vehicle is not equipped with glass in its design;
-* Animals can die from blood loss;
-* Animals can receive a movement speed debuff when their legs are damaged;
+* Animals can die from blood loss (▶️[video](https://youtu.be/7slen4aUZTw?t=213));
+* Animals can receive a movement speed debuff when their legs are damaged (▶️[video](https://youtu.be/Li6EGTRbwwo?t=304));
