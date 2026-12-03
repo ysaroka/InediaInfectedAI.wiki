@@ -45,7 +45,7 @@
 # Other features
 * There is a [system for pain and injuries](Inedia-Pain-System-Visual-Guide-EN) (deep wounds, fractures of all limbs, internal bleeding, and gunshot wounds). Additionally, there are medical items that allow treating these injuries and relieving pain, with the ability to assign any medical properties to your custom items.
 * Vehicle sustains damage upon colliding with zombies, players, and animals. The pain system can be entirely disabled using the parameter _Players.PainSystemIsActive_;
-* Vehicle receives impulse from creature collisions and attacks, potentially flipping lightweight vehicles (e.g., motorcycles);
+* Vehicle receives impulse from creature collisions and attacks, potentially flipping lightweight vehicles (e.g., motorcycles), (▶️[video](https://youtube.com/shorts/XRmQ-xygWzI));
 * Depending on the speed, corresponding collision sounds of the vehicle with zombies, players, or animals are played;
 * Bears can attack both elements of the vehicle and the player inside it, while wolves can only attack the player if they break the glass, or if the vehicle is not equipped with glass in its design;
 * Animals can die from blood loss (▶️[video](https://youtu.be/7slen4aUZTw?t=213));
