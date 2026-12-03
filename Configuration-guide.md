@@ -60,7 +60,7 @@ Quick links:
 - [Silent Weapon Suppressor Mechanic](#silent-weapon-suppressor-mechanic)
 - [Zombie Search Mode Settings](#zombie-search-mode-settings)
 - [Player Limb Damage Distribution Override](#player-limb-damage-distribution-override)
-- [Ability for Zombies to swim](#ability-for-zombies-to-swim)
+- [Ability for Zombies to Swim](#ability-for-zombies-to-swim)
 
 ---
 #### Door Break Mechanic
@@ -342,7 +342,7 @@ This modification uses its own custom damage distribution system for limbs. For 
 * [Players.OverrideGetHitComponentChances](Description#playersoverridegethitcomponentchances)
 
 ---
-#### Ability for Zombies to swim
+#### Ability for Zombies to Swim
 In this modification, pathfinding for infected is enabled by default on water. This is done through the game config (`config.cpp`) and cannot be disabled through the configuration of this modification. However, you can disable their ability to swim, for this, please refer to [this FAQ item](FAQ#how-can-i-disable-the-ability-for-infected-to-swim).
 
 You can also completely disable infected from attacking players in the water while keeping their ability to swim. This can be done using the following parameter:
