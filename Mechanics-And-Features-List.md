@@ -42,7 +42,7 @@
 * More than `100` configuration options, customizable for any type of zombie;
 
 # Other features
-* There is a [system for pain and injuries](Inedia-Pain-system-guide) (deep wounds, fractures of all limbs, internal bleeding, and gunshot wounds). Additionally, there are medical items that allow treating these injuries and relieving pain, with the ability to assign any medical properties to your custom items.
+* There is a [system for pain and injuries](Inedia-Pain-System-Visual-Guide-EN) (deep wounds, fractures of all limbs, internal bleeding, and gunshot wounds). Additionally, there are medical items that allow treating these injuries and relieving pain, with the ability to assign any medical properties to your custom items.
 * Vehicle sustains damage upon colliding with zombies, players, and animals. The pain system can be entirely disabled using the parameter _Players.PainSystemIsActive_;
 * Vehicle receives impulse from creature collisions and attacks, potentially flipping lightweight vehicles (e.g., motorcycles);
 * Depending on the speed, corresponding collision sounds of the vehicle with zombies, players, or animals are played;
