@@ -42,9 +42,6 @@ Welcome to the InediaInfectedAI wiki!
 * 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
 * 🎬 [@InediaInfectedAI - Blood splatter and blood trails mechanics](https://www.youtube.com/watch?v=R4k9jgGgRBs)
 * 🎬 [@InediaInfectedAI - Infected and animals Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
-* 🎬 [@InediaInfectedAI - Falling System](https://www.youtube.com/watch?v=zejZi91WFLU)
-* 🎬 [@InediaInfectedAI - Stun system](https://www.youtube.com/watch?v=n_j5j_OwEhE)
-* 🎬 [@InediaInfectedAI - Car speed reduction from collision with entities](https://www.youtube.com/watch?v=WJggWQo-uaU)
 
 &nbsp;
 

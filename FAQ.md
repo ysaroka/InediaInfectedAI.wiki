@@ -10,7 +10,7 @@
 * [The infected can hear the silencer shot very well. Why is that?](#the-infected-can-hear-the-silencer-shot-very-well-why-is-that)
 * [Infected deal damage through blocking. How can this be configured?](#infected-deal-damage-through-blocking-how-can-this-be-configured)
 * [Is there a way to make infected and NPCs (AI Bots) friendly towards each other?](#is-there-a-way-to-make-infected-and-npcs-ai-bots-friendly-towards-each-other)
-* [Infected walk in water and underwater. How can this be fixed?](#infected-walk-in-water-and-underwater-how-can-this-be-fixed)
+* [How can I disable the ability for infected to swim?](#how-can-i-disable-the-ability-for-infected-to-swim)
 * [How to change the damage of players clothing by projectiles thrown by infected and players?](#how-to-change-the-damage-of-players-clothing-by-projectiles-thrown-by-infected-and-players)
 * [Conflict with mods that modify damage to players or survivors, such as PVEZ.](#conflict-with-mods-that-modify-damage-to-players-or-survivors-such-as-pvez)
 * [Key card doors can be opened using the quiet door opening function and can also be kicked in by the infected. How to fix it?](#key-card-doors-can-be-opened-using-the-quiet-door-opening-function-and-can-also-be-kicked-in-by-the-infected-how-to-fix-it)
@@ -231,50 +231,7 @@ modded class InediaInfectedAI_Restrictions
 
 ### Infected deal damage through blocking. How can this be configured?
 
-First and foremost, it's important to understand that block penetration animation does not signify regular health damage, it can occur due to shock damage in block, a chance to inflict bleeding on a blocked hit, or from receiving pain damage in block (InediaInfectedAI pain/injury system, parameters _Zombies.PainToPlayer*InBlockMultiplier_).
-
-However, if default modification settings are used, infected indeed penetrate blocks, but any damage/shock damage/pain damage dealt is halved. Additionally, chances of inflicting various statuses (stunning, bleeding) are also halved.
-
-Essentially, block penetration animation is not activated without reason. Without this animation, certain functionality of this mod regarding block penetration will not work (the handler PlayerBase.EEHitBy() simply won't return damage necessary for applying multipliers and calculating probabilities). Therefore, even if all damage to the block is disabled except, for example, shock damage, this mod activates the block penetration animation for it, as this animation is necessary for the functionality of dealing shock damage to the block, otherwise, it won't work.
-
-If you are using a custom mod that applies statuses due to this animation and this animation interferes with its proper functioning, you can only disable it by turning off all types of damage to the block that trigger the block penetration animation. You can also disable it by turning off just one parameter, _Zombies.DamageToPlayerHandlerIsActive_, but in doing so, you'll lose all functionality of damage control to the player associated with this parameter.
-
-Below are all the mechanics that depend on block penetration animation and activate it if they are active themselves:
-
-The logic of block piercing animation appearance:
-```sql
-Zombies.DamageToPlayerHandlerIsActive = 1
-AND
-(
-    Zombies.DamageToPlayerInBlockHealthMultiplier > 0
-    OR
-    Zombies.DamageToPlayerInBlockShockMultiplier > 0
-    OR
-    (
-        Zombies.DamageToPlayerBleedingHandlerIsActive = 1
-        AND
-        Zombies.DamageToPlayerInBlockBleedingChancePercent > 0
-    )
-    OR
-    (
-        Players.PainSystemIsActive = 1
-        AND
-        Zombies.PainToPlayerHandlerIsActive = 1
-        AND
-        (
-            Zombies.PainToPlayerHeadInBlockMultiplier > 0
-            OR
-            Zombies.PainToPlayerArmsInBlockMultiplier > 0
-            OR
-            Zombies.PainToPlayerLegsInBlockMultiplier > 0
-            OR
-            Zombies.PainToPlayerTorsoInBlockMultiplier > 0
-        )
-    )
-)
-```
-
-Remember that if there is block piercing animation, regardless of whether the character takes damage or not, the character's clothing will be damaged. To disable clothing damage, you will need to completely disable the block piercing animation by following the conditions above.
+This can be disabled using the [Zombies.DamageToPlayerAllowBlockPiercing](Description#zombiesdamagetoplayerallowblockpiercing) parameter, which completely disables incoming `Health/Shock/Pain` damage while blocking.
 
 ***
 
@@ -331,31 +288,13 @@ This parameter can be set not only for infected classes, but also for animals, m
 
 ***
 
-### Infected walk in water and underwater. How can this be fixed?
+### How can I disable the ability for infected to swim?
 
 This is designed this way in this modification, they are allowed to build a path under any water.
 
-It's toggled via the game config, so this mod cannot provide a setting for toggling it off.
+It's toggled via `config.cpp`, so this mod cannot provide a setting for toggling it off.
 
-However, you can modify the game configuration by connecting your mod with the following contents in `config.cpp`:
-```cpp
-class CfgPatches {
-    class InediaInfectedAI_PathGraphFiltersNoWater {
-        requiredAddons[] = {"InediaInfectedAI"};
-    };
-};
-
-class PathGraphFilters {
-    class ZombieAlerted {
-        class Flags {
-            include[] = {"walk", "door", "inside", "jump", "climb"};
-            exclude[] = {"disabled", "crawl", "crouch"};
-        };
-    };
-};
-```
-
-Alternatively, you can use [this mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3119213010) (repackaging is allowed) that will do this for you.
+However, you can use [this mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3849849017), which will disable this ability for infected. It is important to use this mod rather than any configs or other mods because, in addition to the necessary modifications to `config.cpp`, it contains scripts that prevent infected from finding paths through water while in Search mode, as well as from jumping into the water. You are free to repackage, re-upload, modify, and do anything you want with this mod.
 
 Also, keep in mind that "InediaInfectedAI" includes a special projectile called "GarbageIfPlayerInWater", which is not assigned to any infected by default. However, if you disable the ability for infected to walk on water, you can assign this projectile to specific infected as needed. Once assigned, the infected will throw projectiles at the player when the player is in water and out of their reach. This helps to prevent potential exploits that allow players to safely shoot infected from the water. You can read more about how to assign projectiles to infected and configure the projectile throwing system in general [here](#how-to-configure-the-projectiles-throwing-system).
 
@@ -447,7 +386,7 @@ Vehicle doors, including the rear door, are not damaged in collisions with entit
 
 **Damage from entity strikes.**
 
-In this case, the entity is searching for a player to attack within the radius of _Zombies.AttackCarPlayersDistanceMeters_ meters.
+In this case, the entity is searching for a player to attack within the radius of `2` meters.
 
 If the player is found and there are no doors in the path to the player, the player is attacked.
 
@@ -455,7 +394,7 @@ If there are doors in the path to the player and there is glass on the doors, th
 
 If the door is destroyed, the player will receive damage with a 100% probability.
 
-If no players are detected around the entity, all possible elements of the vehicle within _Zombies.AttackCarElementsDistanceMeters_ meter radius are considered for attack. Elements are attacked based on the collision logic described above, starting with protective elements and then important ones.
+If no players are detected around the entity, all possible elements of the vehicle within `2` meter radius are considered for attack. Elements are attacked based on the collision logic described above, starting with protective elements and then important ones.
 
 ***
 
@@ -513,7 +452,7 @@ The purpose of this mechanic is to prevent players from easily engaging in close
 
 The essence of the mechanic is that when dealing damage, there is a chance that the infected may stun the player. The stun lasts for approximately a second, interrupting any player animation, whether it be climbing a ladder, reloading, entering a vehicle, block, or any other action, and deprives the player of the ability to do anything. Additionally, when stunned, the player is pushed away, potentially resulting in a fall from their elevated position.
 
-The stun chance is adjustable in the parameters _Zombies.StunToPlayerChancePercent_ and _Zombies.StunToPlayerInBlockChancePercent_. Set the value of these parameters to "0" to disable this mechanic or choose a value that suits your preferences.
+The stun chance is adjustable in the parameters [Zombies.StunToPlayer*ChancePercent](Description#zombiesstuntoplayerchancepercent) for different types of attacks. Set the value of these parameters to `0` to disable the corresponding mechanic or choose a value that suits your preferences. You can also completely disable the mechanic that allows vanilla attacks to stun the player character by setting the [Zombies.StunToPlayerHandlerIsActive](Description#zombiesstuntoplayerhandlerisactive) parameter to `0`.
 
 **Pain mechanic.**
 
@@ -680,19 +619,15 @@ It's quite simple.
 
 Unlike players, entities have only one parameter, which is the bleeding rate in seconds. Visually, it may seem like they have multiple bleedings, but in reality, "under the hood" they always have only one, and you can adjust the rate of this bleeding.
 
-If you haven't changed the value of the _Zombies.BloodVolumeMl_ parameter - the initial blood volume (liters) in an entity is determined based on its weight:
+If the value of the _Zombies.BloodVolumeMl_ parameter is set to `0` - "InediaInfectedAI" will attempt to automatically determine the creature's blood volume based on its base class. For regular infected, it's `~5000` ml, for a bear - `~15000` ml, deer - `10000` ml, cow - `20000` ml, etc.
 
-`WeightKG * 0.07`
-
-For regular infected, it's approximately 5000 ml, for a bear, it's 11000 ml, deer - 14000 ml, cow - 40000 ml.
-
-After taking damage from a weapon that causes bleeding (the chance is determined from the vanilla ammo configuration "_CfgAmmo #AMMO# DamageApplied bleedThreshold_", head damage boosts the chance `3x`), the bleeding rate per second is determined by the formula:
+After taking damage from a weapon that causes bleeding (the chance is determined from the vanilla ammo configuration "_CfgAmmo #AMMO# DamageApplied bleedThreshold_", head damage boosts the chance and bleeding rate by `3x`), the bleeding rate per second is determined by the formula:
 
 `BleedingRatePerSecond = (DamageTakenHealth * DamageTakenBlood) * BleedingCoef`
 
-_BleedingCoef_ - `0.0025` for melee attacks, `0.005` for other attacks.
+_BleedingCoef_ - `0.003` for melee attacks, `0.006` for other attacks.
 
-_DamageTakenBlood_ - blood damage, which is determined from the vanilla configuration of the ammo that inflicts damage. Typically, it is equal to 100 for weapons capable of causing bleeding, but it depends on armor and distance to the target.
+_DamageTakenBlood_ - blood damage, which is determined from the vanilla configuration of the ammo that inflicts damage. Typically, it is equal to `100` for weapons capable of causing bleeding, but it depends on armor and distance to the target.
 
 The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the incurred damage used in the calculation.
 
@@ -706,19 +641,19 @@ Every second, the bleeding rate decreases by _Zombies.BloodLossRateRegenMl_, mea
 
 **Let's look at an example:**
 
-An infected entity takes 30 Health and 100 Blood damage from a CZ75 pistol.
+An infected entity takes `30` Health and `100` Blood damage from a `CZ75` pistol.
 
-It starts bleeding at a rate of `30 * 100 * 0.005 = 15 ml/sec`.
+It starts bleeding at a rate of `30 * 100 * 0.006 = 18 ml/sec`.
 
-Then, it's immediately hit for another 30 Health, so the bleeding rate becomes:
+Then, it's immediately hit for another `30` Health, so the bleeding rate becomes:
 
-`15 ml/sec + (30 * 100 * 0.005) = 30 ml/sec`
+`18 ml/sec + (30 * 100 * 0.006) = 36 ml/sec`
 
-Consequently, the entity loses 30 ml of blood every second.
+Consequently, the entity loses `36` ml of blood every second.
 
-And wounds heal every second, subtracting _Zombies.BloodLossRateRegenMl_ from this value. By default, it's set to 0.2 ml, so with default settings, the current wounds will heal in:
+And wounds heal every second, subtracting _Zombies.BloodLossRateRegenMl_ from this value. By default, it's set to `0.2` ml, so with default settings, the current wounds will heal in:
 
-`30 / 0.2 = 150 seconds`
+`36 / 0.2 = 180 seconds`
 
 If an entity or infected loses more than **40%** of its blood within this time, they will die.
 
@@ -733,7 +668,7 @@ Speed reduction will not work if parameter _Zombies.SpeedHandlerIsActive_ is dis
 
 With the _Zombies.BloodOnExplosiveDamageChancePercent_ parameter, you can adjust the chance that a creature will bleed when it takes damage from an explosion.
 
-Using the _Zombies.BloodSplatParticlesIsActive_, _Zombies.BloodTrailParticlesIsActive_ and _Zombies.BloodPoolParticlesIsActive_ parameters, you can enable or disable the display of blood particles left by creatures under various conditions. For more details, refer to the parameter descriptions. By default, the blood particle remains unchanged for 400 seconds and then gradually fades over the course of 200 seconds. To prevent client performance drop from a large number of blood particles, a maximum limit of 1000 particles per client has been introduced. When this limit is exceeded, older particles are removed. That is, this will allow the player to enjoy the blood particles for a very long time without them disappearing while maintaining client performance. Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. However, on the server side, you can adjust these parameters globally for all clients using the _BloodParticlesLimit_ and _BloodParticleDurationSeconds_ global settings. Also, if the parameter _BloodParticleDurationSeconds_ is set to a value greater than zero, the vanilla blood particle system, as well as possibly some modded systems, will be disabled. To restore them, you need to set _BloodParticleDurationSeconds_ to "0", which will disable the blood particle system of "InediaInfectedAI".
+Using the _Zombies.BloodSplatParticlesIsActive_, _Zombies.BloodTrailParticlesIsActive_ and _Zombies.BloodPoolParticlesIsActive_ parameters, you can enable or disable the display of blood particles left by creatures under various conditions. For more details, refer to the parameter descriptions. By default, the blood particle remains unchanged for `400` seconds and then gradually fades over the course of `200` seconds. To prevent client performance drop from a large number of blood particles, a maximum limit of `1000` particles per client has been introduced. When this limit is exceeded, older particles are removed. That is, this will allow the player to enjoy the blood particles for a very long time without them disappearing while maintaining client performance. Ideally, these settings should have been moved to the client, but since I'm too lazy to create an interface, I didn't do that. However, on the server side, you can adjust these parameters globally for all clients using the _BloodParticlesLimit_ and _BloodParticleDurationSeconds_ global settings. Also, if the parameter _BloodParticleDurationSeconds_ is set to a value greater than zero, the vanilla blood particle system, as well as possibly some modded systems, will be disabled. To restore them, you need to set _BloodParticleDurationSeconds_ to `0`, which will disable the blood particle system of "InediaInfectedAI".
 
 <!--
 The _Zombies.BloodParticlesBirthRateLimit_ parameter allows you to reduce the "bloodiness" of the particles by adjusting the amount per particle from 1 to 3. Simply put, reduce this number if the effects seem too gory to you, or you can decrease the bloodiness of effects for specific creatures, such as armored ones. This parameter does not affect client or server performance, as it does not limit the number of particles created. It only influences the visual aspect of the particle itself.
@@ -781,10 +716,14 @@ For example, if the infected arm receives several hits, one for 10 HP and anothe
 The _Zombies.DamageToZombie*Multiplier_ defense parameters do not affect the incurred damage used in the calculation. Also, the vanilla `TransferToGlobalCoef` multipliers do not affect the damage, i.e., the calculation uses the raw vanilla damage dealt to the arms or legs.
 
 After a limb has been injured, the following debuffs are applied:
-* If only one of the arms is injured, multiplier _Zombies.InjuryHandlerInjuredOneArmAttackMultiplier_ is applied to the damage (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmPainMultiplier_ is applied to the pain damage, introduced by the mechanics of parameters _Zombies.PainToPlayer*_ (default - 0.5), multiplier _Zombies.InjuryHandlerInjuredOneArmBleedingChanceMultiplier_ is applied to the player's bleeding chance, introduced by the mechanics of parameters _Zombies.DamageToPlayerBleeding*_ (default - 0.5);
-* If both arms are injured, multiplier _Zombies.InjuryHandlerInjuredBothArmsAttackMultiplier_ is applied to the damage (default - 0.2), multiplier _Zombies.InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier_ is applied to the door break chance (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsStunChanceMultiplier_ is applied to the player's stun chance, introduced by the mechanics of parameters _Zombies.StunToPlayer*_ (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsPainMultiplier_ is applied to the pain damage, introduced by the mechanics of parameters _Zombies.PainToPlayer*_ (default - 0), multiplier _Zombies.InjuryHandlerInjuredBothArmsBleedingChanceMultiplier_ is applied to the player's bleeding chance, introduced by the mechanics of parameters _Zombies.DamageToPlayerBleeding*_ (default - 0);
-* If only one leg is injured, the speed of the infected is limited to _Zombies.InjuryHandlerInjuredOneLegSpeedLimit_ (default - 2.1) and multiplier of _Zombies.InjuryHandlerInjuredOneLegJumpHeightMultiplier_ is applied to the maximum jump height of the infected (default - 0.5);
-* If both legs are injured, the speed of the infected is limited to _Zombies.InjuryHandlerInjuredBothLegsSpeedLimit_ (default - 1) and multiplier of _Zombies.InjuryHandlerInjuredBothLegsJumpHeightMultiplier_ is applied to the maximum jump height of the infected (default - 0);
+- One arm injured:
+    - Damage dealt, as well as the chances of stunning players, breaking down doors, inflicting bleeding, etc., are reduced by half.
+- Both arms injured:
+    - Damage dealt is reduced by a factor of `5`. The chances of stunning players, breaking down doors, inflicting bleeding, etc., are completely disabled.
+- One leg injured:
+    - Movement speed is limited to jogging, and jump height is reduced by half.
+- Both legs injured:
+    - Movement speed is limited to walking, and jumping is disabled.
 
 It is possible to specify which of the infected limbs will be damaged upon its spawn (parameters _Zombies.InjuryHandlerSpawnWithInjured(OneArm|BothArms|OneLeg|BothLegs)ChancePercent_).
 
@@ -851,6 +790,9 @@ The reason is that infected irritation is triggered using the vanilla sound-gene
     - Linearly reduces the effectiveness of visual irritants by up to 30% depending on the intensity of the rain. For example, at 100% rain intensity, the range of visual irritants will be only 70% of their default range.
     - Affects the smell detection radius of infected, linearly reducing it by up to 100% depending on the intensity of the rain. For example, at 100% rain intensity, the smell detection radius of the infected will be zero.
     - Affects the lifespan of player smells and the radius of the player's smell, linearly reducing it by up to 100% depending on the intensity of the rain. For example, at 100% rain intensity, the player will not emit any smells.
+
+- **Sandstorm (introduced in DayZ 1.30)**
+    - Linearly reduces the effectiveness of noise and visual irritants by up to 70% depending on the intensity of the sandstorm. For example, at 100% sandstorm intensity, the range of noise/visual irritants will be only 30% of their default range.
 
 - **Snowfall (introduced in DayZ 1.26)**
     - The effect of snowfall on noise irritants depends on the wind speed:

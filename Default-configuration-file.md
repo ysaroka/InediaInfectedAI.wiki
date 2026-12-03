@@ -288,7 +288,7 @@
                     "SmallStone"
                 ],
                 "Parameters": {
-                    "ThrowConditionZombieTargetVerticalDistanceMin": 0.5,
+                    "ThrowConditionZombieTargetVerticalDistanceMin": 3.0,
                     "TargetBleedingChancePercent": 5.0,
                     "TargetStunChancePercent": 50.0,
                     "ThrowConditionGroundTargetDistanceMin": 0.5,
@@ -418,6 +418,9 @@
                 "DNA_LockoutSteel_ColourBase": []
             }
         },
+        "BreakingDoorsDestroyLockMechanismAfterOpen": {
+            "all": 1
+        },
         "BreakingDoorsDestroyAfterOpenChancePercent": {
             "all": 30.0,
             "highstr": 50.0,
@@ -448,28 +451,19 @@
         "AttackPlayersUnconsciousHealthDamageLimit": {
             "all": 20.0
         },
+        "AttackPlayersOnObstaclesHandlerIsActive": {
+            "all": 1
+        },
+        "AttackPlayersOnObstaclesRangeMultiplier": {
+            "all": 1.0
+        },
+        "AttackPlayersInWaterHandlerIsActive": {
+            "all": 1
+        },
         "AttackAnimalsHandlerIsActive": {
             "all": 1
         },
-        "AttackAnimalsWildBoar": {
-            "all": 1
-        },
-        "AttackAnimalsPig": {
-            "all": 1
-        },
-        "AttackAnimalsSheep": {
-            "all": 1
-        },
-        "AttackAnimalsDeer": {
-            "all": 1
-        },
-        "AttackAnimalsRoeDeer": {
-            "all": 1
-        },
-        "AttackAnimalsGoat": {
-            "all": 1
-        },
-        "AttackAnimalsCow": {
+        "AttackAnimalsPeaceful": {
             "all": 1
         },
         "AttackAnimalsCustom": {
@@ -591,44 +585,23 @@
         "ReturnToSpawnRadiusMeters": {
             "all": 60.0
         },
-        "UpJumpHandlerIsActive": {
+        "JumpHandlerIsActive": {
             "all": 1
         },
-        "UpJumpHeightMax": {
-            "all": 1.7999999523162842
+        "JumpUpHeight": {
+            "all": 3.5
         },
-        "UpJumpImpulseDamageChancePercent": {
-            "all": 50.0
-        },
-        "UpJumpChancePercent": {
+        "JumpDownHeight": {
             "all": 100.0
         },
-        "UpJumpCooldownSeconds": {
-            "all": 0.0
+        "JumpFrequencyMultiplier": {
+            "all": 1.0
         },
-        "DownJumpHandlerIsActive": {
-            "all": 1
+        "JumpDownHeightDangerous": {
+            "all": 5.0
         },
-        "DownJumpHeightMax": {
-            "all": 30.0
-        },
-        "StuckJumpHandlerIsActive": {
-            "all": 1
-        },
-        "FallHandlerIsActive": {
-            "all": 1
-        },
-        "FallHandlerLegBreakHeightMin": {
-            "all": 3.0
-        },
-        "FallHandlerLegBreakHeightMax": {
+        "JumpDownHeightFatal": {
             "all": 15.0
-        },
-        "FallHandlerDeathHeightMin": {
-            "all": 10.0
-        },
-        "FallHandlerDeathHeightMax": {
-            "all": 20.0
         },
         "InjuryHandlerIsActive": {
             "all": 1
@@ -640,36 +613,6 @@
             "all": 30.0
         },
         "InjuryHandlerRestoreInjuredArmAfterSeconds": {
-            "all": 0.0
-        },
-        "InjuryHandlerInjuredOneArmAttackMultiplier": {
-            "all": 0.5
-        },
-        "InjuryHandlerInjuredBothArmsAttackMultiplier": {
-            "all": 0.20000000298023225
-        },
-        "InjuryHandlerInjuredOneArmBreakingDoorChanceMultiplier": {
-            "all": 0.5
-        },
-        "InjuryHandlerInjuredBothArmsBreakingDoorChanceMultiplier": {
-            "all": 0.0
-        },
-        "InjuryHandlerInjuredOneArmStunChanceMultiplier": {
-            "all": 0.5
-        },
-        "InjuryHandlerInjuredBothArmsStunChanceMultiplier": {
-            "all": 0.0
-        },
-        "InjuryHandlerInjuredOneArmPainMultiplier": {
-            "all": 0.5
-        },
-        "InjuryHandlerInjuredBothArmsPainMultiplier": {
-            "all": 0.20000000298023225
-        },
-        "InjuryHandlerInjuredOneArmBleedingChanceMultiplier": {
-            "all": 0.5
-        },
-        "InjuryHandlerInjuredBothArmsBleedingChanceMultiplier": {
             "all": 0.0
         },
         "InjuryHandlerSpawnWithInjuredOneArmChancePercent": {
@@ -686,18 +629,6 @@
             "all": 0.0,
             "animals": 900.0
         },
-        "InjuryHandlerInjuredOneLegSpeedLimit": {
-            "all": 2.0999999046325685
-        },
-        "InjuryHandlerInjuredBothLegsSpeedLimit": {
-            "all": 1.0
-        },
-        "InjuryHandlerInjuredOneLegJumpHeightMultiplier": {
-            "all": 0.5
-        },
-        "InjuryHandlerInjuredBothLegsJumpHeightMultiplier": {
-            "all": 0.0
-        },
         "InjuryHandlerSpawnWithInjuredOneLegChancePercent": {
             "all": 0.0
         },
@@ -710,15 +641,9 @@
         "AttackCarPlayersIsActive": {
             "all": 1
         },
-        "AttackCarPlayersDistanceMeters": {
-            "all": 2.0
-        },
         "AttackCarElementsIsActive": {
             "wolves": 0,
             "all": 1
-        },
-        "AttackCarElementsDistanceMeters": {
-            "all": 2.0
         },
         "AttackCarElementsGlobalDamageMultiplier": {
             "all": 1.0,
@@ -1024,29 +949,20 @@
         "DamageToPlayerHandlerIsActive": {
             "all": 1
         },
+        "DamageToPlayerAllowBlockPiercing": {
+            "all": 1
+        },
         "DamageToPlayerHealthMultiplier": {
-            "all": 1.2000000476837159,
-            "highstr": 1.399999976158142,
-            "mediumstr": 1.2999999523162842,
-            "lowstr": 1.2000000476837159
+            "all": 1.0
         },
         "DamageToPlayerInBlockHealthMultiplier": {
-            "all": 0.6000000238418579,
-            "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
+            "all": 0.5
         },
         "DamageToPlayerShockMultiplier": {
-            "all": 1.2000000476837159,
-            "highstr": 1.399999976158142,
-            "mediumstr": 1.2999999523162842,
-            "lowstr": 1.2000000476837159
+            "all": 1.0
         },
         "DamageToPlayerInBlockShockMultiplier": {
-            "all": 0.6000000238418579,
-            "highstr": 0.699999988079071,
-            "mediumstr": 0.6499999761581421,
-            "lowstr": 0.6000000238418579
+            "all": 0.5
         },
         "DamageToPlayerStaminaPercent": {
             "all": 12.0,
@@ -1081,6 +997,9 @@
             "mediumstr": 6.5,
             "lowstr": 5.0
         },
+        "StunToPlayerHandlerIsActive": {
+            "all": 1
+        },
         "StunToPlayerChancePercent": {
             "all": 25.0,
             "highstr": 35.0,
@@ -1093,14 +1012,26 @@
             "mediumstr": 15.0,
             "lowstr": 12.5
         },
+        "StunToPlayerFromHeavyAttackChancePercent": {
+            "all": 80.0,
+            "highstr": 100.0,
+            "mediumstr": 90.0,
+            "lowstr": 80.0
+        },
+        "StunToPlayerInBlockFromHeavyAttackChancePercent": {
+            "all": 40.0,
+            "highstr": 50.0,
+            "mediumstr": 45.0,
+            "lowstr": 40.0
+        },
         "DisarmToPlayerChancePercent": {
             "all": 0.0
         },
         "DisarmToPlayerInBlockChancePercent": {
             "all": 0.0
         },
-        "FastAttackToPlayerChancePercent": {
-            "all": 100.0
+        "FastAttacksHandlerIsActive": {
+            "all": 1
         },
         "DiseasesToPlayerHandlerIsActive": {
             "all": 1
@@ -1325,6 +1256,9 @@
         "DamageToZombieShockToStunImmunityAfterRangedHitSeconds": {
             "all": 4.0
         },
+        "DamageToZombieShockToStunAllowKnockouts": {
+            "all": 1
+        },
         "DamageToZombieWeaponsMultipliers": {
             "all": {
                 "all": 1.0
@@ -1339,22 +1273,11 @@
         "MeleeAttacksDodgeCooldownSeconds": {
             "all": 10.0
         },
-        "JumpAttackHandlerIsActive": {
-            "all": 1
-        },
-        "JumpAttackChance": {
-            "all": 10.0
-        },
-        "JumpAttackCooldownSeconds": {
-            "all": 60.0
-        },
         "BloodHandlerIsActive": {
             "all": 1
         },
         "BloodVolumeMl": {
-            "all": 0.0,
-            "cattle": 30000.0,
-            "bears": 15000.0
+            "all": 0.0
         },
         "BloodLossRateMinMl": {
             "all": 5.0
@@ -1604,15 +1527,6 @@
                 "GarbageIfPlayerOnObstacle",
                 "MilitaryProjectile"
             ]
-        },
-        "RangeAttacksHandlerIsActive": {
-            "all": 1
-        },
-        "RangeAttacksHandlerZombiePlayerDistance": {
-            "all": 2.0
-        },
-        "RangeAttacksHandlerPlayerOnObstacleHeight": {
-            "all": 0.5
         }
     },
     "Players": {
@@ -1659,11 +1573,10 @@
         "OverrideGetHitComponentChances": 1,
         "PainSystemIsActive": 1,
         "PainSystemNotificationsType": 2.0,
-        "ShowPainBadges": 1,
         "ShowPainBlur": 1,
         "ShowMedicationInfo": 1,
         "PainHealingRatePerSecondPercent": 0.10000000149011612,
-        "HealthDrainWithCriticalPainLimbPerSecondPercent": 0.15000000596046449,
+        "HealthDrainWithCriticalPainLimbPerSecondPercent": 0.10000000149011612,
         "HealthDrainWithRedPainLimbPerSecondPercent": 0.0,
         "VehicleCrashPainMultiplier": 1.0,
         "VehicleCollisionsPainMultiplier": 1.0,
@@ -1762,7 +1675,7 @@
         "CollisionsSoundThreshold": {
             "all": 50.0
         },
-        "CollisionsSpeedReductionMultiplier": {
+        "CollisionsImpulseMultiplier": {
             "all": 1.0
         },
         "CollisionsDamageSpeedThresholdKmH": {
