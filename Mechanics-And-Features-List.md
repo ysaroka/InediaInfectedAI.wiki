@@ -18,8 +18,8 @@
 * They can break through the player's block, dealing reduced damage of various types;
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They have an accumulative shock damage system for stunning. That is, a single shot from an MP5 won't stun the infected, but firing in bursts will definitely stun them. The same applies to shotgun shots, the stun animation depends on each pellet hitting the body.
-* They can get knocked out. The chance of being knocked out increases if the infected was already heavily stunned when the damage was dealt (▶️[video](https://www.youtube.com/shorts/hxvEkvLBuwA)).
-* They can adapt to heavy stun effects, preventing players from keeping them in a constant stun-lock (▶️[video](https://www.youtube.com/watch?v=RIQvbWo02yM)).
+* They can get knocked out. The chance of being knocked out increases if the infected was already heavily stunned when the damage was dealt (▶️[video](https://www.youtube.com/shorts/hxvEkvLBuwA));
+* They can adapt to heavy stun effects, preventing players from keeping them in a constant stun-lock (▶️[video](https://www.youtube.com/watch?v=RIQvbWo02yM));
 * They can transmit various diseases to the player upon a hit. The probability, conditions, and agents are [adjustable](#zombiesdiseasestoplayeragents);
 * They can deal damage to different player limbs, applying various debuffs depending on the limb, and can also break any limb (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can attack vehicle and player in it if they break window glass (▶️[video](https://youtu.be/bjz2MtyO4Co?t=759));
