@@ -12,12 +12,13 @@
 * They can deal fixed damage after the player is unconscious to prevent abuse;
 * They can jump up and down obstacles, jump height - configurable ([video](https://www.youtube.com/shorts/XXXXXXXXX));
 * They can swim and attack boats ([video](https://www.youtube.com/shorts/R4DI4RyjADg));
-* They can break their legs when falling from a great height and can even die. They also have falling and fall-death animations. ([video](https://www.youtube.com/shorts/4LHGutp1Cxw));
+* They can break their legs when falling from a great height and can even die. They also have falling and fall-death animations ([video](https://www.youtube.com/shorts/4LHGutp1Cxw));
+* They have a blood system, can die from blood loss ([video](https://youtu.be/7slen4aUZTw)), and blood splatters or drops fall to the ground or walls during damage and bleeding ([video blood loss](https://youtu.be/R4k9jgGgRBs)), ([video blood splatters](https://www.youtube.com/watch?v=R4k9jgGgRBs));
 * They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed or jump height when legs are damaged ([video](https://www.youtube.com/watch?v=Li6EGTRbwwo));
-* They can throw various items at the player from long distances, similarly, players can throw items at players/infected/animals;
+* They can throw various items at the player from long distances, similarly, players can throw items at players/infected/animals ([video](https://www.youtube.com/watch?v=hdeVlx3xM8U));
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They have an accumulative shock damage system for stunning. That is, a single shot from an MP5 won't stun the infected, but firing in bursts will definitely stun them. The same applies to shotgun shots, the stun animation depends on each pellet hitting the body.
-* They can get knocked out. The chance of being knocked out increases if the infected was already heavily stunned when the damage was dealt. ([video](https://www.youtube.com/shorts/hxvEkvLBuwA)).
+* They can get knocked out. The chance of being knocked out increases if the infected was already heavily stunned when the damage was dealt ([video](https://www.youtube.com/shorts/hxvEkvLBuwA)).
 * They can transmit various diseases to the player upon a hit. The probability, conditions, and agents are [adjustable](#zombiesdiseasestoplayeragents);
 * They can deal damage to different player limbs, applying various debuffs depending on the limb, and can also break any limb (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can attack vehicle and player in it if they break window glass;
@@ -31,14 +32,13 @@
 * They can react to a player falling from obstacles or jumping over a fence;
 * They can react to noise of other zombies bodies falling;
 * They can react to the sound of doors closing, to counter this - the player has the ability to close the door quietly;
-* You can configure damage multipliers against zombies for any type of weapon or ammo;
-* They have a blood system, can die from blood loss ([video](https://youtu.be/7slen4aUZTw)), and blood splatters or drops fall to the ground or walls during damage and bleeding ([video](https://youtu.be/R4k9jgGgRBs));
-* You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 * To get loot from zombie - player needs to search zombie body;
-* You can customize the speed of zombies for any mode;
 * Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
 * They can ignore damage from toxic zones (only enabled for NBC Zombies by default);
 * They can be made hostile to any animal, including custom ones, but by default, this is disabled;
+* You can configure damage multipliers against zombies for any type of weapon or ammo;
+* You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
+* You can customize the speed of zombies for any mode;
 * More than 100 configuration options, customizable for any type of zombie;
 
 # Other features
