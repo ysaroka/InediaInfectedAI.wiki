@@ -13,7 +13,7 @@
 * They can jump up and down obstacles, jump height - configurable ([video](https://www.youtube.com/shorts/XXXXXXXXX));
 * They can swim and attack boats ([video](https://www.youtube.com/shorts/R4DI4RyjADg));
 * They can break their legs when falling from a great height and can even die. They also have falling and fall-death animations ([video](https://www.youtube.com/shorts/4LHGutp1Cxw));
-* They have a blood system, can die from blood loss ([video blood loss](https://youtu.be/R4k9jgGgRBs)), and blood splatters or drops fall to the ground or walls during damage and bleeding ([video blood splatters](https://www.youtube.com/watch?v=R4k9jgGgRBs));
+* They have a blood system, can die from blood loss ([video blood loss](https://www.youtube.com/watch?v=7slen4aUZTw)), and blood splatters or drops fall to the ground or walls during damage and bleeding ([video blood splatters](https://www.youtube.com/watch?v=R4k9jgGgRBs));
 * They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed or jump height when legs are damaged ([video](https://www.youtube.com/watch?v=Li6EGTRbwwo));
 * They can throw various items at the player from long distances, similarly, players can throw items at players/infected/animals ([video](https://www.youtube.com/watch?v=hdeVlx3xM8U));
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
