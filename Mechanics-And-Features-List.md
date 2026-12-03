@@ -21,19 +21,19 @@
 * They can get knocked out. The chance of being knocked out increases if the infected was already heavily stunned when the damage was dealt (▶️[video](https://www.youtube.com/shorts/hxvEkvLBuwA)).
 * They can transmit various diseases to the player upon a hit. The probability, conditions, and agents are [adjustable](#zombiesdiseasestoplayeragents);
 * They can deal damage to different player limbs, applying various debuffs depending on the limb, and can also break any limb (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
-* They can attack vehicle and player in it if they break window glass;
-* They can react to car headlights at night, car engine sound (radius depends on rpm), car horn;
-* At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.);
-* They can react to noise objects (power generator, alarm clock, fireworks, etc.);
+* They can attack vehicle and player in it if they break window glass (▶️[video](https://youtu.be/bjz2MtyO4Co?t=759));
+* They can react to car headlights at night, car engine sound (radius depends on rpm), car horn (▶️[video](https://youtu.be/bjz2MtyO4Co?t=922));
+* At night, they react to luminous objects (bonfire, chemical light, flashlights, lamps, etc.), (▶️[video](https://youtu.be/bjz2MtyO4Co?t=1018));
+* They can react to noise objects (power generator, alarm clock, fireworks, etc.), (▶️[video](https://youtu.be/bjz2MtyO4Co?t=1107));
 * They can destroy objects that irritated them (car headlights, lamps, power generator, etc.);
 * They can react to irritants from custom mods (configured [here](#zombiescustomirritants));
-* They can react to player's smells (a new mechanic: smells spread with the wind);
+* They can react to player's smells (a new mechanic: smells spread with the wind), (▶️[video](https://youtu.be/bjz2MtyO4Co?t=511));
 * They can react to the player's symptoms - coughing, sneezing, laughter, severe pain, and vomiting;
 * They can react to a player falling from obstacles or jumping over a fence;
 * They can react to noise of other zombies bodies falling;
 * They can react to the sound of doors closing, to counter this - the player has the ability to close the door quietly;
-* To get loot from zombie - player needs to search zombie body;
-* Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie);
+* To get loot from zombie - player needs to search zombie body (▶️[video](https://youtu.be/bjz2MtyO4Co?t=716));
+* Zombie body can be butchered in the same way as animals (received items are configurable for any type of zombie), (▶️[video](https://youtu.be/bjz2MtyO4Co?t=734));
 * They can ignore damage from toxic zones (only enabled for NBC Zombies by default);
 * They can be made hostile to any animal, including custom ones, but by default, this is disabled;
 * You can configure damage multipliers against zombies for any type of weapon or ammo;
