@@ -1,6 +1,6 @@
 # New zombies features
-* They have Search mode in which they search for a target for a very long time. The features of Search mode are explained at the beginning of [this video](https://www.youtube.com/watch?v=bjz2MtyO4Co);
-* They no longer get stuck at house window if they see a player, but run to him through doors or other available ways ([video](https://youtu.be/bjz2MtyO4Co?t=444));
+* They have Search mode in which they search for a target for a very long time. The features of Search mode are explained at the beginning of ▶️[this video](https://www.youtube.com/watch?v=bjz2MtyO4Co);
+* They no longer get stuck at house window if they see a player, but run to him through doors or other available ways (▶️[video](https://youtu.be/bjz2MtyO4Co?t=444));
 * They can use long-reach attacks and other tactics if they get stuck, preventing [vanilla cheesers from carrying out their dirty deeds](https://www.youtube.com/watch?v=hCm0ML28sqQ);
 * They can kick and destroy doors, damaging them so they can no longer be closed. They can also destroy the locking mechanism, guaranteeing that every subsequent attempt to kick the door open will succeed (100% chance);
 * They see and hear better, are more aggressive and stronger (HP, attack speed, power, defense, hearing, vision, and smell can be adjusted in the config);
@@ -8,17 +8,17 @@
 * They scream when player is detected and the scream attracts other zombies (scream chance and attraction radius - configurable);
 * They can spot players from up to `120` meters, but only when irritated, [detailed Inedia Long Vision mechanics description](FAQ#inedia-long-vision);
 * They can deal fixed damage after the player is unconscious to prevent abuse. The abuse involves players intentionally knocking themselves unconscious to escape zombies. With this mechanic, an infected will only consider a player unconscious after dealing a fixed amount of damage to them;
-* They can jump up and down obstacles, jump height - configurable ([video](https://www.youtube.com/shorts/XXXXXXXXX));
-* They can swim and attack boats ([video](https://www.youtube.com/shorts/R4DI4RyjADg));
-* They can break their legs when falling from a great height and can even die. They also have falling and fall-death animations ([video](https://www.youtube.com/shorts/4LHGutp1Cxw));
-* They have a blood system, can die from blood loss ([video blood loss](https://www.youtube.com/watch?v=7slen4aUZTw)), and blood splatters or drops fall to the ground or walls during damage and bleeding ([video blood splatters](https://www.youtube.com/watch?v=R4k9jgGgRBs));
-* They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed or jump height when legs are damaged ([video](https://www.youtube.com/watch?v=Li6EGTRbwwo));
-* They can throw various items at the player from long distances, similarly, players can throw items at players/infected/animals ([video](https://www.youtube.com/watch?v=hdeVlx3xM8U));
+* They can jump up and down obstacles, jump height - configurable (▶️[video](https://www.youtube.com/shorts/XXXXXXXXX));
+* They can swim and attack boats (▶️[video](https://www.youtube.com/shorts/R4DI4RyjADg));
+* They can break their legs when falling from a great height and can even die. They also have falling and fall-death animations (▶️[video](https://www.youtube.com/shorts/4LHGutp1Cxw));
+* They have a blood system, can die from blood loss (▶️[video blood loss](https://www.youtube.com/watch?v=7slen4aUZTw)), and blood splatters or drops fall to the ground or walls during damage and bleeding (▶️[video blood splatters](https://www.youtube.com/watch?v=R4k9jgGgRBs));
+* They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed or jump height when legs are damaged (▶️[video](https://www.youtube.com/watch?v=Li6EGTRbwwo));
+* They can throw various items at the player from long distances, similarly, players can throw items at players/infected/animals (▶️[video](https://www.youtube.com/watch?v=hdeVlx3xM8U));
 * They can randomly slow down when approached from the front, preventing players from relying on memorized patterns;
 * They can break through the player's block, dealing reduced damage of various types;
 * They can stun the player with regular hits even when they are blocking, but with a lower chance of stunning when in block (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They have an accumulative shock damage system for stunning. That is, a single shot from an MP5 won't stun the infected, but firing in bursts will definitely stun them. The same applies to shotgun shots, the stun animation depends on each pellet hitting the body.
-* They can get knocked out. The chance of being knocked out increases if the infected was already heavily stunned when the damage was dealt ([video](https://www.youtube.com/shorts/hxvEkvLBuwA)).
+* They can get knocked out. The chance of being knocked out increases if the infected was already heavily stunned when the damage was dealt (▶️[video](https://www.youtube.com/shorts/hxvEkvLBuwA)).
 * They can transmit various diseases to the player upon a hit. The probability, conditions, and agents are [adjustable](#zombiesdiseasestoplayeragents);
 * They can deal damage to different player limbs, applying various debuffs depending on the limb, and can also break any limb (more details on how this works and is configured [here](FAQ#when-dealing-damage-the-infected-stun-the-player-and-apply-various-debuffs-how-can-i-configure-this));
 * They can attack vehicle and player in it if they break window glass;
