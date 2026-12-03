@@ -10,6 +10,10 @@ Welcome to the InediaInfectedAI wiki!
 * [Item 1](FAQ#strong-bosses-and-mutants-on-my-server-are-dying-from-bleeding-how-can-i-adjust-this)
 * [Item 2](FAQ#strong-bosses-and-mutants-on-my-server-get-attack-and-speed-debuffs-from-damage-how-can-i-adjust-this)
 
+### New mechanics and features added by this mod
+
+* [Mechanics-And-Features-List](Mechanics-And-Features-List)
+
 ### Contents
 
 * 📚 [Description](Description)
@@ -34,14 +38,6 @@ Welcome to the InediaInfectedAI wiki!
 * 🎮 [Modification page in steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
 * 💬 [Discord link](https://discord.gg/y2kF9PjPts) - I do not answer configuration-related questions unless certain information is missing from, or insufficiently covered by, the [Configuration guide](Configuration-guide). Otherwise, comprehensive configuration information can be found in the aforementioned [Configuration guide](Configuration-guide).
 * 💬 [Telegram group link](https://t.me/inediadayzmods) - I do not answer configuration-related questions unless certain information is missing from, or insufficiently covered by, the [Configuration guide](Configuration-guide). Otherwise, comprehensive configuration information can be found in the aforementioned [Configuration guide](Configuration-guide).
-
-### Videos showcasing the description and features of the modification
-
-* 🎬 [@InediaInfectedAI - Mod for DayZ Standalone game](https://www.youtube.com/watch?v=bjz2MtyO4Co)
-* 🎬 [@InediaInfectedAI - Projectiles throwing system](https://www.youtube.com/watch?v=hdeVlx3xM8U)
-* 🎬 [@InediaInfectedAI - Blood and Bleeding System](https://www.youtube.com/watch?v=7slen4aUZTw)
-* 🎬 [@InediaInfectedAI - Blood splatter and blood trails mechanics](https://www.youtube.com/watch?v=R4k9jgGgRBs)
-* 🎬 [@InediaInfectedAI - Infected and animals Injury System](https://www.youtube.com/watch?v=Li6EGTRbwwo)
 
 &nbsp;
 
