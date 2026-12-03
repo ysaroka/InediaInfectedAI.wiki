@@ -32,7 +32,7 @@
 * You can configure damage multipliers against zombies for any type of weapon or ammo;
 * They have a blood system, can die from blood loss ([video](https://youtu.be/7slen4aUZTw)), and blood splatters or drops fall to the ground or walls during damage and bleeding ([video](https://youtu.be/R4k9jgGgRBs));
 * They can receive various debuffs when their limbs are damaged, such as a reduction in attack when arms are injured or a decrease in speed when legs are damaged;
-* They can break their legs when falling from a great height and can even die;
+* They can break their legs when falling from a great height and can even die. They also have falling and fall-death animations. ([video](https://www.youtube.com/shorts/4LHGutp1Cxw));
 * You can define a list of camouflage clothing for the player with corresponding visibility multipliers, thus affecting the likelihood of the player being detected by zombies;
 * To get loot from zombie - player needs to search zombie body;
 * You can customize the speed of zombies for any mode;
