@@ -1,7 +1,7 @@
 # New zombies features
 * They have Search mode in which they search for a target for a very long time. The features of Search mode are explained at the beginning of ▶️[this video](https://www.youtube.com/watch?v=bjz2MtyO4Co);
 * They no longer get stuck at house window if they see a player, but run to him through doors or other available ways (▶️[video](https://youtu.be/bjz2MtyO4Co?t=444));
-* They can use long-reach attacks and other tactics if they get stuck, preventing [vanilla cheesers from carrying out their dirty deeds](https://www.youtube.com/watch?v=hCm0ML28sqQ);
+* They can use long-reach attacks and other tactics if they get stuck, preventing ▶️[vanilla cheesers from carrying out their dirty deeds](https://www.youtube.com/watch?v=hCm0ML28sqQ);
 * They can kick and destroy doors, damaging them so they can no longer be closed. They can also destroy the locking mechanism, guaranteeing that every subsequent attempt to kick the door open will succeed (100% chance);
 * They see and hear better, are more aggressive and stronger (HP, attack speed, power, defense, hearing, vision, and smell can be adjusted in the config);
 * At night they see much worse than during the day, but still hear well;
