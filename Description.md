@@ -2875,7 +2875,11 @@ This is necessary for weapons that inflict small damage with a single bullet to 
 
 For example, when firing a shotgun with buckshot, shock damage will be determined for all buckshot pellets, and therefore when firing a shotgun from close range, the infected will almost always be stunned.
 
-The same applies to rapid-fire submachine guns, such as the MP5. The infected will not be stunned if you shoot with a single bullet. However, if you hold down the trigger and hit more than 2 bullets within 200 milliseconds, the infected will be stunned.
+The same applies to rapid-fire submachine guns, such as the MP5. The infected will not be stunned if you shoot with a single bullet. However, if you hold down the trigger and hit more than 2 bullets within `100` milliseconds, the infected will be stunned.
+
+In the vanilla game, these types of weapons don't stun infected, because the chance is calculated separately for each pellet, and it's not high enough to trigger the stun animation.
+
+(▶️[video](https://youtube.com/shorts/T9M-7O8R78Q))
 
 This parameter will not work if parameter _Zombies.DamageToZombieHandlerIsActive_ or _Zombies.DamageToZombieShockToStunHandlerIsActive_ is disabled.
 
