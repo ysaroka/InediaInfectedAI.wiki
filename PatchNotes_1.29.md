@@ -224,6 +224,7 @@ The visual guides for the `Inedia Pain System` have been updated to reflect all 
     - Fixed an issue where the `\isnow` command didn't work on some maps.
     - ⚠️ The _Zombies.FastAttackToPlayerChancePercent_ parameter has been changed to _Zombies.FastAttacksHandlerIsActive_. It is now simply an on/off flag for fast attacks, as experience has shown that a percentage-based setting for this mechanic was unnecessary.
     - ⚠️ All _Zombies.AttackAnimals#ANIMAL#_ parameters have been removed as they were unnecessary and replaced with a single _Zombies.AttackAnimalsPeaceful_ parameter. For more granular control over specific animal classes, you can still use the _Zombies.AttackAnimalsCustom_ parameter.
+    - Some larger items (shovel/pitchfork/wood axe) were removed from the list of thematic throwable projectiles. The minimum weight required for a thrown projectile to deal damage was also reduced from `200g` to `100g`.
     - Fixed an issue that caused animals to attack vehicles too frequently.
     - Fixed an issue where certain attack types could still trigger the player's stun animation in God Mode.
     - Major refactoring and optimization of the network synchronization system for boolean values.
@@ -245,7 +246,7 @@ The visual guides for the `Inedia Pain System` have been updated to reflect all 
 
 ---
 
-You can always check what has changed in the [Default configuration file](https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file), which is updated after each modification update. You can also view the configuration file DIFF between the latest versions [here](https://www.diffchecker.com/FMJDd8De/).
+You can always check what has changed in the [Default configuration file](https://github.com/ysaroka/InediaInfectedAI/wiki/Default-configuration-file), which is updated after each modification update. You can also view the configuration file DIFF between the latest versions [here](https://www.diffchecker.com/h20iN5sL/).
 
 &nbsp;
 
