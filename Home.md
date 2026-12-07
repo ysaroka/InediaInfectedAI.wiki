@@ -36,9 +36,9 @@ Welcome to the InediaInfectedAI wiki!
 ### Links
 
 * 🎮 [Modification page in steam workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3031784065)
+* ▶️ [YouTube channel link](https://www.youtube.com/@inediaMods)
 * 💬 [Discord link](https://discord.gg/y2kF9PjPts) - I do not answer configuration-related questions unless certain information is missing from, or insufficiently covered by, the [Configuration guide](Configuration-guide). Otherwise, comprehensive configuration information can be found in the aforementioned [Configuration guide](Configuration-guide).
 * 💬 [Telegram group link](https://t.me/inediadayzmods) - I do not answer configuration-related questions unless certain information is missing from, or insufficiently covered by, the [Configuration guide](Configuration-guide). Otherwise, comprehensive configuration information can be found in the aforementioned [Configuration guide](Configuration-guide).
-* ▶️ [YouTube channel link](https://www.youtube.com/@inediaMods)
 
 &nbsp;
 
