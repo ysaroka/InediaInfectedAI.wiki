@@ -222,6 +222,7 @@ The visual guides for the `Inedia Pain System` have been updated to reflect all 
     - Added a delay between the infected's projectile-throwing animation and the actual projectile release, so projectile throwing should now look slightly more realistic.
     - Fixed an issue where bleeding severity for zombies and animals wasn’t increased when taking headshot damage compared to hits on other body parts. Their overall bleeding effects have also been slightly reworked and increased.
     - Added the ability to spawn bikes and boats for testing purposes. Use the commands `\ibike` and `\iboat` in the in-game chat.
+    - Fixed a typo in the camera offset functionality on hit, which caused the Y-axis offset to be missing and the X-axis offset to be applied twice.
     - Fixed an issue where the `\isnow` command didn't work on some maps.
     - ⚠️ The _Zombies.FastAttackToPlayerChancePercent_ parameter has been changed to _Zombies.FastAttacksHandlerIsActive_. It is now simply an on/off flag for fast attacks, as experience has shown that a percentage-based setting for this mechanic was unnecessary.
     - ⚠️ All _Zombies.AttackAnimals#ANIMAL#_ parameters have been removed as they were unnecessary and replaced with a single _Zombies.AttackAnimalsPeaceful_ parameter. For more granular control over specific animal classes, you can still use the _Zombies.AttackAnimalsCustom_ parameter.
