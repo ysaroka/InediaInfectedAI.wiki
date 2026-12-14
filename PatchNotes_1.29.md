@@ -3,8 +3,9 @@ A massive refactoring has been carried out, with the architecture of approximate
 
 For example, Search Mode now works much more smoothly, with inertia added both when starting to move towards a target and when approaching it. Navigation path calculations are also performed much less frequently and are essentially disabled whenever an infected is moving in a straight line. Overall, this should significantly reduce server load. Delays when switching between vanilla behavior and Inedia Search mode have been removed where they were unnecessary, and the door-breaking handler now runs more frequently while chasing a target, this means infected will react much faster when they encounter a closed door instead of standing around doing nothing for a while, and they will no longer freeze inside buildings when switching modes.
 
+<!--
 I sincerely hope that, after making so many changes, I haven't accidentally broken anything that was already working well. In any case, testing the features in the [experimental version](https://steamcommunity.com/sharedfiles/filedetails/?id=3239329124) should reveal any existing issues - hopefully, there won't be any. Therefore, I'd like to ask everyone to test the key mechanics, or at least one random mechanic. The experimental version will be tested for 1–2 weeks, after which, provided no critical issues are found, it will be released.
-
+-->
 
 ### ☑️ 2) New jumping mechanics with proper animations.
 [▶️[video demonstrating the mechanic](https://www.youtube.com/watch?v=HUlF3Yo7-to)]
