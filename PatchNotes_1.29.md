@@ -161,6 +161,7 @@ Added the [Zombies.BreakingDoorsDestroyLockMechanismAfterOpen](Description#zombi
 
 This parameter is enabled by default.
 
+The volume of door-breaching sounds has also been reduced by `20%`.
 
 ### ☑️ 11) Changes to the infected blood system.
 First of all, the infected's death animation when losing blood has been changed. It now looks much more realistic, rather than like an exaggerated, staged fall backwards.
