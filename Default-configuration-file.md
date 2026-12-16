@@ -161,7 +161,6 @@
                 "ItemClasses": [
                     "Glock19",
                     "MakarovIJ70",
-                    "Mp133Shotgun",
                     "CombatKnife",
                     "CombatKnife"
                 ],
@@ -176,7 +175,7 @@
                     "GlassBottle",
                     "KitchenKnife",
                     "KitchenKnife",
-                    "SteakKnife",
+                    "KitchenKnife",
                     "GasMask_Filter",
                     "IodineTincture",
                     "DisinfectantAlcohol",
@@ -225,13 +224,11 @@
                 "ItemClasses": [
                     "GlassBottle",
                     "WaterBottle",
-                    "BaseballBat",
                     "Pipe",
                     "Flashlight",
-                    "CombinationLock",
                     "KitchenKnife",
                     "KitchenKnife",
-                    "SteakKnife"
+                    "KitchenKnife"
                 ],
                 "Parameters": {
                     "ThrowConditionAmountOfProjectiles": 2.0,
@@ -268,13 +265,9 @@
                     "Hammer",
                     "MeatTenderizer",
                     "KitchenKnife",
-                    "Pitchfork",
                     "Hatchet",
                     "Sickle",
-                    "WoodAxe",
-                    "Cleaver",
-                    "Shovel",
-                    "FarmingHoe"
+                    "Cleaver"
                 ],
                 "Parameters": {
                     "ThrowConditionAmountOfProjectiles": 2.0,
@@ -309,7 +302,6 @@
                     "Crowbar",
                     "HandSaw",
                     "Hacksaw",
-                    "Screwdriver",
                     "Pliers"
                 ],
                 "Parameters": {
@@ -339,6 +331,7 @@
                     "FirefightersHelmet_White",
                     "FirefightersHelmet_Yellow",
                     "FirefighterAxe",
+                    "FirefighterAxe",
                     "FirefighterAxe"
                 ],
                 "Parameters": {
@@ -353,8 +346,7 @@
                     "HuntingKnife",
                     "KitchenKnife",
                     "Canteen",
-                    "FishingRod",
-                    "Shovel"
+                    "FishingRod"
                 ],
                 "Parameters": {
                     "ThrowConditionAmountOfProjectiles": 2.0,
