@@ -3,17 +3,13 @@
 {
     "Zombies": {
         "Groups": {
-            "~~mediumstr": [
-                "medics",
-                "industrial",
-                "priests",
-                "prisoners"
+            "~~lowtier": [
+                "city",
+                "villagers",
+                "fishermen"
             ],
             "~~~animals": [
                 "AnimalBase"
-            ],
-            "~bears": [
-                "Animal_UrsusArctos"
             ],
             "~medics": [
                 "ZmbF_DoctorSkinny_Base",
@@ -30,7 +26,9 @@
             "~police": [
                 "ZmbF_PoliceWomanNormal_Base",
                 "ZmbM_PolicemanFat_Base",
-                "ZmbM_PolicemanSpecForce_Base"
+                "ZmbM_PolicemanSpecForce_Base",
+                "ZmbM_takiPoliceman_Base",
+                "ZmbF_takiPoliceWoman_Base"
             ],
             "~prisoners": [
                 "ZmbM_PrisonerSkinny_Base"
@@ -58,48 +56,39 @@
                 "ZmbM_CommercialPilotOld_Base",
                 "ZmbM_CommercialPilotOld_LT_Base",
                 "ZmbM_JournalistSkinny_Base",
-                "ZmbM_MotobikerFat_Base"
-            ],
-            "~~mediumdef": [
-                "medics",
-                "industrial",
-                "priests",
-                "prisoners"
+                "ZmbM_MotobikerFat_Base",
+                "ZmbM_takiCitizenUrbanA_Base",
+                "ZmbM_takiCitizenUrbanB_Base",
+                "ZmbM_takiCitizenUrbanC_Base",
+                "ZmbF_takiCitizenUrbanA_Base",
+                "ZmbF_takiCitizenUrbanB_Base",
+                "ZmbF_takiCitizenUrbanC_Base",
+                "ZmbF_takiCitizenUrbanD_Base"
             ],
             "~cattle": [
                 "Animal_BosTaurus",
                 "Animal_BosTaurusF",
                 "Horse_Base"
             ],
-            "~~highstr": [
-                "military",
-                "police",
-                "firefighters",
-                "hunters",
-                "ZmbM_Gamedev_Base"
-            ],
-            "~~lowstr": [
-                "city",
-                "villagers",
-                "fishermen"
-            ],
             "~hunters": [
                 "ZmbM_HunterOld_Base"
             ],
-            "~~highdef": [
-                "military",
-                "police",
-                "firefighters",
-                "hunters",
-                "ZmbM_Gamedev_Base"
+            "~~mediumtier": [
+                "medics",
+                "industrial",
+                "priests",
+                "prisoners"
+            ],
+            "~~predators": [
+                "bears",
+                "wolves"
+            ],
+            "~bears": [
+                "Animal_UrsusArctos"
             ],
             "~priests": [
-                "ZmbM_priestPopSkinny_Base"
-            ],
-            "~~lowdef": [
-                "city",
-                "villagers",
-                "fishermen"
+                "ZmbM_priestPopSkinny_Base",
+                "ZmbM_takiImam_Base"
             ],
             "~villagers": [
                 "ZmbF_Runner_Base",
@@ -116,14 +105,27 @@
                 "ZmbM_VillagerOld_LT_Base",
                 "ZmbF_HikerSkinny_Base",
                 "ZmbM_HermitSkinny_Base",
-                "ZmbM_HikerSkinny_Base"
+                "ZmbM_HikerSkinny_Base",
+                "ZmbM_takiHermitA_Base",
+                "ZmbM_takiHermitB_Base",
+                "ZmbM_takiCitizenRural_Base",
+                "ZmbF_takiCitizenRural_Base",
+                "ZmbM_takiHiker_Base"
+            ],
+            "~officers": [
+                "ZmbM_usSoldier_Officer_Desert",
+                "ZmbM_takiSoldier_Officer_Base"
             ],
             "~firefighters": [
                 "ZmbM_FirefighterNormal_Base"
             ],
-            "~~predators": [
-                "bears",
-                "wolves"
+            "~~hightier": [
+                "officers",
+                "military",
+                "police",
+                "firefighters",
+                "hunters",
+                "ZmbM_Gamedev_Base"
             ],
             "~industrial": [
                 "ZmbF_BlueCollarFat_Base",
@@ -132,13 +134,22 @@
                 "ZmbM_HandymanNormal_Base",
                 "ZmbM_HeavyIndustryWorker_Base",
                 "ZmbM_MechanicSkinny_Base",
-                "ZmbM_OffshoreWorker_Base"
+                "ZmbM_OffshoreWorker_Base",
+                "ZmbF_takiOilRigWorker_Base",
+                "ZmbM_takiOilRigWorker_Base"
             ],
             "~military": [
-                "ZmbM_SoldierNormal_Base"
+                "ZmbM_SoldierNormal_Base",
+                "ZmbM_IonSoldier_Normal_1_Base",
+                "ZmbM_IonSoldier_Normal_2_Base",
+                "ZmbM_IonSoldier_Normal_3_Base",
+                "ZmbF_PatrolNormal_Base",
+                "ZmbF_IonSoldier_Normal_1"
             ],
             "~wolves": [
-                "Animal_CanisLupus"
+                "Animal_CanisLupus",
+                "Animal_CanisFamiliaris_GermanShepherd_ColorBase",
+                "Animal_CanisFamiliaris_Dobermann_ColorBase"
             ]
         },
         "CustomIrritants": {
@@ -415,15 +426,15 @@
         },
         "BreakingDoorsDestroyAfterOpenChancePercent": {
             "all": 30.0,
-            "highstr": 50.0,
-            "mediumstr": 40.0,
-            "lowstr": 30.0
+            "hightier": 50.0,
+            "lowtier": 30.0,
+            "mediumtier": 40.0
         },
         "BreakingDoorsOpenChancePercent": {
             "all": 30.0,
-            "highstr": 50.0,
-            "mediumstr": 40.0,
-            "lowstr": 30.0
+            "hightier": 50.0,
+            "lowtier": 30.0,
+            "mediumtier": 40.0
         },
         "BreakingDoorsOpenLockPickChancePercent": {
             "all": 5.0
@@ -958,15 +969,15 @@
         },
         "DamageToPlayerStaminaPercent": {
             "all": 12.0,
-            "highstr": 20.0,
-            "mediumstr": 16.0,
-            "lowstr": 12.0
+            "hightier": 20.0,
+            "lowtier": 12.0,
+            "mediumtier": 16.0
         },
         "DamageToPlayerInBlockStaminaPercent": {
             "all": 6.0,
-            "highstr": 10.0,
-            "mediumstr": 8.0,
-            "lowstr": 6.0
+            "hightier": 10.0,
+            "lowtier": 6.0,
+            "mediumtier": 8.0
         },
         "DamageToPlayerBloodPercent": {
             "all": 0.0
@@ -979,42 +990,42 @@
         },
         "DamageToPlayerBleedingChancePercent": {
             "all": 10.0,
-            "highstr": 16.0,
-            "mediumstr": 13.0,
-            "lowstr": 10.0
+            "hightier": 16.0,
+            "lowtier": 10.0,
+            "mediumtier": 13.0
         },
         "DamageToPlayerInBlockBleedingChancePercent": {
             "all": 5.0,
-            "highstr": 8.0,
-            "mediumstr": 6.5,
-            "lowstr": 5.0
+            "hightier": 8.0,
+            "lowtier": 5.0,
+            "mediumtier": 6.5
         },
         "StunToPlayerHandlerIsActive": {
             "all": 1
         },
         "StunToPlayerChancePercent": {
             "all": 25.0,
-            "highstr": 35.0,
-            "mediumstr": 30.0,
-            "lowstr": 25.0
+            "hightier": 35.0,
+            "lowtier": 25.0,
+            "mediumtier": 30.0
         },
         "StunToPlayerInBlockChancePercent": {
             "all": 12.5,
-            "highstr": 17.5,
-            "mediumstr": 15.0,
-            "lowstr": 12.5
+            "hightier": 17.5,
+            "lowtier": 12.5,
+            "mediumtier": 15.0
         },
         "StunToPlayerFromHeavyAttackChancePercent": {
             "all": 80.0,
-            "highstr": 100.0,
-            "mediumstr": 90.0,
-            "lowstr": 80.0
+            "hightier": 100.0,
+            "lowtier": 80.0,
+            "mediumtier": 90.0
         },
         "StunToPlayerInBlockFromHeavyAttackChancePercent": {
             "all": 40.0,
-            "highstr": 50.0,
-            "mediumstr": 45.0,
-            "lowstr": 40.0
+            "hightier": 50.0,
+            "lowtier": 40.0,
+            "mediumtier": 45.0
         },
         "DisarmToPlayerChancePercent": {
             "all": 0.0
@@ -1030,6 +1041,30 @@
         },
         "DiseasesToPlayerAgents": {
             "all": [],
+            "hightier": [
+                {
+                    "AgentId": 64,
+                    "AddChance": 20.0,
+                    "AddChanceInBlock": 10.0,
+                    "AddAmount": 10.0,
+                    "AddAmountInBlock": 5.0,
+                    "AddAmountNoMoreThan": 50.0,
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
+                }
+            ],
+            "mediumtier": [
+                {
+                    "AgentId": 64,
+                    "AddChance": 15.0,
+                    "AddChanceInBlock": 7.5,
+                    "AddAmount": 10.0,
+                    "AddAmountInBlock": 5.0,
+                    "AddAmountNoMoreThan": 50.0,
+                    "AddOnlyIfBleeding": 1,
+                    "AddOnlyToPlayers": 1
+                }
+            ],
             "predators": [
                 {
                     "AgentId": 64,
@@ -1042,35 +1077,11 @@
                     "AddOnlyToPlayers": 1
                 }
             ],
-            "highstr": [
-                {
-                    "AgentId": 64,
-                    "AddChance": 20.0,
-                    "AddChanceInBlock": 10.0,
-                    "AddAmount": 10.0,
-                    "AddAmountInBlock": 5.0,
-                    "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1,
-                    "AddOnlyToPlayers": 1
-                }
-            ],
-            "lowstr": [
+            "lowtier": [
                 {
                     "AgentId": 64,
                     "AddChance": 10.0,
                     "AddChanceInBlock": 5.0,
-                    "AddAmount": 10.0,
-                    "AddAmountInBlock": 5.0,
-                    "AddAmountNoMoreThan": 50.0,
-                    "AddOnlyIfBleeding": 1,
-                    "AddOnlyToPlayers": 1
-                }
-            ],
-            "mediumstr": [
-                {
-                    "AgentId": 64,
-                    "AddChance": 15.0,
-                    "AddChanceInBlock": 7.5,
                     "AddAmount": 10.0,
                     "AddAmountInBlock": 5.0,
                     "AddAmountNoMoreThan": 50.0,
@@ -1088,72 +1099,72 @@
         "PainToPlayerHeadMultiplier": {
             "all": 1.2000000476837159,
             "SurvivorBase": 1.0,
-            "highstr": 1.399999976158142,
-            "lowstr": 1.2000000476837159,
-            "mediumstr": 1.2999999523162842
+            "hightier": 1.399999976158142,
+            "mediumtier": 1.2999999523162842,
+            "lowtier": 1.2000000476837159
         },
         "PainToPlayerHeadInBlockMultiplier": {
             "all": 0.6000000238418579,
             "SurvivorBase": 0.5,
-            "highstr": 0.699999988079071,
-            "lowstr": 0.6000000238418579,
-            "mediumstr": 0.6499999761581421
+            "hightier": 0.699999988079071,
+            "mediumtier": 0.6499999761581421,
+            "lowtier": 0.6000000238418579
         },
         "PainToPlayerArmsMultiplier": {
             "all": 1.2000000476837159,
             "SurvivorBase": 1.0,
-            "highstr": 1.399999976158142,
-            "lowstr": 1.2000000476837159,
-            "mediumstr": 1.2999999523162842
+            "hightier": 1.399999976158142,
+            "mediumtier": 1.2999999523162842,
+            "lowtier": 1.2000000476837159
         },
         "PainToPlayerArmsInBlockMultiplier": {
             "all": 0.6000000238418579,
             "SurvivorBase": 0.5,
-            "highstr": 0.699999988079071,
-            "lowstr": 0.6000000238418579,
-            "mediumstr": 0.6499999761581421
+            "hightier": 0.699999988079071,
+            "mediumtier": 0.6499999761581421,
+            "lowtier": 0.6000000238418579
         },
         "PainToPlayerArmsDisarmMultiplier": {
             "all": 0.30000001192092898,
             "SurvivorBase": 0.30000001192092898,
-            "highstr": 0.5,
-            "lowstr": 0.30000001192092898,
-            "mediumstr": 0.4000000059604645
+            "hightier": 0.5,
+            "mediumtier": 0.4000000059604645,
+            "lowtier": 0.30000001192092898
         },
         "PainToPlayerArmsInBlockDisarmMultiplier": {
             "all": 0.15000000596046449,
             "SurvivorBase": 0.15000000596046449,
-            "highstr": 0.25,
-            "lowstr": 0.15000000596046449,
-            "mediumstr": 0.20000000298023225
+            "hightier": 0.25,
+            "mediumtier": 0.20000000298023225,
+            "lowtier": 0.15000000596046449
         },
         "PainToPlayerLegsMultiplier": {
             "all": 1.2000000476837159,
             "SurvivorBase": 1.0,
-            "highstr": 1.399999976158142,
-            "lowstr": 1.2000000476837159,
-            "mediumstr": 1.2999999523162842
+            "hightier": 1.399999976158142,
+            "mediumtier": 1.2999999523162842,
+            "lowtier": 1.2000000476837159
         },
         "PainToPlayerLegsInBlockMultiplier": {
             "all": 0.6000000238418579,
             "SurvivorBase": 0.5,
-            "highstr": 0.699999988079071,
-            "lowstr": 0.6000000238418579,
-            "mediumstr": 0.6499999761581421
+            "hightier": 0.699999988079071,
+            "mediumtier": 0.6499999761581421,
+            "lowtier": 0.6000000238418579
         },
         "PainToPlayerTorsoMultiplier": {
             "all": 1.2000000476837159,
             "SurvivorBase": 1.0,
-            "highstr": 1.399999976158142,
-            "lowstr": 1.2000000476837159,
-            "mediumstr": 1.2999999523162842
+            "hightier": 1.399999976158142,
+            "mediumtier": 1.2999999523162842,
+            "lowtier": 1.2000000476837159
         },
         "PainToPlayerTorsoInBlockMultiplier": {
             "all": 0.6000000238418579,
             "SurvivorBase": 0.5,
-            "highstr": 0.699999988079071,
-            "lowstr": 0.6000000238418579,
-            "mediumstr": 0.6499999761581421
+            "hightier": 0.699999988079071,
+            "mediumtier": 0.6499999761581421,
+            "lowtier": 0.6000000238418579
         },
         "PainToPlayerLimbsBreakChancesMultiplier": {
             "all": 1.0
@@ -1171,37 +1182,37 @@
             "all": -1.0
         },
         "DamageToZombieHeadMeleeMultiplier": {
-            "mediumdef": 0.30000001192092898,
             "all": 0.4000000059604645,
-            "lowdef": 0.4000000059604645,
-            "highdef": 0.20000000298023225
+            "hightier": 0.20000000298023225,
+            "lowtier": 0.4000000059604645,
+            "mediumtier": 0.30000001192092898
         },
         "DamageToZombieHeadRangeMultiplier": {
             "all": 1.0
         },
         "DamageToZombieBodyMeleeMultiplier": {
-            "mediumdef": 0.30000001192092898,
             "all": 0.4000000059604645,
-            "lowdef": 0.4000000059604645,
-            "highdef": 0.20000000298023225
+            "hightier": 0.20000000298023225,
+            "lowtier": 0.4000000059604645,
+            "mediumtier": 0.30000001192092898
         },
         "DamageToZombieBodyRangeMultiplier": {
-            "mediumdef": 0.30000001192092898,
             "all": 0.4000000059604645,
-            "lowdef": 0.4000000059604645,
-            "highdef": 0.20000000298023225
+            "hightier": 0.20000000298023225,
+            "lowtier": 0.4000000059604645,
+            "mediumtier": 0.30000001192092898
         },
         "DamageToZombieFromCarsMultiplier": {
-            "mediumdef": 0.30000001192092898,
             "all": 0.4000000059604645,
-            "lowdef": 0.4000000059604645,
-            "highdef": 0.20000000298023225
+            "hightier": 0.20000000298023225,
+            "lowtier": 0.4000000059604645,
+            "mediumtier": 0.30000001192092898
         },
         "DamageToZombieFromExplosionsMultiplier": {
-            "mediumdef": 0.30000001192092898,
             "all": 0.4000000059604645,
-            "lowdef": 0.4000000059604645,
-            "highdef": 0.20000000298023225
+            "hightier": 0.20000000298023225,
+            "lowtier": 0.4000000059604645,
+            "mediumtier": 0.30000001192092898
         },
         "DamageToZombieFromHotItemsHp": {
             "all": 10.0
@@ -1315,11 +1326,11 @@
         },
         "ScreamAttractsZombiesInRadius": {
             "all": 50.0,
-            "ZmbM_usSoldier_Officer_Desert": 120.0
+            "officers": 120.0
         },
         "ScreamChancePercent": {
             "all": 25.0,
-            "ZmbM_usSoldier_Officer_Desert": 100.0
+            "officers": 100.0
         },
         "ScreamCooldownSeconds": {
             "all": 60.0
@@ -1456,16 +1467,16 @@
         "ThrowingProjectilesHandlerDamageMultiplier": {
             "all": 0.8999999761581421,
             "SurvivorBase": 1.100000023841858,
-            "highstr": 1.100000023841858,
-            "lowstr": 0.8999999761581421,
-            "mediumstr": 1.0
+            "hightier": 1.100000023841858,
+            "mediumtier": 1.0,
+            "lowtier": 0.8999999761581421
         },
         "ThrowingProjectilesHandlerVehiclesDamageMultiplier": {
             "all": 1.7999999523162842,
             "SurvivorBase": 2.200000047683716,
-            "highstr": 2.200000047683716,
-            "lowstr": 1.7999999523162842,
-            "mediumstr": 2.0
+            "hightier": 2.200000047683716,
+            "mediumtier": 2.0,
+            "lowtier": 1.7999999523162842
         },
         "ThrowingProjectilesHandlerThrowForceMultiplier": {
             "all": 1.0
